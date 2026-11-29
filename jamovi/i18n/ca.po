@@ -11,97 +11,97 @@ msgstr ""
 #: R/utils.R
 #: R/wilcoxt.b.R
 msgid "{ciWidth}% Confidence Interval"
-msgstr ""
+msgstr "Interval de confiança del {ciWidth}%"
 
 #: R/distribution-plots.R
 msgid "{distribution}: f({x}) = {density}"
-msgstr ""
+msgstr "{distribution}: f({x}) = {density}"
 
 #: R/distribution-plots.R
 msgid "{distribution}: Pr({lower} ≤ X ≤ {upper}) = {probability}"
-msgstr ""
+msgstr "{distribution}: Pr({lower} ≤ X ≤ {upper}) = {probability}"
 
 #: R/distribution-plots.R
 msgid "{distribution}: Pr(X = {x}) = {probability}"
-msgstr ""
+msgstr "{distribution}: Pr(X = {x}) = {probability}"
 
 #: R/distribution-plots.R
 msgid "{distribution}: Pr(X > {x}) = {probability}"
-msgstr ""
+msgstr "{distribution}: Pr(X > {x}) = {probability}"
 
 #: R/distribution-plots.R
 msgid "{distribution}: Pr(X ≤ {x}) = {probability}"
-msgstr ""
+msgstr "{distribution}: Pr(X ≤ {x}) = {probability}"
 
 #: R/distribution-plots.R
 msgid "{distribution}: Quantile = {quantiles}"
-msgstr ""
+msgstr "{distribution}: Quantil = {quantiles}"
 
 #: R/wilcoxt.b.R
 msgid "{n} pair(s) of values were tied"
-msgstr ""
+msgstr "S’han observat empats en {n} parells de valors"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "{percentage}% inner range"
-msgstr ""
+msgstr "Rang interpercentílic del {percentage}%"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "{percentage}% trimmed mean"
-msgstr ""
+msgstr "Mitjana retallada al {percentage}%"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "{percentage}% winsorized mean"
-msgstr ""
+msgstr "Mitjana winsoritzada al {percentage}%"
 
 #: umw/ui[1][1][0]/ciWidth.suffix
 #: wilcoxT/ui[1][1][0]/ciWidthps.suffix
 msgid "%"
-msgstr ""
+msgstr "%"
 
 #: bivmix/ui[1][3][0]/irange/NPerc.suffix
 #: numSummary/ui[2][2][0]/irange/NPerc.suffix
 #: ordSummary/ui[2][2][0]/irange/NPerc.suffix
 msgid "% of data"
-msgstr ""
+msgstr "% de dades"
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
 msgid "% of total"
-msgstr ""
+msgstr "% del total"
 
 #: R/frequency-tables.R
 msgid "% of Total"
-msgstr ""
+msgstr "% del total"
 
 #: bivmix/ui[1][2][0]/trimmean/Trim.suffix
 #: numSummary/ui[2][1][0]/trimmean/Trim.suffix
 msgid "% trim"
-msgstr ""
+msgstr "% de retall"
 
 #: bivmix/ui[1][2][0]/winsmean/Win.suffix
 #: numSummary/ui[2][1][0]/winsmean/Win.suffix
 msgid "% winsor"
-msgstr ""
+msgstr "% de winsorització"
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
 msgid "% within column"
-msgstr ""
+msgstr "% per columna"
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
 msgid "% within row"
-msgstr ""
+msgstr "% per fila"
 
 #: bivmix/options/pcValues.default
 #: numSummary/options/pcValues.default
 #: ordSummary/options/pcValues.default
 msgid "25,50,75"
-msgstr ""
+msgstr "25,50,75"
 
 #: package.description
 msgid ""
@@ -112,120 +112,120 @@ msgid ""
 "a Statistics course. This package is primarily thought and developed to be "
 "useable within the jamovi statistical spreadsheet (see "
 "<https://www.jamovi.org> for more information)."
-msgstr ""
+msgstr "Eines per a un curs bàsic d’estadística amb jamovi. Basat principalment en el paquet jmv, el mòdul inclou mètodes descriptius univariats i bivariats per a variables nominals, ordinals i numèriques. També incorpora distribucions de probabilitat contínues i discretes per a ús docent. Aquest paquet està dissenyat principalment per utilitzar-se en el programa estadístic jamovi (vegeu <https://www.jamovi.org> per a més informació)."
 
 #: package/datasets/attitudes.description
 msgid "A dataset on attitudes towards immigration"
-msgstr ""
+msgstr "Dades sobre actituds envers la immigració"
 
 #: package/datasets/neoffi.description
 msgid "A dataset on NEO-FFI"
-msgstr ""
+msgstr "Dades del NEO-FFI"
 
 #: package/datasets/beliefs.description
 msgid "A dataset on personal beliefs"
-msgstr ""
+msgstr "Dades sobre creences personals"
 
 #: package/datasets/ginzberg.description
 msgid "A dataset to illustrate linear regression"
-msgstr ""
+msgstr "Dades per il·lustrar la regressió lineal"
 
 #: package/datasets/polynomialReg.description
 msgid "A dataset to illustrate polynomial regression"
-msgstr ""
+msgstr "Dades per il·lustrar la regressió polinòmica"
 
 #: package/datasets/medData.description
 msgid "A dataset to illustrate simple mediation models"
-msgstr ""
+msgstr "Dades per il·lustrar models de mediació simple"
 
 #: bivcat/results/freqs.description
 msgid "A frequencies table"
-msgstr ""
+msgstr "Taula de freqüències"
 
 #: umw/results/cisHL.description
 #: wilcoxT/results/cisHLps.description
 msgid "a table containing confidence interval estimates for HL estimator"
-msgstr ""
+msgstr "Taula d’intervals de confiança de l’estimador de Hodges-Lehmann"
 
 #: umw/results/cisMed.description
 #: wilcoxT/results/cisMedps.description
 msgid "a table containing confidence interval estimates for the medians"
-msgstr ""
+msgstr "Taula d’intervals de confiança de les medianes"
 
 #: umw/results/desc.description
 #: wilcoxT/results/descps.description
 msgid "a table containing the group descriptives"
-msgstr ""
+msgstr "Taula d’estadístics descriptius per grup"
 
 #: umw/results/mwutest.description
 msgid "a table containing the Mann-Whitney U test results"
-msgstr ""
+msgstr "Taula de resultats del contrast U de Mann-Whitney"
 
 #: wilcoxT/results/wilcoxttest.description
 msgid "a table containing the Wilcoxon T test results"
-msgstr ""
+msgstr "Taula de resultats del contrast T de Wilcoxon"
 
 #: testnorm/results/normtests.description
 msgid "A table for the normality tests"
-msgstr ""
+msgstr "Taula de contrasts de normalitat"
 
 #: bivcat/results/asocind.description
 #: bivnum/results/asocind.description
 #: bivord/results/asocind.description
 msgid "A table of different bivariate association indicators"
-msgstr ""
+msgstr "Taula d’índexs d’associació bivariada"
 
 #: bivmix/results/esindices.description
 msgid "A table of different effect size indicators"
-msgstr ""
+msgstr "Taula d’índexs de grandària de l’efecte"
 
 #: bivcat/results/errorind.description
 msgid "A table of different prediction error indicators"
-msgstr ""
+msgstr "Taula d’índexs d’error de predicció"
 
 #: bivord/results/freqs.description
 msgid "a table of proportions"
-msgstr ""
+msgstr "Taula de proporcions"
 
 #: bivmix/results/indicesnum.description
 #: catSummary/results/indices.description
 #: numSummary/results/indicesnum.description
 #: ordSummary/results/indicesord.description
 msgid "A table of the descriptive statistics"
-msgstr ""
+msgstr "Taula d’estadístics descriptius"
 
 #: bivord/results/desc.description
 msgid "a table with a summary for all possible comparisons"
-msgstr ""
+msgstr "Taula resum de totes les comparacions possibles"
 
 #: contvars/results/Contprobstab.description
 #: discvars/results/probstab.description
 msgid "A table with probabilities for selected distributions"
-msgstr ""
+msgstr "Taula de probabilitats de les distribucions seleccionades"
 
 #: contvars/results/Contquantstab.description
 #: discvars/results/quantstab.description
 msgid "A table with quantiles for selected distributions"
-msgstr ""
+msgstr "Taula de quantils de les distribucions seleccionades"
 
 #: R/utils.R
 #: R/wilcoxt.b.R
 msgid "All observations are tied"
-msgstr ""
+msgstr "Totes les observacions estan empatades"
 
 #: bivord/options/alluvial.title
 #: bivord/results/alluvial.title
 msgid "Alluvial plot"
-msgstr ""
+msgstr "Gràfic al·luvial"
 
 #: umw/options/hypothesis.title
 #: wilcoxT/options/hypothesisps.title
 msgid "Alternative hypothesis"
-msgstr ""
+msgstr "Hipòtesi alternativa"
 
 #: umw/ui[1][0][1].label
 msgid "Alternative Hypothesis"
-msgstr ""
+msgstr "Hipòtesi alternativa"
 
 #: bivmix/results/plots.description
 #: catSummary/results/plots.description
@@ -233,63 +233,63 @@ msgstr ""
 #: ordSummary/results/plots.description
 #: testnorm/results/plots.description
 msgid "An array of descriptive plots"
-msgstr ""
+msgstr "Conjunt de gràfics descriptius"
 
 #: umw/results/plots.description
 #: wilcoxT/results/plotsps.description
 msgid "an array of groups of plots"
-msgstr ""
+msgstr "Conjunt de grups de gràfics"
 
 #: testnorm/options/adtest.title
 #: testnorm/results/normtests.columns.content
 msgid "Anderson-Darling test"
-msgstr ""
+msgstr "Contrast d’Anderson-Darling"
 
 #: package/datasets/Anscombe.name
 msgid "Anscombe"
-msgstr ""
+msgstr "Anscombe"
 
 #: package/datasets/Anscombe.description
 msgid "Anscombe's quartet"
-msgstr ""
+msgstr "Quartet d’Anscombe"
 
 #: bivcat/ui[2][0][0][0].label
 #: bivcat/results/asocind.title
 #: bivnum/results/asocind.title
 #: bivord/results/asocind.title
 msgid "Association Indices"
-msgstr ""
+msgstr "Índexs d’associació"
 
 #: R/bivcat.b.R
 msgid ""
 "Association indices require at least two observed categories in each "
 "variable and complete observations"
-msgstr ""
+msgstr "Els índexs d’associació requereixen almenys dues categories observades en cada variable i observacions completes"
 
 #: R/bivnum.b.R
 msgid "At least two complete observations are required"
-msgstr ""
+msgstr "Es requereixen almenys dues observacions completes"
 
 #: R/normality-plot-messages.R
 msgid "At least two finite observations are required."
-msgstr ""
+msgstr "Es requereixen almenys dues observacions finites."
 
 #: R/bivmix.b.R
 msgid "At least two observed groups are required"
-msgstr ""
+msgstr "Es requereixen almenys dos grups observats"
 
 #: R/bivmix.b.R
 msgid "At least two observed groups are required for effect sizes: {variable}"
-msgstr ""
+msgstr "Es requereixen almenys dos grups observats per calcular les grandàries de l’efecte: {variable}"
 
 #: package/datasets/attitudes.name
 msgid "attitudes"
-msgstr ""
+msgstr "attitudes"
 
 #: umw/results/desc.columns.title
 #: wilcoxT/results/descps.columns.title
 msgid "Average rank"
-msgstr ""
+msgstr "Rang mitjà"
 
 #: bivcat/options/barplot.title
 #: bivcat/results/barplot.title
@@ -298,85 +298,85 @@ msgstr ""
 #: catSummary/options/bar.title
 #: ordSummary/options/bar.title
 msgid "Bar plot"
-msgstr ""
+msgstr "Gràfic de barres"
 
 #: ordSummary/ui[3][0][0][0].label
 msgid "Bar plots"
-msgstr ""
+msgstr "Gràfics de barres"
 
 #: bivcat/options/bartype.title
 #: bivcat/ui[3][0][0][1].label
 #: bivord/options/bartype.title
 #: bivord/ui[3][0][0][1].label
 msgid "Bar type"
-msgstr ""
+msgstr "Tipus de barres"
 
 #: package/datasets/beliefs.name
 msgid "beliefs"
-msgstr ""
+msgstr "beliefs"
 
 #: R/discvars.b.R
 #: R/distribution-plots.R
 #: discvars/options/distros/binom.title
 msgid "Binomial"
-msgstr ""
+msgstr "Binomial"
 
 #: R/utils.R
 msgid "Binomial size must be a non-negative integer and probability between 0 and 1"
-msgstr ""
+msgstr "El nombre d’assaigs binomials ha de ser un enter no negatiu i la probabilitat ha d’estar entre 0 i 1"
 
 #: package/analyses/bivcat.menuSubgroup
 #: package/analyses/bivord.menuSubgroup
 #: package/analyses/bivnum.menuSubgroup
 #: package/analyses/bivmix.menuSubgroup
 msgid "Bivariate Analysis"
-msgstr ""
+msgstr "Anàlisi bivariada"
 
 #: bivcat/ui.title
 msgid "Bivariate Data Analysis"
-msgstr ""
+msgstr "Anàlisi de dades bivariades"
 
 #: bivcat/results.title
 msgid "Bivariate Data Analysis (Categorical Data)"
-msgstr ""
+msgstr "Anàlisi bivariada de dades categòriques"
 
 #: bivmix/results.title
 msgid "Bivariate Data Analysis (Mixed Data)"
-msgstr ""
+msgstr "Anàlisi bivariada de dades mixtes"
 
 #: bivnum/results.title
 msgid "Bivariate Data Analysis (Numerical Data)"
-msgstr ""
+msgstr "Anàlisi bivariada de dades numèriques"
 
 #: bivord/results.title
 msgid "Bivariate Data Analysis (Ordinal Data)"
-msgstr ""
+msgstr "Anàlisi bivariada de dades ordinals"
 
 #: R/catsummary.b.R
 #: catSummary/options/Blau.title
 msgid "Blau index"
-msgstr ""
+msgstr "Índex de Blau"
 
 #: umw/options/ciMethod/boot.title
 #: wilcoxT/options/ciMethodps/boot.title
 msgid "Bootstrap"
-msgstr ""
+msgstr "Bootstrap"
 
 #: bivmix/options/box.title
 #: numSummary/options/box.title
 #: ordSummary/options/box.title
 msgid "Box plot"
-msgstr ""
+msgstr "Diagrama de caixa"
 
 #: bivmix/ui[2][0][1].label
 #: numSummary/ui[3][0][1].label
 #: ordSummary/ui[3][0][1][0].label
 msgid "Box Plots"
-msgstr ""
+msgstr "Diagrames de caixa"
 
 #: bivnum/options/marg/box.title
 msgid "Boxplots"
-msgstr ""
+msgstr "Diagrames de caixa"
 
 #: package/analyses/catSummary.title
 #: package/analyses/catSummary.menuTitle
@@ -386,50 +386,50 @@ msgstr ""
 #: catSummary/options.title
 #: catSummary/ui.title
 msgid "Categorical Data"
-msgstr ""
+msgstr "Dades categòriques"
 
 #: catSummary/ui[2][1]/IQV/NCat.label
 msgid "Categories (0 = automatic)"
-msgstr ""
+msgstr "Categories (0 = automàtic)"
 
 #: bivcat/ui[1].label
 #: bivord/ui[1].label
 msgid "Cells"
-msgstr ""
+msgstr "Cel·les"
 
 #: contvars/options/conttail/central.title
 #: discvars/options/tail/central.title
 msgid "Central"
-msgstr ""
+msgstr "Central"
 
 #: bivmix/ui[1][2][0].label
 #: numSummary/ui[2][1][0].label
 #: ordSummary/ui[2][1][0].label
 msgid "Central Tendency"
-msgstr ""
+msgstr "Tendència central"
 
 #: bivcat/options/chuprov.title
 #: bivcat/results/asocind.columns.content
 msgid "Chuprov's index"
-msgstr ""
+msgstr "Índex de Chuprov"
 
 #: bivmix/options/cv.title
 #: numSummary/options/cv.title
 msgid "Coefficient of variation (CV)"
-msgstr ""
+msgstr "Coeficient de variació (CV)"
 
 #: R/bivmix.b.R
 msgid "Cohen's d"
-msgstr ""
+msgstr "d de Cohen"
 
 #: bivmix/options/cohend.title
 msgid "Cohen's d (2 levels)"
-msgstr ""
+msgstr "d de Cohen (2 nivells)"
 
 #: bivcat/options/pcCol.title
 #: bivord/options/pcCol.title
 msgid "Column"
-msgstr ""
+msgstr "Columna"
 
 #: bivcat/options/cols.title
 #: bivcat/options/xaxis/xcols.title
@@ -438,67 +438,67 @@ msgstr ""
 #: bivord/options/xaxis/xcols.title
 #: bivord/ui[0][1].label
 msgid "Columns"
-msgstr ""
+msgstr "Columnes"
 
 #: umw/options/fstat.description.ui
 msgid "compute f statistic."
-msgstr ""
+msgstr "Calcular l’estadístic f."
 
 #: umw/options/pSup.description.ui
 msgid "compute probability of superiority index."
-msgstr ""
+msgstr "Calcular l’índex de probabilitat de superioritat."
 
 #: umw/options/rankCorr.description.ui
 #: wilcoxT/options/rankCorrps.description.ui
 msgid "compute rank biserial correlation."
-msgstr ""
+msgstr "Calcular la correlació biserial de rangs."
 
 #: R/bivord.b.R
 msgid "Concordant pairs"
-msgstr ""
+msgstr "Parells concordants"
 
 #: R/utils.R
 msgid "Confidence Interval"
-msgstr ""
+msgstr "Interval de confiança"
 
 #: R/utils.R
 msgid "Confidence Interval (level reported per group)"
-msgstr ""
+msgstr "Interval de confiança (nivell indicat per a cada grup)"
 
 #: R/utils.R
 msgid "Confidence Interval (level reported per row)"
-msgstr ""
+msgstr "Interval de confiança (nivell indicat per a cada fila)"
 
 #: R/utils.R
 msgid "Confidence Interval (requested level; see notes)"
-msgstr ""
+msgstr "Interval de confiança (nivell sol·licitat; vegeu les notes)"
 
 #: umw/ui[1][1][0].label
 #: wilcoxT/ui[1][1][0].label
 msgid "Confidence Intervals"
-msgstr ""
+msgstr "Intervals de confiança"
 
 #: umw/options/ciWidth.title
 #: wilcoxT/options/ciWidthps.title
 msgid "Confidence level"
-msgstr ""
+msgstr "Nivell de confiança"
 
 #: R/utils.R
 msgid "Confidence level must be between zero and one"
-msgstr ""
+msgstr "El nivell de confiança ha d’estar entre zero i u"
 
 #: R/wilcoxt.b.R
 msgid "Confidence level: {level}%"
-msgstr ""
+msgstr "Nivell de confiança: {level}%"
 
 #: bivcat/results/asocind.columns.content
 msgid "Contingency index"
-msgstr ""
+msgstr "Coeficient de contingència"
 
 #: bivcat/results/freqs.title
 #: bivord/results/freqs.title
 msgid "Contingency Tables"
-msgstr ""
+msgstr "Taules de contingència"
 
 #: package/analyses/contvars.title
 #: package/analyses/contvars.menuTitle
@@ -506,7 +506,7 @@ msgstr ""
 #: contvars/ui.title
 #: contvars/results.title
 msgid "Continuous Distributions"
-msgstr ""
+msgstr "Distribucions contínues"
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
@@ -521,149 +521,149 @@ msgstr ""
 #: catSummary/options/f2p.lolli/absolutefreq.title
 #: ordSummary/options/f2p.bar/absolutefreq.title
 msgid "Counts"
-msgstr ""
+msgstr "Freqüències absolutes"
 
 #: bivnum/options/covar.title
 #: bivnum/results/asocind.columns.content
 msgid "Covariance"
-msgstr ""
+msgstr "Covariància"
 
 #: testnorm/options/cvmtest.title
 #: testnorm/results/normtests.columns.content
 msgid "Cramér–von Mises test"
-msgstr ""
+msgstr "Contrast de Cramér–von Mises"
 
 #: bivcat/results/asocind.columns.content
 msgid "Cramér's V"
-msgstr ""
+msgstr "V de Cramér"
 
 #: bivcat/options/craV.title
 msgid "Cramér's V index"
-msgstr ""
+msgstr "Índex V de Cramér"
 
 #: R/frequency-tables.R
 msgid "Cumulative %"
-msgstr ""
+msgstr "% acumulat"
 
 #: R/frequency-tables.R
 msgid "Cumulative counts"
-msgstr ""
+msgstr "Freqüències absolutes acumulades"
 
 #: contvars/options/contcdf.title
 #: contvars/options/contpcdf.title
 #: discvars/options/cdf.title
 #: discvars/options/pcdf.title
 msgid "Cumulative distribution function (Pr(X ≤ x))"
-msgstr ""
+msgstr "F. distribució (Pr(X≤x))"
 
 #: contvars/results/contcdfplot.title
 #: discvars/results/cdfplot.title
 msgid "Cumulative Distribution Function Plot"
-msgstr ""
+msgstr "Gràfic f. distribució"
 
 #: R/catsummary.b.R
 msgid "Cumulative percent (%)"
-msgstr ""
+msgstr "Percentatge acumulat (%)"
 
 #: R/normality-plot-messages.R
 msgid "Cumulative probability"
-msgstr ""
+msgstr "Probabilitat acumulada"
 
 #: R/inequality.R
 msgid "Cumulative proportion of observations"
-msgstr ""
+msgstr "Proporció acumulada d’observacions"
 
 #: R/inequality.R
 msgid "Cumulative proportion of total value"
-msgstr ""
+msgstr "Proporció acumulada del valor total"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "CV"
-msgstr ""
+msgstr "CV"
 
 #: bivmix/options/dot.title
 #: numSummary/options/dot.title
 #: ordSummary/options/dot.title
 msgid "Data"
-msgstr ""
+msgstr "Dades"
 
 #: bivnum/options/marg/dens.title
 msgid "Densities"
-msgstr ""
+msgstr "Densitats"
 
 #: contvars/results/Contprobstab.title
 msgid "Densities/Probabilities Table"
-msgstr ""
+msgstr "Taula de densitats i probabilitats"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/testnorm.b.R
 msgid "density"
-msgstr ""
+msgstr "Densitat"
 
 #: bivmix/options/dens.title
 #: numSummary/options/dens.title
 #: testnorm/options/dens.title
 msgid "Density"
-msgstr ""
+msgstr "Densitat"
 
 #: umw/options/vars.title
 msgid "Dependent Variables"
-msgstr ""
+msgstr "Variables dependents"
 
 #: umw/ui[1][1][1].label
 #: wilcoxT/ui[1][1][1].label
 msgid "Descriptive Analyses"
-msgstr ""
+msgstr "Anàlisis descriptives"
 
 #: umw/options/plots.title
 #: umw/ui[1][1][1]/plots.label
 #: wilcoxT/options/plotsps.title
 #: wilcoxT/ui[1][1][1]/plotsps.label
 msgid "Descriptive plots"
-msgstr ""
+msgstr "Gràfics descriptius"
 
 #: umw/options/desc.title
 #: umw/ui[1][1][1]/desc.label
 #: wilcoxT/options/descps.title
 #: wilcoxT/ui[1][1][1]/descps.label
 msgid "Descriptive statistics"
-msgstr ""
+msgstr "Estadístics descriptius"
 
 #: catSummary/results/indices.title
 msgid "Descriptives"
-msgstr ""
+msgstr "Estadístics descriptius"
 
 #: umw/results/plots.template/desc.description
 #: wilcoxT/results/plotsps.template/descps.description
 msgid "descriptives plot"
-msgstr ""
+msgstr "Gràfic descriptiu"
 
 #: contvars/options/tnu.title
 #: contvars/options/chinu.title
 #: contvars/ui[0][1][0][0]/tdist/tnu.label
 #: contvars/ui[0][1][0][0]/chisqdist/chinu.label
 msgid "df (ν)"
-msgstr ""
+msgstr "gll (ν)"
 
 #: contvars/options/f2nu.title
 #: contvars/ui[0][1][1][0]/fdist/f2nu.label
 msgid "df denominator (ν2)"
-msgstr ""
+msgstr "gll del denominador (ν2)"
 
 #: contvars/options/f1nu.title
 #: contvars/ui[0][1][1][0]/fdist/f1nu.label
 msgid "df numerator (ν1)"
-msgstr ""
+msgstr "gll del numerador (ν1)"
 
 #: wilcoxT/results/descps.columns.title
 msgid "Differences"
-msgstr ""
+msgstr "Diferències"
 
 #: R/bivord.b.R
 msgid "Discordant pairs"
-msgstr ""
+msgstr "Parells discordants"
 
 #: package/analyses/discvars.title
 #: package/analyses/discvars.menuTitle
@@ -671,148 +671,148 @@ msgstr ""
 #: discvars/ui.title
 #: discvars/results.title
 msgid "Discrete Distributions"
-msgstr ""
+msgstr "Distribucions discretes"
 
 #: bivmix/ui[1][3][0].label
 #: numSummary/ui[2][2][0].label
 #: ordSummary/ui[2][2][0].label
 msgid "Dispersion"
-msgstr ""
+msgstr "Dispersió"
 
 #: contvars/results/ContInfoTab.columns.title
 #: discvars/results/InfoTab.columns.title
 msgid "Distribution"
-msgstr ""
+msgstr "Distribució"
 
 #: contvars/results/ContInfoTab.title
 #: discvars/results/InfoTab.title
 msgid "Distribution Information"
-msgstr ""
+msgstr "Informació de la distribució"
 
 #: R/distribution-plots.R
 msgid ""
 "Distribution parameters must be finite, scales and degrees of freedom "
 "positive, and minimum smaller than maximum"
-msgstr ""
+msgstr "Els paràmetres de la distribució han de ser finits, les escales i els graus de llibertat positius, i el mínim menor que el màxim"
 
 #: contvars/options/cdistros.title
 #: contvars/ui[0][0].label
 #: discvars/options/distros.title
 #: discvars/ui[0][0].label
 msgid "Distributions"
-msgstr ""
+msgstr "Distribucions"
 
 #: catSummary/options/dough.title
 msgid "Doughnut"
-msgstr ""
+msgstr "Donut"
 
 #: discvars/options/hyperk.title
 msgid "Draws"
-msgstr ""
+msgstr "Extraccions"
 
 #: testnorm/ui[2][1][1]/ecdf.label
 msgid "ECDF"
-msgstr ""
+msgstr "FDEA"
 
 #: testnorm/options/ecdf.title
 msgid "ECDF plot"
-msgstr ""
+msgstr "Gràfic FDEA"
 
 #: testnorm/ui[2][1][1].label
 msgid "ECDF Plots"
-msgstr ""
+msgstr "Gràfics FDEA"
 
 #: bivmix/ui[1][1][0].label
 msgid "Effect Size"
-msgstr ""
+msgstr "Grandària de l’efecte"
 
 #: bivmix/results/esindices.title
 msgid "Effect Size Indices"
-msgstr ""
+msgstr "Índexs de grandària de l’efecte"
 
 #: R/bivmix.b.R
 msgid "Effect size is undefined for these data"
-msgstr ""
+msgstr "La grandària de l’efecte no està definida per a aquestes dades"
 
 #: R/bivcat.b.R
 msgid ""
 "Empty defined categories are retained in frequencies and excluded from "
 "association calculations."
-msgstr ""
+msgstr "Les categories definides sense observacions es conserven en les freqüències i s’exclouen del càlcul dels índexs d’associació."
 
 #: umw/options/ciMethod/exact.title
 #: wilcoxT/options/ciMethodps/exact.title
 msgid "Exact"
-msgstr ""
+msgstr "Exacte"
 
 #: R/utils.R
 msgid "Exact median confidence interval requires finite observations"
-msgstr ""
+msgstr "L’interval de confiança exacte de la mediana requereix observacions finites"
 
 #: umw/ui[1][0][2]/miss_perAnalysis.label
 #: wilcoxT/ui[1][0][2]/miss_perAnalysis.label
 msgid "Exclude cases analysis by analysis"
-msgstr ""
+msgstr "Excloure casos segons l’anàlisi"
 
 #: umw/ui[1][0][2]/miss_listwise.label
 #: wilcoxT/ui[1][0][2]/miss_listwise.label
 msgid "Exclude cases listwise"
-msgstr ""
+msgstr "Excloure casos segons la llista de variables"
 
 #: R/bivcat.b.R
 msgid "Expected"
-msgstr ""
+msgstr "Esperades"
 
 #: bivcat/options/exp.title
 msgid "Expected counts"
-msgstr ""
+msgstr "Freqüències esperades"
 
 #: R/contvars.b.R
 #: R/distribution-plots.R
 #: contvars/options/cdistros/exp.title
 msgid "Exponential"
-msgstr ""
+msgstr "Exponencial"
 
 #: contvars/options/cdistros/fdist.title
 msgid "F distribution"
-msgstr ""
+msgstr "Distribució F"
 
 #: umw/options/fstat.title
 #: umw/results/mwutest.columns.content
 msgid "f statistic"
-msgstr ""
+msgstr "Estadístic f"
 
 #: contvars/results/Contprobstab.columns.title
 msgid "f(x)"
-msgstr ""
+msgstr "f(x)"
 
 #: discvars/options/hypern.title
 msgid "Failures"
-msgstr ""
+msgstr "Fracassos"
 
 #: R/utils.R
 msgid "Fence multipliers must be non-negative, with outer greater than inner"
-msgstr ""
+msgstr "Els multiplicadors dels límits han de ser no negatius i el multiplicador del límit exterior ha de ser més gran que el de l’interior"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "Fisher's γ₁"
-msgstr ""
+msgstr "γ₁ de Fisher"
 
 #: bivmix/options/gamma1.title
 #: numSummary/options/gamma1.title
 msgid "Fisher's γ₁ (skewness)"
-msgstr ""
+msgstr "γ₁ de Fisher (asimetria)"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "Fisher's γ₂"
-msgstr ""
+msgstr "γ₂ de Fisher"
 
 #: bivmix/options/gamma2.title
 #: numSummary/options/gamma2.title
 msgid "Fisher's γ₂ (kurtosis)"
-msgstr ""
+msgstr "γ₂ de Fisher (apuntament)"
 
 #: catSummary/options/f2p.bar.title
 #: catSummary/options/f2p.lolli.title
@@ -821,272 +821,272 @@ msgstr ""
 #: ordSummary/options/f2p.bar.title
 #: ordSummary/ui[3][0][0][0]/bar/f2p.bar.label
 msgid "Frequencies (Y-axis)"
-msgstr ""
+msgstr "Freqüències (eix Y)"
 
 #: catSummary/results/frequencies.template.title
 msgid "Frequencies and Odds of $key"
-msgstr ""
+msgstr "Freqüències i odds de $key"
 
 #: catSummary/results/frequencies.description
 msgid "Frequencies Distribution"
-msgstr ""
+msgstr "Distribució de freqüències"
 
 #: numSummary/results/frequencies.template.title
 #: ordSummary/results/frequencies.template.title
 msgid "Frequencies of $key"
-msgstr ""
+msgstr "Freqüències de $key"
 
 #: catSummary/options/freq.title
 msgid "Frequency and odds tables"
-msgstr ""
+msgstr "Taules de freqüències i odds"
 
 #: catSummary/results/frequencies.title
 #: numSummary/results/frequencies.title
 #: ordSummary/results/frequencies.title
 msgid "Frequency distribution"
-msgstr ""
+msgstr "Distribució de freqüències"
 
 #: numSummary/options/freq.title
 #: ordSummary/options/freq.title
 msgid "Frequency tables"
-msgstr ""
+msgstr "Taules de freqüències"
 
 #: R/discvars.b.R
 #: R/distribution-plots.R
 #: discvars/options/distros/geom.title
 msgid "Geometric"
-msgstr ""
+msgstr "Geomètrica"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: bivmix/options/geommean.title
 #: numSummary/options/geommean.title
 msgid "Geometric mean"
-msgstr ""
+msgstr "Mitjana geomètrica"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "Geometric mean can only be computed with positive values (>0)"
-msgstr ""
+msgstr "La mitjana geomètrica només es pot calcular amb valors positius (>0)"
 
 #: R/utils.R
 msgid "Geometric probability must be greater than 0 and at most 1"
-msgstr ""
+msgstr "La probabilitat de la distribució geomètrica ha de ser superior a 0 i inferior o igual a 1"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: bivmix/options/geomsd.title
 #: numSummary/options/geomsd.title
 msgid "Geometric standard deviation"
-msgstr ""
+msgstr "Desviació típica geomètrica"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "Geometric std. deviation can only be computed with positive values (>0)"
-msgstr ""
+msgstr "La desviació típica geomètrica només es pot calcular amb valors positius (>0)"
 
 #: R/numsummary.b.R
 msgid "Gini"
-msgstr ""
+msgstr "Gini"
 
 #: R/inequality.R
 msgid "Gini and Lorenz require a positive sum of values"
-msgstr ""
+msgstr "L’índex de Gini i la corba de Lorenz requereixen que la suma dels valors sigui positiva"
 
 #: R/inequality.R
 msgid "Gini and Lorenz require at least one non-missing observation"
-msgstr ""
+msgstr "L’índex de Gini i la corba de Lorenz requereixen almenys una observació no perduda"
 
 #: R/inequality.R
 msgid "Gini and Lorenz require non-negative values"
-msgstr ""
+msgstr "L’índex de Gini i la corba de Lorenz requereixen valors no negatius"
 
 #: numSummary/options/gini.title
 msgid "Gini and normalized Gini"
-msgstr ""
+msgstr "Gini i Gini normalitzat"
 
 #: package/datasets/ginzberg.name
 msgid "ginzberg"
-msgstr ""
+msgstr "ginzberg"
 
 #: bivcat/options/lambdaGKba.title
 msgid "Goodman-Kruskal λ (columns dependent)"
-msgstr ""
+msgstr "λ de Goodman-Kruskal (columnes dependents)"
 
 #: bivcat/options/lambdaGKab.title
 msgid "Goodman-Kruskal λ (rows dependent)"
-msgstr ""
+msgstr "λ de Goodman-Kruskal (files dependents)"
 
 #: bivcat/options/lambdaGKsym.title
 msgid "Goodman-Kruskal λ (symmetric)"
-msgstr ""
+msgstr "λ de Goodman-Kruskal (simètrica)"
 
 #: bivcat/options/tauGKba.title
 msgid "Goodman-Kruskal τ (columns dependent)"
-msgstr ""
+msgstr "τ de Goodman-Kruskal (columnes dependents)"
 
 #: bivcat/options/tauGKab.title
 msgid "Goodman-Kruskal τ (rows dependent)"
-msgstr ""
+msgstr "τ de Goodman-Kruskal (files dependents)"
 
 #: bivord/options/gammaGK.title
 #: bivord/results/asocind.columns.content
 msgid "Goodman-Kruskal's γ"
-msgstr ""
+msgstr "γ de Goodman-Kruskal"
 
 #: testnorm/results/normtests.columns.title
 #: umw/results/cisMed.columns.title
 #: umw/results/desc.columns.title
 msgid "Group"
-msgstr ""
+msgstr "Grup"
 
 #: umw/options/hypothesis/twoGreater.title
 #: umw/ui[1][0][1]/hypothesis_twoGreater.label
 msgid "Group 1 < Group 2"
-msgstr ""
+msgstr "Grup 1 < Grup 2"
 
 #: umw/options/hypothesis/different.title
 #: umw/ui[1][0][1]/hypothesis_different.label
 msgid "Group 1 ≠ Group 2"
-msgstr ""
+msgstr "Grup 1 ≠ Grup 2"
 
 #: umw/options/hypothesis/oneGreater.title
 #: umw/ui[1][0][1]/hypothesis_oneGreater.label
 msgid "Group 1 > Group 2"
-msgstr ""
+msgstr "Grup 1 > Grup 2"
 
 #: bivmix/options/groupBy.title
 msgid "Group by"
-msgstr ""
+msgstr "Agrupar per"
 
 #: testnorm/options/groupBy.title
 msgid "Group by (optional)"
-msgstr ""
+msgstr "Agrupar per (opcional)"
 
 #: umw/results/desc.title
 msgid "Group descriptives"
-msgstr ""
+msgstr "Estadístics descriptius per grups"
 
 #: umw/options/ciMedians.title
 msgid "Group median confidence intervals"
-msgstr ""
+msgstr "Intervals de confiança de les medianes dels grups"
 
 #: umw/options/group.title
 msgid "Grouping Variable"
-msgstr ""
+msgstr "Variable d’agrupació"
 
 #: R/umw.b.R
 msgid "Grouping variable '{a}' must have exactly 2 levels"
-msgstr ""
+msgstr "La variable d’agrupació «{a}» ha de tenir exactament 2 nivells"
 
 #: R/umw.b.R
 msgid "Grouping variable '{a}' must not also be a dependent variable"
-msgstr ""
+msgstr "La variable d’agrupació «{a}» no pot ser també una variable dependent"
 
 #: R/testnorm.b.R
 msgid "Grouping variable must not also be a dependent variable"
-msgstr ""
+msgstr "La variable d’agrupació no pot ser també una variable dependent"
 
 #: bivord/options/heatmap.title
 #: bivord/results/heatmap.title
 msgid "Heatmap"
-msgstr ""
+msgstr "Heatmap"
 
 #: bivmix/options/hist.title
 #: numSummary/options/hist.title
 #: testnorm/options/hist.title
 msgid "Histogram"
-msgstr ""
+msgstr "Histograma"
 
 #: bivmix/ui[2][0][0][0].label
 #: bivnum/options/marg/hist.title
 #: numSummary/ui[3][0][0][0].label
 #: testnorm/ui[2][0][0].label
 msgid "Histograms"
-msgstr ""
+msgstr "Histogrames"
 
 #: umw/options/ciHL.title
 msgid "Hodges-Lehmann (difference in location)"
-msgstr ""
+msgstr "Hodges-Lehmann (diferència de localització)"
 
 #: wilcoxT/options/ciHLps.title
 msgid "Hodges-Lehmann (pseudo-median)"
-msgstr ""
+msgstr "Hodges-Lehmann (pseudomediana)"
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because all observations "
 "are tied."
-msgstr ""
+msgstr "L’interval de confiança de Hodges-Lehmann no està disponible perquè totes les observacions estan empatades."
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because all paired "
 "differences are zero."
-msgstr ""
+msgstr "L’interval de confiança de Hodges-Lehmann no està disponible perquè totes les diferències entre parells són zero."
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because only one complete "
 "pair is available."
-msgstr ""
+msgstr "L’interval de confiança de Hodges-Lehmann no està disponible perquè només hi ha un parell complet."
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because only one "
 "observation per group is available."
-msgstr ""
+msgstr "L’interval de confiança de Hodges-Lehmann no està disponible perquè només hi ha una observació per grup."
 
 #: umw/results/cisHL.title
 #: wilcoxT/results/cisHLps.title
 msgid "Hodges-Lehmann confidence intervals"
-msgstr ""
+msgstr "Intervals de confiança de Hodges-Lehmann"
 
 #: umw/results/cisHL.columns.title
 #: wilcoxT/results/cisHLps.columns.title
 msgid "Hodges-Lehmann estimator"
-msgstr ""
+msgstr "Estimador de Hodges-Lehmann"
 
 #: R/discvars.b.R
 #: R/distribution-plots.R
 #: discvars/options/distros/hypergeom.title
 msgid "Hypergeometric"
-msgstr ""
+msgstr "Hipergeomètrica"
 
 #: R/utils.R
 msgid ""
 "Hypergeometric counts must be non-negative integers, the population "
 "positive, and draws no larger than the population"
-msgstr ""
+msgstr "Els recomptes hipergeomètrics han de ser enters no negatius, la grandària de la població ha de ser positiva i el nombre d’extraccions no pot superar la grandària de la població"
 
 #: wilcoxT/ui[1][0][1].label
 msgid "Hypothesis"
-msgstr ""
+msgstr "Hipòtesi"
 
 #: R/bivcat.b.R
 msgid "Indices can only be computed for 2x2 tables."
-msgstr ""
+msgstr "Aquests índexs només es poden calcular per a taules 2×2."
 
 #: R/utils.R
 msgid "Infinite paired differences are not supported"
-msgstr ""
+msgstr "No s’admeten diferències aparellades infinites"
 
 #: R/distribution-plots.R
 msgid ""
 "Infinite quantiles are reported exactly; the graph shows a finite portion of "
 "the distribution."
-msgstr ""
+msgstr "Els quantils infinits es mostren com a tals; el gràfic representa una part finita de la distribució."
 
 #: R/numeric-statistics.R
 #: R/utils.R
 msgid "Infinite values are not supported"
-msgstr ""
+msgstr "No s’admeten valors infinits"
 
 #: bivmix/options/innerf.title
 #: numSummary/options/innerf.title
 #: ordSummary/options/innerf.title
 msgid "Inner fence"
-msgstr ""
+msgstr "Límit interior"
 
 #: bivmix/options/irange.title
 #: bivmix/ui[1][3][0]/irange.label
@@ -1095,160 +1095,160 @@ msgstr ""
 #: ordSummary/options/irange.title
 #: ordSummary/ui[2][2][0]/irange.label
 msgid "Inner range"
-msgstr ""
+msgstr "Rang intern"
 
 #: R/numeric-statistics.R
 msgid "Inner-range coverage must be between 50 and 99 percent"
-msgstr ""
+msgstr "La cobertura del rang interpercentílic ha d’estar entre el 50 i el 99 per cent"
 
 #: bivmix/options/iqr.title
 #: numSummary/options/iqr.title
 #: ordSummary/options/iqr.title
 msgid "Interquartile range (IQR)"
-msgstr ""
+msgstr "Rang interquartílic (IQR)"
 
 #: R/distribution-plots.R
 msgid "Interval bounds must be finite and lower bound must not exceed upper bound"
-msgstr ""
+msgstr "Els límits de l’interval han de ser finits i el límit inferior no ha de superar el superior"
 
 #: contvars/options/conticdf.title
 #: contvars/options/contpicdf.title
 #: discvars/options/icdf.title
 #: discvars/options/picdf.title
 msgid "Inverse of cdf (quantiles)"
-msgstr ""
+msgstr "Inversa f. distribució (quantils)"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "IQR"
-msgstr ""
+msgstr "IQR"
 
 #: R/catsummary.b.R
 #: catSummary/options/IQV.title
 #: catSummary/ui[2][1]/IQV.label
 msgid "IQV"
-msgstr ""
+msgstr "IVQ"
 
 #: bivmix/options/dotType/jitter.title
 #: numSummary/options/dotType/jitter.title
 #: ordSummary/options/dotType/jitter.title
 msgid "Jittered"
-msgstr ""
+msgstr "Desplaçament aleatori"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "K2"
-msgstr ""
+msgstr "K2"
 
 #: bivmix/options/k2.title
 #: numSummary/options/k2.title
 #: ordSummary/options/k2.title
 msgid "K2 (kurtosis)"
-msgstr ""
+msgstr "K2 (apuntament)"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "K3"
-msgstr ""
+msgstr "K3"
 
 #: bivmix/options/k3.title
 #: numSummary/options/k3.title
 #: ordSummary/options/k3.title
 msgid "K3 (kurtosis)"
-msgstr ""
+msgstr "K3 (apuntament)"
 
 #: bivnum/options/tauK.title
 msgid "Kendall's correlation"
-msgstr ""
+msgstr "Correlació de Kendall"
 
 #: bivord/options/tauKa.title
 #: bivord/results/asocind.columns.content
 msgid "Kendall's τ-a"
-msgstr ""
+msgstr "τ-a de Kendall"
 
 #: bivnum/results/asocind.columns.content
 #: bivord/options/tauKb.title
 #: bivord/results/asocind.columns.content
 msgid "Kendall's τ-b"
-msgstr ""
+msgstr "τ-b de Kendall"
 
 #: bivord/options/tauKc.title
 #: bivord/results/asocind.columns.content
 msgid "Kendall's τ-c"
-msgstr ""
+msgstr "τ-c de Kendall"
 
 #: testnorm/options/kstest.title
 #: testnorm/results/normtests.columns.content
 msgid "Kolmogorov-Smirnov test"
-msgstr ""
+msgstr "Contrast de Kolmogorov-Smirnov"
 
 #: bivmix/options/kwind.title
 msgid "Kruskal-Wallis η²<sub>H</sub> (k levels)"
-msgstr ""
+msgstr "η²<sub>H</sub> de Kruskal-Wallis (k nivells)"
 
 #: contvars/options/conttail/left.title
 #: discvars/options/tail/left.title
 msgid "Left"
-msgstr ""
+msgstr "Esquerra"
 
 #: contvars/results/Contquantstab.columns.title
 #: discvars/results/quantstab.columns.title
 msgid "Left tail"
-msgstr ""
+msgstr "Cua esquerra"
 
 #: R/umw.b.R
 msgid ""
 "Less than 20 observations and ties in the groups: p-value might not be "
 "adequate"
-msgstr ""
+msgstr "Hi ha menys de 20 observacions i empats en els grups: el valor p podria no ser adequat"
 
 #: R/frequency-tables.R
 msgid "Levels"
-msgstr ""
+msgstr "Nivells"
 
 #: testnorm/options/lillietest.title
 #: testnorm/results/normtests.columns.content
 msgid "Lilliefors test"
-msgstr ""
+msgstr "Contrast de Lilliefors"
 
 #: bivnum/options/line/linear.title
 msgid "Linear"
-msgstr ""
+msgstr "Lineal"
 
 #: catSummary/options/lolli.title
 msgid "Lollipop"
-msgstr ""
+msgstr "Lollipop"
 
 #: R/numsummary.b.R
 #: numSummary/options/lorenz.title
 msgid "Lorenz curve"
-msgstr ""
+msgstr "Corba de Lorenz"
 
 #: R/inequality.R
 msgid ""
 "Lorenz curve unavailable.\n"
 "{reason}"
-msgstr ""
+msgstr "Corba de Lorenz no disponible.\n{reason}"
 
 #: numSummary/ui[3][0][0][2].label
 msgid "Lorenz Plots"
-msgstr ""
+msgstr "Gràfics de Lorenz"
 
 #: umw/results/cisMed.columns.title
 #: umw/results/cisHL.columns.title
 #: wilcoxT/results/cisMedps.columns.title
 #: wilcoxT/results/cisHLps.columns.title
 msgid "Lower bound"
-msgstr ""
+msgstr "Límit inferior"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "MAD"
-msgstr ""
+msgstr "MAD"
 
 #: package/analyses/umw.title
 #: package/analyses/umw.menuTitle
@@ -1256,38 +1256,38 @@ msgstr ""
 #: umw/ui.title
 #: umw/results.title
 msgid "Mann-Whitney Test"
-msgstr ""
+msgstr "Contrast de Mann-Whitney"
 
 #: umw/options/mwu.title
 #: umw/results/mwutest.columns.content
 msgid "Mann-Whitney U"
-msgstr ""
+msgstr "U de Mann-Whitney"
 
 #: umw/results/mwutest.title
 msgid "Mann-Whitney U test and effect sizes"
-msgstr ""
+msgstr "Contrast U de Mann-Whitney i grandàries de l’efecte"
 
 #: bivnum/options/marg.title
 #: bivnum/ui[2][0][0][2].label
 msgid "Marginals"
-msgstr ""
+msgstr "Distribucions marginals"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "Max"
-msgstr ""
+msgstr "Màx."
 
 #: bivmix/options/max.title
 #: numSummary/options/max.title
 #: ordSummary/options/max.title
 msgid "Maximum"
-msgstr ""
+msgstr "Màxim"
 
 #: contvars/options/unifmax.title
 #: contvars/ui[0][1][1][0]/unif/unifmax.label
 msgid "Maximum (β)"
-msgstr ""
+msgstr "Màxim (β)"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -1296,52 +1296,52 @@ msgstr ""
 #: numSummary/options/mean.title
 #: numSummary/options/boxMean.title
 msgid "Mean"
-msgstr ""
+msgstr "Mitjana"
 
 #: discvars/options/lambda.title
 #: discvars/ui[0][1][0][0]/poiss/lambda.label
 msgid "Mean (λ)"
-msgstr ""
+msgstr "Mitjana (λ)"
 
 #: contvars/options/mu.title
 #: contvars/ui[0][1][0][0]/norm/mu.label
 msgid "Mean (μ)"
-msgstr ""
+msgstr "Mitjana (μ)"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: bivmix/options/meandev.title
 #: numSummary/options/meandev.title
 msgid "Mean deviation"
-msgstr ""
+msgstr "Desviació mitjana"
 
 #: wilcoxT/results/descps.columns.title
 msgid "Measure 1"
-msgstr ""
+msgstr "Mesura 1"
 
 #: R/wilcoxt.b.R
 msgid "Measure 1 - Measure 2"
-msgstr ""
+msgstr "Mesura 1 - Mesura 2"
 
 #: wilcoxT/ui[1][0][1]/hypothesis_twoGreater.label
 msgid "Measure 1 < Measure 2"
-msgstr ""
+msgstr "Mesura 1 < Mesura 2"
 
 #: wilcoxT/ui[1][0][1]/hypothesis_different.label
 msgid "Measure 1 ≠ Measure 2"
-msgstr ""
+msgstr "Mesura 1 ≠ Mesura 2"
 
 #: wilcoxT/ui[1][0][1]/hypothesis_oneGreater.label
 msgid "Measure 1 > Measure 2"
-msgstr ""
+msgstr "Mesura 1 > Mesura 2"
 
 #: wilcoxT/results/descps.columns.title
 msgid "Measure 2"
-msgstr ""
+msgstr "Mesura 2"
 
 #: package/datasets/medData.name
 msgid "medData"
-msgstr ""
+msgstr "medData"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -1353,44 +1353,44 @@ msgstr ""
 #: umw/results/desc.columns.title
 #: wilcoxT/results/cisMedps.columns.title
 msgid "Median"
-msgstr ""
+msgstr "Mediana"
 
 #: R/utils.R
 msgid "Median ({ciWidth}% CI)"
-msgstr ""
+msgstr "Mediana (IC del {ciWidth}%)"
 
 #: R/utils.R
 msgid "Median (confidence interval unavailable)"
-msgstr ""
+msgstr "Mediana (interval de confiança no disponible)"
 
 #: R/utils.R
 msgid "Median (confidence intervals reported in table)"
-msgstr ""
+msgstr "Mediana (intervals de confiança indicats a la taula)"
 
 #: R/utils.R
 msgid "Median (unbounded intervals; see table)"
-msgstr ""
+msgstr "Mediana (intervals no acotats; vegeu la taula)"
 
 #: bivmix/options/mad.title
 #: numSummary/options/mad.title
 #: ordSummary/options/mad.title
 msgid "Median absolute deviation (MAD)"
-msgstr ""
+msgstr "Desviació absoluta mediana (MAD)"
 
 #: umw/results/cisMed.title
 #: wilcoxT/options/ciMediansps.title
 #: wilcoxT/results/cisMedps.title
 msgid "Median confidence intervals"
-msgstr ""
+msgstr "Intervals de confiança de les medianes"
 
 #: R/utils.R
 msgid "Median plot values and confidence intervals are not aligned"
-msgstr ""
+msgstr "Els valors de les medianes i els seus intervals de confiança no estan alineats"
 
 #: umw/options/ciMethod.title
 #: wilcoxT/options/ciMethodps.title
 msgid "Method"
-msgstr ""
+msgstr "Mètode"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -1399,7 +1399,7 @@ msgstr ""
 #: numSummary/options/midrange.title
 #: ordSummary/options/midrange.title
 msgid "Mid-range"
-msgstr ""
+msgstr "Rang mitjà"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -1408,30 +1408,30 @@ msgstr ""
 #: numSummary/options/avquartile.title
 #: ordSummary/options/avquartile.title
 msgid "Midhinge"
-msgstr ""
+msgstr "Mitjana dels quartils"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "Min"
-msgstr ""
+msgstr "Mín."
 
 #: bivmix/options/min.title
 #: numSummary/options/min.title
 #: ordSummary/options/min.title
 msgid "Minimum"
-msgstr ""
+msgstr "Mínim"
 
 #: contvars/options/unifmin.title
 #: contvars/ui[0][1][1][0]/unif/unifmin.label
 msgid "Minimum (α)"
-msgstr ""
+msgstr "Mínim (α)"
 
 #: package/analyses/umw.menuSubgroup
 #: package/analyses/wilcoxT.menuSubgroup
 #: package/analyses/testnorm.menuSubgroup
 msgid "Miscellanea"
-msgstr ""
+msgstr "Altres anàlisis"
 
 #: R/bivmix.b.R
 #: R/frequency-tables.R
@@ -1441,24 +1441,24 @@ msgstr ""
 #: numSummary/options/missing.title
 #: ordSummary/options/missing.title
 msgid "Missing"
-msgstr ""
+msgstr "Perduts"
 
 #: umw/options/miss.title
 #: wilcoxT/options/missps.title
 msgid "Missing values"
-msgstr ""
+msgstr "Valors perduts"
 
 #: umw/ui[1][0][2].label
 #: wilcoxT/ui[1][0][2].label
 msgid "Missing Values"
-msgstr ""
+msgstr "Valors perduts"
 
 #: package/analyses/bivmix.title
 #: package/analyses/bivmix.menuTitle
 #: bivmix/options.title
 #: bivmix/ui.title
 msgid "Mixed Data"
-msgstr ""
+msgstr "Dades mixtes"
 
 #: R/bivmix.b.R
 #: R/catsummary.b.R
@@ -1469,94 +1469,94 @@ msgstr ""
 #: numSummary/options/mode.title
 #: ordSummary/options/mode.title
 msgid "Mode"
-msgstr ""
+msgstr "Moda"
 
 #: R/bivmix.b.R
 #: R/catsummary.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "More than one mode exists, only the first is reported"
-msgstr ""
+msgstr "Hi ha més d’una moda; només es mostra la primera"
 
 #: bivcat/options/mosaicplot.title
 #: bivcat/results/mosaicplot.title
 msgid "Mosaic plot"
-msgstr ""
+msgstr "Gràfic de mosaic"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "N"
-msgstr ""
+msgstr "N"
 
 #: R/discvars.b.R
 msgid "Negative Binomial"
-msgstr ""
+msgstr "Binomial negativa"
 
 #: R/distribution-plots.R
 #: discvars/options/distros/negbinom.title
 msgid "Negative binomial"
-msgstr ""
+msgstr "Binomial negativa"
 
 #: R/utils.R
 msgid ""
 "Negative binomial size must be positive and probability greater than 0 and "
 "at most 1"
-msgstr ""
+msgstr "El paràmetre de grandària de la binomial negativa ha de ser positiu i la probabilitat ha de ser superior a 0 i inferior o igual a 1"
 
 #: R/wilcoxt.b.R
 msgid "Negative differences"
-msgstr ""
+msgstr "Diferències negatives"
 
 #: package/datasets/neoffi.name
 msgid "neoffi"
-msgstr ""
+msgstr "neoffi"
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
 msgid "No complete observations are available for the selected variables"
-msgstr ""
+msgstr "No hi ha observacions completes per a les variables seleccionades"
 
 #: R/umw.b.R
 msgid "No complete observations remain for the selected variables"
-msgstr ""
+msgstr "No queden observacions completes per a les variables seleccionades"
 
 #: R/utils.R
 msgid "No finite medians are available for this plot"
-msgstr ""
+msgstr "No hi ha medianes finites disponibles per a aquest gràfic"
 
 #: R/normality-plot-messages.R
 msgid "No observations with valid group membership are available."
-msgstr ""
+msgstr "No hi ha observacions amb pertinença vàlida a un grup."
 
 #: bivnum/options/marg/none.title
 #: bivnum/options/line/none.title
 msgid "None"
-msgstr ""
+msgstr "Cap"
 
 #: R/contvars.b.R
 #: R/distribution-plots.R
 #: contvars/options/cdistros/norm.title
 msgid "Normal"
-msgstr ""
+msgstr "Normal"
 
 #: bivmix/options/norm.title
 #: numSummary/options/norm.title
 #: testnorm/options/norm.title
 msgid "Normal curve"
-msgstr ""
+msgstr "Corba normal"
 
 #: R/testnorm.b.R
 msgid ""
 "Normal curve omitted for samples with fewer than two observations or zero "
 "variance."
-msgstr ""
+msgstr "S’omet la corba normal en mostres amb menys de dues observacions o amb variància zero."
 
 #: R/testnorm.b.R
 msgid ""
 "Normal parameters are estimated from these data; this p-value is "
 "uncorrected. Use the Lilliefors test for corrected inference."
-msgstr ""
+msgstr "Els paràmetres de la distribució normal s’estimen a partir d’aquestes dades; aquest valor p no està corregit. Utilitzeu el contrast de Lilliefors per obtenir inferència corregida."
 
 #: package/analyses/testnorm.title
 #: package/analyses/testnorm.menuTitle
@@ -1564,59 +1564,59 @@ msgstr ""
 #: testnorm/ui.title
 #: testnorm/results.title
 msgid "Normality Tests"
-msgstr ""
+msgstr "Contrasts de normalitat"
 
 #: R/numsummary.b.R
 msgid "Normalized Gini"
-msgstr ""
+msgstr "Gini normalitzat"
 
 #: R/numsummary.b.R
 msgid "Normalized Gini requires at least two non-missing observations"
-msgstr ""
+msgstr "L’índex de Gini normalitzat requereix almenys dues observacions no perdudes"
 
 #: R/numeric-statistics.R
 msgid ""
 "Not applicable: this statistic requires numeric values; the variable "
 "contains text categories"
-msgstr ""
+msgstr "No aplicable: aquest estadístic requereix valors numèrics; la variable conté categories de text"
 
 #: R/umw.b.R
 #: R/wilcoxt.b.R
 msgid "Number of bootstrap replicates: {replicates}"
-msgstr ""
+msgstr "Nombre de rèpliques bootstrap: {replicates}"
 
 #: catSummary/options/NCat.title
 msgid "Number of categories"
-msgstr ""
+msgstr "Nombre de categories"
 
 #: discvars/ui[0][1][1][0]/hypergeom/hyperk.label
 msgid "Number of draws (k)"
-msgstr ""
+msgstr "Nombre d’extraccions (k)"
 
 #: discvars/ui[0][1][1][0]/hypergeom/hypern.label
 msgid "Number of failure states (n)"
-msgstr ""
+msgstr "Nombre d’elements de fracàs (n)"
 
 #: umw/options/numR.description.ui
 #: wilcoxT/options/numR.description.ui
 msgid "number of replications for Bootstrap CIs."
-msgstr ""
+msgstr "Nombre de rèpliques per als IC bootstrap."
 
 #: discvars/ui[0][1][1][0]/hypergeom/hyperm.label
 msgid "Number of success states (m)"
-msgstr ""
+msgstr "Nombre d’elements d’èxit (m)"
 
 #: discvars/ui[0][1][0][0]/negbinom/negbinomr.label
 msgid "Number of successes (r)"
-msgstr ""
+msgstr "Nombre d’èxits (r)"
 
 #: discvars/options/binomn.title
 msgid "Number of trials"
-msgstr ""
+msgstr "Nombre d’assaigs"
 
 #: discvars/ui[0][1][0][0]/binom/binomn.label
 msgid "Number of trials (n)"
-msgstr ""
+msgstr "Nombre d’assaigs (n)"
 
 #: package/analyses/numSummary.title
 #: package/analyses/numSummary.menuTitle
@@ -1627,55 +1627,55 @@ msgstr ""
 #: numSummary/options.title
 #: numSummary/ui.title
 msgid "Numerical Data"
-msgstr ""
+msgstr "Dades numèriques"
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
 msgid "Observed"
-msgstr ""
+msgstr "Observades"
 
 #: bivcat/options/obs.title
 #: bivord/options/obs.title
 msgid "Observed counts"
-msgstr ""
+msgstr "Freqüències observades"
 
 #: numSummary/results/frequencies.description
 msgid "Observed numerical values and cumulative frequencies"
-msgstr ""
+msgstr "Valors numèrics observats i freqüències acumulades"
 
 #: R/frequency-tables.R
 msgid "Odds"
-msgstr ""
+msgstr "Odds"
 
 #: bivcat/options/yaxisPc/total_pc.title
 #: bivord/options/yaxisPc/total_pc.title
 msgid "of total"
-msgstr ""
+msgstr "del total"
 
 #: R/utils.R
 msgid "One or both groups do not contain enough observations"
-msgstr ""
+msgstr "Un dels grups o tots dos no contenen prou observacions"
 
 #: R/wilcoxt.b.R
 msgid "One or both variables are not numeric"
-msgstr ""
+msgstr "Una de les variables o totes dues no són numèriques"
 
 #: R/wilcoxt.b.R
 msgid "One or both variables contain infinite values"
-msgstr ""
+msgstr "Una de les variables o totes dues contenen valors infinits"
 
 #: R/wilcoxt.b.R
 msgid "One or both variables contain no observations"
-msgstr ""
+msgstr "Una de les variables o totes dues no contenen observacions"
 
 #: R/utils.R
 #: R/wilcoxt.b.R
 msgid "One or both variables do not contain enough observations"
-msgstr ""
+msgstr "Una de les variables o totes dues no contenen prou observacions"
 
 #: ordSummary/results/frequencies.description
 msgid "Ordered frequencies and cumulative frequencies"
-msgstr ""
+msgstr "Freqüències ordenades i freqüències acumulades"
 
 #: package/analyses/ordSummary.title
 #: package/analyses/ordSummary.menuTitle
@@ -1686,82 +1686,82 @@ msgstr ""
 #: ordSummary/options.title
 #: ordSummary/ui.title
 msgid "Ordinal Data"
-msgstr ""
+msgstr "Dades ordinals"
 
 #: bivmix/options/outerf.title
 #: numSummary/options/outerf.title
 #: ordSummary/options/outerf.title
 msgid "Outer fence"
-msgstr ""
+msgstr "Límit exterior"
 
 #: bivord/results/desc.title
 msgid "Paired Comparisons Description"
-msgstr ""
+msgstr "Descripció de les comparacions per parells"
 
 #: wilcoxT/options/pairs.title
 msgid "Paired Variables"
-msgstr ""
+msgstr "Variables per parells"
 
 #: contvars/results/ContInfoTab.columns.title
 #: discvars/results/InfoTab.columns.title
 msgid "Parameter(s)"
-msgstr ""
+msgstr "Paràmetre(s)"
 
 #: catSummary/options/pareto.title
 msgid "Pareto plot"
-msgstr ""
+msgstr "Gràfic de Pareto"
 
 #: testnorm/options/chisqtest.title
 #: testnorm/results/normtests.columns.content
 msgid "Pearson χ² test"
-msgstr ""
+msgstr "Contrast χ² de Pearson"
 
 #: bivcat/options/contCoef.title
 msgid "Pearson's contingency index"
-msgstr ""
+msgstr "Coeficient de contingència de Pearson"
 
 #: bivnum/options/pearsonR.title
 msgid "Pearson's correlation"
-msgstr ""
+msgstr "Correlació de Pearson"
 
 #: bivnum/results/asocind.columns.content
 msgid "Pearson's r"
-msgstr ""
+msgstr "r de Pearson"
 
 #: bivnum/options/pearsonR2.title
 #: bivnum/results/asocind.columns.content
 msgid "Pearson's R²"
-msgstr ""
+msgstr "R² de Pearson"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "Pearson's β₁"
-msgstr ""
+msgstr "β₁ de Pearson"
 
 #: bivmix/options/beta1.title
 #: numSummary/options/beta1.title
 msgid "Pearson's β₁ (skewness)"
-msgstr ""
+msgstr "β₁ de Pearson (asimetria)"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "Pearson's β₂"
-msgstr ""
+msgstr "β₂ de Pearson"
 
 #: bivmix/options/beta2.title
 #: numSummary/options/beta2.title
 msgid "Pearson's β₂ (kurtosis)"
-msgstr ""
+msgstr "β₂ de Pearson (apuntament)"
 
 #: bivmix/options/NPerc.title
 #: numSummary/options/NPerc.title
 #: ordSummary/options/NPerc.title
 msgid "Percentage of data"
-msgstr ""
+msgstr "Percentatge de dades"
 
 #: R/numeric-statistics.R
 msgid "Percentage per tail must be at least 0 and less than 50"
-msgstr ""
+msgstr "El percentatge per cua ha de ser més gran o igual que 0 i inferior a 50"
 
 #: R/catsummary.b.R
 #: R/ordsummary.b.R
@@ -1773,123 +1773,123 @@ msgstr ""
 #: catSummary/options/f2p.lolli/relativefreq.title
 #: ordSummary/options/f2p.bar/relativefreq.title
 msgid "Percentages"
-msgstr ""
+msgstr "Percentatges"
 
 #: R/frequency-tables.R
 msgid ""
 "Percentages and odds use non-missing observations. Odds are infinite when "
 "all valid observations belong to one category."
-msgstr ""
+msgstr "Els percentatges i les odds es calculen amb les observacions no perdudes. Les odds són infinites quan totes les observacions vàlides pertanyen a una categoria."
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
 msgid "Percentages of total"
-msgstr ""
+msgstr "Percentatges del total"
 
 #: R/frequency-tables.R
 msgid ""
 "Percentages use non-missing observations. Cumulative values follow ascending "
 "numeric order and exclude missing observations."
-msgstr ""
+msgstr "Els percentatges es calculen amb les observacions no perdudes. Els valors acumulats segueixen l’ordre numèric ascendent i exclouen les observacions perdudes."
 
 #: R/frequency-tables.R
 msgid ""
 "Percentages use non-missing observations. Cumulative values follow the "
 "defined category order and exclude missing observations."
-msgstr ""
+msgstr "Els percentatges es calculen amb les observacions no perdudes. Els valors acumulats segueixen l’ordre definit de les categories i exclouen les observacions perdudes."
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
 msgid "Percentages within {variable}"
-msgstr ""
+msgstr "Percentatges dins de {variable}"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "Percentile {percentile}"
-msgstr ""
+msgstr "Percentil {percentile}"
 
 #: bivmix/options/h1.title
 #: numSummary/options/h1.title
 #: ordSummary/options/h1.title
 msgid "Percentile skewness (SP50)"
-msgstr ""
+msgstr "Asimetria percentílica (SP50)"
 
 #: bivmix/options/h3.title
 #: numSummary/options/h3.title
 #: ordSummary/options/h3.title
 msgid "Percentile skewness (SP80)"
-msgstr ""
+msgstr "Asimetria percentílica (SP80)"
 
 #: bivmix/options/pcValues.title
 #: numSummary/options/pcValues.title
 #: ordSummary/options/pcValues.title
 msgid "Percentile values"
-msgstr ""
+msgstr "Valors dels percentils"
 
 #: bivmix/options/pc.title
 #: numSummary/options/pc.title
 #: ordSummary/options/pc.title
 msgid "Percentiles"
-msgstr ""
+msgstr "Percentils"
 
 #: R/numeric-statistics.R
 #: R/ordsummary.b.R
 msgid "Percentiles must be numbers between 0 and 100"
-msgstr ""
+msgstr "Els percentils han de ser nombres entre 0 i 100"
 
 #: testnorm/options/adtest.description.ui
 msgid "perform Anderson-Darling tests."
-msgstr ""
+msgstr "Realitzar contrasts d’Anderson-Darling."
 
 #: umw/options/zstat.description.ui
 #: wilcoxT/options/zstatps.description.ui
 msgid "perform asymptotic Z tests."
-msgstr ""
+msgstr "Realitzar contrasts Z asimptòtics."
 
 #: testnorm/options/cvmtest.description.ui
 msgid "perform Cramér–von Mises tests."
-msgstr ""
+msgstr "Realitzar contrasts de Cramér–von Mises."
 
 #: testnorm/options/kstest.description.ui
 msgid "perform Kolmogorov-Smirnov tests."
-msgstr ""
+msgstr "Realitzar contrasts de Kolmogorov-Smirnov."
 
 #: testnorm/options/lillietest.description.ui
 msgid "perform Lilliefors tests."
-msgstr ""
+msgstr "Realitzar contrasts de Lilliefors."
 
 #: umw/options/mwu.description.ui
 msgid "perform Mann-Whitney's U t-tests."
-msgstr ""
+msgstr "Realitzar contrasts U de Mann-Whitney."
 
 #: testnorm/options/chisqtest.description.ui
 msgid "perform Pearson's χ² tests."
-msgstr ""
+msgstr "Realitzar contrasts χ² de Pearson."
 
 #: testnorm/options/sftest.description.ui
 msgid "perform Shapiro-Francia tests."
-msgstr ""
+msgstr "Realitzar contrasts de Shapiro-Francia."
 
 #: testnorm/options/swtest.description.ui
 msgid "perform Shapiro-Wilk tests."
-msgstr ""
+msgstr "Realitzar contrasts de Shapiro-Wilk."
 
 #: wilcoxT/options/wilcoxon.description.ui
 msgid "perform Wilcoxon signed rank tests."
-msgstr ""
+msgstr "Realitzar contrasts de rangs amb signe de Wilcoxon."
 
 #: package/datasets/phobia.name
 msgid "phobia"
-msgstr ""
+msgstr "phobia"
 
 #: catSummary/options/pie.title
 msgid "Pie chart"
-msgstr ""
+msgstr "Gràfic de sectors"
 
 #: R/utils.R
 msgid "Plot could not be drawn: {reason}"
-msgstr ""
+msgstr "No s'ha pogut generar el gràfic: {reason}"
 
 #: bivcat/ui[3].label
 #: bivcat/ui[3][0][0][0].label
@@ -1913,77 +1913,77 @@ msgstr ""
 #: wilcoxT/results/plotsps.title
 #: wilcoxT/results/plotsps.template.title
 msgid "Plots"
-msgstr ""
+msgstr "Gràfics"
 
 #: R/bivmix.b.R
 msgid "Point-biserial correlation"
-msgstr ""
+msgstr "Correlació biserial puntual"
 
 #: bivmix/options/rbp.title
 msgid "Point-biserial correlation (2 levels)"
-msgstr ""
+msgstr "Correlació biserial puntual (2 nivells)"
 
 #: R/discvars.b.R
 #: R/distribution-plots.R
 #: discvars/options/distros/poiss.title
 msgid "Poisson"
-msgstr ""
+msgstr "Poisson"
 
 #: R/utils.R
 msgid "Poisson rate must be non-negative"
-msgstr ""
+msgstr "La taxa de Poisson ha de ser no negativa"
 
 #: package/datasets/polynomialReg.name
 msgid "polynomialReg"
-msgstr ""
+msgstr "polynomialReg"
 
 #: bivmix/ui[1][4][0].label
 #: numSummary/ui[2][3][0].label
 #: ordSummary/ui[2][3][0].label
 msgid "Position"
-msgstr ""
+msgstr "Posició"
 
 #: R/wilcoxt.b.R
 msgid "Positive differences"
-msgstr ""
+msgstr "Diferències positives"
 
 #: discvars/results/probstab.columns.title
 msgid "Pr(X = x)"
-msgstr ""
+msgstr "Pr(X = x)"
 
 #: contvars/results/Contprobstab.columns.title
 #: discvars/results/probstab.columns.title
 msgid "Pr(X > x)"
-msgstr ""
+msgstr "Pr(X > x)"
 
 #: contvars/results/Contprobstab.columns.title
 #: discvars/results/probstab.columns.title
 msgid "Pr(X ≤ x)"
-msgstr ""
+msgstr "Pr(X ≤ x)"
 
 #: contvars/options/contpinterv.title
 #: discvars/options/pinterv.title
 msgid "Pr(x1 ≤ X ≤ x2)"
-msgstr ""
+msgstr "Pr(x1 ≤ X ≤ x2)"
 
 #: bivcat/ui[2][1][0].label
 #: bivcat/results/errorind.title
 msgid "Prediction Error Indices"
-msgstr ""
+msgstr "Índexs d’error de predicció"
 
 #: contvars/results/Contquantstab.columns.title
 #: discvars/results/quantstab.columns.title
 msgid "Prob"
-msgstr ""
+msgstr "Prob."
 
 #: R/contvars.b.R
 #: R/discvars.b.R
 msgid "Prob = {probability}"
-msgstr ""
+msgstr "Prob = {probability}"
 
 #: discvars/results/probstab.title
 msgid "Probabilities Table"
-msgstr ""
+msgstr "Taula de probabilitats"
 
 #: package/analyses/discvars.menuSubgroup
 #: package/analyses/contvars.menuSubgroup
@@ -1991,185 +1991,185 @@ msgstr ""
 #: discvars/options/negbinomp.title
 #: discvars/options/geomp.title
 msgid "Probability"
-msgstr ""
+msgstr "Probabilitat"
 
 #: discvars/ui[0][1][0][0]/binom/binomp.label
 #: discvars/ui[0][1][0][0]/negbinom/negbinomp.label
 #: discvars/ui[0][1][1][0]/geom/geomp.label
 msgid "Probability (p)"
-msgstr ""
+msgstr "Probabilitat (p)"
 
 #: contvars/options/contpdf.title
 #: contvars/options/contppdf.title
 msgid "Probability density function (f(x))"
-msgstr ""
+msgstr "F. densitat (f(x))"
 
 #: contvars/results/contpdfplot.title
 msgid "Probability Density Function Plot"
-msgstr ""
+msgstr "Gràfic f. densitat"
 
 #: contvars/results/contintervplot.title
 #: discvars/results/intervplot.title
 msgid "Probability Interval Plot"
-msgstr ""
+msgstr "Gràfic de probabilitat d’un interval"
 
 #: discvars/options/pmf.title
 #: discvars/options/ppmf.title
 msgid "Probability mass function (Pr(X = x))"
-msgstr ""
+msgstr "F. massa probabilitat (Pr(X=x))"
 
 #: discvars/results/pmfplot.title
 msgid "Probability Mass Function Plot"
-msgstr ""
+msgstr "Gràfic f. massa probabilitat"
 
 #: R/bivmix.b.R
 #: umw/options/pSup.title
 #: umw/results/mwutest.columns.content
 msgid "Probability of superiority"
-msgstr ""
+msgstr "Probabilitat de superioritat"
 
 #: bivmix/options/probsup.title
 msgid "Probability of superiority (2 levels)"
-msgstr ""
+msgstr "Probabilitat de superioritat (2 nivells)"
 
 #: R/umw.b.R
 msgid ""
 "Probability of superiority measures group 1 relative to group 2, counting "
 "ties as one half. Rank-biserial correlation follows jamovi's sign "
 "convention: negative values indicate higher values in group 1."
-msgstr ""
+msgstr "La probabilitat de superioritat mesura la superioritat del grup 1 respecte del grup 2, comptant els empats amb un pes d’un mig. La correlació biserial per rangs segueix la convenció de signes de jamovi: els valors negatius indiquen valors més alts en el grup 1."
 
 #: umw/options/ciHL.description.ui
 #: wilcoxT/options/ciHLps.description.ui
 msgid "provide confidence intervals for the Hodges-Lehmann estimator."
-msgstr ""
+msgstr "Mostrar intervals de confiança de l’estimador de Hodges-Lehmann."
 
 #: umw/options/ciMedians.description.ui
 #: wilcoxT/options/ciMediansps.description.ui
 msgid "provide confidence intervals for the medians."
-msgstr ""
+msgstr "Mostrar intervals de confiança de les medianes."
 
 #: wilcoxT/options/plotsps.description.ui
 msgid "provide descriptives for each group of measurements."
-msgstr ""
+msgstr "Mostrar estadístics descriptius per a cada grup de mesures."
 
 #: umw/options/desc.description.ui
 msgid "provide descriptives for each group."
-msgstr ""
+msgstr "Mostrar estadístics descriptius per a cada grup."
 
 #: umw/options/plots.description.ui
 msgid "provide descriptives plots."
-msgstr ""
+msgstr "Mostrar gràfics descriptius."
 
 #: bivmix/ui[2][0][0][1]/qq.label
 #: numSummary/ui[3][0][0][1]/qq.label
 #: testnorm/ui[2][1][0]/qq.label
 msgid "Q-Q"
-msgstr ""
+msgstr "Q-Q"
 
 #: bivmix/options/qq.title
 #: numSummary/options/qq.title
 #: testnorm/options/qq.title
 msgid "Q-Q plot"
-msgstr ""
+msgstr "Gràfic Q-Q"
 
 #: R/numsummary.b.R
 msgid "Q-Q plot is unavailable because the variable is constant."
-msgstr ""
+msgstr "El gràfic Q-Q no està disponible perquè la variable és constant."
 
 #: R/numsummary.b.R
 msgid "Q-Q plot requires at least two finite observations."
-msgstr ""
+msgstr "El gràfic Q-Q requereix almenys dues observacions finites."
 
 #: R/normality-plot-messages.R
 msgid ""
 "Q-Q plot unavailable.\n"
 "{reason}"
-msgstr ""
+msgstr "Gràfic Q-Q no disponible.\n{reason}"
 
 #: bivmix/ui[2][0][0][1].label
 #: numSummary/ui[3][0][0][1].label
 #: testnorm/ui[2][1][0].label
 msgid "Q-Q Plots"
-msgstr ""
+msgstr "Gràfics Q-Q"
 
 #: R/numsummary.b.R
 msgid "Q-Q: {variable}"
-msgstr ""
+msgstr "Q-Q: {variable}"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "Q1"
-msgstr ""
+msgstr "Q1"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "Q2"
-msgstr ""
+msgstr "Q2"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "Q3"
-msgstr ""
+msgstr "Q3"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "QD"
-msgstr ""
+msgstr "DQ"
 
 #: contvars/results/conticdfplot.title
 #: discvars/results/icdfplot.title
 msgid "Quantile (ICDF) Plot"
-msgstr ""
+msgstr "Gràfic de quantils"
 
 #: R/distribution-plots.R
 msgid "Quantile probabilities must be between 0 and 1"
-msgstr ""
+msgstr "Les probabilitats dels quantils han d’estar entre 0 i 1"
 
 #: contvars/options/contpqvalue.title
 #: discvars/options/pqvalue.title
 msgid "Quantile value"
-msgstr ""
+msgstr "Valor del quantil"
 
 #: contvars/options/contqvalues.title
 #: discvars/options/qvalues.title
 msgid "Quantile values"
-msgstr ""
+msgstr "Valors dels quantils"
 
 #: R/contvars.b.R
 msgid "Quantile values must be between 0 and 1 ({values})."
-msgstr ""
+msgstr "Els valors dels quantils han d'estar entre 0 i 1 ({values})."
 
 #: R/discvars.b.R
 msgid "Quantile values must be real numbers between 0 and 1 ({values})."
-msgstr ""
+msgstr "Els valors dels quantils han de ser nombres reals entre 0 i 1 ({values})."
 
 #: contvars/results/Contquantstab.title
 #: discvars/results/quantstab.title
 msgid "Quantiles Table"
-msgstr ""
+msgstr "Taula de quantils"
 
 #: bivmix/options/q1.title
 #: numSummary/options/q1.title
 #: ordSummary/options/q1.title
 msgid "Quartile 1 (Q1)"
-msgstr ""
+msgstr "Quartil 1 (Q1)"
 
 #: bivmix/options/q2.title
 #: numSummary/options/q2.title
 #: ordSummary/options/q2.title
 msgid "Quartile 2 (Q2)"
-msgstr ""
+msgstr "Quartil 2 (Q2)"
 
 #: bivmix/options/q3.title
 #: numSummary/options/q3.title
 #: ordSummary/options/q3.title
 msgid "Quartile 3 (Q3)"
-msgstr ""
+msgstr "Quartil 3 (Q3)"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -2178,44 +2178,44 @@ msgstr ""
 #: numSummary/options/rcv.title
 #: ordSummary/options/rcv.title
 msgid "Quartile coefficient of dispersion"
-msgstr ""
+msgstr "Coeficient de dispersió quartílica"
 
 #: bivmix/options/qd.title
 #: numSummary/options/qd.title
 #: ordSummary/options/qd.title
 msgid "Quartile deviation (QD)"
-msgstr ""
+msgstr "Desviació quartílica (DQ)"
 
 #: contvars/options/contppvalue.title
 #: discvars/options/ppvalue.title
 msgid "Random variable value"
-msgstr ""
+msgstr "Valor de la variable aleatòria"
 
 #: R/contvars.b.R
 msgid "Random variable value must be a non-negative number ({value})."
-msgstr ""
+msgstr "El valor de la variable aleatòria ha de ser un nombre no negatiu ({value})."
 
 #: contvars/options/contvaluesfunc.title
 #: discvars/options/valuesfunc.title
 msgid "Random variable values"
-msgstr ""
+msgstr "Valors de la variable aleatòria"
 
 #: R/contvars.b.R
 msgid "Random variable values must be a real number ({values})."
-msgstr ""
+msgstr "Els valors de la variable aleatòria han de ser nombres reals ({values})."
 
 #: R/contvars.b.R
 #: R/discvars.b.R
 msgid "Random variable values must be a real number between 0 and 1 ({values})."
-msgstr ""
+msgstr "Els valors de la variable aleatòria han de ser nombres reals entre 0 i 1 ({values})."
 
 #: R/contvars.b.R
 msgid "Random variable values must be non-negative ({values})."
-msgstr ""
+msgstr "Els valors de la variable aleatòria han de ser no negatius ({values})."
 
 #: R/discvars.b.R
 msgid "Random variable values must be non-negative integers ({values})."
-msgstr ""
+msgstr "Els valors de la variable aleatòria han de ser nombres enters no negatius ({values})."
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -2224,81 +2224,81 @@ msgstr ""
 #: numSummary/options/range.title
 #: ordSummary/options/range.title
 msgid "Range"
-msgstr ""
+msgstr "Rang"
 
 #: umw/results/desc.columns.title
 #: wilcoxT/results/descps.columns.title
 msgid "Rank sum"
-msgstr ""
+msgstr "Suma de rangs"
 
 #: umw/options/rankCorr.title
 #: umw/results/mwutest.columns.content
 #: wilcoxT/options/rankCorrps.title
 #: wilcoxT/results/wilcoxttest.columns.content
 msgid "Rank-biserial correlation"
-msgstr ""
+msgstr "Correlació biserial de rangs"
 
 #: contvars/options/rate.title
 #: contvars/ui[0][1][1][0]/exp/rate.label
 msgid "Rate (λ)"
-msgstr ""
+msgstr "Taxa (λ)"
 
 #: bivnum/options/line.title
 #: bivnum/ui[2][0][0][1].label
 msgid "Regression line / curve"
-msgstr ""
+msgstr "Recta o corba de regressió"
 
 #: umw/options/numR.title
 #: wilcoxT/options/numR.title
 msgid "Replicates"
-msgstr ""
+msgstr "Rèpliques"
 
 #: R/utils.R
 msgid ""
 "Requested confidence level {requested}% is not reachable, {reported}% "
 "reported instead"
-msgstr ""
+msgstr "No es pot assolir el nivell de confiança sol·licitat del {requested}%; s'informa del {reported}% en el seu lloc"
 
 #: R/umw.b.R
 msgid ""
 "Requested confidence level: {requested}%; reported confidence level: "
 "{reported}%."
-msgstr ""
+msgstr "Nivell de confiança sol·licitat: {requested}%; nivell de confiança informat: {reported}%."
 
 #: R/utils.R
 msgid "Requires a non-constant variable"
-msgstr ""
+msgstr "Es requereix una variable no constant"
 
 #: R/bivord.b.R
 msgid "Requires at least two complete observations"
-msgstr ""
+msgstr "Es requereixen almenys dues observacions completes"
 
 #: R/utils.R
 msgid "Requires at least two non-missing observations"
-msgstr ""
+msgstr "Es requereixen almenys dues observacions no perdudes"
 
 #: R/utils.R
 msgid "Requires finite observations"
-msgstr ""
+msgstr "Es requereixen observacions finites"
 
 #: R/utils.R
 msgid "Requires two observed groups and finite values"
-msgstr ""
+msgstr "Es requereixen dos grups observats i valors finits"
 
 #: contvars/options/conttail/right.title
 #: discvars/options/tail/right.title
 msgid "Right"
-msgstr ""
+msgstr "Dreta"
 
 #: contvars/results/Contquantstab.columns.title
 #: discvars/results/quantstab.columns.title
 msgid "Right tail"
-msgstr ""
+msgstr "Cua dreta"
 
 #: bivcat/options/pcRow.title
 #: bivord/options/pcRow.title
 msgid "Row"
-msgstr ""
+msgstr "Fila"
 
 #: bivcat/options/rows.title
 #: bivcat/options/xaxis/xrows.title
@@ -2307,18 +2307,18 @@ msgstr ""
 #: bivord/options/xaxis/xrows.title
 #: bivord/ui[0][0].label
 msgid "Rows"
-msgstr ""
+msgstr "Files"
 
 #: bivcat/options/sakoda.title
 #: bivcat/results/asocind.columns.content
 msgid "Sakoda's index"
-msgstr ""
+msgstr "Índex de Sakoda"
 
 #: bivmix/ui[1][0][0].label
 #: numSummary/ui[2][0][0].label
 #: ordSummary/ui[2][0][0].label
 msgid "Sample Size"
-msgstr ""
+msgstr "Grandària mostral"
 
 #: package/analyses/discvars.menuGroup
 #: package/analyses/contvars.menuGroup
@@ -2345,108 +2345,108 @@ msgstr ""
 #: umw/options.menuGroup
 #: wilcoxT/options.menuGroup
 msgid "saRa"
-msgstr ""
+msgstr "saRa"
 
 #: R/contvars.b.R
 msgid "Scale, rate and degrees of freedom must be positive"
-msgstr ""
+msgstr "L’escala, la taxa i els graus de llibertat han de ser positius"
 
 #: bivnum/options/scat.title
 #: bivnum/results/scat.title
 msgid "Scatterplot"
-msgstr ""
+msgstr "Diagrama de dispersió"
 
 #: R/distribution-plots.R
 msgid "Select a finite random-variable value"
-msgstr ""
+msgstr "Seleccioneu un valor finit de la variable aleatòria"
 
 #: R/bivmix.b.R
 msgid "Select a Group by variable"
-msgstr ""
+msgstr "Seleccioneu una variable d’agrupació"
 
 #: R/bivord.b.R
 #: R/numeric-statistics.R
 #: R/ordsummary.b.R
 msgid "Select ordinal variables with ordered levels"
-msgstr ""
+msgstr "Seleccioneu variables ordinals amb nivells ordenats"
 
 #: bivmix/ui[1][5][0].label
 #: numSummary/ui[2][4][0].label
 #: ordSummary/ui[2][4][0].label
 msgid "Shape"
-msgstr ""
+msgstr "Forma"
 
 #: testnorm/options/sftest.title
 #: testnorm/results/normtests.columns.content
 msgid "Shapiro-Francia test"
-msgstr ""
+msgstr "Contrast de Shapiro-Francia"
 
 #: testnorm/options/swtest.title
 #: testnorm/results/normtests.columns.content
 msgid "Shapiro-Wilk test"
-msgstr ""
+msgstr "Contrast de Shapiro-Wilk"
 
 #: bivcat/options/bartype/dodge.title
 #: bivord/options/bartype/dodge.title
 msgid "Side by side"
-msgstr ""
+msgstr "En paral·lel"
 
 #: package/datasets/phobia.description
 msgid "Simulated data"
-msgstr ""
+msgstr "Dades simulades"
 
 #: R/numeric-statistics.R
 msgid "Skewness coverage must be 0.5 or 0.8"
-msgstr ""
+msgstr "La cobertura per al càlcul de l’asimetria ha de ser 0.5 o 0.8"
 
 #: bivnum/options/line/smooth.title
 msgid "Smooth"
-msgstr ""
+msgstr "Suavitzat"
 
 #: bivord/options/dSommerC.title
 #: bivord/results/asocind.columns.content
 msgid "Somers' d (columns)"
-msgstr ""
+msgstr "d de Somers (columnes)"
 
 #: bivord/options/dSommerR.title
 #: bivord/results/asocind.columns.content
 msgid "Somers' d (rows)"
-msgstr ""
+msgstr "d de Somers (files)"
 
 #: bivord/options/dSommerS.title
 #: bivord/results/asocind.columns.content
 msgid "Somers' d (symmetric)"
-msgstr ""
+msgstr "d de Somers (simètrica)"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "SP50"
-msgstr ""
+msgstr "SP50"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: R/ordsummary.b.R
 msgid "SP80"
-msgstr ""
+msgstr "SP80"
 
 #: bivnum/options/spearmanR.title
 msgid "Spearman's correlation"
-msgstr ""
+msgstr "Correlació de Spearman"
 
 #: bivnum/results/asocind.columns.content
 msgid "Spearman's r"
-msgstr ""
+msgstr "r de Spearman"
 
 #: bivnum/options/spearmanR2.title
 #: bivnum/results/asocind.columns.content
 msgid "Spearman's R²"
-msgstr ""
+msgstr "R² de Spearman"
 
 #: bivnum/options/kendallR2.title
 #: bivnum/results/asocind.columns.content
 msgid "Squared Kendall's τ"
-msgstr ""
+msgstr "τ de Kendall al quadrat"
 
 #: bivcat/options/bartype/stack.title
 #: bivmix/options/dotType/stack.title
@@ -2454,51 +2454,51 @@ msgstr ""
 #: numSummary/options/dotType/stack.title
 #: ordSummary/options/dotType/stack.title
 msgid "Stacked"
-msgstr ""
+msgstr "Apilat"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: bivmix/options/stddev.title
 #: numSummary/options/stddev.title
 msgid "Standard deviation"
-msgstr ""
+msgstr "Desviació típica"
 
 #: bivnum/options/se.title
 msgid "Standard error"
-msgstr ""
+msgstr "Error estàndard"
 
 #: R/normality-plot-messages.R
 msgid ""
 "Standardized ECDF unavailable.\n"
 "{reason}"
-msgstr ""
+msgstr "Funció de distribució empírica estandarditzada no disponible.\n{reason}"
 
 #: R/normality-plot-messages.R
 #: R/utils.R
 msgid "Standardized values"
-msgstr ""
+msgstr "Valors tipificats"
 
 #: testnorm/results/normtests.columns.title
 #: umw/results/mwutest.columns.title
 #: wilcoxT/results/wilcoxttest.columns.title
 msgid "Statistic"
-msgstr ""
+msgstr "Estadístic"
 
 #: R/bivord.b.R
 msgid ""
 "Statistic is undefined because its denominator is zero (constant variable or "
 "no comparable pairs)"
-msgstr ""
+msgstr "L’estadístic no està definit perquè el seu denominador és zero (variable constant o absència de parells comparables)"
 
 #: R/numeric-statistics.R
 msgid ""
 "Statistic is undefined for these data (zero spread, zero denominator or "
 "insufficient observations)"
-msgstr ""
+msgstr "L’estadístic no està definit per a aquestes dades (dispersió nul·la, denominador zero o observacions insuficients)"
 
 #: package.title
 msgid "Statistical Analyses with R Add-in for Jamovi"
-msgstr ""
+msgstr "Anàlisis estadístiques amb R per a jamovi"
 
 #: bivcat/ui[2].label
 #: bivmix/ui[1].label
@@ -2511,90 +2511,90 @@ msgstr ""
 #: ordSummary/ui[2].label
 #: ordSummary/results/indicesord.title
 msgid "Statistics"
-msgstr ""
+msgstr "Estadístics"
 
 #: testnorm/ui[1].label
 #: umw/ui[1][0][0].label
 msgid "Statistics and Tests"
-msgstr ""
+msgstr "Estadístics i contrasts"
 
 #: contvars/options/sigma.title
 msgid "Std. Deviation (σ)"
-msgstr ""
+msgstr "Desviació típica (σ)"
 
 #: contvars/ui[0][1][0][0]/norm/sigma.label
 msgid "Std. deviation (σ)"
-msgstr ""
+msgstr "Desviació típica (σ)"
 
 #: discvars/options/negbinomr.title
 #: discvars/options/hyperm.title
 msgid "Successes"
-msgstr ""
+msgstr "Èxits"
 
 #: contvars/options/contsurv.title
 #: contvars/options/contpsurv.title
 #: discvars/options/surv.title
 #: discvars/options/psurv.title
 msgid "Survival function (Pr(X > x))"
-msgstr ""
+msgstr "F. supervivència (Pr(X>x))"
 
 #: contvars/results/contsurvplot.title
 #: discvars/results/survplot.title
 msgid "Survival Function Plot"
-msgstr ""
+msgstr "Gràfic f. supervivència"
 
 #: contvars/options/cdistros/tdist.title
 msgid "t distribution"
-msgstr ""
+msgstr "Distribució t"
 
 #: contvars/options/conttail.title
 #: discvars/options/tail.title
 msgid "Tail of the distribution"
-msgstr ""
+msgstr "Cua de la distribució"
 
 #: R/catsummary.b.R
 #: catSummary/options/Teachman.title
 msgid "Teachman index"
-msgstr ""
+msgstr "Índex de Teachman"
 
 #: testnorm/results/normtests.title
 #: wilcoxT/ui[1][0][0].label
 msgid "Tests"
-msgstr ""
+msgstr "Contrasts"
 
 #: umw/options/hypothesis.description.ui
 #: wilcoxT/options/hypothesisps.description.ui
 msgid "the alternative hypothesis."
-msgstr ""
+msgstr "La hipòtesi alternativa."
 
 #: umw/options/ciWidth.description.ui
 #: wilcoxT/options/ciWidthps.description.ui
 msgid "the confidence interval width."
-msgstr ""
+msgstr "L’amplada de l’interval de confiança."
 
 #: R/umw.b.R
 msgid ""
 "The confidence method did not return an achieved confidence level; the "
 "requested level is shown."
-msgstr ""
+msgstr "El mètode de càlcul de l’interval no ha retornat el nivell de confiança assolit; es mostra el nivell sol·licitat."
 
 #: umw/options/vars.description.ui
 msgid ""
 "the dependent variables -- a separate MW test is performed for each "
 "dependent variable specified."
-msgstr ""
+msgstr "Variables dependents: es realitza un contrast de Mann-Whitney per a cada variable dependent seleccionada."
 
 #: R/distribution-plots.R
 msgid ""
 "The graph shows a finite window; probability outside the displayed range = "
 "{percentage}%. Calculations use the full distribution."
-msgstr ""
+msgstr "El gràfic mostra un interval finit; probabilitat fora de l'interval representat = {percentage}%. Els càlculs utilitzen la distribució completa."
 
 #: R/umw.b.R
 msgid ""
 "The median confidence interval is unbounded; infinite limits are omitted "
 "from the plot."
-msgstr ""
+msgstr "L’interval de confiança de la mediana no està acotat; els límits infinits s’ometen al gràfic."
 
 #: umw/options/miss.description.ui
 #: wilcoxT/options/missps.description.ui
@@ -2602,88 +2602,88 @@ msgid ""
 "the missing value exclusion method. `Analysis by analysis` excludes missing "
 "values from each analysis. `Listwise` excludes a row from all analyses if "
 "one of its values is missing."
-msgstr ""
+msgstr "Mètode d’exclusió de valors perduts. «Excloure casos segons l’anàlisi» utilitza els casos complets per a les variables de cada anàlisi. «Excloure casos segons la llista de variables» exclou una fila de totes les anàlisis si té algun valor perdut en les variables seleccionades."
 
 #: wilcoxT/options/pairs.description.ui
 msgid ""
 "the pairs of measurements -- a separate t-test is performed for each pair of "
 "measurements."
-msgstr ""
+msgstr "Parells de mesures: es realitza un contrast de rangs amb signe de Wilcoxon per a cada parell."
 
 #: R/normality-plot-messages.R
 msgid "The variable is constant or its standard deviation is not finite."
-msgstr ""
+msgstr "La variable és constant o la seva desviació típica no és finita."
 
 #: umw/options/group.description.ui
 msgid "the variable specifying the groups; must have 2 levels."
-msgstr ""
+msgstr "La variable que identifica els grups; ha de tenir 2 nivells."
 
 #: bivcat/options/theilba.title
 msgid "Theil's index (columns dependent)"
-msgstr ""
+msgstr "Índex de Theil (columnes dependents)"
 
 #: bivcat/options/theilab.title
 msgid "Theil's index (rows dependent)"
-msgstr ""
+msgstr "Índex de Theil (files dependents)"
 
 #: bivcat/options/theilsym.title
 msgid "Theil's index (symmetric)"
-msgstr ""
+msgstr "Índex de Theil (simètric)"
 
 #: bivcat/results/errorind.columns.content
 msgid "Theil's U (columns dependent)"
-msgstr ""
+msgstr "U de Theil (columnes dependents)"
 
 #: bivcat/results/errorind.columns.content
 msgid "Theil's U (rows dependent)"
-msgstr ""
+msgstr "U de Theil (files dependents)"
 
 #: bivcat/results/errorind.columns.content
 msgid "Theil's U (symmetric)"
-msgstr ""
+msgstr "U de Theil (simètrica)"
 
 #: R/utils.R
 msgid "Theoretical quantiles"
-msgstr ""
+msgstr "Quantils teòrics"
 
 #: R/distribution-plots.R
 msgid "These parameters do not give a usable finite plotting window"
-msgstr ""
+msgstr "Aquests paràmetres no permeten obtenir un interval finit adequat per al gràfic"
 
 #: R/distribution-plots.R
 msgid "These parameters require too many plotting points"
-msgstr ""
+msgstr "Aquests paràmetres requereixen massa punts per al gràfic"
 
 #: R/utils.R
 msgid "These parameters require too many plotting points; use less extreme values"
-msgstr ""
+msgstr "Aquests paràmetres requereixen massa punts per al gràfic; utilitzeu valors menys extrems"
 
 #: R/bivmix.b.R
 msgid "This effect size requires exactly two observed groups"
-msgstr ""
+msgstr "Aquesta grandària de l’efecte requereix exactament dos grups observats"
 
 #: R/numeric-statistics.R
 msgid "This variable has no numeric stored values"
-msgstr ""
+msgstr "Aquesta variable no té valors numèrics emmagatzemats"
 
 #: R/wilcoxt.b.R
 msgid "Tied pairs"
-msgstr ""
+msgstr "Parells empatats"
 
 #: R/bivord.b.R
 msgid "Ties in {rowVariable} and {columnVariable}"
-msgstr ""
+msgstr "Empats en {rowVariable} i {columnVariable}"
 
 #: R/bivord.b.R
 msgid "Ties in {variable}"
-msgstr ""
+msgstr "Empats en {variable}"
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
 #: bivcat/options/pcTot.title
 #: bivord/options/pcTot.title
 msgid "Total"
-msgstr ""
+msgstr "Total"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -2692,108 +2692,108 @@ msgstr ""
 #: numSummary/options/trimean.title
 #: ordSummary/options/trimean.title
 msgid "Trimean"
-msgstr ""
+msgstr "Trimitjana"
 
 #: bivmix/options/trimmean.title
 #: bivmix/ui[1][2][0]/trimmean.label
 #: numSummary/options/trimmean.title
 #: numSummary/ui[2][1][0]/trimmean.label
 msgid "Trimmed mean"
-msgstr ""
+msgstr "Mitjana retallada"
 
 #: bivmix/options/Trim.title
 #: numSummary/options/Trim.title
 msgid "Trimmed percentage per tail"
-msgstr ""
+msgstr "Percentatge de retall per cua"
 
 #: R/contvars.b.R
 #: R/distribution-plots.R
 #: contvars/options/cdistros/unif.title
 msgid "Uniform"
-msgstr ""
+msgstr "Uniforme"
 
 #: R/contvars.b.R
 msgid "Uniform minimum must be smaller than maximum"
-msgstr ""
+msgstr "El mínim de la distribució uniforme ha de ser inferior al màxim"
 
 #: package/analyses/catSummary.menuSubgroup
 #: package/analyses/ordSummary.menuSubgroup
 #: package/analyses/numSummary.menuSubgroup
 msgid "Univariate Analysis"
-msgstr ""
+msgstr "Anàlisi univariada"
 
 #: catSummary/results.title
 msgid "Univariate Data Analysis (Categorical Data)"
-msgstr ""
+msgstr "Anàlisi univariada de dades categòriques"
 
 #: numSummary/results.title
 msgid "Univariate Data Analysis (Numerical Data)"
-msgstr ""
+msgstr "Anàlisi univariada de dades numèriques"
 
 #: ordSummary/results.title
 msgid "Univariate Data Analysis (Ordinal Data)"
-msgstr ""
+msgstr "Anàlisi univariada de dades ordinals"
 
 #: R/distribution-plots.R
 msgid "Unknown continuous distribution"
-msgstr ""
+msgstr "Distribució contínua desconeguda"
 
 #: R/utils.R
 msgid "Unknown discrete distribution"
-msgstr ""
+msgstr "Distribució discreta desconeguda"
 
 #: R/utils.R
 msgid "Unknown Mann-Whitney output"
-msgstr ""
+msgstr "Resultat de Mann-Whitney desconegut"
 
 #: R/utils.R
 msgid "Unknown median confidence-interval method"
-msgstr ""
+msgstr "Mètode desconegut per a l’interval de confiança de la mediana"
 
 #: R/utils.R
 msgid "Unknown normality test"
-msgstr ""
+msgstr "Contrast de normalitat desconegut"
 
 #: umw/results/cisMed.columns.title
 #: umw/results/cisHL.columns.title
 #: wilcoxT/results/cisMedps.columns.title
 #: wilcoxT/results/cisHLps.columns.title
 msgid "Upper bound"
-msgstr ""
+msgstr "Límit superior"
 
 #: bivcat/results/asocind.columns.title
 #: bivcat/results/errorind.columns.title
 #: bivnum/results/asocind.columns.title
 #: bivord/results/asocind.columns.title
 msgid "Value"
-msgstr ""
+msgstr "Valor"
 
 #: R/frequency-tables.R
 #: bivord/results/desc.columns.title
 msgid "Values"
-msgstr ""
+msgstr "Valors"
 
 #: contvars/ui[1].label
 #: discvars/ui[1].label
 msgid "Values and Functions"
-msgstr ""
+msgstr "Valors i funcions"
 
 #: testnorm/results/normtests.columns.title
 #: wilcoxT/results/cisMedps.columns.title
 msgid "Variable"
-msgstr ""
+msgstr "Variable"
 
 #: R/utils.R
 msgid "Variable contains infinite values"
-msgstr ""
+msgstr "La variable conté valors infinits"
 
 #: wilcoxT/results/descps.title
 msgid "Variable descriptives"
-msgstr ""
+msgstr "Estadístics descriptius de les variables"
 
 #: R/utils.R
 msgid "Variable is not numeric"
-msgstr ""
+msgstr "La variable no és numèrica"
 
 #: bivmix/options/vars.title
 #: bivmix/ui[0][0].label
@@ -2806,37 +2806,37 @@ msgstr ""
 #: testnorm/options/vars.title
 #: testnorm/ui[0][0].label
 msgid "Variables"
-msgstr ""
+msgstr "Variables"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 #: bivmix/options/variance.title
 #: numSummary/options/variance.title
 msgid "Variance"
-msgstr ""
+msgstr "Variància"
 
 #: R/catsummary.b.R
 #: catSummary/options/VR.title
 msgid "Variation ratio"
-msgstr ""
+msgstr "Raó de variació"
 
 #: bivmix/options/violin.title
 #: numSummary/options/violin.title
 #: ordSummary/options/violin.title
 msgid "Violin"
-msgstr ""
+msgstr "Violí"
 
 #: wilcoxT/options/wilcoxon.title
 msgid "Wilcoxon signed rank test"
-msgstr ""
+msgstr "Contrast de rangs amb signe de Wilcoxon"
 
 #: wilcoxT/ui[1][0][0]/wilcoxon.label
 msgid "Wilcoxon signed-rank"
-msgstr ""
+msgstr "Rangs amb signe de Wilcoxon"
 
 #: wilcoxT/results/wilcoxttest.columns.content
 msgid "Wilcoxon T"
-msgstr ""
+msgstr "T de Wilcoxon"
 
 #: package/analyses/wilcoxT.title
 #: package/analyses/wilcoxT.menuTitle
@@ -2844,46 +2844,46 @@ msgstr ""
 #: wilcoxT/ui.title
 #: wilcoxT/results.title
 msgid "Wilcoxon T Test"
-msgstr ""
+msgstr "Contrast T de Wilcoxon"
 
 #: wilcoxT/results/wilcoxttest.title
 msgid "Wilcoxon T test and effect sizes"
-msgstr ""
+msgstr "Contrast T de Wilcoxon i grandàries de l’efecte"
 
 #: bivord/options/eWilson.title
 #: bivord/results/asocind.columns.content
 msgid "Wilson's e"
-msgstr ""
+msgstr "e de Wilson"
 
 #: bivmix/options/winsmean.title
 #: bivmix/ui[1][2][0]/winsmean.label
 #: numSummary/options/winsmean.title
 #: numSummary/ui[2][1][0]/winsmean.label
 msgid "Winsorized mean"
-msgstr ""
+msgstr "Mitjana winsoritzada"
 
 #: bivmix/options/Win.title
 #: numSummary/options/Win.title
 msgid "Winsorized percentage per tail"
-msgstr ""
+msgstr "Percentatge de winsorització per cua"
 
 #: bivcat/options/yaxisPc/column_pc.title
 #: bivord/options/yaxisPc/column_pc.title
 msgid "within column"
-msgstr ""
+msgstr "per columna"
 
 #: bivcat/options/yaxisPc/row_pc.title
 #: bivord/options/yaxisPc/row_pc.title
 msgid "within rows"
-msgstr ""
+msgstr "per fila"
 
 #: R/discvars.b.R
 msgid "X counts failures before the first success (0, 1, 2, ...)."
-msgstr ""
+msgstr "X compta els fracassos abans del primer èxit (0, 1, 2, ...)."
 
 #: R/discvars.b.R
 msgid "X counts failures before the requested number of successes (0, 1, 2, ...)."
-msgstr ""
+msgstr "X compta els fracassos abans del nombre d’èxits sol·licitat (0, 1, 2, ...)."
 
 #: bivcat/options/xaxis.title
 #: bivcat/ui[3][0][1][1].label
@@ -2892,25 +2892,25 @@ msgstr ""
 #: bivord/options/xaxis.title
 #: bivord/ui[3][0][1][1].label
 msgid "X-axis"
-msgstr ""
+msgstr "Eix X"
 
 #: R/contvars.b.R
 msgid "X1 must be a non-negative number ({value})."
-msgstr ""
+msgstr "X1 ha de ser un nombre no negatiu ({value})."
 
 #: contvars/options/contx1value.title
 #: discvars/options/x1value.title
 msgid "x1 value"
-msgstr ""
+msgstr "Valor de x1"
 
 #: R/contvars.b.R
 msgid "X2 must be a non-negative number ({value})."
-msgstr ""
+msgstr "X2 ha de ser un nombre no negatiu ({value})."
 
 #: contvars/options/contx2value.title
 #: discvars/options/x2value.title
 msgid "x2 value"
-msgstr ""
+msgstr "Valor de x2"
 
 #: bivcat/options/yaxis.title
 #: bivcat/ui[3][0][1][0].label
@@ -2919,95 +2919,95 @@ msgstr ""
 #: bivord/options/yaxis.title
 #: bivord/ui[3][0][1][0].label
 msgid "Y-axis"
-msgstr ""
+msgstr "Eix Y"
 
 #: bivcat/results/asocind.columns.content
 msgid "Yule's Q index"
-msgstr ""
+msgstr "Índex Q de Yule"
 
 #: bivcat/options/Qyule.title
 msgid "Yule's Q index (2x2 tables)"
-msgstr ""
+msgstr "Índex Q de Yule (taules 2×2)"
 
 #: bivcat/results/asocind.columns.content
 msgid "Yule's V index"
-msgstr ""
+msgstr "Índex V de Yule"
 
 #: bivcat/options/Vyule.title
 msgid "Yule's V index (2x2 tables)"
-msgstr ""
+msgstr "Índex V de Yule (taules 2×2)"
 
 #: bivcat/results/asocind.columns.content
 msgid "Yule's Y index"
-msgstr ""
+msgstr "Índex Y de Yule"
 
 #: bivcat/options/Yyule.title
 msgid "Yule's Y index (2x2 tables)"
-msgstr ""
+msgstr "Índex Y de Yule (taules 2×2)"
 
 #: umw/options/zstat.title
 #: umw/results/mwutest.columns.content
 #: wilcoxT/options/zstatps.title
 #: wilcoxT/results/wilcoxttest.columns.content
 msgid "z statistic"
-msgstr ""
+msgstr "Estadístic z"
 
 #: R/bivmix.b.R
 msgid "η²"
-msgstr ""
+msgstr "η²"
 
 #: bivmix/options/etasq.title
 msgid "η² (k levels)"
-msgstr ""
+msgstr "η² (k nivells)"
 
 #: R/bivmix.b.R
 msgid "η²<sub>H</sub> (Kruskal-Wallis)"
-msgstr ""
+msgstr "η²<sub>H</sub> (Kruskal-Wallis)"
 
 #: bivcat/results/errorind.columns.content
 msgid "λ (columns dependent)"
-msgstr ""
+msgstr "λ (columnes dependents)"
 
 #: bivcat/results/errorind.columns.content
 msgid "λ (rows dependent)"
-msgstr ""
+msgstr "λ (files dependents)"
 
 #: bivcat/results/errorind.columns.content
 msgid "λ (symmetric)"
-msgstr ""
+msgstr "λ (simètrica)"
 
 #: bivcat/results/errorind.columns.content
 msgid "τ (columns dependent)"
-msgstr ""
+msgstr "τ (columnes dependents)"
 
 #: bivcat/results/errorind.columns.content
 msgid "τ (rows dependent)"
-msgstr ""
+msgstr "τ (files dependents)"
 
 #: bivcat/options/phiind.title
 msgid "φ index"
-msgstr ""
+msgstr "Índex φ"
 
 #: bivcat/results/asocind.columns.content
 msgid "φ²"
-msgstr ""
+msgstr "φ²"
 
 #: bivcat/options/phiSq.title
 msgid "φ² index"
-msgstr ""
+msgstr "Índex φ²"
 
 #: contvars/options/cdistros/chisqdist.title
 msgid "χ² distribution"
-msgstr ""
+msgstr "Distribució χ²"
 
 #: bivcat/options/chiSq.title
 msgid "χ² index"
-msgstr ""
+msgstr "Índex χ²"
 
 #: R/bivmix.b.R
 msgid "ω²"
-msgstr ""
+msgstr "ω²"
 
 #: bivmix/options/omegasq.title
 msgid "ω² (k levels)"
-msgstr ""
+msgstr "ω² (k nivells)"
