@@ -412,7 +412,7 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         plot <- ggplot2::ggplot(data, ggplot2::aes(x=1, y=.data[[names$y]], fill=.data[[names$x]])) + ggtheme +
           ggplot2::geom_bar(stat='identity',width = 1)+
           ggplot2::coord_polar("y") +
-          ggplot2::scale_fill_manual(values=jmvcore::colorPalette(nlevels(data[[names$x]]), pal="jmv", type="fill")) +
+          ggplot2::scale_fill_manual(values=jmvcore::colorPalette(nlevels(data[[names$x]]), pal=if (is.null(theme$palette)) "jmv" else theme$palette, type="fill")) +
           ggplot2::theme(axis.text.x=ggplot2::element_blank())+
           ggplot2::guides(fill=ggplot2::guide_legend(override.aes=ggplot2::aes(label = ''))) +
           ggrepel::geom_label_repel(data = data,
@@ -463,7 +463,7 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           ggplot2::coord_polar(theta="y") +
           ggplot2::xlim(c(-1, 4)) +
           ggplot2::scale_fill_manual(
-            values=jmvcore::colorPalette(nlevels(data[[names$x]]), pal="jmv", type="fill"))
+            values=jmvcore::colorPalette(nlevels(data[[names$x]]), pal=if (is.null(theme$palette)) "jmv" else theme$palette, type="fill"))
         
         plot <- plot + ggplot2::labs(x=NULL, y=NULL) + plotSpecificTheme
         return(plot)

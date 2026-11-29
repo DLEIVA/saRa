@@ -584,3 +584,85 @@
        family=if (is.null(element$family)) "" else element$family,
        face=if (is.null(element$face)) "plain" else element$face)
 }
+
+# Native jamovi palette with the standard default.
+.saraThemePalette <- function(theme, n, type = "color") {
+  palette <- if (is.null(theme$palette)) "jmv" else theme$palette
+  jmvcore::colorPalette(n, pal=palette, type=type)
+}
+
+# Use the theme accent, including single-colour themes.
+.saraThemeAccent <- function(theme) {
+  if (length(theme$color) >= 2L && !is.na(theme$color[2L]))
+    return(theme$color[2L])
+  if (length(theme$color) >= 1L && !is.na(theme$color[1L]))
+    return(theme$color[1L])
+  .saraThemePalette(theme, 2L, "color")[2L]
+}
+
+
+# Deterministic horizontal stacking.
+# Preserve observed y-values and group membership.
+.saraStackOffsets <- function(y,
+                              group=rep(1L, length(y)),
+                              bins=30L,
+                              spacing=0.035,
+                              maxWidth=0.36) {
+
+  stopifnot(
+    is.numeric(y),
+    length(y) == length(group),
+    all(is.finite(y)),
+    !anyNA(group),
+    length(bins) == 1L,
+    is.finite(bins),
+    bins >= 1,
+    spacing > 0,
+    maxWidth > 0
+  )
+
+  n <- length(y)
+
+  if (n == 0L)
+    return(numeric())
+
+  limits <- range(y)
+  spread <- diff(limits)
+
+  if (spread == 0) {
+    bin <- rep(0L, n)
+  } else {
+    bin <- floor(
+      (y - limits[1L]) / spread * bins
+    )
+    bin <- pmin(bin, bins - 1L)
+  }
+
+  stacks <- split(
+    seq_along(y),
+    interaction(group, bin, drop=TRUE)
+  )
+
+  largest <- max(lengths(stacks))
+
+  step <- if (largest > 1L) {
+    min(spacing, maxWidth / (largest - 1L))
+  } else {
+    spacing
+  }
+
+  offsets <- numeric(n)
+
+  for (ids in stacks) {
+
+    ids <- ids[order(y[ids], ids)]
+
+    k <- length(ids)
+
+    offsets[ids] <-
+      (seq_len(k) - (k + 1) / 2) * step
+  }
+
+  offsets
+}
+

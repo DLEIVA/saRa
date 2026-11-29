@@ -130,18 +130,66 @@ test_that("polar charts hide explicit theme axes and keep doughnut labels in the
 })
 
 
-test_that("polar charts use the jmv categorical palette regardless of other fill anchors", {
+test_that("polar charts respect the selected jamovi palette", {
+    context <- .categoricalThemeFixture()
+    palettes <- c("jmv", "spss", "hadley")
+
+    for (pal in palettes) {
+        expected <- jmvcore::colorPalette(12, pal=pal, type="fill")
+        theme <- list(
+            palette=pal,
+            fill=c("#112233", "#CC0055"),
+            color=c("#112233", "#990044"))
+
+        for (spec in list(c(".piePlot", "pie"),
+                          c(".doughnutPlot", "dough"))) {
+
+            plot <- .categoricalThemePlot(
+                context, spec[1], spec[2],
+                ggplot2::theme_minimal(), theme)
+
+            built <- ggplot2::ggplot_build(plot)
+            scale <- built$plot$scales$get_scales("fill")
+            colours <- scale$map(levels(plot$data$x))
+
+            expect_identical(
+                as.character(colours),
+                as.character(expected))
+
+            expect_length(colours, 12L)
+            expect_false(anyNA(colours))
+
+            expect_identical(
+                plot$data,
+                get(spec[2], envir=context$states)$data)
+
+            expect_error(ggplot2::ggplotGrob(plot), NA)
+        }
+    }
+})
+
+test_that("polar charts default to jmv when no palette is supplied", {
     context <- .categoricalThemeFixture()
     expected <- jmvcore::colorPalette(12, pal="jmv", type="fill")
-    for (fill in list(c("white", "#A6C4F0"), c("#112233", "#CC0055"))) {
+
+    for (fill in list(c("white", "#A6C4F0"),
+                      c("#112233", "#CC0055"))) {
+
         theme <- list(fill=fill, color=c("#112233", "#990044"))
-        for (spec in list(c(".piePlot", "pie"), c(".doughnutPlot", "dough"))) {
-            plot <- .categoricalThemePlot(context, spec[1], spec[2],
+
+        for (spec in list(c(".piePlot", "pie"),
+                          c(".doughnutPlot", "dough"))) {
+
+            plot <- .categoricalThemePlot(
+                context, spec[1], spec[2],
                 ggplot2::theme_minimal(), theme)
+
             scale <- ggplot2::ggplot_build(plot)$plot$scales$get_scales("fill")
-            expect_identical(as.character(scale$map(levels(plot$data$x))), as.character(expected))
-            expect_equal(length(unique(scale$map(levels(plot$data$x)))), 12L)
-            expect_false(anyNA(scale$map(levels(plot$data$x))))
+
+            expect_identical(
+                as.character(scale$map(levels(plot$data$x))),
+                as.character(expected))
+
             expect_error(ggplot2::ggplotGrob(plot), NA)
         }
     }

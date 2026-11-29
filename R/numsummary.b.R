@@ -282,7 +282,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         datos <- data[[names$x]]
         plot <- plot +
           ggplot2::stat_function(fun = dnorm, args = list(mean = mean(datos), 
-                                                 sd = sd(datos)),col='red',lty=2,lwd=1.15)  
+                                                 sd = sd(datos)),col=.saraThemeAccent(theme),lty=2,lwd=1.15)  
       }
       plot <- plot + ggtheme + plotSpecificTheme
       return(plot)
@@ -329,14 +329,15 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             ggplot2::guides(color='none',shape='none')
         } else if (self$options$dotType == 'stack') {
           plot <- plot +
-            ggplot2::geom_dotplot(ggplot2::aes(color=outdata,fill=outdata),
-                                  binaxis="y",
-                                  stackdir="center",
-                                  alpha=0.5,
-                                  stackratio=0.9,
-                                  dotsize=0.5
+            ggplot2::geom_point(
+              ggplot2::aes(
+                color=outdata, shape=outdata),
+              position=ggplot2::position_nudge(
+                x=.saraStackOffsets(
+                  data[[names$x]], data[[x]])),
+              alpha=0.6, size=3
             ) +
-            ggplot2::guides(color='none',fill='none')
+            ggplot2::guides(color="none",shape="none")
         }
       }
       
@@ -376,12 +377,23 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       themeSpec <- list(ggplot2::theme(axis.text.x=ggplot2::element_blank(),
                               axis.ticks.x=ggplot2::element_blank(),
                               axis.title.x=ggplot2::element_blank()),
-                        ggplot2::scale_colour_manual(name = 'out', 
-                                            values = setNames(c('red','blue','grey'),c('extreme','anom','normal'))),
-                        ggplot2::scale_shape_manual(name = 'out',
-                                           values = setNames(c(8,19,19),c('extreme','anom','normal'))),
-                        ggplot2::scale_fill_manual(name = 'out',
-                                          values = setNames(c('red','blue','grey'),c('extreme','anom','normal'))))
+        if (isTRUE(self$options$dot))
+          ggplot2::scale_colour_manual(
+            name = "out",
+            values = setNames(
+              rev(.saraThemePalette(theme, 3L, "color")),
+              c("extreme", "anom", "normal")),
+            guide = "none"),
+
+        if (isTRUE(self$options$dot))
+          ggplot2::scale_shape_manual(
+            name = "out",
+            values = setNames(
+              c(8, 17, 19),
+              c("extreme", "anom", "normal")),
+            guide = "none")
+
+      )
       
       
       plot <- plot + ggtheme + themeSpec

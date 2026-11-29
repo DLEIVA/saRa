@@ -229,7 +229,7 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             )}+
             {if(self$options$dens) ggplot2::geom_density(color=color, fill=fill, alpha=alpha)}+
             {if(self$options$norm && nrow(densDAT) > 0L) ggplot2::geom_line(data = densDAT, ggplot2::aes(x=.data[['val']], y=.data[['density']]),
-                                             col='red',lty=2,lwd=1.15)} +
+                                             col=.saraThemeAccent(theme),lty=2,lwd=1.15)} +
             {if(!is.null(groupBy)) ggplot2::facet_grid(rows=ggplot2::vars(s1))} +
             ggtheme
           
