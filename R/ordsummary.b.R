@@ -413,7 +413,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           
           private$colArgs$name <- append(colArgs$name, paste0('perc', 1:npcValues), after = 17)
           private$colArgs$title <- append(colArgs$title, vapply(round(pcValues * 100, 2), function(value)
-            jmvcore::format(.("Percentile {}"), value), character(1)), after = 17)
+            jmvcore::format(.("Percentile {percentile}"), percentile=value), character(1)), after = 17)
           private$colArgs$type <- append(colArgs$type, rep('number', npcValues), after = 17)
           if (!is.null(colArgs$format)) private$colArgs$format <- append(colArgs$format, rep('', npcValues), after=17)
           if (!is.null(colArgs$superTitle)) private$colArgs$superTitle <- append(colArgs$superTitle, rep('', npcValues), after=17)
@@ -428,7 +428,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           colArgs <- private$colArgs
           
           private$colArgs$name <- append(colArgs$name, paste0('ir'), after = 12)
-          private$colArgs$title <- append(colArgs$title, jmvcore::format(.("{}% inner range"), NPerc), after = 12)
+          private$colArgs$title <- append(colArgs$title, jmvcore::format(.("{percentage}% inner range"), percentage=NPerc), after = 12)
           private$colArgs$type <- append(colArgs$type, 'number', after = 12)
           if (!is.null(colArgs$format)) private$colArgs$format <- append(colArgs$format, '', after=12)
           if (!is.null(colArgs$superTitle)) private$colArgs$superTitle <- append(colArgs$superTitle, '', after=12)

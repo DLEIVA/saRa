@@ -24,11 +24,11 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         title = c(
           .("N"), .("Missing"),.("Mean"), .("Median"), .("Mode"), .("Geometric mean"), .("Trimean"),
           .("Midhinge"), .("Mid-range"), 
-          jmvcore::format(.("{}% trimmed mean"), self$options$Trim),
-          jmvcore::format(.("{}% winsorized mean"), self$options$Win),
+          jmvcore::format(.("{percentage}% trimmed mean"), percentage=self$options$Trim),
+          jmvcore::format(.("{percentage}% winsorized mean"), percentage=self$options$Win),
           .("Variance"),.("Standard deviation"), .("Geometric standard deviation"),
           .("Mean deviation"),.("CV"), .("Range"), .("IQR"), .("QD"), .("MAD"), 
-          .("Quartile coefficient of dispersion"), jmvcore::format(.("{}% inner range"), self$options$NPerc),
+          .("Quartile coefficient of dispersion"), jmvcore::format(.("{percentage}% inner range"), percentage=self$options$NPerc),
           .("Min"), .("Max"), .("Q1"), .("Q2"), .("Q3"), .("Pearson's \u03B2\u2081"),
           .("Fisher's \u03B3\u2081"),.("SP50"),.("SP80"),.("Pearson's \u03B2\u2082"),
           .("Fisher's \u03B3\u2082"),.("K2"),.("K3")
@@ -776,7 +776,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           
           private$colArgs$name <- append(colArgs$name, paste0('perc', 1:npcValues), after = 27)
           private$colArgs$title <- append(colArgs$title, vapply(round(pcValues * 100, 2), function(value)
-            jmvcore::format(.("Percentile {}"), value), character(1)), after = 27)
+            jmvcore::format(.("Percentile {percentile}"), percentile=value), character(1)), after = 27)
           private$colArgs$type <- append(colArgs$type, rep('number', npcValues), after = 27)
           private$colArgs$visible <- append(colArgs$visible, rep("(pc)", npcValues), after = 27)
         }

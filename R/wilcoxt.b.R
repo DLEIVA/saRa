@@ -204,8 +204,8 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               if (is.null(record$note) && length(record$confidence)==1L &&
                   is.finite(record$confidence))
                 cishlTable$addFootnote(rowKey=record$pair, 'cilHL',
-                  sprintf(.('Confidence level: %s%%'),
-                    trimws(formatC(100*record$confidence, format="fg", digits=8, width=0))))
+                  jmvcore::format(.('Confidence level: {level}%'),
+                    level=trimws(formatC(100*record$confidence, format="fg", digits=8, width=0))))
             }
           }
         }
@@ -237,7 +237,7 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           table$setNote("hyp", jmvcore::format("H\u2090 \u03BE\u2009<sub>{}</sub> \u2260 0", .("Measure 1 - Measure 2")))
         
         if(self$options$ciMediansps & self$options$ciMethodps=='boot')
-          cisMed$setNote("numR", jmvcore::format(.("Number of bootstrap replicates: {}"),reps))
+          cisMed$setNote("numR", jmvcore::format(.("Number of bootstrap replicates: {replicates}"),replicates=reps))
         
         pairs <- self$options$pairs
         descTable <- self$results$descps

@@ -153,9 +153,9 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               level <- medianResult$confidence[g]
               if (is.finite(level) && self$options$ciMethod=="exact")
                 groupNotes <- c(groupNotes,
-                  sprintf(.('Requested confidence level: %s%%; reported confidence level: %s%%.'),
-                    trimws(formatC(100*confInt,format="fg",digits=8,width=0)),
-                    trimws(formatC(100*level,format="fg",digits=8,width=0))))
+                  jmvcore::format(.('Requested confidence level: {requested}%; reported confidence level: {reported}%.'),
+                    requested=trimws(formatC(100*confInt,format="fg",digits=8,width=0)),
+                    reported=trimws(formatC(100*level,format="fg",digits=8,width=0))))
               else if (!is.finite(level) && is.null(error))
                 groupNotes <- c(groupNotes,
                   .('The confidence method did not return an achieved confidence level; the requested level is shown.'))
@@ -240,7 +240,7 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           table$setNote("hyp", jmvcore::format("H\u2090 \u03BE\u2009<sub>{}</sub> \u2260 \u03BE\u2009<sub>{}</sub>", groups[1], groups[2]))
          
         if(self$options$ciMedians & self$options$ciMethod=='boot')
-          cisMed$setNote("numR", jmvcore::format(.("Number of bootstrap replicates: {}"),reps))
+          cisMed$setNote("numR", jmvcore::format(.("Number of bootstrap replicates: {replicates}"),replicates=reps))
         
       },
       .desc=function(image, ggtheme, theme, ...) {

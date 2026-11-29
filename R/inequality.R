@@ -19,8 +19,8 @@
 .saraLorenzPlot <- function(x, variable, ggtheme, palette, self=list(options=jmvcore::Options$new())) {
   result <- tryCatch(.saraInequality(x,self=self), error=function(e) e)
   if (inherits(result, "error")) {
-    message <- paste(.("Lorenz curve unavailable."),
-      conditionMessage(result), sep="\n")
+    message <- jmvcore::format(.("Lorenz curve unavailable.\n{reason}"),
+      reason=conditionMessage(result))
     return(ggplot2::ggplot() + ggtheme +
       ggplot2::annotate("text", x=0, y=0,
         label=paste(strwrap(message, width=52), collapse="\n"), size=4) +

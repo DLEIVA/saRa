@@ -446,7 +446,7 @@ bivcatClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (self$options$yaxisPc == "total_pc") {
           p <- p + ggplot2::labs(y = .("Percentages of total"))
         } else {
-          p <- p + ggplot2::labs(y = jmvcore::format(.("Percentages within {}"), pctVarName))
+          p <- p + ggplot2::labs(y = jmvcore::format(.("Percentages within {variable}"), variable=pctVarName))
         }
       }
       
@@ -510,4 +510,3 @@ bivcatClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     }
   )
 )
-

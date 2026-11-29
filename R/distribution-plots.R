@@ -59,8 +59,8 @@
 .saraWindowCaption <- function(d, bounds, discrete, self=list(options=jmvcore::Options$new())) {
   omitted <- if (discrete) d$p(bounds[1]-1) + d$p(bounds[2],lower.tail=FALSE) else
     d$p(bounds[1]) + d$p(bounds[2],lower.tail=FALSE)
-  jmvcore::format(.("The graph shows a finite window; probability outside the displayed range = {}%. Calculations use the full distribution."),
-    format(signif(100*omitted,3),trim=TRUE))
+  jmvcore::format(.("The graph shows a finite window; probability outside the displayed range = {percentage}%. Calculations use the full distribution."),
+    percentage=format(signif(100*omitted,3),trim=TRUE))
 }
 .saraPlotNumber <- function(x) format(signif(x,3),trim=TRUE)
 .saraDiscreteBreaks <- function(x) {
@@ -87,22 +87,44 @@
     if(tail=="left") { cuts <- d$q(probability); a <- -Inf; b <- cuts }
     else if(tail=="right") { cuts <- d$q(probability,lower.tail=FALSE); a <- cuts; b <- Inf }
     else { cuts <- d$q(c((1-probability)/2,(1+probability)/2)); a <- cuts[1]; b <- cuts[2] }
-    title <- paste0(d$label,": ",.("Quantile")," = ",paste(.saraPlotNumber(cuts),collapse=", "))
+    title <- jmvcore::format(.("{distribution}: Quantile = {quantiles}"),
+      distribution=d$label,
+      quantiles=paste(.saraPlotNumber(cuts),collapse=", "))
   } else if(kind=="density") {
     if(length(k)!=1L || !is.finite(k)) jmvcore::reject(.("Select a finite random-variable value"),code="invalid_distribution_parameters")
     a <- k; b <- k
-    title <- paste0(d$label,": ",if(discrete) "Pr(X = " else "f(",.saraPlotNumber(k),") = ",.saraPlotNumber(d$d(k)))
+    if (discrete) {
+      title <- jmvcore::format(.("{distribution}: Pr(X = {x}) = {probability}"),
+        distribution=d$label,
+        x=.saraPlotNumber(k),
+        probability=.saraPlotNumber(d$d(k)))
+    } else {
+      title <- jmvcore::format(.("{distribution}: f({x}) = {density}"),
+        distribution=d$label,
+        x=.saraPlotNumber(k),
+        density=.saraPlotNumber(d$d(k)))
+    }
   } else if(kind=="cdf") {
     a <- -Inf; b <- k
-    title <- paste0(d$label,": Pr(X ≤ ",.saraPlotNumber(k),") = ",.saraPlotNumber(d$p(k)))
+    title <- jmvcore::format(.("{distribution}: Pr(X ≤ {x}) = {probability}"),
+      distribution=d$label,
+      x=.saraPlotNumber(k),
+      probability=.saraPlotNumber(d$p(k)))
   } else if(kind=="survival") {
     a <- k; b <- Inf
-    title <- paste0(d$label,": Pr(X > ",.saraPlotNumber(k),") = ",.saraPlotNumber(d$p(k,lower.tail=FALSE)))
+    title <- jmvcore::format(.("{distribution}: Pr(X > {x}) = {probability}"),
+      distribution=d$label,
+      x=.saraPlotNumber(k),
+      probability=.saraPlotNumber(d$p(k,lower.tail=FALSE)))
   } else {
     if(length(a)!=1L || length(b)!=1L || !is.finite(a) || !is.finite(b) || a>b)
       jmvcore::reject(.("Interval bounds must be finite and lower bound must not exceed upper bound"),code="invalid_distribution_parameters")
     probability <- if(discrete) d$p(b)-d$p(a-1) else d$p(b)-d$p(a)
-    title <- paste0(d$label,": Pr(",.saraPlotNumber(a)," ≤ X ≤ ",.saraPlotNumber(b),") = ",.saraPlotNumber(probability))
+    title <- jmvcore::format(.("{distribution}: Pr({lower} ≤ X ≤ {upper}) = {probability}"),
+      distribution=d$label,
+      lower=.saraPlotNumber(a),
+      upper=.saraPlotNumber(b),
+      probability=.saraPlotNumber(probability))
   }
   if(kind=="quantile" && any(!is.finite(cuts)))
     caption <- .("Infinite quantiles are reported exactly; the graph shows a finite portion of the distribution.")

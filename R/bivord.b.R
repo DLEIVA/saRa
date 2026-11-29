@@ -130,9 +130,9 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       
       res <- c(C,D,E.X,E.Y,E.XY)
       resnames <- c(.("Concordant pairs"), .("Discordant pairs"),
-        jmvcore::format(.("Ties in {}"), rowVarName),
-        jmvcore::format(.("Ties in {}"), colVarName),
-        jmvcore::format(.("Ties in {} and {}"), rowVarName, colVarName))
+        jmvcore::format(.("Ties in {variable}"), variable=rowVarName),
+        jmvcore::format(.("Ties in {variable}"), variable=colVarName),
+        jmvcore::format(.("Ties in {rowVariable} and {columnVariable}"), rowVariable=rowVarName, columnVariable=colVarName))
       
       for(k in 1:length(res)){
         values <- list('names' = resnames[k], 'values' = res[k])
@@ -471,7 +471,7 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (self$options$yaxisPc == "total_pc") {
           p <- p + ggplot2::labs(y = .("Percentages of total"))
         } else {
-          p <- p + ggplot2::labs(y = jmvcore::format(.("Percentages within {}"), pctVarName))
+          p <- p + ggplot2::labs(y = jmvcore::format(.("Percentages within {variable}"), variable=pctVarName))
         }
       }
       

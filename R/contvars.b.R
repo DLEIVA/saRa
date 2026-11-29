@@ -133,7 +133,8 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           ProbRowNo <- 1
           
           for(i in 1:length(ContquantValues)){
-            varname <- paste0('Prob = ',ContquantValues[i])
+            varname <- jmvcore::format(.("Prob = {probability}"),
+              probability=as.character(ContquantValues[i]))
             lTail <- if(cdistros=='norm'){
               qnorm(ContquantValues[i],self$options$mu,self$options$sigma)
             } else if(cdistros=='tdist'){
@@ -235,10 +236,10 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (!is.na(probValues) && is.character(probValues))
           probValues <- as.numeric(unlist(strsplit(probValues, ",")))
         if(any(is.na(as.numeric(probValues)))){
-          jmvcore::reject(jmvcore::format(.("Random variable values must be a real number ({})."), paste0(unlist(strsplit(self$options$contvaluesfunc, ","))[is.na(as.numeric(unlist(strsplit(self$options$contvaluesfunc, ","))))],collapse=',')))          
+          jmvcore::reject(jmvcore::format(.("Random variable values must be a real number ({values})."), values=paste0(unlist(strsplit(self$options$contvaluesfunc, ","))[is.na(as.numeric(unlist(strsplit(self$options$contvaluesfunc, ","))))],collapse=',')))
         }
         if(cdistros%in%c('chisqdist','fdist','exp')){
-          if(any(probValues < 0)) jmvcore::reject(jmvcore::format(.("Random variable values must be non-negative ({})."), paste0(probValues[probValues < 0],collapse=','))) 
+          if(any(probValues < 0)) jmvcore::reject(jmvcore::format(.("Random variable values must be non-negative ({values})."), values=paste0(probValues[probValues < 0],collapse=',')))
         }
         probValues <- sort(unique(probValues[!is.na(probValues)]))
         return(probValues)
@@ -248,10 +249,10 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (!is.na(quantValues) && is.character(quantValues))
           quantValues <- as.numeric(unlist(strsplit(quantValues, ",")))
         if(any(is.na(as.numeric(quantValues)))){
-          jmvcore::reject(jmvcore::format(.("Random variable values must be a real number between 0 and 1({})."), paste0(unlist(strsplit(self$options$contqvalues, ","))[is.na(as.numeric(unlist(strsplit(self$options$contqvalues, ","))))],collapse=',')))          
+          jmvcore::reject(jmvcore::format(.("Random variable values must be a real number between 0 and 1 ({values})."), values=paste0(unlist(strsplit(self$options$contqvalues, ","))[is.na(as.numeric(unlist(strsplit(self$options$contqvalues, ","))))],collapse=',')))
         }
         if(any(quantValues<0 | quantValues>1)){
-          jmvcore::reject(jmvcore::format(.("Quantile values must be between 0 and 1 ({})."), paste0(quantValues[quantValues<0 | quantValues>1],collapse=',')))
+          jmvcore::reject(jmvcore::format(.("Quantile values must be between 0 and 1 ({values})."), values=paste0(quantValues[quantValues<0 | quantValues>1],collapse=',')))
         }
         quantValues <- sort(unique(quantValues[!is.na(quantValues)]))
         return(quantValues)
@@ -262,7 +263,7 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (!is.na(ppval) && is.character(ppval))
           ppval <- as.numeric(unlist(strsplit(ppval, ",")))
         if(cdistros%in%c('chisqdist','fdist','exp')){
-          if(ppval<0) jmvcore::reject(jmvcore::format(.("Random variable value must be a non-negative number ({})."), ppval)) 
+          if(ppval<0) jmvcore::reject(jmvcore::format(.("Random variable value must be a non-negative number ({value})."), value=ppval))
         }
         ppval <- unique(ppval[!is.na(ppval)])
         return(ppval)
@@ -273,7 +274,7 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (!is.na(X1val) && is.character(X1val))
           X1val <- as.numeric(unlist(strsplit(X1val, ",")))
         if(cdistros%in%c('chisqdist','fdist','exp')){
-          if(X1val<0) jmvcore::reject(jmvcore::format(.("X1 must be a non-negative number ({})."), X1val))
+          if(X1val<0) jmvcore::reject(jmvcore::format(.("X1 must be a non-negative number ({value})."), value=X1val))
         }
         X1val <- unique(X1val[!is.na(X1val)])[1]
         return(X1val)
@@ -284,7 +285,7 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (!is.na(X2val) && is.character(X2val))
           X2val <- as.numeric(unlist(strsplit(X2val, ",")))
         if(cdistros%in%c('chisqdist','fdist','exp')){
-          if(X2val<0) jmvcore::reject(jmvcore::format(.("X2 must be a non-negative number ({})."), X2val))
+          if(X2val<0) jmvcore::reject(jmvcore::format(.("X2 must be a non-negative number ({value})."), value=X2val))
         }
         X2val <- unique(X2val[!is.na(X2val)])[1]
         return(X2val)

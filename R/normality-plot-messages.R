@@ -11,9 +11,11 @@
             if (!is.finite(stats::sd(x)) || stats::sd(x)==0)
                 .("The variable is constant or its standard deviation is not finite.") else NULL
         if (is.null(reason)) return(NULL)
-        data.frame(group=group,x=0,y=0,label=paste(
-            if (kind=="qq") .("Q-Q plot unavailable.") else .("Standardized ECDF unavailable."),
-            paste(strwrap(reason,width=42),collapse="\n"),sep="\n"))
+        reason <- paste(strwrap(reason,width=42),collapse="\n")
+        message <- if (kind=="qq")
+            jmvcore::format(.("Q-Q plot unavailable.\n{reason}"),reason=reason) else
+            jmvcore::format(.("Standardized ECDF unavailable.\n{reason}"),reason=reason)
+        data.frame(group=group,x=0,y=0,label=message)
     })
     notes <- do.call(rbind,messages)
     frame <- .saraECDFData(values,if (is.null(groupBy)) NULL else groups)

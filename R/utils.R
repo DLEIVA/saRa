@@ -279,8 +279,8 @@
   valid <- unique(signif(valid,10))
   if (length(valid)>1L)
     return(.("Confidence Interval (level reported per group)"))
-  sprintf(.("%s%% Confidence Interval"),
-    trimws(formatC(100*valid,format="fg",digits=8,width=0)))
+  jmvcore::format(.("{ciWidth}% Confidence Interval"),
+    ciWidth=trimws(formatC(100*valid,format="fg",digits=8,width=0)))
 }
 
 .saraMWMedianPlotLabel <- function(state,width,self=list(options=jmvcore::Options$new())) {
@@ -332,9 +332,9 @@
 .saraHLConfidenceNote <- function(requested, returned, self=list(options=jmvcore::Options$new())) {
   if (length(returned) != 1L || !is.finite(returned) || returned<=0 || returned>=1 ||
       abs(returned-requested) <= 1e-8) return(NULL)
-  sprintf(.("Requested confidence level %s%% is not reachable, %s%% reported instead"),
-          trimws(formatC(100*requested, format="fg", digits=8, width=0)),
-          trimws(formatC(100*returned, format="fg", digits=8, width=0)))
+  jmvcore::format(.("Requested confidence level {requested}% is not reachable, {reported}% reported instead"),
+          requested=trimws(formatC(100*requested, format="fg", digits=8, width=0)),
+          reported=trimws(formatC(100*returned, format="fg", digits=8, width=0)))
 }
 
 .saraMWEffects <- function(dep, group, self=list(options=jmvcore::Options$new())) {
@@ -445,7 +445,7 @@
   if (!is.null(state) && any(is.finite(state$median)) &&
       !any(is.finite(state$median) & is.finite(state$lower) & is.finite(state$upper)))
     return(.("Median (confidence interval unavailable)"))
-  sprintf(.("Median (%s%% CI)"),width)
+  jmvcore::format(.("Median ({ciWidth}% CI)"),ciWidth=as.character(width))
 }
 .saraMedianPlot <- function(state, label, xLabel=NULL, yLabel=NULL,
                             ggtheme=NULL, theme=NULL, legendPosition=NULL, self=list(options=jmvcore::Options$new())) {
@@ -479,8 +479,8 @@
     TRUE
   },error=function(e) {
     graphics::plot.new()
-    graphics::text(.5,.5,paste(strwrap(jmvcore::format(.("Plot could not be drawn: {}"),
-      conditionMessage(e)),width=55),collapse="\n"),cex=.85)
+    graphics::text(.5,.5,paste(strwrap(jmvcore::format(.("Plot could not be drawn: {reason}"),
+      reason=conditionMessage(e)),width=55),collapse="\n"),cex=.85)
     TRUE
   })
 }
@@ -531,8 +531,8 @@
   if (length(levels) > 1L)
     return(.("Confidence Interval (level reported per row)"))
   if (length(levels) == 0L) return(.("Confidence Interval"))
-  sprintf(.("%s%% Confidence Interval"),
-          trimws(formatC(100*levels, format="fg", digits=8, width=0)))
+  jmvcore::format(.("{ciWidth}% Confidence Interval"),
+          ciWidth=trimws(formatC(100*levels, format="fg", digits=8, width=0)))
 }
 
 # Resolve data-label typography from the supplied public ggplot theme. The theme

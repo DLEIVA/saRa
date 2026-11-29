@@ -118,7 +118,8 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             ProbRowNo <- 1
             
             for(i in 1:length(quantValues)){
-              varname <- paste0('Prob = ',quantValues[i])
+              varname <- jmvcore::format(.("Prob = {probability}"),
+                probability=as.character(quantValues[i]))
               lTail <- if(distros=='binom'){
                 qbinom(quantValues[i],self$options$binomn,self$options$binomp)
               } else if(distros=='poiss'){
@@ -215,10 +216,10 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (!is.na(probValues) && is.character(probValues))
           probValues <- as.numeric(unlist(strsplit(probValues, ",")))
         if(any(!is.finite(as.numeric(probValues)))){
-          jmvcore::reject(jmvcore::format(.("Random variable values must be non-negative integers ({})."), paste0(unlist(strsplit(self$options$valuesfunc, ","))[is.na(as.numeric(unlist(strsplit(self$options$valuesfunc, ","))))],collapse=',')))          
+          jmvcore::reject(jmvcore::format(.("Random variable values must be non-negative integers ({values})."), values=paste0(unlist(strsplit(self$options$valuesfunc, ","))[is.na(as.numeric(unlist(strsplit(self$options$valuesfunc, ","))))],collapse=',')))
         }        
         if(any(!(probValues%%1==0 & sign(probValues)>=0))){
-          jmvcore::reject(jmvcore::format(.("Random variable values must be non-negative integers ({})."), paste0(probValues[!(probValues%%1==0 & sign(probValues)>=0)],
+          jmvcore::reject(jmvcore::format(.("Random variable values must be non-negative integers ({values})."), values=paste0(probValues[!(probValues%%1==0 & sign(probValues)>=0)],
                                         collapse=',')))
         }
         probValues <- sort(unique(probValues[!is.na(probValues)]))
@@ -229,10 +230,10 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       if (!is.na(quantValues) && is.character(quantValues))
         quantValues <- as.numeric(unlist(strsplit(quantValues, ",")))
       if(any(is.na(as.numeric(quantValues)))){
-        jmvcore::reject(jmvcore::format(.("Random variable values must be a real number between 0 and 1({})."), paste0(unlist(strsplit(self$options$qvalues, ","))[is.na(as.numeric(unlist(strsplit(self$options$qvalues, ","))))],collapse=',')))          
+        jmvcore::reject(jmvcore::format(.("Random variable values must be a real number between 0 and 1 ({values})."), values=paste0(unlist(strsplit(self$options$qvalues, ","))[is.na(as.numeric(unlist(strsplit(self$options$qvalues, ","))))],collapse=',')))
       }
       if(any(quantValues<0 | quantValues>1)){
-        jmvcore::reject(jmvcore::format(.("Quantile values must be real numbers between 0 and 1 ({})."), paste0(quantValues[quantValues<0 | quantValues>1],
+        jmvcore::reject(jmvcore::format(.("Quantile values must be real numbers between 0 and 1 ({values})."), values=paste0(quantValues[quantValues<0 | quantValues>1],
                                       collapse=',')))
       }      
       quantValues <- sort(unique(quantValues[!is.na(quantValues)]))
