@@ -59,3 +59,6 @@ man/
 npm-debug.log
 inst/doc
 tests/testthat/Rplots.pdf
+
+# Native jamovi compiled translation resources
+/inst/i18n/*.json
