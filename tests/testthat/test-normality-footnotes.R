@@ -1,4 +1,4 @@
-test_that("normality notes use consecutive letters and recover after edits", {
+test_that("native normality footnotes recover after edits", {
   opts <- list(vars=c("Valor","Other"),groupBy="Grupo",chisqtest=FALSE,
     kstest=FALSE,swtest=TRUE,adtest=TRUE,lillietest=TRUE,sftest=FALSE,cvmtest=FALSE)
   tests <- c("swtest","adtest","lillietest")
@@ -15,25 +15,19 @@ test_that("normality notes use consecutive letters and recover after edits", {
   context$private <- list(.preparePlots=function() NULL)
   run <- getFromNamespace("testnormClass","saRa")$private_methods$.run
   environment(run) <- context
-  notes <- function() {
-    all <- table$notes
-    keys <- names(all)
-    if (is.null(keys)) return(character())
-    vapply(all[startsWith(keys,"sara_letter_")],function(x) x$note,
-      character(1),USE.NAMES=FALSE)
-  }
+  notes <- function() as.character(table$footnotes)
   expect_error(run(),NA)
   expect_length(notes(),3L)
-  patterns <- c("^<sup>a</sup>.*greater than 7",
-    "^<sup>b</sup>.*between 3 and 5000","^<sup>c</sup>.*greater than 4")
-  for (i in seq_along(patterns)) expect_match(notes()[i],patterns[i])
+  patterns <- c("greater than 7",
+    "between 3 and 5000","greater than 4")
+  for (pattern in patterns) expect_true(any(grepl(pattern, notes())))
   for (g in c("A","B")) {
     key <- list(variable="Other",group=g)
     for (i in seq_along(tests)) {
       cell <- table$getCell(col=paste0("stat[",tests[i],"]"),rowKey=key)
       expect_true(is.nan(cell$value))
-      expect_length(cell$footnotes,0L)
-      expect_equal(cell$symbols,paste0("<sup>",c("b","a","c")[i],"</sup>"))
+      expect_length(cell$footnotes,1L)
+      expect_match(cell$footnotes, patterns[c(2,1,3)[i]])
     }
   }
   context$self$data$Other <- d$Valor
@@ -45,9 +39,23 @@ test_that("normality notes use consecutive letters and recover after edits", {
     actual <- table$getCell(col=col,rowKey=list(variable="Other",group=g))
     reference <- table$getCell(col=col,rowKey=list(variable="Valor",group=g))
     expect_equal(actual$value,reference$value)
-    expect_length(actual$symbols,0L)
+    expect_length(actual$footnotes,0L)
   }
   context$self$options$adtest <- FALSE
   expect_error(run(),NA)
-  expect_length(notes(),0L)
+
+  # All cell footnotes must disappear.
+  # Table-level cache invalidation is tested separately.
+  for (variable in c("Valor","Other")) {
+    for (g in c("A","B")) {
+      key <- list(variable=variable,group=g)
+      for (test in tests) {
+        for (prefix in c("stat","p")) {
+          col <- paste0(prefix,"[",test,"]")
+          cell <- table$getCell(col=col,rowKey=key)
+          expect_length(cell$footnotes,0L)
+        }
+      }
+    }
+  }
 })

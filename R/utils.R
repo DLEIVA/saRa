@@ -431,46 +431,6 @@
   !failed
 }
 
-# jmvcore's Unicode superscript alphabet omits c (and other letters).
-# Render a complete alphabet with supported HTML symbols and table notes instead.
-.saraLetterMarker <- function(index) {
-  marker <- ""
-  while (index>0L) {
-    index <- index-1L
-    marker <- paste0(letters[index%%26L+1L],marker)
-    index <- index%/%26L
-  }
-  marker
-}
-.saraTableLetterNotes <- function(table) {
-  prefix <- "sara_letter_"
-  for (key in names(table$notes))
-    if (startsWith(key,prefix)) table$setNote(key,NULL)
-  notes <- character()
-  for (row in seq_len(table$rowCount)) {
-    for (column in table$columns) {
-      if (!column$visible) next
-      cell <- column$getCell(row)
-      texts <- unique(as.character(cell$footnotes))
-      if (!length(texts)) next
-      cell$footnotes <- character()
-      cell$sups <- integer()
-      for (note in texts) {
-        index <- match(note,notes)
-        if (is.na(index)) {
-          notes <- c(notes,note)
-          index <- length(notes)
-          marker <- .saraLetterMarker(index)
-          table$setNote(paste0(prefix,index),paste0("<sup>",marker,"</sup> ",note),
-            init=FALSE)
-        }
-        table$addSymbol(col=column$name,rowNo=row,
-          paste0("<sup>",.saraLetterMarker(index),"</sup>"))
-      }
-    }
-  }
-  invisible(notes)
-}
 
 # Explicit plot schema: never rely on names produced by cbind() or CI methods.
 .saraMedianPlotData <- function(groups, medians, intervals) {
@@ -665,4 +625,3 @@
 
   offsets
 }
-

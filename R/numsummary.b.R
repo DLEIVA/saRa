@@ -282,7 +282,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         datos <- data[[names$x]]
         plot <- plot +
           ggplot2::stat_function(fun = dnorm, args = list(mean = mean(datos), 
-                                                 sd = sd(datos)),col=.saraThemeAccent(theme),lty=2,lwd=1.15)  
+                                                 sd = sd(datos)),col=.saraThemeAccent(theme),lty=2,lwd=1.15)
       }
       plot <- plot + ggtheme + plotSpecificTheme
       return(plot)

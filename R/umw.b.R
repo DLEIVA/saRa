@@ -205,8 +205,6 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           for (column in c('cilMed[1]','ciuMed[1]','cilMed[2]','ciuMed[2]'))
             cismedTable$getColumn(column)$setSuperTitle(title)
         }
-        for (table in list(mwtestTable,cismedTable,cishlTable))
-          .saraTableLetterNotes(table)
         },
       .init=function() {
         

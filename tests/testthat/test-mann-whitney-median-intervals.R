@@ -1,9 +1,4 @@
-.mwLetterNotes <- function(table) {
-  notes <- table$notes
-  if (is.null(names(notes))) return(character())
-  vapply(notes[startsWith(names(notes),"sara_letter_")],function(note) note$note,
-    character(1),USE.NAMES=FALSE)
-}
+.mwNativeNotes <- function(table) as.character(table$footnotes)
 
 test_that("group median intervals agree with successful native results", {
   samples <- list(A=c(3,5,5,8,9),B=c(2,4,5,6,7,10,12))
@@ -71,7 +66,7 @@ test_that("Mann-Whitney table retains per-group intervals and notes", {
     expect_identical(table$getColumn("cilMed[1]")$superTitle,
       saRa:::.saraMedianConfidenceHeading(refs$confidence,level))
     if (any(is.infinite(refs$values)))
-      expect_true(any(grepl("unbounded",.mwLetterNotes(table),fixed=TRUE)))
+      expect_true(any(grepl("unbounded",.mwNativeNotes(table),fixed=TRUE)))
   }
 })
 
@@ -93,22 +88,22 @@ test_that("median confidence headings and plot legends distinguish effective lev
   expect_identical(saRa:::.saraMWMedianPlotLabel(state,95),"Median (95% CI)")
 })
 
-test_that("median interval notes use one consecutive marker per group", {
+test_that("median intervals retain native notes for each group", {
   d <- data.frame(Value=c(3,5,5,8,9,2,4,5,6,7,10,12),
     Group=factor(rep(c("A","B"),c(5,7))))
   for (width in c(90,95,99,95,90)) {
     result <- suppressWarnings(saRa::umw(d,vars="Value",group="Group",
       ciMedians=TRUE,ciWidth=width))
     table <- result$cisMed
-    notes <- .mwLetterNotes(table)
+    notes <- .mwNativeNotes(table)
     markers <- character(0)
     for (g in seq_len(2L)) {
       cell <- table$getCell(col=paste0("cilMed[",g,"]"),rowKey="Value")
-      expect_length(cell$footnotes,0L)
-      expect_length(cell$symbols,1L)
-      markers <- c(markers,cell$symbols)
+      expect_true(all(cell$footnotes %in% notes))
+      expect_length(cell$footnotes,1L)
+      markers <- c(markers,cell$footnotes)
     }
-    expect_equal(sort(unique(markers)),paste0("<sup>",letters[seq_along(notes)],"</sup>"))
+    expect_setequal(markers, notes)
     expect_length(notes,if (width==99) 1L else 2L)
     if (width>=95)
       expect_true(any(grepl("unbounded",notes,fixed=TRUE)))
@@ -144,9 +139,7 @@ test_that("Mann-Whitney median plots keep finite intervals and a bottom legend",
 })
 
 
-test_that("complete marker alphabet is used with missing groups and multiple variables", {
-  expect_identical(vapply(c(1L,2L,3L,4L,26L,27L),saRa:::.saraLetterMarker,
-    character(1)),c("a","b","c","d","z","aa"))
+test_that("native footnotes are retained with missing groups and multiple variables", {
   original <- c(3,5,5,8,9,2,4,5,6,7,10,12)
   for (missing in c(TRUE,FALSE,TRUE)) {
     d <- data.frame(Value=original,Other=original,
@@ -156,26 +149,27 @@ test_that("complete marker alphabet is used with missing groups and multiple var
       mwu=TRUE,zstat=TRUE,pSup=TRUE,rankCorr=TRUE,fstat=TRUE,
       ciMedians=TRUE,ciHL=TRUE,ciWidth=90))
     for (table in list(result$mwutest,result$cisMed,result$cisHL)) {
-      notes <- .mwLetterNotes(table)
+      notes <- .mwNativeNotes(table)
       expect_false(anyDuplicated(notes)>0L)
-      symbols <- character()
+      cellNotes <- character()
       for (row in seq_len(table$rowCount)) for (column in table$columns) {
         if (!column$visible) next
         cell <- column$getCell(row)
-        expect_length(cell$footnotes,0L)
-        symbols <- c(symbols,cell$symbols)
+        expect_true(all(cell$footnotes %in% notes))
+        cellNotes <- c(cellNotes,cell$footnotes)
       }
-      expected <- paste0("<sup>",letters[seq_along(notes)],"</sup>")
-      if (!length(notes)) expected <- character()
-      expect_equal(sort(unique(symbols)),expected)
+      expect_setequal(cellNotes, notes)
       if (!missing) expect_false(any(grepl("enough|requires finite|observed groups",
         notes)))
     }
     if (missing) {
-      expect_length(.mwLetterNotes(result$cisMed),3L)
-      expect_identical(result$cisMed$getCell(col="cilMed[2]",rowKey="Other")$symbols,
-        "<sup>c</sup>")
-      expect_true(length(.mwLetterNotes(result$cisHL))>0L)
+      expect_length(.mwNativeNotes(result$cisMed),3L)
+      missingNote <- result$cisMed$getCell(
+        col="cilMed[2]",rowKey="Other")$footnotes
+      expect_length(missingNote,1L)
+      expect_true(all(missingNote %in%
+        .mwNativeNotes(result$cisMed)))
+      expect_true(length(.mwNativeNotes(result$cisHL))>0L)
     }
   }
 })
@@ -188,18 +182,18 @@ test_that("all-tied groups give a readable HL explanation and recover", {
       Group=group)
     result <- suppressWarnings(saRa::umw(d,vars=c("Value","Other"),group="Group",
       ciMedians=TRUE,ciHL=TRUE,ciWidth=90))
-    notes <- .mwLetterNotes(result$cisHL)
+    notes <- .mwNativeNotes(result$cisHL)
     expect_false(any(grepl("TRUE/FALSE",notes,fixed=TRUE)))
     estimate <- result$cisHL$getCell(col="hlestimate",rowKey="Other")
     if (tied) {
       expect_true(any(grepl("all observations are tied",notes,fixed=TRUE)))
       expect_true(is.nan(estimate$value))
-      expect_length(estimate$symbols,1L)
+      expect_length(estimate$footnotes,1L)
       expect_equal(unname(result$cisMed$getCell(col="cilMed[1]",rowKey="Other")$value),5)
       expect_equal(unname(result$cisMed$getCell(col="ciuMed[2]",rowKey="Other")$value),5)
     } else {
       expect_length(notes,0L)
-      expect_length(estimate$symbols,0L)
+      expect_length(estimate$footnotes,0L)
       expect_equal(estimate$value,
         result$cisHL$getCell(col="hlestimate",rowKey="Value")$value)
     }
@@ -229,13 +223,13 @@ test_that("one observation per group retains HL estimate without false precision
     for (column in c("cilHL","ciuHL"))
       expect_true(is.nan(result$cisHL$getCell(col=column,rowKey="Other")$value))
     expect_true(any(grepl("only one observation per group",
-      .mwLetterNotes(result$cisHL),fixed=TRUE)))
+      .mwNativeNotes(result$cisHL),fixed=TRUE)))
     expect_true(is.finite(result$cisHL$getCell(col="hlestimate",rowKey="Value")$value))
     d$Other <- original
     restored <- suppressWarnings(saRa::umw(d,vars=c("Value","Other"),group="Group",
       ciMedians=TRUE,ciHL=TRUE,ciWidth=width))
-    expect_length(.mwLetterNotes(restored$cisHL),0L)
-    expect_length(restored$cisHL$getCell(col="hlestimate",rowKey="Other")$symbols,0L)
+    expect_length(.mwNativeNotes(restored$cisHL),0L)
+    expect_length(restored$cisHL$getCell(col="hlestimate",rowKey="Other")$footnotes,0L)
     expect_equal(restored$cisHL$getCell(col="hlestimate",rowKey="Other")$value,
       restored$cisHL$getCell(col="hlestimate",rowKey="Value")$value)
   }

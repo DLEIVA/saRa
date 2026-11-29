@@ -47,7 +47,6 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               }
             }
           }
-          .saraTableLetterNotes(table)
           private$.preparePlots()
         },
         #### Init plots ----    

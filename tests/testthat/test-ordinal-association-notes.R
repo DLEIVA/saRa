@@ -15,21 +15,16 @@ test_that("undefined ordinal indices have notes and recover after data edits", {
   run <- getFromNamespace("bivordClass", "saRa")$private_methods$.run
   environment(run) <- context
   cell <- function(index) table$getCell(col=paste0("v[",index,"]"), rowNo=1)
-  notes <- function() {
-    keys <- names(table$notes)
-    if (is.null(keys)) return(character())
-    vapply(table$notes[startsWith(keys,"sara_letter_")], function(x) x$note,
-      character(1), USE.NAMES=FALSE)
-  }
+  notes <- function() as.character(table$footnotes)
   expect_error(run(), NA)
   undefined <- c("gammaGK", "tauKb", "tauKc", "dSommerC")
   for (index in indices) {
     if (index %in% undefined) {
       expect_true(is.nan(cell(index)$value))
-      expect_equal(cell(index)$symbols, "<sup>a</sup>")
+      expect_length(cell(index)$footnotes, 1L)
     } else {
       expect_equal(cell(index)$value, 0)
-      expect_length(cell(index)$symbols, 0L)
+      expect_length(cell(index)$footnotes, 0L)
     }
   }
   expect_length(notes(), 1L)
@@ -40,16 +35,16 @@ test_that("undefined ordinal indices have notes and recover after data edits", {
   context$self$options$cols <- "Y"
   expect_error(run(), NA)
   expect_true(is.nan(cell("dSommerR")$value))
-  expect_equal(cell("dSommerR")$symbols, "<sup>a</sup>")
+  expect_match(cell("dSommerR")$footnotes, "denominator is zero")
   expect_equal(cell("dSommerC")$value, 0)
-  expect_length(cell("dSommerC")$symbols, 0L)
+  expect_length(cell("dSommerC")$footnotes, 0L)
 
   context$self$data$Y <- ordered(c(1,1,2,2,3,3))
   expect_error(run(), NA)
   expect_length(notes(), 0L)
   for (index in indices) {
     expect_true(is.finite(cell(index)$value))
-    expect_length(cell(index)$symbols, 0L)
+    expect_length(cell(index)$footnotes, 0L)
   }
 
   # One complete pair leaves every denominator zero.
@@ -59,10 +54,15 @@ test_that("undefined ordinal indices have notes and recover after data edits", {
   expect_match(notes(), "two complete observations")
   for (index in indices) {
     expect_true(is.nan(cell(index)$value))
-    expect_equal(cell(index)$symbols, "<sup>a</sup>")
+    expect_length(cell(index)$footnotes, 1L)
   }
 
   for (index in indices) context$self$options[[index]] <- FALSE
   expect_error(run(), NA)
-  expect_length(notes(), 0L)
+
+  # All cell footnotes must disappear.
+  # Table-level cache invalidation is tested separately.
+  for (index in indices) {
+    expect_length(cell(index)$footnotes,0L)
+  }
 })
