@@ -1,12 +1,12 @@
 # Each statistic is independently testable. Numeric summaries use stored values.
-.saraNumeric <- function(x) {
+.saraNumeric <- function(x, self=list(options=jmvcore::Options$new())) {
   value <- jmvcore::toNumeric(x)
   if(is.ordered(value) && is.null(attr(value,"values",exact=TRUE))) {
     scores <- suppressWarnings(as.numeric(levels(value)))
     if(all(is.finite(scores))) value <- scores[as.integer(value)]
   }
-  if (!is.numeric(value)) stop("This variable has no numeric stored values")
-  if (any(is.infinite(value))) stop("Infinite values are not supported")
+  if (!is.numeric(value)) stop(.("This variable has no numeric stored values"))
+  if (any(is.infinite(value))) stop(.("Infinite values are not supported"))
   value
 }
 .saraDivide <- function(numerator, denominator) {
@@ -15,10 +15,10 @@
   numerator/denominator
 }
 # Quantile type 7 throughout SP50/SP80; no hidden mixture with Tukey hinges.
-.saraPercentileSkewness <- function(x, coverage=.5) {
-  x <- .saraNumeric(x); x <- x[!is.na(x)]
+.saraPercentileSkewness <- function(x, coverage=.5, self=list(options=jmvcore::Options$new())) {
+  x <- .saraNumeric(x,self=self); x <- x[!is.na(x)]
   if (!length(x)) return(NaN)
-  if (!coverage %in% c(.5,.8)) stop("Skewness coverage must be 0.5 or 0.8")
+  if (!coverage %in% c(.5,.8)) stop(.("Skewness coverage must be 0.5 or 0.8"))
   q <- stats::quantile(x,c((1-coverage)/2,.5,(1+coverage)/2),type=7,names=FALSE)
   .saraDivide(q[3]+q[1]-2*q[2],q[3]-q[1])
 }
@@ -197,9 +197,9 @@
   f <- table(x)
   as.numeric(names(f)[f==max(f)])
 }
-.saraComputeNumeric <- function(column, options, accessors=list()) {
+.saraComputeNumeric <- function(column, options, accessors=list(), self=list(options=jmvcore::Options$new())) {
   total <- length(column)
-  column <- .saraNumeric(column)
+  column <- .saraNumeric(column,self=self)
   column <- column[!is.na(column)]
   n <- length(column)
   result <- list(n=n,missing=total-n)
@@ -214,7 +214,7 @@
     })
     if (n && is.numeric(result[[name]]) && any(!is.finite(result[[name]])) &&
         is.null(errors[[name]]))
-      errors[[name]] <<- "Statistic is undefined for these data (zero spread, zero denominator or insufficient observations)"
+      errors[[name]] <<- .("Statistic is undefined for these data (zero spread, zero denominator or insufficient observations)")
   }
   functions <- list(mean=base::mean,median=stats::median,mode=.saraNumericMode,
     geommean=.saraNummediageom,trimean=.saraNumtrimedia,avquartile=.saraNumpromcuar,
@@ -223,8 +223,8 @@
     iqr=.saraNumIQR,qd=.saraNumQD,mad=.saraNumMAD,rcv=.saraNumRCV,
     min=base::min,max=base::max,beta1=.saraNumbeta1,gamma1=.saraNumgamma1,
     beta2=.saraNumbeta2,gamma2=.saraNumgamma2,k2=.saraNumK2,k3=.saraNumK3,
-    h1=function(x) .saraPercentileSkewness(x,.5),
-    h3=function(x) .saraPercentileSkewness(x,.8))
+    h1=function(x) .saraPercentileSkewness(x,.5,self=self),
+    h3=function(x) .saraPercentileSkewness(x,.8,self=self))
   for (name in names(functions)) if (selected(name))
     put(name,function() functions[[name]](column))
   for (i in 1:3) if (selected(paste0("q",i)))
@@ -233,21 +233,21 @@
     put(name,function() {
       amount <- if(name=="trimmean") accessors$trim() else accessors$win()
       if(length(amount)!=1L || !is.finite(amount) || amount<0 || amount>=.5)
-        stop("Percentage per tail must be at least 0 and less than 50")
+        stop(.("Percentage per tail must be at least 0 and less than 50"))
       if(name=="trimmean") mean(column,trim=amount) else WRS2::winmean(column,tr=amount)
     })
   }
   if (selected("irange")) put("ir",function() {
     amount <- accessors$inner()
     if(length(amount)!=1L || !is.finite(amount) || amount<.5 || amount>.99)
-      stop("Inner-range coverage must be between 50 and 99 percent")
+      stop(.("Inner-range coverage must be between 50 and 99 percent"))
     diff(stats::quantile(column,c((1-amount)/2,(1+amount)/2),type=7))
   })
   if (selected("pc")) {
     probs <- accessors$percentiles()
     for (i in seq_along(probs)) put(paste0("perc",i),function() {
       if (!is.finite(probs[i]) || probs[i]<0 || probs[i]>1)
-        stop("Percentiles must be numbers between 0 and 100")
+        stop(.("Percentiles must be numbers between 0 and 100"))
       stats::quantile(column,probs[i],type=7)
     })
   }
@@ -256,17 +256,17 @@
 }
 
 # Text ordinals use inverse empirical CDF categories, never interpolated codes.
-.saraOrdinalSummary <- function(column, options, accessors=list()) {
-  numeric <- tryCatch(.saraNumeric(column),error=function(e) NULL)
-  if (is.numeric(numeric)) return(.saraComputeNumeric(numeric,options,accessors))
-  if (!is.ordered(column)) stop("Select ordinal variables with ordered levels")
+.saraOrdinalSummary <- function(column, options, accessors=list(), self=list(options=jmvcore::Options$new())) {
+  numeric <- tryCatch(.saraNumeric(column,self=self),error=function(e) NULL)
+  if (is.numeric(numeric)) return(.saraComputeNumeric(numeric,options,accessors,self=self))
+  if (!is.ordered(column)) stop(.("Select ordinal variables with ordered levels"))
   x <- column[!is.na(column)]
   n <- length(x)
   out <- list(n=n,missing=length(column)-n)
   errors <- list()
   quantileLabel <- function(p) {
     if(!n) return(NA_character_)
-    if(!is.finite(p) || p<0 || p>1) stop("Percentiles must be numbers between 0 and 100")
+    if(!is.finite(p) || p<0 || p>1) stop(.("Percentiles must be numbers between 0 and 100"))
     as.character(sort(x)[max(1L,ceiling(n*p))])
   }
   for(name in c("median","q1","q2","q3","min","max")) if(isTRUE(options[[name]])) {
@@ -285,7 +285,7 @@
     if(isTRUE(options[[name]])) {
       key <- if(name=="irange") "ir" else name
       out[[key]] <- NaN
-      errors[[key]] <- "Not applicable: this statistic requires numeric values; the variable contains text categories"
+      errors[[key]] <- .("Not applicable: this statistic requires numeric values; the variable contains text categories")
     }
   attr(out,"errors") <- errors
   out

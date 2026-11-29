@@ -78,7 +78,7 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           if (self$options$ciMedians || self$options$plots) {
             ciResult <- try(suppressWarnings(.saraMedianIntervals(
               split(dataMWTest$dep,dataMWTest$group),self$options$ciMethod,
-              confInt,self$options$numR,details=TRUE)),silent=TRUE)
+              confInt,self$options$numR,details=TRUE,self=self)),silent=TRUE)
             if (!jmvcore::isError(ciResult)) {
               medianResult <- ciResult
               cimed <- ciResult$values
@@ -88,22 +88,22 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           cihl <- rep(NaN, 3)
           hlError <- NULL
           if (self$options$ciHL) {
-            hlResult <- try(suppressWarnings(.saraHodgesLehmann(dataMWTest$dep,group=dataMWTest$group,conf.level=confInt,details=TRUE)), silent=TRUE)
+            hlResult <- try(suppressWarnings(.saraHodgesLehmann(dataMWTest$dep,group=dataMWTest$group,conf.level=confInt,details=TRUE,self=self)), silent=TRUE)
             if (!jmvcore::isError(hlResult)) {
               cihl <- hlResult$values
-              hlError <- if (is.null(hlResult$note)) NULL else .saraMessage(hlResult$note,self)
+              hlError <- if (is.null(hlResult$note)) NULL else hlResult$note
             }
-            else hlError <- .saraMessage(jmvcore::extractErrorMessage(hlResult),self)
+            else hlError <- jmvcore::extractErrorMessage(hlResult)
           }
 
           
           
           for (test in c("mwu","zstat","pSup","rankCorr","fstat")) {
             if (!self$options[[test]]) next
-            result <- .saraMWTest(dataMWTest,test,Ha,confInt)
+            result <- .saraMWTest(dataMWTest,test,Ha,confInt,self=self)
             success <- .saraWriteRankResult(mwtestTable,depName,test,result,
                                             withP=test %in% c("mwu","zstat"),
-                                            translate=function(message) .saraMessage(message,self))
+                                            self=self)
             if (success && test=="zstat" && any(result$n<20) && any(result$t>1))
               mwtestTable$addFootnote(rowKey=depName,"p[zstat]",
                 .("Less than 20 observations and ties in the groups: p-value might not be adequate"))
@@ -143,7 +143,7 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               column <- paste0('cilMed[',g,']')
               if (is.null(medianResult)) {
                 cismedTable$addFootnote(rowKey=depName,column,
-                  .saraMessage(jmvcore::extractErrorMessage(ciResult),self))
+                  jmvcore::extractErrorMessage(ciResult))
                 next
               }
               groupNotes <- character(0)
@@ -186,7 +186,7 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             
             if (nrow(dataMWTest) > 0) {
               
-              plotData <- .saraMedianPlotData(groupLevels,med,cimed)
+              plotData <- .saraMedianPlotData(groupLevels,med,cimed,self=self)
               if (!is.null(medianResult)) plotData$confidence <- medianResult$confidence
 
               if (all(is.na(plotData$median)))
@@ -201,7 +201,7 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           }          
         }
         if (self$options$ciMedians) {
-          title <- .saraMedianConfidenceHeading(medianLevels,confInt,translate=function(message) .saraMessage(message,self))
+          title <- .saraMedianConfidenceHeading(medianLevels,confInt,self=self)
           for (column in c('cilMed[1]','ciuMed[1]','cilMed[2]','ciuMed[2]'))
             cismedTable$getColumn(column)$setSuperTitle(title)
         }
@@ -244,9 +244,9 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         
       },
       .desc=function(image, ggtheme, theme, ...) {
-        label <- .saraMWMedianPlotLabel(image$state,self$options$ciWidth,translate=function(message) .saraMessage(message,self))
+        label <- .saraMWMedianPlotLabel(image$state,self$options$ciWidth,self=self)
         .saraDrawMedianPlot(image$state,label,self$options$group,image$key,ggtheme,theme,
-          legendPosition="bottom", translate=function(message) .saraMessage(message,self))
+          legendPosition="bottom", self=self)
       }
     )
 )

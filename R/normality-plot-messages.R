@@ -1,38 +1,38 @@
 # Render explanatory panels instead of leaving an image unfinished when
 # standardisation is impossible. Invalid groups do not hide valid groups.
 .saraNormalityPlot <- function(data, variable, groupBy=NULL, kind="qq",
-                              ggtheme=NULL, translate=identity) {
+                              ggtheme=NULL, self=list(options=jmvcore::Options$new())) {
     values <- jmvcore::toNumeric(data[[variable]])
     groups <- if (is.null(groupBy)) rep("All",length(values)) else as.character(data[[groupBy]])
     groupNames <- if (is.null(groupBy)) "All" else unique(groups[!is.na(groups)])
     messages <- lapply(groupNames, function(group) {
         x <- values[!is.na(groups) & groups==group & is.finite(values)]
-        reason <- if (length(x)<2L) "At least two finite observations are required." else
+        reason <- if (length(x)<2L) .("At least two finite observations are required.") else
             if (!is.finite(stats::sd(x)) || stats::sd(x)==0)
-                "The variable is constant or its standard deviation is not finite." else NULL
+                .("The variable is constant or its standard deviation is not finite.") else NULL
         if (is.null(reason)) return(NULL)
         data.frame(group=group,x=0,y=0,label=paste(
-            translate(if (kind=="qq") "Q-Q plot unavailable." else "Standardized ECDF unavailable."),
-            paste(strwrap(translate(reason),width=42),collapse="\n"),sep="\n"))
+            if (kind=="qq") .("Q-Q plot unavailable.") else .("Standardized ECDF unavailable."),
+            paste(strwrap(reason,width=42),collapse="\n"),sep="\n"))
     })
     notes <- do.call(rbind,messages)
     frame <- .saraECDFData(values,if (is.null(groupBy)) NULL else groups)
     usable <- !is.null(frame) && nrow(frame)>0L
     if (usable) {
         if (kind=="qq") {
-            plot <- .saraQQPlot(data,variable,groupBy,ggtheme,translate=translate)
+            plot <- .saraQQPlot(data,variable,groupBy,ggtheme,self=self)
         } else {
             plot <- ggplot2::ggplot(frame,ggplot2::aes(x=.data$z)) +
                 ggplot2::geom_line(ggplot2::aes(y=.data$normal),colour="#7b9ee6") +
                 ggplot2::geom_step(ggplot2::aes(y=.data$empirical)) +
                 ggplot2::geom_point(ggplot2::aes(y=.data$empirical)) +
-                ggplot2::labs(x=translate("Standardized values"),
-                              y=translate("Cumulative probability")) + ggtheme
+                ggplot2::labs(x=.("Standardized values"),
+                              y=.("Cumulative probability")) + ggtheme
         }
     } else {
         plot <- ggplot2::ggplot() + ggplot2::theme_void()
         if (is.null(notes)) notes <- data.frame(group="All",x=0,y=0,
-            label=translate("No observations with valid group membership are available."))
+            label=.("No observations with valid group membership are available."))
     }
     if (!is.null(notes) && usable) {
         # Centre text in the actual shared scales, rather than at (0,0).

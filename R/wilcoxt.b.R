@@ -62,23 +62,23 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           cimed <- matrix(NaN, nrow=2, ncol=2)
           if (self$options$ciMediansps || self$options$plotsps) {
             ciResult <- try(suppressWarnings(.saraMedianIntervals(
-              pairsData,self$options$ciMethodps,confInt,self$options$numR)),silent=TRUE)
+              pairsData,self$options$ciMethodps,confInt,self$options$numR,self=self)),silent=TRUE)
             if (!jmvcore::isError(ciResult)) cimed <- ciResult
-            else cismedTable$addFootnote(rowKey=pair, 'cilMed[1]', .saraMessage(jmvcore::extractErrorMessage(ciResult),self))
+            else cismedTable$addFootnote(rowKey=pair, 'cilMed[1]', jmvcore::extractErrorMessage(ciResult))
           }
           cihl <- rep(NaN, 3)
           hlNote <- NULL
           hlError <- NULL
           if (self$options$ciHLps) {
-            hlResult <- try(suppressWarnings(.saraHodgesLehmann(column1,column2,paired=TRUE,conf.level=confInt,details=TRUE)), silent=TRUE)
+            hlResult <- try(suppressWarnings(.saraHodgesLehmann(column1,column2,paired=TRUE,conf.level=confInt,details=TRUE,self=self)), silent=TRUE)
             if (!jmvcore::isError(hlResult)) {
               cihl <- hlResult$values
-              if (!is.null(hlResult$note)) hlError <- .saraMessage(hlResult$note,self)
-              hlNote <- .saraHLConfidenceNote(confInt, hlResult$confidence, translate=function(message) .saraMessage(message,self))
+              if (!is.null(hlResult$note)) hlError <- hlResult$note
+              hlNote <- .saraHLConfidenceNote(confInt, hlResult$confidence, self=self)
               hlRecords[[length(hlRecords)+1L]] <- list(pair=pair,
                 confidence=hlResult$confidence, note=hlNote)
             }
-            else hlError <- .saraMessage(jmvcore::extractErrorMessage(hlResult),self)
+            else hlError <- jmvcore::extractErrorMessage(hlResult)
           }
 
           if (is.factor(column1) || is.factor(column2)) {
@@ -88,11 +88,11 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             wilc <- try({
               differences <- column1-column2
               differences <- differences[!is.na(differences)]
-              if(length(differences)>0L && all(differences==0)) stop("All observations are tied")
+              if(length(differences)>0L && all(differences==0)) stop(.("All observations are tied"))
               suppressWarnings(wilcox.test(column1,column2,alternative=Ha,paired=TRUE,conf.int=FALSE))
             },silent=TRUE)
-            zstat <- try(.saraSignedRanks(column1,column2,Ha), silent=TRUE)
-            rankCorr <- try(list(statistic=.saraSignedRanks(column1,column2)$correlation), silent=TRUE)
+            zstat <- try(.saraSignedRanks(column1,column2,Ha,self=self), silent=TRUE)
+            rankCorr <- try(list(statistic=.saraSignedRanks(column1,column2,self=self)$correlation), silent=TRUE)
           }
           
           if ( ! jmvcore::isError(wilc)) {
@@ -181,7 +181,7 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             
             if (nrow(pairsData) > 0) {
               
-              plotData <- .saraMedianPlotData(c(name1,name2),c(med1,med2),cimed)
+              plotData <- .saraMedianPlotData(c(name1,name2),c(med1,med2),cimed,self=self)
 
               if (all(is.na(plotData$median)))
                 image$setState(NULL)
@@ -196,7 +196,7 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         }
         if (self$options$ciHLps) {
           levels <- as.numeric(unlist(lapply(hlRecords, function(x) x$confidence)))
-          title <- .saraHLConfidenceHeading(levels, confInt, translate=function(message) .saraMessage(message,self))
+          title <- .saraHLConfidenceHeading(levels, confInt, self=self)
           cishlTable$getColumn('cilHL')$setSuperTitle(title)
           cishlTable$getColumn('ciuHL')$setSuperTitle(title)
           if (length(unique(signif(levels[is.finite(levels)], 10))) > 1L) {
@@ -265,9 +265,9 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         }        
       },
       .desc=function(image, ggtheme, theme, ...) {
-        label <- .saraMedianPlotLabel(image$state,self$options$ciWidthps,translate=function(message) .saraMessage(message,self))
+        label <- .saraMedianPlotLabel(image$state,self$options$ciWidthps,self=self)
         .saraDrawMedianPlot(image$state,label,ggtheme=ggtheme,theme=theme,
-          translate=function(message) .saraMessage(message,self))
+          self=self)
       }
     )
 )

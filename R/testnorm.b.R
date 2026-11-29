@@ -31,13 +31,13 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               x <- values[!is.na(groups) & groups == group & !is.na(values)]
               for (testName in tests) {
                 if (!self$options[[testName]]) next
-                result <- tryCatch(suppressWarnings(.saraNormalityTest(x,testName)),
+                result <- tryCatch(suppressWarnings(.saraNormalityTest(x,testName,self=self)),
                                    error=function(e) e)
                 statColumn <- paste0("stat[", testName, "]")
                 pColumn <- paste0("p[", testName, "]")
                 if (inherits(result, "error")) {
                   table$setRow(rowKey=key, setNames(list(NaN, NaN), c(statColumn, pColumn)))
-                  table$addFootnote(rowKey=key, statColumn, .saraMessage(conditionMessage(result),self))
+                  table$addFootnote(rowKey=key, statColumn, conditionMessage(result))
                 } else {
                   table$setRow(rowKey=key, setNames(list(unname(result$statistic), result$p.value), c(statColumn, pColumn)))
                 }
@@ -244,12 +244,12 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     .qq = function(image, ggtheme, theme, ...) {
       if (is.null(image$state)) return(FALSE)
       .saraNormalityPlot(self$data, image$state, self$options$groupBy,
-                        "qq", ggtheme, translate=function(message) .saraMessage(message,self))
+                        "qq", ggtheme, self=self)
     },
     .ecdf = function(image, ggtheme, theme, ...) {
       if (is.null(image$state)) return(FALSE)
       .saraNormalityPlot(self$data, image$state, self$options$groupBy,
-                        "ecdf", ggtheme, translate=function(message) .saraMessage(message,self))
+                        "ecdf", ggtheme, self=self)
     }
   )
 )

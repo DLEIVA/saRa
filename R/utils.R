@@ -1,41 +1,41 @@
 # Shared finite plotting bound; keep distribution parameters unchanged for evaluation.
-.saraDiscreteUpper <- function(options, translate=identity) {
-  reject <- function(message) jmvcore::reject(translate(message), code="invalid_distribution_parameters")
+.saraDiscreteUpper <- function(options, self=list(options=jmvcore::Options$new())) {
+  reject <- function(message) jmvcore::reject(message, code="invalid_distribution_parameters")
   integer <- function(x) length(x) == 1L && is.finite(x) && x >= 0 && x == floor(x)
   probability <- function(x, positive=FALSE) length(x) == 1L && is.finite(x) &&
     x <= 1 && (if (positive) x > 0 else x >= 0)
   upper <- switch(options$distros,
     binom = {
       if (!integer(options$binomn) || !probability(options$binomp))
-        reject("Binomial size must be a non-negative integer and probability between 0 and 1")
+        reject(.("Binomial size must be a non-negative integer and probability between 0 and 1"))
       options$binomn
     },
     poiss = {
       if (!is.finite(options$lambda) || options$lambda < 0)
-        reject("Poisson rate must be non-negative")
+        reject(.("Poisson rate must be non-negative"))
       qpois(0.9999, options$lambda)
     },
     negbinom = {
       if (!is.finite(options$negbinomr) || options$negbinomr <= 0 ||
           !probability(options$negbinomp, TRUE))
-        reject("Negative binomial size must be positive and probability greater than 0 and at most 1")
+        reject(.("Negative binomial size must be positive and probability greater than 0 and at most 1"))
       qnbinom(0.9999, options$negbinomr, options$negbinomp)
     },
     geom = {
       if (!probability(options$geomp, TRUE))
-        reject("Geometric probability must be greater than 0 and at most 1")
+        reject(.("Geometric probability must be greater than 0 and at most 1"))
       qgeom(0.9999, options$geomp)
     },
     hypergeom = {
       m <- options$hyperm; n <- options$hypern; k <- options$hyperk
       if (!integer(m) || !integer(n) || !integer(k) || m+n == 0 || k > m+n)
-        reject("Hypergeometric counts must be non-negative integers, the population positive, and draws no larger than the population")
+        reject(.("Hypergeometric counts must be non-negative integers, the population positive, and draws no larger than the population"))
       min(m, k)
     },
-    reject("Unknown discrete distribution")
+    reject(.("Unknown discrete distribution"))
   )
   if (!is.finite(upper) || upper > 100000)
-    reject("These parameters require too many plotting points; use less extreme values")
+    reject(.("These parameters require too many plotting points; use less extreme values"))
   as.integer(ceiling(upper))
 }
 
@@ -44,13 +44,13 @@
          greater=pnorm(z, lower.tail=FALSE), less=pnorm(z), NA_real_)
 }
 
-.saraSignedRanks <- function(x, y, alternative="two.sided") {
+.saraSignedRanks <- function(x, y, alternative="two.sided", self=list(options=jmvcore::Options$new())) {
   d <- x-y
   d <- d[!is.na(d)]
-  if (any(!is.finite(d))) stop("Infinite paired differences are not supported")
+  if (any(!is.finite(d))) stop(.("Infinite paired differences are not supported"))
   d <- d[d != 0]
   n <- length(d)
-  if (n == 0L) stop("All observations are tied")
+  if (n == 0L) stop(.("All observations are tied"))
   ranks <- rank(abs(d))
   W <- sum(ranks[d > 0])
   ties <- table(abs(d))
@@ -60,25 +60,25 @@
        correlation=2*W/(n*(n+1)/2)-1, W=W, n=n)
 }
 
-.saraMWZ <- function(dep, group, alternative="two.sided") {
+.saraMWZ <- function(dep, group, alternative="two.sided", self=list(options=jmvcore::Options$new())) {
   ok <- complete.cases(dep, group)
   dep <- dep[ok]; group <- droplevels(as.factor(group[ok]))
   if (nlevels(group) != 2L || any(!is.finite(dep)))
-    stop("Requires two observed groups and finite values")
+    stop(.("Requires two observed groups and finite values"))
   n <- as.numeric(table(group)); N <- sum(n)
   ties <- table(dep)
   ranks <- rank(dep)
   U <- sum(ranks[group == levels(group)[1]]) - n[1]*(n[1]+1)/2
   variance <- prod(n)/12 * (N+1-sum(ties^3-ties)/(N*(N-1)))
-  if (!is.finite(variance) || variance<=0) stop("All observations are tied")
+  if (!is.finite(variance) || variance<=0) stop(.("All observations are tied"))
   z <- (U-prod(n)/2)/sqrt(variance)
   list(statistic=z, p.value=.saraTailP(z, alternative), U=U, n=n, t=as.numeric(ties))
 }
 
 # Fixed bootstrap seed, with caller's RNG state restored even on failure.
-.saraBootstrapMedian <- function(x, conf.level=0.95, na.rm=FALSE, R=999) {
+.saraBootstrapMedian <- function(x, conf.level=0.95, na.rm=FALSE, R=999, self=list(options=jmvcore::Options$new())) {
   if (na.rm) x <- na.omit(x)
-  if (length(x) == 0L || any(!is.finite(x))) stop("Requires finite observations")
+  if (length(x) == 0L || any(!is.finite(x))) stop(.("Requires finite observations"))
   if (length(unique(x)) == 1L) return(setNames(rep(x[1], 3), c("median", "lwr.ci", "upr.ci")))
   hadSeed <- exists(".Random.seed", envir=.GlobalEnv, inherits=FALSE)
   if (hadSeed) oldSeed <- get(".Random.seed", envir=.GlobalEnv)
@@ -171,9 +171,9 @@
 
 # Internal normal Q-Q calculations, following the pointwise normal-band method
 # used by the embedded plotting functions in saRa 0.1.2. No qqplotr/qqconf load.
-.saraQQData <- function(frame, conf=0.95) {
+.saraQQData <- function(frame, conf=0.95, self=list(options=jmvcore::Options$new())) {
   if (!is.finite(conf) || conf <= 0 || conf >= 1)
-    stop("Confidence level must be between zero and one")
+    stop(.("Confidence level must be between zero and one"))
   pieces <- lapply(split(frame, frame$group), function(d) {
     sample <- sort(d$z[is.finite(d$z)])
     n <- length(sample)
@@ -197,30 +197,30 @@
   do.call(rbind, pieces)
 }
 
-.saraQQPlot <- function(data, variable, groupBy=NULL, ggtheme=NULL, translate=identity) {
+.saraQQPlot <- function(data, variable, groupBy=NULL, ggtheme=NULL, self=list(options=jmvcore::Options$new())) {
   frame <- .saraECDFData(jmvcore::toNumeric(data[[variable]]),
                         if (is.null(groupBy)) NULL else data[[groupBy]])
   if (is.null(frame) || nrow(frame) == 0L) return(FALSE)
-  frame <- .saraQQData(frame)
+  frame <- .saraQQData(frame,self=self)
   if (is.null(frame) || nrow(frame) == 0L) return(FALSE)
   plot <- ggplot2::ggplot(frame, ggplot2::aes(x=.data$theoretical)) +
     ggplot2::geom_ribbon(ggplot2::aes(ymin=.data$lower, ymax=.data$upper),
                          fill="grey70", alpha=.5) +
     ggplot2::geom_line(ggplot2::aes(y=.data$fitted), linewidth=.8) +
     ggplot2::geom_point(ggplot2::aes(y=.data$sample)) +
-    ggplot2::xlab(translate("Theoretical quantiles")) + ggplot2::ylab(translate("Standardized values")) + ggtheme
+    ggplot2::xlab(.("Theoretical quantiles")) + ggplot2::ylab(.("Standardized values")) + ggtheme
   if (!is.null(groupBy)) plot <- plot + ggplot2::facet_wrap(~ group)
   plot
 }
 
-.saraRankTestError <- function(message) {
+.saraRankTestError <- function(message, self=list(options=jmvcore::Options$new())) {
   if (grepl("not enough",message,fixed=TRUE) && grepl("observations",message,fixed=TRUE))
-    return("One or both variables do not contain enough observations")
+    return(.("One or both variables do not contain enough observations"))
   switch(message,
-    "grouping factor must have exactly 2 levels" = "One or both groups do not contain enough observations",
-    "not enough observations" = "One or both groups do not contain enough observations",
-    "data are essentially constant" = "All observations are tied",
-    "cannot compute confidence interval when all observations are tied" = "All observations are tied",
+    "grouping factor must have exactly 2 levels" = .("One or both groups do not contain enough observations"),
+    "not enough observations" = .("One or both groups do not contain enough observations"),
+    "data are essentially constant" = .("All observations are tied"),
+    "cannot compute confidence interval when all observations are tied" = .("All observations are tied"),
     message)
 }
 
@@ -231,12 +231,12 @@
 
 # Central order-statistic interval from the exact binomial sign distribution.
 # With k=0 no finite endpoints can attain the requested coverage.
-.saraExactMedianCI <- function(x,conf.level=.95) {
+.saraExactMedianCI <- function(x,conf.level=.95, self=list(options=jmvcore::Options$new())) {
   if (length(conf.level)!=1L || !is.finite(conf.level) ||
       conf.level<=0 || conf.level>=1)
-    stop("Confidence level must be between zero and one")
+    stop(.("Confidence level must be between zero and one"))
   if (!is.numeric(x) || !length(x) || any(!is.finite(x)))
-    stop("Exact median confidence interval requires finite observations")
+    stop(.("Exact median confidence interval requires finite observations"))
   x <- sort(x)
   n <- length(x)
   k <- stats::qbinom((1-conf.level)/2,n,.5)
@@ -247,13 +247,13 @@
 }
 
 # Shared exact/bootstrap median-CI assembly. Samples retain their input order.
-.saraMedianIntervals <- function(samples, method, conf.level, R=999, details=FALSE) {
-  if (!method %in% c("exact","boot")) stop("Unknown median confidence-interval method")
+.saraMedianIntervals <- function(samples, method, conf.level, R=999, details=FALSE, self=list(options=jmvcore::Options$new())) {
+  if (!method %in% c("exact","boot")) stop(.("Unknown median confidence-interval method"))
   if (details) {
     records <- lapply(samples,function(x) tryCatch({
       result <- if (method=="exact")
-        .saraExactMedianCI(x,conf.level=conf.level)
-      else .saraBootstrapMedian(x,conf.level=conf.level,R=R)
+        .saraExactMedianCI(x,conf.level=conf.level,self=self)
+      else .saraBootstrapMedian(x,conf.level=conf.level,R=R,self=self)
       level <- if (method=="exact") attr(result,"conf.level") else conf.level
       # Older DescTools versions may omit confidence metadata.
       if (length(level)!=1L || !is.finite(level) || level<=0 || level>1)
@@ -268,42 +268,42 @@
   t(vapply(samples, function(x) {
     if (method == "exact")
       DescTools::MedianCI(x, conf.level=conf.level, method="exact")[2:3]
-    else .saraBootstrapMedian(x, conf.level=conf.level, R=R)[2:3]
+    else .saraBootstrapMedian(x, conf.level=conf.level, R=R,self=self)[2:3]
   }, numeric(2)))
 }
 
-.saraMedianConfidenceHeading <- function(levels,requested,translate=identity) {
+.saraMedianConfidenceHeading <- function(levels,requested,self=list(options=jmvcore::Options$new())) {
   valid <- levels[is.finite(levels) & levels>0 & levels<=1]
   if (length(valid)!=length(levels) || !length(valid))
-    return(translate("Confidence Interval (requested level; see notes)"))
+    return(.("Confidence Interval (requested level; see notes)"))
   valid <- unique(signif(valid,10))
   if (length(valid)>1L)
-    return(translate("Confidence Interval (level reported per group)"))
-  sprintf(translate("%s%% Confidence Interval"),
+    return(.("Confidence Interval (level reported per group)"))
+  sprintf(.("%s%% Confidence Interval"),
     trimws(formatC(100*valid,format="fg",digits=8,width=0)))
 }
 
-.saraMWMedianPlotLabel <- function(state,width,translate=identity) {
+.saraMWMedianPlotLabel <- function(state,width,self=list(options=jmvcore::Options$new())) {
   if (!is.null(state) && any(is.infinite(state$lower) | is.infinite(state$upper)))
-    return(translate("Median (unbounded intervals; see table)"))
+    return(.("Median (unbounded intervals; see table)"))
   if (!is.null(state) && "confidence" %in% names(state) &&
       any(!is.finite(state$confidence) | abs(state$confidence-width/100)>1e-8))
-    return(translate("Median (confidence intervals reported in table)"))
-  .saraMedianPlotLabel(state,width,translate)
+    return(.("Median (confidence intervals reported in table)"))
+  .saraMedianPlotLabel(state,width,self=self)
 }
 
 # Same output contract for paired differences and independent group shifts.
-.saraHodgesLehmann <- function(x, y=NULL, group=NULL, paired=FALSE, conf.level=.95, details=FALSE) {
+.saraHodgesLehmann <- function(x, y=NULL, group=NULL, paired=FALSE, conf.level=.95, details=FALSE, self=list(options=jmvcore::Options$new())) {
   if (paired && is.null(group)) {
     differences <- x-y
     differences <- differences[!is.na(differences)]
     if (length(differences)>0L && all(differences==0))
-      stop("Hodges-Lehmann confidence interval is unavailable because all paired differences are zero.")
+      stop(.("Hodges-Lehmann confidence interval is unavailable because all paired differences are zero."))
     if (length(differences)==1L) {
       values <- c(differences,NaN,NaN)
       if (!details) return(values)
       return(list(values=values,confidence=NULL,
-        note="Hodges-Lehmann confidence interval is unavailable because only one complete pair is available."))
+        note=.("Hodges-Lehmann confidence interval is unavailable because only one complete pair is available.")))
     }
   }
   if (is.null(group))
@@ -314,13 +314,13 @@
     observed <- data$value[complete]
     if (length(unique(data$group[complete]))==2L &&
         length(observed)>0L && length(unique(observed))==1L)
-      stop("Hodges-Lehmann confidence interval is unavailable because all observations are tied.")
+      stop(.("Hodges-Lehmann confidence interval is unavailable because all observations are tied."))
     samples <- split(data$value[complete],droplevels(factor(data$group[complete])))
     if (length(samples)==2L && all(lengths(samples)==1L)) {
       values <- c(unname(samples[[1]]-samples[[2]]),NaN,NaN)
       if (!details) return(values)
       return(list(values=values,confidence=NULL,
-        note="Hodges-Lehmann confidence interval is unavailable because only one observation per group is available."))
+        note=.("Hodges-Lehmann confidence interval is unavailable because only one observation per group is available.")))
     }
     result <- stats::wilcox.test(value~group,data=data,conf.int=TRUE,conf.level=conf.level)
   }
@@ -329,16 +329,16 @@
   list(values=values, confidence=attr(result$conf.int, "conf.level"))
 }
 
-.saraHLConfidenceNote <- function(requested, returned, translate=identity) {
+.saraHLConfidenceNote <- function(requested, returned, self=list(options=jmvcore::Options$new())) {
   if (length(returned) != 1L || !is.finite(returned) || returned<=0 || returned>=1 ||
       abs(returned-requested) <= 1e-8) return(NULL)
-  sprintf(translate("Requested confidence level %s%% is not reachable, %s%% reported instead"),
+  sprintf(.("Requested confidence level %s%% is not reachable, %s%% reported instead"),
           trimws(formatC(100*requested, format="fg", digits=8, width=0)),
           trimws(formatC(100*returned, format="fg", digits=8, width=0)))
 }
 
-.saraMWEffects <- function(dep, group) {
-  ranks <- .saraMWZ(dep,group)
+.saraMWEffects <- function(dep, group, self=list(options=jmvcore::Options$new())) {
+  ranks <- .saraMWZ(dep,group,self=self)
   denominator <- prod(ranks$n)
   list(superiority=ranks$U/denominator,
        correlation=1-2*ranks$U/denominator,
@@ -382,11 +382,11 @@
 
 # Common test dispatch for standalone variables and regression residuals.
 # Callers decide selection and convert failures into their own cell footnotes.
-.saraNormalityTest <- function(x, test) {
+.saraNormalityTest <- function(x, test, self=list(options=jmvcore::Options$new())) {
   x <- x[!is.na(x)]
-  if (length(x)<2L) stop("Requires at least two non-missing observations")
-  if (any(!is.finite(x))) stop("Infinite values are not supported")
-  if (stats::sd(x)==0) stop("Requires a non-constant variable")
+  if (length(x)<2L) stop(.("Requires at least two non-missing observations"))
+  if (any(!is.finite(x))) stop(.("Infinite values are not supported"))
+  if (stats::sd(x)==0) stop(.("Requires a non-constant variable"))
   if (test %in% c("chisqtest","adtest","lillietest","sftest","cvmtest"))
     .saraLoadNamespace("nortest")
   switch(test,
@@ -397,29 +397,29 @@
     lillietest=nortest::lillie.test(x),
     sftest=nortest::sf.test(x),
     cvmtest=nortest::cvm.test(x),
-    stop("Unknown normality test"))
+    stop(.("Unknown normality test")))
 }
 
 # Independent-rank test dispatch with one input/error contract.
-.saraMWTest <- function(data, test, alternative="two.sided", conf.level=.95) {
-  # Shared helpers have no analysis `self`; do not call jamovi's .() here.
+.saraMWTest <- function(data, test, alternative="two.sided", conf.level=.95, self=list(options=jmvcore::Options$new())) {
+  # Translate native validation messages using the analysis context.
   try({
-    if (is.factor(data$dep)) stop("Variable is not numeric")
-    if (any(is.infinite(data$dep))) stop("Variable contains infinite values")
+    if (is.factor(data$dep)) stop(.("Variable is not numeric"))
+    if (any(is.infinite(data$dep))) stop(.("Variable contains infinite values"))
     values <- data$dep[!is.na(data$dep)]
-    if(length(values)>0L && length(unique(values))==1L) stop("All observations are tied")
+    if(length(values)>0L && length(unique(values))==1L) stop(.("All observations are tied"))
     suppressWarnings(switch(test,
       mwu=stats::wilcox.test(dep~group,data=data,alternative=alternative,conf.level=conf.level),
-      zstat=.saraMWZ(data$dep,data$group,alternative),
-      pSup=list(statistic=.saraMWEffects(data$dep,data$group)$superiority),
-      rankCorr=list(statistic=.saraMWEffects(data$dep,data$group)$correlation),
-      fstat=list(statistic=.saraMWEffects(data$dep,data$group)$f),
-      stop("Unknown Mann-Whitney output")))
+      zstat=.saraMWZ(data$dep,data$group,alternative,self=self),
+      pSup=list(statistic=.saraMWEffects(data$dep,data$group,self=self)$superiority),
+      rankCorr=list(statistic=.saraMWEffects(data$dep,data$group,self=self)$correlation),
+      fstat=list(statistic=.saraMWEffects(data$dep,data$group,self=self)$f),
+      stop(.("Unknown Mann-Whitney output"))))
   },silent=TRUE)
 }
 
 # Shared error-to-cell rendering; return success for test-specific footnotes.
-.saraWriteRankResult <- function(table, rowKey, name, result, withP=FALSE, translate=identity) {
+.saraWriteRankResult <- function(table, rowKey, name, result, withP=FALSE, self=list(options=jmvcore::Options$new())) {
   statistic <- paste0("stat[",name,"]")
   probability <- paste0("p[",name,"]")
   failed <- jmvcore::isError(result)
@@ -427,32 +427,32 @@
   if (withP) values[[probability]] <- if(failed) NaN else result$p.value
   table$setRow(rowKey=rowKey,values)
   if (failed) table$addFootnote(rowKey=rowKey,statistic,
-    translate(.saraRankTestError(jmvcore::extractErrorMessage(result))))
+    .saraRankTestError(jmvcore::extractErrorMessage(result),self=self))
   !failed
 }
 
 
 # Explicit plot schema: never rely on names produced by cbind() or CI methods.
-.saraMedianPlotData <- function(groups, medians, intervals) {
+.saraMedianPlotData <- function(groups, medians, intervals, self=list(options=jmvcore::Options$new())) {
   if (!is.matrix(intervals) || nrow(intervals)!=length(groups) ||
       ncol(intervals)!=2L || length(medians)!=length(groups))
-    stop("Median plot values and confidence intervals are not aligned")
+    stop(.("Median plot values and confidence intervals are not aligned"))
   data.frame(group=factor(as.character(groups),levels=unique(as.character(groups))),
     median=as.numeric(medians),lower=as.numeric(intervals[,1]),
     upper=as.numeric(intervals[,2]),type="median")
 }
-.saraMedianPlotLabel <- function(state, width, translate=identity) {
+.saraMedianPlotLabel <- function(state, width, self=list(options=jmvcore::Options$new())) {
   if (!is.null(state) && any(is.finite(state$median)) &&
       !any(is.finite(state$median) & is.finite(state$lower) & is.finite(state$upper)))
-    return(translate("Median (confidence interval unavailable)"))
-  sprintf(translate("Median (%s%% CI)"),width)
+    return(.("Median (confidence interval unavailable)"))
+  sprintf(.("Median (%s%% CI)"),width)
 }
 .saraMedianPlot <- function(state, label, xLabel=NULL, yLabel=NULL,
-                            ggtheme=NULL, theme=NULL, legendPosition=NULL) {
+                            ggtheme=NULL, theme=NULL, legendPosition=NULL, self=list(options=jmvcore::Options$new())) {
   if (identical(legendPosition,"bottom"))
     label <- paste(strwrap(label,width=42),collapse="\n")
   if (is.null(state) || !any(is.finite(state$median)))
-    stop("No finite medians are available for this plot")
+    stop(.("No finite medians are available for this plot"))
   points <- state[is.finite(state$median),,drop=FALSE]
   intervals <- points[is.finite(points$lower) & is.finite(points$upper),,drop=FALSE]
   colour <- if(length(theme$color)) theme$color[1] else "black"
@@ -473,14 +473,14 @@
   p
 }
 .saraDrawMedianPlot <- function(state,label,xLabel=NULL,yLabel=NULL,
-                                ggtheme=NULL,theme=NULL,legendPosition=NULL, translate=identity) {
+                                ggtheme=NULL,theme=NULL,legendPosition=NULL, self=list(options=jmvcore::Options$new())) {
   tryCatch({
-    print(.saraMedianPlot(state,label,xLabel,yLabel,ggtheme,theme,legendPosition))
+    print(.saraMedianPlot(state,label,xLabel,yLabel,ggtheme,theme,legendPosition,self=self))
     TRUE
   },error=function(e) {
     graphics::plot.new()
-    graphics::text(.5,.5,paste(strwrap(jmvcore::format(translate("Plot could not be drawn: {}"),
-      translate(conditionMessage(e))),width=55),collapse="\n"),cex=.85)
+    graphics::text(.5,.5,paste(strwrap(jmvcore::format(.("Plot could not be drawn: {}"),
+      conditionMessage(e)),width=55),collapse="\n"),cex=.85)
     TRUE
   })
 }
@@ -510,10 +510,10 @@
   out$theilsym <- .saraDivide(2*information,ha+hb)
   out
 }
-.saraValidateFences <- function(inner,outer,translate=identity) {
+.saraValidateFences <- function(inner,outer,self=list(options=jmvcore::Options$new())) {
   if(length(inner)!=1L || length(outer)!=1L || !is.finite(inner) ||
      !is.finite(outer) || inner<0 || outer<=inner)
-    stop(translate("Fence multipliers must be non-negative, with outer greater than inner"))
+    stop(.("Fence multipliers must be non-negative, with outer greater than inner"))
   invisible(TRUE)
 }
 
@@ -525,13 +525,13 @@
   TRUE
 }
 
-.saraHLConfidenceHeading <- function(levels, requested, translate=identity) {
+.saraHLConfidenceHeading <- function(levels, requested, self=list(options=jmvcore::Options$new())) {
   levels <- as.numeric(levels)
   levels <- unique(signif(levels[is.finite(levels) & levels>0 & levels<1], 10))
   if (length(levels) > 1L)
-    return(translate("Confidence Interval (level reported per row)"))
-  if (length(levels) == 0L) return(translate("Confidence Interval"))
-  sprintf(translate("%s%% Confidence Interval"),
+    return(.("Confidence Interval (level reported per row)"))
+  if (length(levels) == 0L) return(.("Confidence Interval"))
+  sprintf(.("%s%% Confidence Interval"),
           trimws(formatC(100*levels, format="fg", digits=8, width=0)))
 }
 

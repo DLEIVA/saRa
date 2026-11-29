@@ -547,7 +547,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     .qq = function(image, ggtheme, theme, ...) {
       if (is.null(image$state)) return(FALSE)
       .saraQQPlot(self$data, image$state, self$options$groupBy, ggtheme,
-        translate=function(message) .saraMessage(message,self))
+        self=self)
     },
     #### Clear tables ----
     .clearIndicesTableNum = function(vChanges) {
@@ -594,7 +594,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       
       names(values) <- names
       table$setRow(rowNo=1, values=values)
-      for (column in names(errorNotes)) table$addFootnote(rowNo=1,column,.saraMessage(errorNotes[[column]],self))
+      for (column in names(errorNotes)) table$addFootnote(rowNo=1,column,errorNotes[[column]])
     },
     #### Populate tables ----
     .populateIndicesTableNum = function(results) {
@@ -713,7 +713,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         for(name in names(errors)) {
           column <- paste0(variable,"[",name,"]")
           if (column %in% availableColumns)
-            table$addFootnote(rowNo=1, column, .saraMessage(errors[[name]],self))
+            table$addFootnote(rowNo=1, column, errors[[name]])
         }
       }
       for(var in vars) {
@@ -793,7 +793,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       intervinf <- self$options$innerf
       intervsup <- self$options$outerf
       .saraValidateFences(intervinf,intervsup,
-        translate=function(message) .saraMessage(message,self))
+        self=self)
       .bxp1 <- grDevices::boxplot.stats(as.numeric(column), coef = intervinf)
       .bxp2 <- grDevices::boxplot.stats(as.numeric(column), coef = intervsup)
       .selec <- .bxp1$out %in% .bxp2$out
@@ -814,14 +814,14 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     .computeIndicesNum = function(column) {
       .saraComputeNumeric(column, self$options, list(
         trim=private$.getTrim, win=private$.getWin,
-        inner=private$.getNPerc, percentiles=private$.getPcValues))
+        inner=private$.getNPerc, percentiles=private$.getPcValues), self=self)
     }, 
 .computeEffSIndices = function(ESdf) {
   keys <- c("cohend","rbp","probsup","etasq","omegasq","kwind")
   es <- setNames(as.list(rep(NaN,length(keys))),keys)
   errors <- list()
   ESdf <- data.frame(ESdf)
-  converted <- tryCatch(.saraNumeric(ESdf$c),error=function(e) e)
+  converted <- tryCatch(.saraNumeric(ESdf$c,self=self),error=function(e) e)
   if(inherits(converted,"error")) {
     for(name in keys) if(isTRUE(self$options[[name]])) errors[[name]] <- conditionMessage(converted)
     attr(es,"errors") <- errors
@@ -833,10 +833,10 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
   compute <- function(name,fun,two=FALSE) {
     if(!isTRUE(self$options[[name]])) return()
     es[[name]] <<- tryCatch({
-      if(k<2L) stop("At least two observed groups are required")
-      if(two && k!=2L) stop("This effect size requires exactly two observed groups")
+      if(k<2L) stop(.("At least two observed groups are required"))
+      if(two && k!=2L) stop(.("This effect size requires exactly two observed groups"))
       value <- unname(fun())
-      if(length(value)!=1L || !is.finite(value)) stop("Effect size is undefined for these data")
+      if(length(value)!=1L || !is.finite(value)) stop(.("Effect size is undefined for these data"))
       value
     },error=function(e) { errors[[name]] <<- conditionMessage(e);NaN })
   }

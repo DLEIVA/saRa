@@ -59,7 +59,7 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (!self$options$freq) return()
         .saraInitFrequencyTables(self$results$frequencies, self$data,
                                 self$options$vars, odds=TRUE,
-          translate=function(message) .saraMessage(message,self))
+          self=self)
       },
       .initIndicesTable = function() {
         table <- self$results$indices
@@ -194,7 +194,7 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (!self$options$freq) return()
         .saraPopulateFrequencyTables(self$results$frequencies, self$data,
                                     self$options$vars, odds=TRUE,
-          translate=function(message) .saraMessage(message,self))
+          self=self)
       },
       .populateIndicesTable = function(results) {
 #        if (self$options$indic != "columns")

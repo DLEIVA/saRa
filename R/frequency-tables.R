@@ -29,28 +29,28 @@
     values
 }
 
-.saraInitFrequencyTables <- function(tables, data, vars, cumulative=FALSE, odds=FALSE, numericValues=FALSE, translate=identity) {
+.saraInitFrequencyTables <- function(tables, data, vars, cumulative=FALSE, odds=FALSE, numericValues=FALSE, self=list(options=jmvcore::Options$new())) {
     for (var in vars) {
         table <- tables$get(var)
         # .init may receive only the header. Category rows are added in .run.
-        columns <- list(levels=c(if (numericValues) "Values" else "Levels", "text"), counts=c("Counts", "integer"))
-        if (cumulative) columns$cumcounts <- c("Cumulative counts", "integer")
-        columns$pc <- c("% of Total", "number")
-        if (cumulative) columns$cumpc <- c("Cumulative %", "number")
-        if (odds) columns$odds <- c("Odds", "number")
+        columns <- list(levels=c(if (numericValues) .("Values") else .("Levels"), "text"), counts=c(.("Counts"), "integer"))
+        if (cumulative) columns$cumcounts <- c(.("Cumulative counts"), "integer")
+        columns$pc <- c(.("% of Total"), "number")
+        if (cumulative) columns$cumpc <- c(.("Cumulative %"), "number")
+        if (odds) columns$odds <- c(.("Odds"), "number")
         for (name in names(columns)) {
             spec <- columns[[name]]
-            table$addColumn(name=name, title=translate(spec[1]), type=spec[2],
+            table$addColumn(name=name, title=spec[1], type=spec[2],
                             format=if (name %in% c("pc", "cumpc")) "pc" else "")
         }
     }
 }
 
-.saraPopulateFrequencyTables <- function(tables, data, vars, cumulative=FALSE, odds=FALSE, numericValues=FALSE, translate=identity) {
+.saraPopulateFrequencyTables <- function(tables, data, vars, cumulative=FALSE, odds=FALSE, numericValues=FALSE, self=list(options=jmvcore::Options$new())) {
     for (var in vars) {
         table <- tables$get(var)
         values <- .saraFrequencyRows(data[[var]], cumulative, odds, numericValues)
-        values$levels[nrow(values)] <- translate("Missing")
+        values$levels[nrow(values)] <- .("Missing")
         table$deleteRows()
         # Positional keys distinguish a category literally named Missing from missing data.
         for (i in seq_len(nrow(values))) {
@@ -59,10 +59,10 @@
             table$setRow(rowNo=i, values=as.list(values[i,,drop=FALSE]))
         }
         table$setNote("valid", if (numericValues)
-            translate("Percentages use non-missing observations. Cumulative values follow ascending numeric order and exclude missing observations.")
+            .("Percentages use non-missing observations. Cumulative values follow ascending numeric order and exclude missing observations.")
             else if (cumulative)
-            translate("Percentages use non-missing observations. Cumulative values follow the defined category order and exclude missing observations.")
-            else translate("Percentages and odds use non-missing observations. Odds are infinite when all valid observations belong to one category."))
+            .("Percentages use non-missing observations. Cumulative values follow the defined category order and exclude missing observations.")
+            else .("Percentages and odds use non-missing observations. Odds are infinite when all valid observations belong to one category."))
     }
 }
 

@@ -210,23 +210,23 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       },
       .contppdf = function(image, ggtheme, theme, ...) {
         if (!self$options$contppdf) return(FALSE)
-        .saraDistributionPlot(self$options,"density",FALSE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"density",FALSE,ggtheme,theme,self=self)
       },
       .contpcdf = function(image, ggtheme, theme, ...) {
         if (!self$options$contpcdf) return(FALSE)
-        .saraDistributionPlot(self$options,"cdf",FALSE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"cdf",FALSE,ggtheme,theme,self=self)
       },
       .contpsurv = function(image, ggtheme, theme, ...) {
         if (!self$options$contpsurv) return(FALSE)
-        .saraDistributionPlot(self$options,"survival",FALSE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"survival",FALSE,ggtheme,theme,self=self)
       },
       .contpinterv = function(image, ggtheme, theme, ...) {
         if (!self$options$contpinterv) return(FALSE)
-        .saraDistributionPlot(self$options,"interval",FALSE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"interval",FALSE,ggtheme,theme,self=self)
       },
       .contpicdf = function(image, ggtheme, theme, ...) {
         if (!self$options$contpicdf) return(FALSE)
-        .saraDistributionPlot(self$options,"quantile",FALSE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"quantile",FALSE,ggtheme,theme,self=self)
       },
       #### Helper functions ----
       .getcontProbValues = function(){

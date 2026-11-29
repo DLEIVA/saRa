@@ -31,7 +31,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       if (self$options$freq)
         .saraInitFrequencyTables(self$results$frequencies, self$data,
                                 self$options$vars, cumulative=TRUE,
-          translate=function(message) .saraMessage(message,self))
+          self=self)
       private$.addQuantiles()
       private$.initIndicesTableOrd()
       private$.initPlotsOrd()
@@ -42,7 +42,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (self$options$freq)
           .saraPopulateFrequencyTables(self$results$frequencies, self$data,
                                       self$options$vars, cumulative=TRUE,
-          translate=function(message) .saraMessage(message,self))
+          self=self)
         private$.populateIndicesTableOrd(results)
         private$.preparePlotsOrd()
       }
@@ -195,7 +195,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           index <- match(name,private$colArgs$name)
           if (!is.na(index) && !private$.skipOption(private$colArgs$visible[index]) &&
               paste0(vars[i],"[",name,"]") %in% availableColumns)
-            table$addFootnote(rowNo=1,paste0(vars[i],"[",name,"]"),.saraMessage(errors[[name]],self))
+            table$addFootnote(rowNo=1,paste0(vars[i],"[",name,"]"),errors[[name]])
         }
       }
       for (i in seq_along(footnotes)) {
@@ -447,7 +447,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       intervinf <- self$options$innerf
       intervsup <- self$options$outerf
       .saraValidateFences(intervinf,intervsup,
-        translate=function(message) .saraMessage(message,self))
+        self=self)
       .bxp1 <- boxplot.stats(jmvcore::toNumeric(column), coef = intervinf)
       .bxp2 <- boxplot.stats(jmvcore::toNumeric(column), coef = intervsup)
       .selec <- .bxp1$out %in% .bxp2$out
@@ -461,7 +461,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     .computeIndicesOrd = function(column) {
       .saraOrdinalSummary(column,self$options,list(
         inner=function() self$options$NPerc/100,
-        percentiles=function() private$.getPcValues()))
+        percentiles=function() private$.getPcValues()), self=self)
     }
   )
 )

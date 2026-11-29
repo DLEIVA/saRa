@@ -146,7 +146,7 @@ test_that("translation markers use the native jmvcore API", {
 
   owner <- list(options=list(translate=function(text,n=1)
     paste0("translated: ",text)))
-  expect_identical(saRa:::.saraMessage("Normal",owner),
+  expect_identical(local({self <- owner; jmvcore::.("Normal")}),
     "translated: Normal")
 })
 

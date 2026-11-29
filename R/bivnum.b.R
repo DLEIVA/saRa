@@ -22,7 +22,7 @@ bivnumClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           othRowNo <- 1  
           
           datos <- data[c(xVarName,yVarName)]
-          datos[] <- lapply(datos,.saraNumeric)
+          datos[] <- lapply(datos,.saraNumeric,self=self)
           datos <- datos[complete.cases(datos),,drop=FALSE]
           if(nrow(datos)<2L) {
             asocind$setNote("observations",.("At least two complete observations are required"))
@@ -118,7 +118,7 @@ bivnumClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           data <- self$data
           
           data <- data[c(xVarName,yVarName)]
-          data[] <- lapply(data,.saraNumeric)
+          data[] <- lapply(data,.saraNumeric,self=self)
           data <- data[complete.cases(data),,drop=FALSE]
           if(nrow(data)<2L) return(FALSE)
           

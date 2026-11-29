@@ -11,6 +11,7 @@ test_that("native normality footnotes recover after edits", {
     Other=c(3,5,NA,NA,NA,2,4,NA,NA,NA,NA,NA),
     Grupo=factor(rep(c("A","B"),c(5,7))))
   context <- new.env(parent=asNamespace("saRa"))
+  opts$translate <- function(text,n=1) text
   context$self <- list(options=opts,results=list(normtests=table),data=d)
   context$private <- list(.preparePlots=function() NULL)
   run <- getFromNamespace("testnormClass","saRa")$private_methods$.run

@@ -42,7 +42,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       if (self$options$freq)
         .saraInitFrequencyTables(self$results$frequencies, self$data,
                                 self$options$vars, cumulative=TRUE, numericValues=TRUE,
-          translate=function(message) .saraMessage(message,self))
+          self=self)
       private$.addQuantiles()
       private$.initIndicesTableNum()
       private$.initPlots()
@@ -53,7 +53,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (self$options$freq)
           .saraPopulateFrequencyTables(self$results$frequencies, self$data,
                                       self$options$vars, cumulative=TRUE, numericValues=TRUE,
-          translate=function(message) .saraMessage(message,self))
+          self=self)
         private$.populateIndicesTableNum(results)
         private$.preparePlots()
       }
@@ -417,13 +417,13 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           ggplot2::theme_void())
       }
       .saraQQPlot(self$data, variable, NULL, ggtheme,
-        translate=function(message) .saraMessage(message,self))
+        self=self)
     },
     .lorenz = function(image, ggtheme, theme, ...) {
       if (is.null(image$state)) return(FALSE)
       variable <- image$state
       .saraLorenzPlot(self$data[[variable]], variable, ggtheme, theme,
-        translate=function(message) .saraMessage(message,self))
+        self=self)
     },
     #### Populate tables ----
     .populateIndicesTableNum = function(results) {
@@ -465,7 +465,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       for (variable in vars) {
         errors <- attr(indic[[variable]],"errors")
         for (name in names(errors)) table$addFootnote(rowNo=1,
-          paste0(variable,"[",name,"]"),.saraMessage(errors[[name]],self))
+          paste0(variable,"[",name,"]"),errors[[name]])
       }
       
       for (i in seq_along(footnotes)) {
@@ -537,7 +537,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       intervinf <- self$options$innerf
       intervsup <- self$options$outerf
       .saraValidateFences(intervinf,intervsup,
-        translate=function(message) .saraMessage(message,self))
+        self=self)
       .bxp1 <- grDevices::boxplot.stats(as.numeric(column), coef = intervinf)
       .bxp2 <- grDevices::boxplot.stats(as.numeric(column), coef = intervsup)
       .selec <- .bxp1$out %in% .bxp2$out
@@ -551,7 +551,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     .computeIndicesNum = function(column) {
       result <- tryCatch(.saraComputeNumeric(column, self$options, list(
         trim=private$.getTrim, win=private$.getWin,
-        inner=private$.getNPerc, percentiles=private$.getPcValues)),
+        inner=private$.getNPerc, percentiles=private$.getPcValues), self=self),
         error=function(e) {
           if (!isTRUE(self$options$gini)) stop(e)
           # Unsupported values in one variable must not hide valid variables.
@@ -567,7 +567,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           out
         })
       if (isTRUE(self$options$gini)) {
-        inequality <- tryCatch(.saraInequality(column), error=function(e) e)
+        inequality <- tryCatch(.saraInequality(column,self=self), error=function(e) e)
         errors <- attr(result, "errors")
         if (inherits(inequality, "error")) {
           result$gini <- result$giniNormalized <- NaN
@@ -576,7 +576,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           result$gini <- inequality$gini
           result$giniNormalized <- inequality$normalized
           if (inequality$n < 2L)
-            errors$giniNormalized <- "Normalized Gini requires at least two non-missing observations"
+            errors$giniNormalized <- .("Normalized Gini requires at least two non-missing observations")
         }
         attr(result, "errors") <- errors
       }

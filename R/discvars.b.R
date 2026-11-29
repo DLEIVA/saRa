@@ -21,7 +21,7 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           negbinom=.("X counts failures before the requested number of successes (0, 1, 2, ...)."),NULL)
         self$results$InfoTab$setNote("counting",convention)
 
-        .saraDiscreteUpper(self$options, translate=function(message) .saraMessage(message,self))
+        .saraDiscreteUpper(self$options, self=self)
           distros <- self$options$distros
           InfoTab <- self$results$InfoTab
           probstab <- self$results$probstab
@@ -191,23 +191,23 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       },      
       .ppmf = function(image, ggtheme, theme, ...) {
         if (!self$options$ppmf) return(FALSE)
-        .saraDistributionPlot(self$options,"density",TRUE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"density",TRUE,ggtheme,theme,self=self)
       },
       .pcdf = function(image, ggtheme, theme, ...) {
         if (!self$options$pcdf) return(FALSE)
-        .saraDistributionPlot(self$options,"cdf",TRUE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"cdf",TRUE,ggtheme,theme,self=self)
       },
       .psurv = function(image, ggtheme, theme, ...) {
         if (!self$options$psurv) return(FALSE)
-        .saraDistributionPlot(self$options,"survival",TRUE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"survival",TRUE,ggtheme,theme,self=self)
       },
       .pinterv = function(image, ggtheme, theme, ...) {
         if (!self$options$pinterv) return(FALSE)
-        .saraDistributionPlot(self$options,"interval",TRUE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"interval",TRUE,ggtheme,theme,self=self)
       },
       .picdf = function(image, ggtheme, theme, ...) {
         if (!self$options$picdf) return(FALSE)
-        .saraDistributionPlot(self$options,"quantile",TRUE,ggtheme,theme,translate=function(message) .saraMessage(message,self))
+        .saraDistributionPlot(self$options,"quantile",TRUE,ggtheme,theme,self=self)
       },
     #### Helper functions ----
       .getProbValues = function(){

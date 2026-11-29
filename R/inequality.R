@@ -1,11 +1,11 @@
 # Empirical Lorenz curve and descriptive Gini; scale before summing to avoid
 # overflow. The normalized Gini multiplies the empirical value by n/(n-1).
-.saraInequality <- function(x) {
-  x <- .saraNumeric(x)
+.saraInequality <- function(x, self=list(options=jmvcore::Options$new())) {
+  x <- .saraNumeric(x,self=self)
   x <- x[!is.na(x)]
-  if (!length(x)) stop("Gini and Lorenz require at least one non-missing observation")
-  if (any(x < 0)) stop("Gini and Lorenz require non-negative values")
-  if (max(x) == 0) stop("Gini and Lorenz require a positive sum of values")
+  if (!length(x)) stop(.("Gini and Lorenz require at least one non-missing observation"))
+  if (any(x < 0)) stop(.("Gini and Lorenz require non-negative values"))
+  if (max(x) == 0) stop(.("Gini and Lorenz require a positive sum of values"))
   x <- sort(x / max(x))
   n <- length(x)
   p <- (0:n) / n
@@ -16,11 +16,11 @@
        curve=data.frame(p=p, L=L), n=n)
 }
 
-.saraLorenzPlot <- function(x, variable, ggtheme, palette, translate=identity) {
-  result <- tryCatch(.saraInequality(x), error=function(e) e)
+.saraLorenzPlot <- function(x, variable, ggtheme, palette, self=list(options=jmvcore::Options$new())) {
+  result <- tryCatch(.saraInequality(x,self=self), error=function(e) e)
   if (inherits(result, "error")) {
-    message <- paste(translate("Lorenz curve unavailable."),
-      translate(conditionMessage(result)), sep="\n")
+    message <- paste(.("Lorenz curve unavailable."),
+      conditionMessage(result), sep="\n")
     return(ggplot2::ggplot() + ggtheme +
       ggplot2::annotate("text", x=0, y=0,
         label=paste(strwrap(message, width=52), collapse="\n"), size=4) +
@@ -38,6 +38,6 @@
       expand=ggplot2::expansion(mult=0)) +
     ggplot2::coord_fixed() +
     ggplot2::labs(title=variable,
-      x=translate("Cumulative proportion of observations"),
-      y=translate("Cumulative proportion of total value"))
+      x=.("Cumulative proportion of observations"),
+      y=.("Cumulative proportion of total value"))
 }
