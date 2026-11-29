@@ -1,6 +1,6 @@
 .numericQQCallback <- function(values) {
     context <- new.env(parent=asNamespace("saRa"))
-    context$self <- list(data=data.frame("Test value"=values, check.names=FALSE))
+    context$self <- list(options=list(translate=function(text,n=1) text), data=data.frame("Test value"=values, check.names=FALSE))
     fun <- getFromNamespace("numSummaryClass", "saRa")$private_methods[[".qq"]]
     environment(fun) <- context
     fun(list(state="Test value"), ggplot2::theme_minimal(), NULL)
@@ -20,7 +20,7 @@ test_that("numeric Q-Q explains constant and insufficient samples", {
 
 test_that("numeric Q-Q switches between explanation and plot as data change", {
     context <- new.env(parent=asNamespace("saRa"))
-    context$self <- list(data=data.frame(x=rep(4,5)))
+    context$self <- list(options=list(translate=function(text,n=1) text), data=data.frame(x=rep(4,5)))
     fun <- getFromNamespace("numSummaryClass", "saRa")$private_methods[[".qq"]]
     environment(fun) <- context
     image <- list(state="x")

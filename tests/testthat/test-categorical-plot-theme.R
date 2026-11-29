@@ -6,7 +6,7 @@
         list(setState=function(state) assign(name, state, envir=states))
     })
     context$self <- list(options=list(vars="Category", pie=TRUE, dough=TRUE,
-        lolli=TRUE, bar=TRUE, pareto=TRUE, f2p.lolli="absolutefreq", f2p.bar="absolutefreq"),
+        lolli=TRUE, bar=TRUE, pareto=TRUE, f2p.lolli="absolutefreq", f2p.bar="absolutefreq",translate=function(text,n=1) text),
         data=data.frame(Category=factor(rep(letters[1:12], 1:12), levels=rev(letters[1:12]))),
         results=list(plots=list(get=function(name) group)))
     prepare <- saRa:::catSummaryClass$private_methods$.preparePlots

@@ -2,7 +2,7 @@ test_that("normal overlays omit degenerate groups and recover", {
   context <- new.env(parent=asNamespace("saRa"))
   d <- data.frame(score=c(rep(5,5),2,4,5,6,7,10,12),
     group=factor(rep(c("A","B"),c(5,7))))
-  context$self <- list(options=list(groupBy="group",hist=TRUE,dens=TRUE,norm=TRUE),
+  context$self <- list(options=list(groupBy="group",hist=TRUE,dens=TRUE,norm=TRUE,translate=function(text,n=1) text),
     data=d)
   render <- getFromNamespace("testnormClass","saRa")$private_methods$.histogram
   environment(render) <- context

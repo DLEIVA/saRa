@@ -102,7 +102,7 @@ test_that("bivariate plot builders preserve names containing spaces", {
     cls <- getFromNamespace(class,"saRa")
     context <- new.env(parent=asNamespace("saRa"))
     context$self <- list(options=list(rows="A score",cols="B score",barplot=TRUE,
-      heatmap=TRUE,alluvial=TRUE,xaxis="xrows",yaxis="ycounts",bartype="dodge"),
+      heatmap=TRUE,alluvial=TRUE,xaxis="xrows",yaxis="ycounts",bartype="dodge",translate=function(text,n=1) text),
       data=data.frame("A score"=ordered(c("low","high","low","high")),
         "B score"=ordered(c("yes","no","no","yes")),check.names=FALSE))
     methods <- if(class=="bivcatClass") ".barPlotObject" else c(".barPlotObject",".heatmapObject",".alluvialObject")
@@ -130,36 +130,45 @@ test_that("the removed regression add-on is no longer registered", {
 })
 
 
-test_that("translation markers use the public analysis translator without imports", {
-  translate <- getFromNamespace(".","saRa")
+test_that("translation markers use the native jmvcore API", {
+  ns <- asNamespace("saRa")
+  translate <- get(".", envir=ns, inherits=TRUE)
+  expect_identical(translate, jmvcore::.)
+  expect_identical(get("..", envir=ns, inherits=TRUE), jmvcore::..)
+  expect_false(exists(".", envir=ns, inherits=FALSE))
+
   run <- function() {
-    self <- list(options=list(translate=function(text,n=1) paste0("translated: ",text," / ",n)))
+    self <- list(options=list(translate=function(text,n=1)
+      paste0("translated: ",text," / ",n)))
     translate("A complete sentence",2)
   }
   expect_identical(run(),"translated: A complete sentence / 2")
-  expect_identical(translate("English fallback"),"English fallback")
-  owner <- list(options=list(translate=function(text,n=1) paste0("translated: ",text)))
-  expect_identical(saRa:::.saraMessage("Normal",owner),"translated: Normal")
+
+  owner <- list(options=list(translate=function(text,n=1)
+    paste0("translated: ",text)))
+  expect_identical(saRa:::.saraMessage("Normal",owner),
+    "translated: Normal")
 })
 
 
-test_that("translation markers support jmvcore 2.2 Options without a translator", {
-  translate <- getFromNamespace(".","saRa")
-  # An active binding reproduces the old member-lookup error without S3 registration.
-  options <- new.env(parent=emptyenv())
-  makeActiveBinding("translate",function(value) stop("options$translate does not exist"),options)
-  run <- function() {
-    self <- list(options=options)
-    translate("Original English text")
-  }
-  expect_identical(run(),"Original English text")
-  expect_identical(saRa:::.saraMessage("Normal",list(options=options)),"Normal")
-  # Also exercise the actually installed jmvcore implementation.
+test_that("native translation supports real Options and client markers", {
+  translate <- get(".", envir=asNamespace("saRa"), inherits=TRUE)
   runInstalled <- function() {
     self <- list(options=jmvcore::Options$new())
     translate("Original English text")
   }
   expect_identical(runInstalled(),"Original English text")
+
+  expect_identical(
+    jmvcore::format("{level}% Confidence Interval",level=95),
+    "95% Confidence Interval")
+
+  marker <- jmvcore::..("{level}% Confidence Interval",
+    list(level="95"))
+  parts <- strsplit(marker,"\u0004",fixed=TRUE)[[1L]]
+  expect_length(parts,2L)
+  expect_identical(parts[1L],"{level}% Confidence Interval")
+  expect_identical(jsonlite::fromJSON(parts[2L])$level,"95")
 })
 
 
@@ -235,7 +244,7 @@ test_that("bivariate correlations explain constant variables and clear old footn
   
   context <- new.env(parent = asNamespace("saRa"))
   context$self <- list(
-    options = list(xvar = "X", yvar = "Y"),
+    options = list(xvar = "X", yvar = "Y", translate=function(text,n=1) text),
     results = list(asocind = table)
   )
   run <- getFromNamespace("bivnumClass", "saRa")$private_methods$.run

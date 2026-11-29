@@ -6,7 +6,7 @@ test_that("undefined ordinal indices have notes and recover after data edits", {
   table <- jmvcore::Table$new(options=jmvcore::Options$new(),
     name="asocind", columns=columns)
   table$addRow(rowKey=1, values=list())
-  opts <- c(list(rows="Y", cols="X"), setNames(as.list(rep(TRUE, 8)), indices))
+  opts <- c(list(rows="Y", cols="X", translate=function(text,n=1) text), setNames(as.list(rep(TRUE, 8)), indices))
   context <- new.env(parent=asNamespace("saRa"))
   unused <- list(setRow=function(...) invisible(NULL))
   context$self <- list(options=opts,

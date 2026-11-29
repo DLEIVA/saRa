@@ -235,7 +235,7 @@ test_that("ordinal inner-range column metadata stays aligned at fractional cover
   cls <- getFromNamespace("ordSummaryClass","saRa")
   for (coverage in c(50,90,99)) {
     context <- new.env(parent=asNamespace("saRa"))
-    context$self <- list(options=list(pc=FALSE,irange=TRUE,NPerc=coverage))
+    context$self <- list(options=list(pc=FALSE,irange=TRUE,NPerc=coverage,translate=function(text,n=1) text))
     context$private <- new.env(parent=emptyenv())
     context$private$colArgs <- list(name=paste0("s",1:17),title=rep("Statistic",17),
       type=rep("number",17),visible=rep("(n)",17))
@@ -350,12 +350,9 @@ test_that("rank-analysis plot callbacks use the explicit median schema", {
   for (cls in c("umwClass","wilcoxTClass")) {
     # Test the actual callback with options and its namespace translation context.
     context <- new.env(parent=asNamespace("saRa"))
-    context$self <- list(options=list(ciWidth=95,ciWidthps=95,group="Group"),
-      .translate=function(message) message)
+    context$self <- list(options=list(ciWidth=95,ciWidthps=95,group="Group",translate=function(text,n=1) text))
     method <- getFromNamespace(cls,"saRa")$private_methods$.desc
     environment(method) <- context
-    # Translation is analysis-specific; give the fixture a literal label formatter.
-    context[["."]] <- function(message) message
     path <- tempfile(fileext=".pdf")
     grDevices::pdf(path)
     tryCatch(expect_true(method(list(state=state,key="Score"),NULL,

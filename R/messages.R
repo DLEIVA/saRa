@@ -1,14 +1,3 @@
-# Keep the standard translation marker on jmvcore versions that do not export it.
-# Translation uses the analysis' public Options API; no private jmvcore access.
-. <- function(text,n=1) {
-  analysis <- get0("self",envir=parent.frame(),inherits=TRUE)
-  if(is.null(analysis)) return(text)
-  # Older Options objects throw on lookup of an unknown member.
-  translator <- tryCatch(analysis$options$translate,error=function(e) NULL)
-  if(!is.function(translator)) return(text)
-  translator(text,n)
-}
-
 # Shared computations do not translate; the analysis translates at the output boundary.
 .saraMessage <- function(message,self=NULL) {
   if(is.null(self)) return(message)

@@ -44,7 +44,7 @@ test_that("Lorenz includes endpoints, retains zeros and ignores missing values",
 
 .lorenzCallback <- function(x) {
   context <- new.env(parent=asNamespace("saRa"))
-  context$self <- list(data=data.frame("Score value"=x, check.names=FALSE))
+  context$self <- list(options=list(translate=function(text,n=1) text), data=data.frame("Score value"=x, check.names=FALSE))
   fun <- getFromNamespace("numSummaryClass", "saRa")$private_methods$.lorenz
   environment(fun) <- context
   fun(list(state="Score value"), ggplot2::theme_minimal(),
@@ -95,7 +95,7 @@ test_that("undefined Gini cells explain the reason and recover without stale not
   table$addRow(rowKey=1, values=list())
   context <- new.env(parent=asNamespace("saRa"))
   context$self <- list(options=list(vars="x",gini=TRUE,mode=FALSE,
-    geommean=FALSE,geomsd=FALSE), results=list(indicesnum=table))
+    geommean=FALSE,geomsd=FALSE,translate=function(text,n=1) text), results=list(indicesnum=table))
   context$private <- list(colArgs=list(name=c("gini","giniNormalized"),
     visible=c("(gini)","(gini)")), .skipOption=function(x) FALSE,
     .getTrim=function() .05, .getWin=function() .05,

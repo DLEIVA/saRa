@@ -1,6 +1,6 @@
 .normalityPlotCallback <- function(data,variable,kind,groupBy=NULL) {
     context <- new.env(parent=asNamespace("saRa"))
-    context$self <- list(data=data,options=list(groupBy=groupBy))
+    context$self <- list(data=data,options=list(groupBy=groupBy,translate=function(text,n=1) text))
     fun <- getFromNamespace("testnormClass","saRa")$private_methods[[paste0(".",kind)]]
     environment(fun) <- context
     fun(list(state=variable),ggplot2::theme_minimal(),NULL)

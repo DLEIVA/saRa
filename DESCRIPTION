@@ -16,7 +16,7 @@ Depends:
     R (>= 4.1)
 Encoding: UTF-8
 LazyData: true
-Imports: jmvcore (>= 2.2), R6,
+Imports: jmvcore (>= 2.7.12), R6,
     ggplot2,
     dplyr,
     scales,

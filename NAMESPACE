@@ -1,2 +1,4 @@
 exportPattern("^[[:alpha:]]+")
 importFrom(rlang, .data)
+importFrom(jmvcore, .)
+importFrom(jmvcore, ..)

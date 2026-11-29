@@ -10,7 +10,7 @@
     context <- new.env(parent=asNamespace("saRa"))
     context$self <- list(options=list(rows="Row group", cols="Column group",
         barplot=TRUE, heatmap=TRUE, alluvial=TRUE, xaxis="xrows",
-        yaxis="ypc", yaxisPc="total_pc", bartype="dodge"),
+        yaxis="ypc", yaxisPc="total_pc", bartype="dodge",translate=function(text,n=1) text),
         data=.ordinalPlotFixture())
     context$private <- new.env(parent=emptyenv())
     cls <- getFromNamespace("bivordClass", "saRa")
