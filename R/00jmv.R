@@ -8,20 +8,6 @@
         `year`=2005, 
         `title`="Estad\u00EDstica descriptiva en ciencias del comportamiento", 
         `publisher`="Thomson"), 
-    `car`=list(
-        `type`="book", 
-        `author`="Fox, J., & Weisberg, S.", 
-        `year`=2019, 
-        `title`="An R companion to applied regression (3rd ed.)", 
-        `publisher`="SAGE Publications", 
-        `url`="https://socialsciences.mcmaster.ca/jfox/Books/Companion/"), 
-    `lmtest`=list(
-        `type`="article", 
-        `author`="Zeileis, A., & Hothorn, T.", 
-        `year`=2002, 
-        `title`="Diagnostic checking in regression relationships", 
-        `publisher`="R News, 2(3), 7\u201310", 
-        `url`="https://CRAN.R-project.org/package=lmtest"), 
     `nortest`=list(
         `type`="software", 
         `author`="Gross, J., & Ligges, U.", 

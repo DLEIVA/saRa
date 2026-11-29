@@ -406,12 +406,6 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           densDAT <- do.call(rbind,lapply(split(datos,datos$s1),function(group) {
             out <- .getDensity(group); out$s1 <- group$s1[1]; out
           }))
-          #dens <- plyr::ddply(datos,.(s1), function(x){
-          #  data.frame(
-          #    y = grids,
-          #    density = dnorm(grids, mean(x$val), sd(x$val))
-          #  )
-          #})
         }
         
         plot <- ggplot2::ggplot(data=data, ggplot2::aes(x=.data[[names$x]])) +
@@ -429,31 +423,6 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           {if(self$options$norm) ggplot2::geom_line(data = densDAT, ggplot2::aes(x=.data[['val']], y=.data[['density']]),
                                           col='red',lty=2,lwd=1.15)} +
           ggplot2::facet_grid(rows=ggplot2::vars(s1))
-        
-        #data$s1rev <- factor(data$s1, rev(levels(data$s1)))
-        #
-        #plot <- ggplot(data=data, aes_string(x='x', y='s1rev', fill='s1')) +
-        #  labs(x=labels$x, y=labels$s1) +
-        #  scale_y_discrete(expand = c(0.05, 0)) +
-        #  scale_x_continuous(expand = c(0.01, 0))
-        #
-        #if (self$options$hist)
-        #  plot <- plot + ggridges::geom_density_ridges(stat="binline", bins=nBins, scale=0.9,
-        #                                               color=color, fill=fill, alpha=alpha)
-        #
-        #if (self$options$dens)
-        #  plot <- plot + ggridges::geom_density_ridges(scale=0.9, alpha=alpha,
-        #                                               color=color, fill=fill)
-        #if (self$options$norm){
-        #  plot <- plot + stat_function(fun = dnorm, args = list(mean = mean(data), 
-        #                                                                  sd = sd(data)),col='red',lty=2,lwd=1.15) 
-        #}
-        #
-        #if (nSplits == 2) {
-        #  plot <- plot + facet_grid(cols=vars(s2))
-        #} else if (nSplits > 2) {
-        #  plot <- plot + facet_grid(cols=vars(s2), rows=vars(s3))
-        #}
         
         themeSpec <- ggplot2::theme(legend.position = 'none')
         

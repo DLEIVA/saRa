@@ -29,12 +29,8 @@ Imports: jmvcore (>= 2.2), R6,
     ggalluvial,
     cowplot,
     ggridges,
-    latex2exp,
     DescTools,
     nortest,
-    plyr,
-    lmtest,
-    car,
     boot,
     rlang
 Suggests:
