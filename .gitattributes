@@ -1,0 +1,20 @@
+# Consistent source line endings across platforms
+*.R       text eol=lf
+*.yaml    text eol=lf
+*.yml     text eol=lf
+*.js      text eol=lf
+*.cjs     text eol=lf
+*.Rproj   text eol=lf
+*.po      text eol=lf
+*.pot     text eol=lf
+
+DESCRIPTION text eol=lf
+NAMESPACE   text eol=lf
+NEWS        text eol=lf
+
+# Binary files
+*.RData binary
+*.rds   binary
+*.png   binary
+*.jmo   binary
+*.omv   binary
