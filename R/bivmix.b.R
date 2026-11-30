@@ -12,6 +12,9 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     .groupByGrid = NULL,
     #### Init + run functions ----
     .init = function() {
+      if (length(self$options$vars) == 0L ||
+          is.null(self$options$groupBy))
+        return(invisible(NULL))
       private$colArgs <- list(
         name = c(
           "n", "missing","mean", "median", "mode", "geommean",
@@ -66,11 +69,16 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       #}
     },
     .clear = function(vChanges,...) {
+      if (length(self$options$vars) == 0L ||
+          is.null(self$options$groupBy) ||
+          !is.list(private$colArgs))
+        return(invisible(NULL))
       private$.clearIndicesTableNum(vChanges)
     },    
     .run = function(){
-      if (length(self$options$vars) > 0 && is.null(self$options$groupBy))
-        jmvcore::reject(.("Select a Group by variable"), code="missing_group_variable")
+      if (length(self$options$vars) == 0L ||
+          is.null(self$options$groupBy))
+        return(invisible(NULL))
       if ( (length(self$options$vars) > 0) & (!is.null(self$options$groupBy)) )  {
         results <- private$.compute()
         private$.populateIndicesTableNum(results)
@@ -594,7 +602,6 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       
       names(values) <- names
       table$setRow(rowNo=1, values=values)
-      for (column in names(errorNotes)) table$addFootnote(rowNo=1,column,errorNotes[[column]])
     },
     #### Populate tables ----
     .populateIndicesTableNum = function(results) {

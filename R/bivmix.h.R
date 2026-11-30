@@ -532,9 +532,11 @@ bivmixResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="indicesnum",
                 title="Statistics",
-                visible="(n || missing || mean || median || mode || geommean || trimean || avquartile || midrange || trimmean || winsmean || variance || stddev || geomsd || meandev || cv || range || iqr || qd || mad || rcv || irange || min || max || q1 || q2 || q3 || pc || beta1 || gamma1 || h1 || h3 || beta2 || gamma2 || k2 || k3)",
+                visible="(length(vars) > 0 && length(groupBy) > 0 && (n || missing || mean || median || mode || geommean || trimean || avquartile || midrange || trimmean || winsmean || variance || stddev || geomsd || meandev || cv || range || iqr || qd || mad || rcv || irange || min || max || q1 || q2 || q3 || pc || beta1 || gamma1 || h1 || h3 || beta2 || gamma2 || k2 || k3))",
                 rows=1,
                 clearWith=list(
+                    "vars",
+                    "groupBy",
                     "pcValues",
                     "NPerc",
                     "Trim",
@@ -543,16 +545,22 @@ bivmixResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="esindices",
+                clearWith=list(
+                    "vars",
+                    "groupBy"),
                 title="Effect Size Indices",
-                visible="(cohend ||  rbp || probsup || etasq || omegasq || kwind)",
+                visible="(length(vars) > 0 && length(groupBy) > 0 && (cohend ||  rbp || probsup || etasq || omegasq || kwind))",
                 rows=1,
                 columns=list()))
             self$add(jmvcore::Array$new(
                 options=options,
                 name="plots",
+                visible="(length(vars) > 0 && length(groupBy) > 0 && (hist || dens || norm || box || violin || dot || qq))",
                 title="Plots",
                 items="(vars)",
                 clearWith=list(
+                    "vars",
+                    "groupBy",
                     "innerf",
                     "outerf"),
                 template=R6::R6Class(

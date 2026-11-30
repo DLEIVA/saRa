@@ -347,5 +347,3 @@ test_that("G1-04: ordinal plots translate frequency labels", {
         )
     }
 })
-
-

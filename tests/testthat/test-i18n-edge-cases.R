@@ -377,5 +377,3 @@ test_that("G1-07: histogram state exists for missing-only variables", {
         )
     )
 })
-
-

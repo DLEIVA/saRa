@@ -92,19 +92,22 @@ children:
                 children:
                   - type: RadioButton
                     name: line_none
+                    enable: (scat)
                     optionName: line
                     optionPart: none
                   - type: RadioButton
                     name: line_linear
+                    enable: (scat)
                     optionName: line
                     optionPart: linear
                   - type: RadioButton
                     name: line_smooth
+                    enable: (scat)
                     optionName: line
                     optionPart: smooth
                   - type: CheckBox
                     name: se
-                    enable: (!line_none)
+                    enable: (scat && !line_none)
               - type: Label
                 label: Marginals
                 cell:
@@ -114,17 +117,21 @@ children:
                 children:
                       - type: RadioButton
                         name: marg_none
+                        enable: (scat)
                         optionName: marg
                         optionPart: none
                       - type: RadioButton
                         name: marg_dens
+                        enable: (scat)
                         optionName: marg
                         optionPart: dens
                       - type: RadioButton
                         name: marg_hist
+                        enable: (scat)
                         optionName: marg
                         optionPart: hist
                       - type: RadioButton
                         name: marg_box
+                        enable: (scat)
                         optionName: marg
                         optionPart: box

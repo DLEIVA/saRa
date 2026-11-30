@@ -11,10 +11,12 @@ items:
     - name: indicesnum
       title: Statistics
       description: A table of the descriptive statistics
-      visible: (n || missing || mean || median || mode || geommean || trimean || avquartile || midrange || trimmean || winsmean || variance || stddev || geomsd || meandev || cv || range || iqr || qd || mad || rcv || irange || min || max || q1 || q2 || q3 || pc || beta1 || gamma1 || h1 || h3 || beta2 || gamma2 || k2 || k3)
+      visible: (length(vars) > 0 && length(groupBy) > 0 && (n || missing || mean || median || mode || geommean || trimean || avquartile || midrange || trimmean || winsmean || variance || stddev || geomsd || meandev || cv || range || iqr || qd || mad || rcv || irange || min || max || q1 || q2 || q3 || pc || beta1 || gamma1 || h1 || h3 || beta2 || gamma2 || k2 || k3))
       type: Table
       rows: 1
       clearWith:
+        - vars
+        - groupBy
         - pcValues
         - NPerc
         - Trim
@@ -22,19 +24,25 @@ items:
       columns: []
       
     - name: esindices
+      clearWith:
+        - vars
+        - groupBy
       title: Effect Size Indices
       description: A table of different effect size indicators
-      visible: (cohend ||  rbp || probsup || etasq || omegasq || kwind)
+      visible: (length(vars) > 0 && length(groupBy) > 0 && (cohend ||  rbp || probsup || etasq || omegasq || kwind))
       type: Table
       rows: 1
       columns: []
       
     - name: plots
+      visible: (length(vars) > 0 && length(groupBy) > 0 && (hist || dens || norm || box || violin || dot || qq))
       title: Plots
       type: Array
       description: An array of descriptive plots
       items: (vars)
       clearWith:
+        - vars
+        - groupBy
         - innerf
         - outerf
         
