@@ -33,7 +33,7 @@
         }
     } else {
         plot <- ggplot2::ggplot() + ggplot2::theme_void()
-        if (is.null(notes)) notes <- data.frame(group="All",x=0,y=0,
+        if (is.null(notes)) notes <- data.frame(group=.("All"),x=0,y=0,
             label=.("No observations with valid group membership are available."))
     }
     if (!is.null(notes) && usable) {
@@ -48,7 +48,7 @@
     if (!is.null(notes)) plot <- plot + ggplot2::geom_text(data=notes,
         mapping=ggplot2::aes(x=.data$x,y=.data$y,label=.data$label),
         inherit.aes=FALSE,size=3.5)
-    if (!is.null(groupBy)) {
+    if (!is.null(groupBy) && length(groupNames) > 0L) {
         # Explanatory panels need enough width at jamovi's fixed image size.
         # Keep the usual layout when all groups have valid plots.
         columns <- if (!is.null(notes)) 1L else NULL

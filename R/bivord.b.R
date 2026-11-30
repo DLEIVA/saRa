@@ -338,7 +338,8 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         
         for (name in colnames(rows)) {
           value <- as.character(rows[i, name])
-          if (value == '.total')
+          if (value == '.total' ||
+              (is.null(self$options$rows) && name == '.' && value == 'Total'))
             value <- .('Total')
           values[[name]] <- value
         }
@@ -509,6 +510,7 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         ggplot2::geom_tile(ggplot2::aes(fill = Freq), colour ="black") +
         ggtheme +
         ggplot2::scale_fill_gradient(low=theme$fill[1],high=theme$fill[2]) +
+        ggplot2::labs(fill=.("Counts")) +
         ggplot2::theme(axis.text.x=ggplot2::element_text(size=13),
               axis.text.y=ggplot2::element_text(size=13),
               axis.title.x = ggplot2::element_text(size=14),
@@ -547,6 +549,7 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         ggalluvial::geom_alluvium(ggplot2::aes(fill = Freq)) +
         ggalluvial::geom_stratum() +
         ggplot2::geom_text(stat = ggalluvial::StatStratum, ggplot2::aes(label = ggplot2::after_stat(stratum))) +
+        ggplot2::labs(y=.("Counts"),fill=.("Counts")) +
         ggplot2::theme(axis.text.x=ggplot2::element_text(size=13),
               axis.text.y=ggplot2::element_text(size=13),
               axis.title.x = ggplot2::element_text(size=14),

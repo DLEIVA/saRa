@@ -112,7 +112,14 @@ msgid ""
 "a Statistics course. This package is primarily thought and developed to be "
 "useable within the jamovi statistical spreadsheet (see "
 "<https://www.jamovi.org> for more information)."
-msgstr "Herramientas para un curso básico de estadística en jamovi. Basado principalmente en el paquete jmv, el módulo incluye métodos descriptivos univariados y bivariados para variables nominales, ordinales y numéricas. También incorpora distribuciones de probabilidad continuas y discretas para su uso docente. Este paquete está diseñado principalmente para utilizarse en el programa estadístico jamovi (véase <https://www.jamovi.org> para más información)."
+msgstr ""
+"Herramientas para un curso básico de estadística en jamovi. Basado "
+"principalmente en el paquete jmv, el módulo incluye métodos descriptivos "
+"univariados y bivariados para variables nominales, ordinales y numéricas. "
+"También incorpora distribuciones de probabilidad continuas y discretas para "
+"su uso docente. Este paquete está diseñado principalmente para utilizarse en "
+"el programa estadístico jamovi (véase <https://www.jamovi.org> para más "
+"información)."
 
 #: package/datasets/attitudes.description
 msgid "A dataset on attitudes towards immigration"
@@ -208,6 +215,10 @@ msgstr "Tabla de probabilidades de las distribuciones seleccionadas"
 msgid "A table with quantiles for selected distributions"
 msgstr "Tabla de cuantiles de las distribuciones seleccionadas"
 
+#: R/normality-plot-messages.R
+msgid "All"
+msgstr "Todos"
+
 #: R/utils.R
 #: R/wilcoxt.b.R
 msgid "All observations are tied"
@@ -264,7 +275,9 @@ msgstr "Índices de asociación"
 msgid ""
 "Association indices require at least two observed categories in each "
 "variable and complete observations"
-msgstr "Los índices de asociación requieren al menos dos categorías observadas en cada variable y observaciones completas"
+msgstr ""
+"Los índices de asociación requieren al menos dos categorías observadas en "
+"cada variable y observaciones completas"
 
 #: R/bivnum.b.R
 msgid "At least two complete observations are required"
@@ -280,7 +293,9 @@ msgstr "Se requieren al menos dos grupos observados"
 
 #: R/bivmix.b.R
 msgid "At least two observed groups are required for effect sizes: {variable}"
-msgstr "Se requieren al menos dos grupos observados para calcular los tamaños del efecto: {variable}"
+msgstr ""
+"Se requieren al menos dos grupos observados para calcular los tamaños del "
+"efecto: {variable}"
 
 #: package/datasets/attitudes.name
 msgid "attitudes"
@@ -323,7 +338,9 @@ msgstr "Binomial"
 
 #: R/utils.R
 msgid "Binomial size must be a non-negative integer and probability between 0 and 1"
-msgstr "El número de ensayos binomiales debe ser un entero no negativo y la probabilidad debe estar entre 0 y 1"
+msgstr ""
+"El número de ensayos binomiales debe ser un entero no negativo y la "
+"probabilidad debe estar entre 0 y 1"
 
 #: package/analyses/bivcat.menuSubgroup
 #: package/analyses/bivord.menuSubgroup
@@ -507,6 +524,12 @@ msgstr "Tablas de contingencia"
 #: contvars/results.title
 msgid "Continuous Distributions"
 msgstr "Distribuciones continuas"
+
+#: R/bivnum.b.R
+msgid "Correlation is undefined because at least one variable is constant."
+msgstr ""
+"La correlación no está definida porque al menos una de las variables es "
+"constante."
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
@@ -693,7 +716,9 @@ msgstr "Información de la distribución"
 msgid ""
 "Distribution parameters must be finite, scales and degrees of freedom "
 "positive, and minimum smaller than maximum"
-msgstr "Los parámetros de la distribución deben ser finitos, las escalas y los grados de libertad positivos, y el mínimo menor que el máximo"
+msgstr ""
+"Los parámetros de la distribución deben ser finitos, las escalas y los "
+"grados de libertad positivos, y el mínimo menor que el máximo"
 
 #: contvars/options/cdistros.title
 #: contvars/ui[0][0].label
@@ -738,7 +763,9 @@ msgstr "El tamaño del efecto no está definido para estos datos"
 msgid ""
 "Empty defined categories are retained in frequencies and excluded from "
 "association calculations."
-msgstr "Las categorías definidas sin observaciones se conservan en las frecuencias y se excluyen del cálculo de los índices de asociación."
+msgstr ""
+"Las categorías definidas sin observaciones se conservan en las frecuencias y "
+"se excluyen del cálculo de los índices de asociación."
 
 #: umw/options/ciMethod/exact.title
 #: wilcoxT/options/ciMethodps/exact.title
@@ -792,7 +819,9 @@ msgstr "Fracasos"
 
 #: R/utils.R
 msgid "Fence multipliers must be non-negative, with outer greater than inner"
-msgstr "Los multiplicadores de los límites deben ser no negativos y el multiplicador del límite exterior debe ser mayor que el del interior"
+msgstr ""
+"Los multiplicadores de los límites deben ser no negativos y el multiplicador "
+"del límite exterior debe ser mayor que el del interior"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -871,7 +900,9 @@ msgstr "La media geométrica solo puede calcularse con valores positivos (>0)"
 
 #: R/utils.R
 msgid "Geometric probability must be greater than 0 and at most 1"
-msgstr "La probabilidad de la distribución geométrica debe ser mayor que 0 y menor o igual que 1"
+msgstr ""
+"La probabilidad de la distribución geométrica debe ser mayor que 0 y menor o "
+"igual que 1"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -883,7 +914,9 @@ msgstr "Desviación típica geométrica"
 #: R/bivmix.b.R
 #: R/numsummary.b.R
 msgid "Geometric std. deviation can only be computed with positive values (>0)"
-msgstr "La desviación típica geométrica solo puede calcularse con valores positivos (>0)"
+msgstr ""
+"La desviación típica geométrica solo puede calcularse con valores positivos "
+"(>0)"
 
 #: R/numsummary.b.R
 msgid "Gini"
@@ -891,11 +924,15 @@ msgstr "Gini"
 
 #: R/inequality.R
 msgid "Gini and Lorenz require a positive sum of values"
-msgstr "El índice de Gini y la curva de Lorenz requieren que la suma de los valores sea positiva"
+msgstr ""
+"El índice de Gini y la curva de Lorenz requieren que la suma de los valores "
+"sea positiva"
 
 #: R/inequality.R
 msgid "Gini and Lorenz require at least one non-missing observation"
-msgstr "El índice de Gini y la curva de Lorenz requieren al menos una observación no perdida"
+msgstr ""
+"El índice de Gini y la curva de Lorenz requieren al menos una observación no "
+"perdida"
 
 #: R/inequality.R
 msgid "Gini and Lorenz require non-negative values"
@@ -940,6 +977,10 @@ msgstr "γ de Goodman-Kruskal"
 msgid "Group"
 msgstr "Grupo"
 
+#: R/umw.b.R
+msgid "Group 1"
+msgstr "Grupo 1"
+
 #: umw/options/hypothesis/twoGreater.title
 #: umw/ui[1][0][1]/hypothesis_twoGreater.label
 msgid "Group 1 < Group 2"
@@ -954,6 +995,10 @@ msgstr "Grupo 1 ≠ Grupo 2"
 #: umw/ui[1][0][1]/hypothesis_oneGreater.label
 msgid "Group 1 > Group 2"
 msgstr "Grupo 1 > Grupo 2"
+
+#: R/umw.b.R
+msgid "Group 2"
+msgstr "Grupo 2"
 
 #: bivmix/options/groupBy.title
 msgid "Group by"
@@ -1017,25 +1062,33 @@ msgstr "Hodges-Lehmann (pseudomediana)"
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because all observations "
 "are tied."
-msgstr "El intervalo de confianza de Hodges-Lehmann no está disponible porque todas las observaciones están empatadas."
+msgstr ""
+"El intervalo de confianza de Hodges-Lehmann no está disponible porque todas "
+"las observaciones están empatadas."
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because all paired "
 "differences are zero."
-msgstr "El intervalo de confianza de Hodges-Lehmann no está disponible porque todas las diferencias entre pares son cero."
+msgstr ""
+"El intervalo de confianza de Hodges-Lehmann no está disponible porque todas "
+"las diferencias entre pares son cero."
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because only one complete "
 "pair is available."
-msgstr "El intervalo de confianza de Hodges-Lehmann no está disponible porque solo hay un par completo."
+msgstr ""
+"El intervalo de confianza de Hodges-Lehmann no está disponible porque solo "
+"hay un par completo."
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because only one "
 "observation per group is available."
-msgstr "El intervalo de confianza de Hodges-Lehmann no está disponible porque solo hay una observación por grupo."
+msgstr ""
+"El intervalo de confianza de Hodges-Lehmann no está disponible porque solo "
+"hay una observación por grupo."
 
 #: umw/results/cisHL.title
 #: wilcoxT/results/cisHLps.title
@@ -1057,7 +1110,10 @@ msgstr "Hipergeométrica"
 msgid ""
 "Hypergeometric counts must be non-negative integers, the population "
 "positive, and draws no larger than the population"
-msgstr "Los recuentos hipergeométricos deben ser enteros no negativos, el tamaño de la población debe ser positivo y el número de extracciones no puede superar el tamaño de la población"
+msgstr ""
+"Los recuentos hipergeométricos deben ser enteros no negativos, el tamaño de "
+"la población debe ser positivo y el número de extracciones no puede superar "
+"el tamaño de la población"
 
 #: wilcoxT/ui[1][0][1].label
 msgid "Hypothesis"
@@ -1075,7 +1131,9 @@ msgstr "No se admiten diferencias pareadas infinitas"
 msgid ""
 "Infinite quantiles are reported exactly; the graph shows a finite portion of "
 "the distribution."
-msgstr "Los cuantiles infinitos se muestran como tales; el gráfico representa una parte finita de la distribución."
+msgstr ""
+"Los cuantiles infinitos se muestran como tales; el gráfico representa una "
+"parte finita de la distribución."
 
 #: R/numeric-statistics.R
 #: R/utils.R
@@ -1099,7 +1157,9 @@ msgstr "Rango interno"
 
 #: R/numeric-statistics.R
 msgid "Inner-range coverage must be between 50 and 99 percent"
-msgstr "La cobertura del rango interpercentílico debe estar entre el 50 y el 99 por ciento"
+msgstr ""
+"La cobertura del rango interpercentílico debe estar entre el 50 y el 99 por "
+"ciento"
 
 #: bivmix/options/iqr.title
 #: numSummary/options/iqr.title
@@ -1109,7 +1169,9 @@ msgstr "Rango intercuartílico (IQR)"
 
 #: R/distribution-plots.R
 msgid "Interval bounds must be finite and lower bound must not exceed upper bound"
-msgstr "Los límites del intervalo deben ser finitos y el límite inferior no debe superar al superior"
+msgstr ""
+"Los límites del intervalo deben ser finitos y el límite inferior no debe "
+"superar al superior"
 
 #: contvars/options/conticdf.title
 #: contvars/options/contpicdf.title
@@ -1203,7 +1265,9 @@ msgstr "Cola izquierda"
 msgid ""
 "Less than 20 observations and ties in the groups: p-value might not be "
 "adequate"
-msgstr "Hay menos de 20 observaciones y empates en los grupos: el valor p podría no ser adecuado"
+msgstr ""
+"Hay menos de 20 observaciones y empates en los grupos: el valor p podría no "
+"ser adecuado"
 
 #: R/frequency-tables.R
 msgid "Levels"
@@ -1231,7 +1295,9 @@ msgstr "Curva de Lorenz"
 msgid ""
 "Lorenz curve unavailable.\n"
 "{reason}"
-msgstr "Curva de Lorenz no disponible.\n{reason}"
+msgstr ""
+"Curva de Lorenz no disponible.\n"
+"{reason}"
 
 #: numSummary/ui[3][0][0][2].label
 msgid "Lorenz Plots"
@@ -1502,7 +1568,9 @@ msgstr "Binomial negativa"
 msgid ""
 "Negative binomial size must be positive and probability greater than 0 and "
 "at most 1"
-msgstr "El parámetro de tamaño de la binomial negativa debe ser positivo y la probabilidad debe ser mayor que 0 y menor o igual que 1"
+msgstr ""
+"El parámetro de tamaño de la binomial negativa debe ser positivo y la "
+"probabilidad debe ser mayor que 0 y menor o igual que 1"
 
 #: R/wilcoxt.b.R
 msgid "Negative differences"
@@ -1525,7 +1593,12 @@ msgstr "No quedan observaciones completas para las variables seleccionadas"
 msgid "No finite medians are available for this plot"
 msgstr "No hay medianas finitas disponibles para este gráfico"
 
+#: R/testnorm.b.R
+msgid "No finite observations are available."
+msgstr "No hay observaciones finitas disponibles."
+
 #: R/normality-plot-messages.R
+#: R/testnorm.b.R
 msgid "No observations with valid group membership are available."
 msgstr "No hay observaciones con pertenencia válida a un grupo."
 
@@ -1550,13 +1623,18 @@ msgstr "Curva normal"
 msgid ""
 "Normal curve omitted for samples with fewer than two observations or zero "
 "variance."
-msgstr "Se omite la curva normal en muestras con menos de dos observaciones o con varianza cero."
+msgstr ""
+"Se omite la curva normal en muestras con menos de dos observaciones o con "
+"varianza cero."
 
 #: R/testnorm.b.R
 msgid ""
 "Normal parameters are estimated from these data; this p-value is "
 "uncorrected. Use the Lilliefors test for corrected inference."
-msgstr "Los parámetros de la distribución normal se estiman a partir de estos datos; este valor p no está corregido. Utilice el contraste de Lilliefors para obtener inferencia corregida."
+msgstr ""
+"Los parámetros de la distribución normal se estiman a partir de estos datos; "
+"este valor p no está corregido. Utilice el contraste de Lilliefors para "
+"obtener inferencia corregida."
 
 #: package/analyses/testnorm.title
 #: package/analyses/testnorm.menuTitle
@@ -1578,7 +1656,9 @@ msgstr "El índice de Gini normalizado requiere al menos dos observaciones no pe
 msgid ""
 "Not applicable: this statistic requires numeric values; the variable "
 "contains text categories"
-msgstr "No aplicable: este estadístico requiere valores numéricos; la variable contiene categorías de texto"
+msgstr ""
+"No aplicable: este estadístico requiere valores numéricos; la variable "
+"contiene categorías de texto"
 
 #: R/umw.b.R
 #: R/wilcoxt.b.R
@@ -1779,7 +1859,10 @@ msgstr "Porcentajes"
 msgid ""
 "Percentages and odds use non-missing observations. Odds are infinite when "
 "all valid observations belong to one category."
-msgstr "Los porcentajes y las odds se calculan con las observaciones no perdidas. Las odds son infinitas cuando todas las observaciones válidas pertenecen a una categoría."
+msgstr ""
+"Los porcentajes y las odds se calculan con las observaciones no perdidas. "
+"Las odds son infinitas cuando todas las observaciones válidas pertenecen a "
+"una categoría."
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
@@ -1790,13 +1873,19 @@ msgstr "Porcentajes del total"
 msgid ""
 "Percentages use non-missing observations. Cumulative values follow ascending "
 "numeric order and exclude missing observations."
-msgstr "Los porcentajes se calculan con las observaciones no perdidas. Los valores acumulados siguen el orden numérico ascendente y excluyen las observaciones perdidas."
+msgstr ""
+"Los porcentajes se calculan con las observaciones no perdidas. Los valores "
+"acumulados siguen el orden numérico ascendente y excluyen las observaciones "
+"perdidas."
 
 #: R/frequency-tables.R
 msgid ""
 "Percentages use non-missing observations. Cumulative values follow the "
 "defined category order and exclude missing observations."
-msgstr "Los porcentajes se calculan con las observaciones no perdidas. Los valores acumulados siguen el orden definido de las categorías y excluyen las observaciones perdidas."
+msgstr ""
+"Los porcentajes se calculan con las observaciones no perdidas. Los valores "
+"acumulados siguen el orden definido de las categorías y excluyen las "
+"observaciones perdidas."
 
 #: R/bivcat.b.R
 #: R/bivord.b.R
@@ -2037,7 +2126,11 @@ msgid ""
 "Probability of superiority measures group 1 relative to group 2, counting "
 "ties as one half. Rank-biserial correlation follows jamovi's sign "
 "convention: negative values indicate higher values in group 1."
-msgstr "La probabilidad de superioridad mide la superioridad del grupo 1 respecto al grupo 2, contando los empates con un peso de un medio. La correlación biserial por rangos sigue la convención de signos de jamovi: los valores negativos indican valores más altos en el grupo 1."
+msgstr ""
+"La probabilidad de superioridad mide la superioridad del grupo 1 respecto al "
+"grupo 2, contando los empates con un peso de un medio. La correlación "
+"biserial por rangos sigue la convención de signos de jamovi: los valores "
+"negativos indican valores más altos en el grupo 1."
 
 #: umw/options/ciHL.description.ui
 #: wilcoxT/options/ciHLps.description.ui
@@ -2085,7 +2178,9 @@ msgstr "El gráfico Q-Q requiere al menos dos observaciones finitas."
 msgid ""
 "Q-Q plot unavailable.\n"
 "{reason}"
-msgstr "Gráfico Q-Q no disponible.\n{reason}"
+msgstr ""
+"Gráfico Q-Q no disponible.\n"
+"{reason}"
 
 #: bivmix/ui[2][0][0][1].label
 #: numSummary/ui[3][0][0][1].label
@@ -2207,7 +2302,9 @@ msgstr "Los valores de la variable aleatoria deben ser números reales ({values}
 #: R/contvars.b.R
 #: R/discvars.b.R
 msgid "Random variable values must be a real number between 0 and 1 ({values})."
-msgstr "Los valores de la variable aleatoria deben ser números reales entre 0 y 1 ({values})."
+msgstr ""
+"Los valores de la variable aleatoria deben ser números reales entre 0 y 1 "
+"({values})."
 
 #: R/contvars.b.R
 msgid "Random variable values must be non-negative ({values})."
@@ -2215,7 +2312,9 @@ msgstr "Los valores de la variable aleatoria deben ser no negativos ({values})."
 
 #: R/discvars.b.R
 msgid "Random variable values must be non-negative integers ({values})."
-msgstr "Los valores de la variable aleatoria deben ser números enteros no negativos ({values})."
+msgstr ""
+"Los valores de la variable aleatoria deben ser números enteros no negativos "
+"({values})."
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -2257,13 +2356,17 @@ msgstr "Réplicas"
 msgid ""
 "Requested confidence level {requested}% is not reachable, {reported}% "
 "reported instead"
-msgstr "No se puede alcanzar el nivel de confianza solicitado del {requested}%; se informa del {reported}% en su lugar"
+msgstr ""
+"No se puede alcanzar el nivel de confianza solicitado del {requested}%; se "
+"informa del {reported}% en su lugar"
 
 #: R/umw.b.R
 msgid ""
 "Requested confidence level: {requested}%; reported confidence level: "
 "{reported}%."
-msgstr "Nivel de confianza solicitado: {requested}%; nivel de confianza informado: {reported}%."
+msgstr ""
+"Nivel de confianza solicitado: {requested}%; nivel de confianza informado: "
+"{reported}%."
 
 #: R/utils.R
 msgid "Requires a non-constant variable"
@@ -2471,7 +2574,9 @@ msgstr "Error estándar"
 msgid ""
 "Standardized ECDF unavailable.\n"
 "{reason}"
-msgstr "Función de distribución empírica estandarizada no disponible.\n{reason}"
+msgstr ""
+"Función de distribución empírica estandarizada no disponible.\n"
+"{reason}"
 
 #: R/normality-plot-messages.R
 #: R/utils.R
@@ -2488,13 +2593,17 @@ msgstr "Estadístico"
 msgid ""
 "Statistic is undefined because its denominator is zero (constant variable or "
 "no comparable pairs)"
-msgstr "El estadístico no está definido porque su denominador es cero (variable constante o ausencia de pares comparables)"
+msgstr ""
+"El estadístico no está definido porque su denominador es cero (variable "
+"constante o ausencia de pares comparables)"
 
 #: R/numeric-statistics.R
 msgid ""
 "Statistic is undefined for these data (zero spread, zero denominator or "
 "insufficient observations)"
-msgstr "El estadístico no está definido para estos datos (dispersión nula, denominador cero u observaciones insuficientes)"
+msgstr ""
+"El estadístico no está definido para estos datos (dispersión nula, "
+"denominador cero u observaciones insuficientes)"
 
 #: package.title
 msgid "Statistical Analyses with R Add-in for Jamovi"
@@ -2576,25 +2685,33 @@ msgstr "La amplitud del intervalo de confianza."
 msgid ""
 "The confidence method did not return an achieved confidence level; the "
 "requested level is shown."
-msgstr "El método de cálculo del intervalo no ha devuelto el nivel de confianza alcanzado; se muestra el nivel solicitado."
+msgstr ""
+"El método de cálculo del intervalo no ha devuelto el nivel de confianza "
+"alcanzado; se muestra el nivel solicitado."
 
 #: umw/options/vars.description.ui
 msgid ""
 "the dependent variables -- a separate MW test is performed for each "
 "dependent variable specified."
-msgstr "Variables dependientes: se realiza un contraste de Mann-Whitney para cada variable dependiente seleccionada."
+msgstr ""
+"Variables dependientes: se realiza un contraste de Mann-Whitney para cada "
+"variable dependiente seleccionada."
 
 #: R/distribution-plots.R
 msgid ""
 "The graph shows a finite window; probability outside the displayed range = "
 "{percentage}%. Calculations use the full distribution."
-msgstr "El gráfico muestra un intervalo finito; probabilidad fuera del intervalo representado = {percentage}%. Los cálculos utilizan la distribución completa."
+msgstr ""
+"El gráfico muestra un intervalo finito; probabilidad fuera del intervalo "
+"representado = {percentage}%. Los cálculos utilizan la distribución completa."
 
 #: R/umw.b.R
 msgid ""
 "The median confidence interval is unbounded; infinite limits are omitted "
 "from the plot."
-msgstr "El intervalo de confianza de la mediana no está acotado; los límites infinitos se omiten en el gráfico."
+msgstr ""
+"El intervalo de confianza de la mediana no está acotado; los límites "
+"infinitos se omiten en el gráfico."
 
 #: umw/options/miss.description.ui
 #: wilcoxT/options/missps.description.ui
@@ -2602,7 +2719,11 @@ msgid ""
 "the missing value exclusion method. `Analysis by analysis` excludes missing "
 "values from each analysis. `Listwise` excludes a row from all analyses if "
 "one of its values is missing."
-msgstr "Método de exclusión de valores perdidos. «Excluir casos según análisis» utiliza los casos completos para las variables de cada análisis. «Excluir casos según lista de variables» excluye una fila de todos los análisis si tiene algún valor perdido en las variables seleccionadas."
+msgstr ""
+"Método de exclusión de valores perdidos. «Excluir casos según análisis» "
+"utiliza los casos completos para las variables de cada análisis. «Excluir "
+"casos según lista de variables» excluye una fila de todos los análisis si "
+"tiene algún valor perdido en las variables seleccionadas."
 
 #: wilcoxT/options/pairs.description.ui
 msgid ""
@@ -2648,7 +2769,9 @@ msgstr "Cuantiles teóricos"
 
 #: R/distribution-plots.R
 msgid "These parameters do not give a usable finite plotting window"
-msgstr "Estos parámetros no permiten obtener un intervalo finito adecuado para el gráfico"
+msgstr ""
+"Estos parámetros no permiten obtener un intervalo finito adecuado para el "
+"gráfico"
 
 #: R/distribution-plots.R
 msgid "These parameters require too many plotting points"
@@ -2656,7 +2779,9 @@ msgstr "Estos parámetros requieren demasiados puntos para el gráfico"
 
 #: R/utils.R
 msgid "These parameters require too many plotting points; use less extreme values"
-msgstr "Estos parámetros requieren demasiados puntos para el gráfico; utilice valores menos extremos"
+msgstr ""
+"Estos parámetros requieren demasiados puntos para el gráfico; utilice "
+"valores menos extremos"
 
 #: R/bivmix.b.R
 msgid "This effect size requires exactly two observed groups"

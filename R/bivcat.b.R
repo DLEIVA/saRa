@@ -329,7 +329,8 @@ bivcatClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         
         for (name in colnames(rows)) {
           value <- as.character(rows[i, name])
-          if (value == '.total')
+          if (value == '.total' ||
+              (is.null(self$options$rows) && name == '.' && value == 'Total'))
             value <- .('Total')
           values[[name]] <- value
         }

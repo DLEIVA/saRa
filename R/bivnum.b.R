@@ -68,9 +68,7 @@ bivnumClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           }
           
           if (constant) {
-            note <- .(
-              "Correlation is undefined because at least one variable is constant."
-            )
+            note <- .("Correlation is undefined because at least one variable is constant.")
             
             for (column in correlationColumns) {
               asocind$addFootnote(

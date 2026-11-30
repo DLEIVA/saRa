@@ -1,7 +1,7 @@
 # Tables follow the dataset level order, including retained unused categories.
-.saraFrequencyRows <- function(column, cumulative=FALSE, odds=FALSE, numericValues=FALSE) {
+.saraFrequencyRows <- function(column, cumulative=FALSE, odds=FALSE, numericValues=FALSE, self=list(options=jmvcore::Options$new())) {
     if (numericValues) {
-        column <- .saraNumeric(column)
+        column <- .saraNumeric(column,self=self)
         observed <- sort(unique(column[!is.na(column)]))
         # Count original numbers, not formatted labels or lexicographic categories.
         codes <- match(column, observed)
@@ -49,7 +49,7 @@
 .saraPopulateFrequencyTables <- function(tables, data, vars, cumulative=FALSE, odds=FALSE, numericValues=FALSE, self=list(options=jmvcore::Options$new())) {
     for (var in vars) {
         table <- tables$get(var)
-        values <- .saraFrequencyRows(data[[var]], cumulative, odds, numericValues)
+        values <- .saraFrequencyRows(data[[var]], cumulative, odds, numericValues, self=self)
         values$levels[nrow(values)] <- .("Missing")
         table$deleteRows()
         # Positional keys distinguish a category literally named Missing from missing data.

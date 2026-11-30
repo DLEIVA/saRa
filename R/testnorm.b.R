@@ -135,17 +135,13 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               self$options$norm
             ) {
               
-              if (length(na.omit(column)) > 0) {
-                names <- if(!is.null(groupBy)){
-                  list("x"="x", "s1"="s1") 
-                } else{ list("x"="x")}
-                labels <- if(!is.null(groupBy)){
-                  list("x"=var, "s1"=groupBy) 
-                } else{list("x"=var)}
-                
-                if (self$options$hist || self$options$dens || self$options$norm)
-                  hist$setState(list(names=names, labels=labels))
-              }
+              names <- if (!is.null(groupBy)) {
+                list(x="x", s1="s1")
+              } else list(x="x")
+              labels <- if (!is.null(groupBy)) {
+                list(x=var, s1=groupBy)
+              } else list(x=var)
+              hist$setState(list(names=names, labels=labels))
             }
           }          
         },
@@ -155,7 +151,20 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             return(FALSE)
           
           data <- .saraPlotFrame(self$data, image$state)
-      if (nrow(data) == 0L) return(FALSE)
+      if (nrow(data) == 0L) {
+        values <- jmvcore::toNumeric(self$data[[image$state$labels$x]])
+        if (is.numeric(values) && any(is.finite(values)) &&
+            !is.null(self$options$groupBy)) {
+          message <- .("No observations with valid group membership are available.")
+        } else {
+          message <- .("No finite observations are available.")
+        }
+        message <- paste(strwrap(message, width=48), collapse="\n")
+        return(ggplot2::ggplot() + ggtheme +
+          ggplot2::annotate("text", x=0, y=0,
+                            label=message, size=3.5) +
+          ggplot2::theme_void())
+      }
           names <- image$state$names
           labels <- image$state$labels
           groupBy <- self$options$groupBy

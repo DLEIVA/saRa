@@ -216,7 +216,7 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if ( ! is.null(groupName))
           groups <- base::levels(self$data[[groupName]])
         if (length(groups) != 2)
-          groups <- c('Group 1', 'Group 2')
+          groups <- c(.("Group 1"), .("Group 2"))
         
         table <- self$results$mwutest
         cisMed <- self$results$cisMed
