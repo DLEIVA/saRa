@@ -62,7 +62,7 @@ items:
     visible: (rankCorrps)
   - name: stat[rankCorrps]
     title: Statistic
-    content: .
+    content: '.'
     visible: (rankCorrps)
 - name: cisMedps
   title: Median confidence intervals
@@ -151,7 +151,7 @@ items:
     title: Differences
     type: text
   - name: num
-    title: N
+    title: 'N'
     type: integer
   - name: rankA
     title: Average rank

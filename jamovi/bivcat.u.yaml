@@ -195,9 +195,11 @@ children:
                 children:
                   - type: RadioButton
                     name: xrows
+                    enable: (barplot || mosaicplot)
                     optionName: xaxis
                     optionPart: xrows
                   - type: RadioButton
                     name: xcols
+                    enable: (barplot || mosaicplot)
                     optionName: xaxis
-                    optionPart: xcols                
+                    optionPart: xcols

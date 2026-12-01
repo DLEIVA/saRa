@@ -30,8 +30,8 @@ options:
       description:
           R: a vector of strings naming the variables used to segment `vars`    
     
-    - name: n
-      title: N
+    - name: 'n'
+      title: 'N'
       type: Bool
       default: true
       description:

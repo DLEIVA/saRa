@@ -119,7 +119,7 @@ children:
                       - type: TextBox
                         name: numR
                         format: number
-                        enable: (boot)
+                        enable: (boot && (ciMedians || plots))
               - type: CheckBox
                 name: ciHL
                 label: Hodges-Lehmann (location)

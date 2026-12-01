@@ -98,4 +98,4 @@ children:
             children:
               - type: CheckBox
                 name: ecdf
-                label: ECDF                    
+                label: ECDF

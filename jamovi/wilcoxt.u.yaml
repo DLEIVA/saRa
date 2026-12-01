@@ -110,7 +110,7 @@ children:
                       - type: TextBox
                         name: numR
                         format: number
-                        enable: (boot)
+                        enable: (boot && (ciMediansps || plotsps))
               - type: CheckBox
                 name: ciHLps
           - type: Label

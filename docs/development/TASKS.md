@@ -12,14 +12,14 @@ Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](
 
 ## 4E.2B — Global UI and YAML audit fixes
 
-- **Priority and state** — Next maintenance task, implementation pending maintainer authorization. 4E.1 inventory and 4E.2A source inspection are complete.
+- **Priority and state** — Current maintenance task, candidate pending manual jamovi acceptance. 4E.1 inventory and 4E.2A source inspection are complete.
 - **Objective** — Address the audited YAML scalar, file-ending and UI enablement findings while preserving identifiers, selections and statistical results.
 - **Dependencies** — Check actual source and native compiler behavior. Use the approved baseline and installed toolchain. Verify the active jamovi runtime before manual validation.
-- **Authorization** — Baseline reproduction approved. Implementation, scope expansion, work branch, candidate commit and push, module installation, and integration each require applicable maintainer approval. Manual jamovi validation is performed and accepted by the maintainer.
+- **Authorization** — The maintainer approved implementation, the three additional result titles conditional on preserved semantics, branch `task/4e-ui-dependencies`, tests, build, local installation, and candidate commit and push. The maintainer performs and accepts manual jamovi validation and separately approves integration. Further scope changes require approval.
 
-### Proposed implementation
+### Implemented scope
 
-The initial batch covers 18 edits across 11 YAML files, excluding tests and generated files from that count.
+The candidate includes the initial 18 edits and the three authorized additional title quotes across 11 YAML files, plus dedicated regression tests.
 
 1. Quote `name: n` and `title: N` in the `.a.yaml` files for numsummary, ordsummary and bivmix (six edits).
 2. Quote literal `content: .` in `umw.r.yaml` (two) and `wilcoxt.r.yaml` (one). Verify that generated results preserve the intended behavior.
@@ -27,9 +27,7 @@ The initial batch covers 18 edits across 11 YAML files, excluding tests and gene
 4. Enable bootstrap `numR` in `umw.u.yaml` with `(boot && (ciMedians || plots))` and in `wilcoxt.u.yaml` with `(boot && (ciMediansps || plotsps))`. Verify nested parent controls and native expression grammar. If unsupported, stop and propose a native alternative.
 5. Enable `xrows` and `xcols` in `bivcat.u.yaml` with `(barplot || mosaicplot)` and in `bivord.u.yaml` with `(barplot || heatmap || alluvial)`. Verify the plot uses against the R render functions and preserve selection values when disabled.
 
-F4E-01 also requires reviewing the corresponding UI control `name: n` scalars and three additional unquoted result declarations `title: N` (two in `umw.r.yaml` and one in `wilcoxt.r.yaml`) for YAML 1.1 ambiguity and native compiler behavior. Record the findings and obtain approval before making edits beyond the initial batch.
-
-The Phase 0C read-only check found `name: 'n'` already quoted in all three corresponding `.u.yaml` files and confirmed the three additional unquoted result titles. Native compiler behavior remains to be verified in 4E.2B.
+F4E-01 review confirmed that the three corresponding UI controls already use `name: 'n'`. The candidate quotes two additional result titles in `umw.r.yaml` and one in `wilcoxt.r.yaml`. Native compilation preserved their literal values and generated R output.
 
 ### Acceptance criteria
 
@@ -37,5 +35,7 @@ The Phase 0C read-only check found `name: 'n'` already quoted in all three corre
 - Prepare and record manual checks for bootstrap in exact and bootstrap modes with medians only, plot only, neither and HL only. Verify nested control enablement and replicate value retention across toggles.
 - Check orientation controls with each applicable bar, mosaic, heatmap and alluvial plot selected alone and with none selected. Verify selection retention when controls are disabled.
 - Verify EN, ES and CA and unchanged statistical results. Record the runtime, dataset, actions, expected results and observed PASS/FAIL/NA. Obtain maintainer acceptance before integration.
+
+The automated checks and local installation are complete. Manual acceptance and integration approval are pending. See [Report](REPORT.md).
 
 The later sequence is 4E.3 visual consistency, 4E.4 selection and edge cases, 4E.5 fixes and 4E.6 closure.

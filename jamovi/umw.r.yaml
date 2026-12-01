@@ -83,7 +83,7 @@ items:
     visible: (rankCorr)
   - name: stat[rankCorr]
     title: Statistic
-    content: .
+    content: '.'
     visible: (rankCorr)
   - name: var[fstat]
     title: ''
@@ -98,7 +98,7 @@ items:
     visible: (fstat)
   - name: stat[fstat]
     title: Statistic
-    content: .
+    content: '.'
     visible: (fstat)
 - name: cisMed
   title: Median confidence intervals
@@ -188,7 +188,7 @@ items:
     title: Group
     type: text
   - name: num[1]
-    title: N
+    title: 'N'
     type: integer
   - name: median[1]
     title: Median
@@ -203,7 +203,7 @@ items:
     title: Group
     type: text
   - name: num[2]
-    title: N
+    title: 'N'
     type: integer
   - name: median[2]
     title: Median

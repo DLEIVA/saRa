@@ -167,9 +167,11 @@ children:
                 children:
                   - type: RadioButton
                     name: xrows
+                    enable: (barplot || heatmap || alluvial)
                     optionName: xaxis
                     optionPart: xrows
                   - type: RadioButton
                     name: xcols
+                    enable: (barplot || heatmap || alluvial)
                     optionName: xaxis
                     optionPart: xcols

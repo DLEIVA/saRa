@@ -30,8 +30,8 @@ options:
             distinct observed values in ascending numeric order, with cumulative
             counts, proportions and percentages, without odds.
 
-    - name: n
-      title: N
+    - name: 'n'
+      title: 'N'
       type: Bool
       default: true
       description:
