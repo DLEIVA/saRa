@@ -1,0 +1,12 @@
+# Known issues and upstream limitations
+
+- Native footnote letters skip some alphabetic markers (e.g. c,q); issue already published, URL to verify if needed. No private workaround.
+- jmvcore stale table-level footnotes after setRow/deleteRows: https://github.com/jamovi/jamovi/issues/1926. Two version-specific 28.3 skips in dedicated tests; cell behavior tested before skip. Re-evaluate on new versions.
+- Empty selection in jmvcore select() can lose data frame row count before saRa init; one narrow 28.3 skip. Issue proposed, NOT published.
+- Table$addRow() repeated full row-key serialization gives quadratic serialization count. Isolated benchmark at 500 keys ~5.048s vs .021s for incremental serialization; not a whole-table speedup. Draft issue title “Slow performance when adding rows to large tables in jmvcore”, NOT published. Check local draft/audit, do not claim a file exists without verification. No monkey patch.
+- F4-08 panel scroll persists, particularly high cardinality, also observed in native jamovi. saRa without frequencies passed differential tests, with frequencies failed; native plots-only and frequencies+plots failed. Non-blocking, no proven causal link to addRow or real GUI performance improvement. Preserve validated frequency optimizations.
+- Direct standalone protobuf restoration probe blocked by RProtoBuf_new unavailable; GUI OMV tests passed, not evidence of internal instance reuse. Do not add dependency as workaround.
+- F6 presentation: CI precision, Lorenz newlines, Wilcoxon description, NaN display. See ROADMAP.
+- Flatpak deployment metadata reports 2.7.27. The jamovi executable and jmvtools both report 2.7.30. The bundled jamovi jmvcore is 2.7.12 and the local R environment uses 28.3. Record each reading with its source.
+- System Node 12.22.9 cannot load the existing frequency-selector test’s `node:assert/strict` import. Node 16.14.2 bundled with jmvtools passed all 22 assertions.
+- F4E-01 must review three additional unquoted `title: N` result declarations for YAML 1.1 ambiguity, two in `jamovi/umw.r.yaml` and one in `jamovi/wilcoxt.r.yaml`.

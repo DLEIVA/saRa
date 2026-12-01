@@ -1,0 +1,16 @@
+# Validation protocol
+
+1. Record branch, HEAD, Git status (including untracked and ignored paths), R/package versions, Flatpak metadata, the jamovi executable and jmvtools version readings, and the bundled jmvcore version. Verify scope before running tests. Tool changes require approval.
+2. Run `Rscript --vanilla -e 'devtools::load_all(); devtools::test()'` from the project root using the temporary-file protocol below. Keep the complete log and check the reported counts. The approved baseline has 2985 PASS, 0 FAIL, 0 WARN and 3 documented SKIP (stale footnotes after `setRow()` and `deleteRows()`, and row-count loss after empty `select()`, each specific to local jmvcore 28.3). Run `tests/gui/frequency-selectors.cjs` with the Node executable bundled with jmvtools and record its version. Node 16.14.2 passed all 22 assertions. System Node 12.22.9 cannot load `node:assert/strict`. Run focused tests during edits and the full suite before acceptance.
+3. Review native YAML/JS semantics and catalogue extraction. `jmvtools::prepare()` then review generated changes, build/install using verified local workflow. Request approval before installing via `jmvtools::install()` or modifying external paths. Do not upgrade Flatpak. Verify actual .jmo and module version, not only build exit status.
+4. `git diff --check`, review tracked and new files, no unrelated generated files. Verify no hidden warning suppressions or weakened tests.
+5. The maintainer personally runs and accepts manual jamovi checks. Record exact environment, dataset, action, expected result and PASS/FAIL/NA. For 4E.2B test bootstrap exact/boot with medians only, plot only, neither, HL only; retain replicate value on toggle; orientation for each bar/mosaic/heatmap/alluvial alone and none; check all three languages and unchanged statistical results. Verify nested control behavior. Do not mark GUI PASS from R tests.
+6. After approval, stage only intended files, `git diff --cached --check`, review stat, descriptive commit, push approved branch, verify HEAD/tracking/live remote hashes and clean tree. Record acceptance and unresolved issues. Never publish or merge implicitly.
+
+The existing 4D validation fixture has 500 rows and these columns: NumericLow/Medium/High/Discrete, Ordinal1/2, Category1/2, Group, Weight, Keep, Constant, AllMissing, ID. Keep==1 yields 375 rows. Weight positive integer 1–3. Category2 contains literal Missing and actual missing values. Use actual CSV as reference; do not fabricate results.
+
+## Temporary test artefacts
+
+- Create a dedicated temporary directory outside the checkout with `mktemp -d`. Set `TMPDIR` to it before launching R and direct test logs and other configurable outputs there.
+- Capture the tracked, untracked and ignored Git status before and after the run. Review any new paths, including default graphics outputs such as `Rplots.pdf`. If a test writes relative to the working directory and its output cannot be redirected, run the suite from an isolated copy of the source outside the repository.
+- After checking the results, retain audit logs outside the repository and clean up only files confirmed to belong to the run. Preserve existing local files. Verify the repository status again before staging.
