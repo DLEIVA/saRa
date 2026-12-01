@@ -25,7 +25,7 @@ children:
     collapsed: true
     children:
       - type: LayoutBox
-        margin: large
+        margin: small
         stretchFactor: 1
         cell:
           column: 0
@@ -40,7 +40,7 @@ children:
               - type: CheckBox
                 name: missing
       - type: LayoutBox
-        margin: large
+        margin: small
         stretchFactor: 0
         cell:
           column: 0
@@ -61,7 +61,7 @@ children:
               - type: CheckBox
                 name: midrange
       - type: LayoutBox
-        margin: large
+        margin: small
         stretchFactor: 0
         cell:
           column: 1
@@ -84,8 +84,6 @@ children:
               - type: CheckBox
                 name: irange
                 label: Inner range
-                style: inline
-                verticalAlignment: center
                 children:
                   - type: TextBox
                     name: NPerc
@@ -94,7 +92,7 @@ children:
                     format: number
                     enable: (irange)
       - type: LayoutBox
-        margin: large
+        margin: small
         stretchFactor: 0
         cell:
           column: 0
@@ -116,8 +114,6 @@ children:
                 name: q3
               - type: CheckBox
                 name: pc
-                style: inline
-                verticalAlignment: center
                 children:
                   - type: TextBox
                     name: pcValues
@@ -126,7 +122,7 @@ children:
                     width: large
                     enable: (pc)
       - type: LayoutBox
-        margin: large
+        margin: small
         stretchFactor: 0
         cell:
           column: 1

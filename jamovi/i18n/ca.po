@@ -214,6 +214,14 @@ msgstr "Taula de probabilitats de les distribucions seleccionades"
 msgid "A table with quantiles for selected distributions"
 msgstr "Taula de quantils de les distribucions seleccionades"
 
+#: bivcat/options/yaxis/ycounts.title
+#: bivord/options/yaxis/ycounts.title
+#: catSummary/options/f2p.bar/absolutefreq.title
+#: catSummary/options/f2p.lolli/absolutefreq.title
+#: ordSummary/options/f2p.bar/absolutefreq.title
+msgid "Absolute freq."
+msgstr "Freq. absolutes"
+
 #: R/normality-plot-messages.R
 msgid "All"
 msgstr "Tots"
@@ -535,13 +543,8 @@ msgstr ""
 #: R/catsummary.b.R
 #: R/frequency-tables.R
 #: R/ordsummary.b.R
-#: bivcat/options/yaxis/ycounts.title
 #: bivcat/ui[1][0][0][0].label
-#: bivord/options/yaxis/ycounts.title
 #: bivord/ui[1][0][0][0].label
-#: catSummary/options/f2p.bar/absolutefreq.title
-#: catSummary/options/f2p.lolli/absolutefreq.title
-#: ordSummary/options/f2p.bar/absolutefreq.title
 msgid "Counts"
 msgstr "Freqüències absolutes"
 
@@ -944,24 +947,24 @@ msgid "ginzberg"
 msgstr "ginzberg"
 
 #: bivcat/options/lambdaGKba.title
-msgid "Goodman-Kruskal λ (columns dependent)"
-msgstr "λ de Goodman-Kruskal (columnes dependents)"
+msgid "Goodman-Kruskal λ (columns dep.)"
+msgstr "λ de Goodman-Kruskal (columnes dep.)"
 
 #: bivcat/options/lambdaGKab.title
-msgid "Goodman-Kruskal λ (rows dependent)"
-msgstr "λ de Goodman-Kruskal (files dependents)"
+msgid "Goodman-Kruskal λ (rows dep.)"
+msgstr "λ de Goodman-Kruskal (files dep.)"
 
 #: bivcat/options/lambdaGKsym.title
 msgid "Goodman-Kruskal λ (symmetric)"
 msgstr "λ de Goodman-Kruskal (simètrica)"
 
 #: bivcat/options/tauGKba.title
-msgid "Goodman-Kruskal τ (columns dependent)"
-msgstr "τ de Goodman-Kruskal (columnes dependents)"
+msgid "Goodman-Kruskal τ (columns dep.)"
+msgstr "τ de Goodman-Kruskal (columnes dep.)"
 
 #: bivcat/options/tauGKab.title
-msgid "Goodman-Kruskal τ (rows dependent)"
-msgstr "τ de Goodman-Kruskal (files dependents)"
+msgid "Goodman-Kruskal τ (rows dep.)"
+msgstr "τ de Goodman-Kruskal (files dep.)"
 
 #: bivord/options/gammaGK.title
 #: bivord/results/asocind.columns.content
@@ -1050,6 +1053,10 @@ msgstr "Histogrames"
 #: umw/options/ciHL.title
 msgid "Hodges-Lehmann (difference in location)"
 msgstr "Hodges-Lehmann (diferència de localització)"
+
+#: umw/ui[1][1][0]/ciHL.label
+msgid "Hodges-Lehmann (location)"
+msgstr "Hodges-Lehmann (localització)"
 
 #: wilcoxT/options/ciHLps.title
 msgid "Hodges-Lehmann (pseudo-median)"
@@ -1439,6 +1446,10 @@ msgstr "Mediana (intervals no acotats; vegeu la taula)"
 #: ordSummary/options/mad.title
 msgid "Median absolute deviation (MAD)"
 msgstr "Desviació absoluta mediana (MAD)"
+
+#: umw/ui[1][1][0]/ciMedians.label
+msgid "Median CIs"
+msgstr "IC de medianes"
 
 #: umw/results/cisMed.title
 #: wilcoxT/options/ciMediansps.title
@@ -1844,13 +1855,8 @@ msgstr "El percentatge per cua ha de ser més gran o igual que 0 i inferior a 50
 
 #: R/catsummary.b.R
 #: R/ordsummary.b.R
-#: bivcat/options/yaxis/ypc.title
 #: bivcat/ui[1][0][1][0].label
-#: bivord/options/yaxis/ypc.title
 #: bivord/ui[1][0][1][0].label
-#: catSummary/options/f2p.bar/relativefreq.title
-#: catSummary/options/f2p.lolli/relativefreq.title
-#: ordSummary/options/f2p.bar/relativefreq.title
 msgid "Percentages"
 msgstr "Percentatges"
 
@@ -2346,6 +2352,14 @@ msgstr "Taxa (λ)"
 msgid "Regression line / curve"
 msgstr "Recta o corba de regressió"
 
+#: bivcat/options/yaxis/ypc.title
+#: bivord/options/yaxis/ypc.title
+#: catSummary/options/f2p.bar/relativefreq.title
+#: catSummary/options/f2p.lolli/relativefreq.title
+#: ordSummary/options/f2p.bar/relativefreq.title
+msgid "Relative freq. (%)"
+msgstr "Freq. relatives"
+
 #: umw/options/numR.title
 #: wilcoxT/options/numR.title
 msgid "Replicates"
@@ -2461,10 +2475,6 @@ msgstr "Diagrama de dispersió"
 #: R/distribution-plots.R
 msgid "Select a finite random-variable value"
 msgstr "Seleccioneu un valor finit de la variable aleatòria"
-
-#: R/bivmix.b.R
-msgid "Select a Group by variable"
-msgstr "Seleccioneu una variable d’agrupació"
 
 #: R/bivord.b.R
 #: R/numeric-statistics.R
@@ -2741,12 +2751,12 @@ msgid "the variable specifying the groups; must have 2 levels."
 msgstr "La variable que identifica els grups; ha de tenir 2 nivells."
 
 #: bivcat/options/theilba.title
-msgid "Theil's index (columns dependent)"
-msgstr "Índex de Theil (columnes dependents)"
+msgid "Theil's index (columns dep.)"
+msgstr "Índex de Theil (columnes dep.)"
 
 #: bivcat/options/theilab.title
-msgid "Theil's index (rows dependent)"
-msgstr "Índex de Theil (files dependents)"
+msgid "Theil's index (rows dep.)"
+msgstr "Índex de Theil (files dep.)"
 
 #: bivcat/options/theilsym.title
 msgid "Theil's index (symmetric)"

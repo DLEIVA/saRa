@@ -140,9 +140,9 @@ options:
       type: List
       options:
         - name: ycounts
-          title: "Counts"
+          title: "Absolute freq."
         - name: ypc
-          title: "Percentages"
+          title: "Relative freq. (%)"
       default: ycounts
       description:
           R: >
@@ -206,4 +206,4 @@ options:
       default: false
       description:
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), show alluvial plots           
+            `TRUE` or `FALSE` (default: `FALSE`), show alluvial plots
