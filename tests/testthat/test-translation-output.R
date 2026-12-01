@@ -48,33 +48,93 @@ test_that("native messages use the owning analysis and retain unknown details", 
 })
 
 test_that("translated frequency output preserves data labels, keys and values", {
-    owner <- list(options=list(translate=function(text, n=1) paste0("translated: ", text)))
-    columns <- list(); rows <- list(); notes <- list()
-    table <- list(
-        addColumn=function(name, title, type, format) {
-            columns[[name]] <<- list(title=title, type=type, format=format)
-        },
-        deleteRows=function() { rows <<- list() },
-        addRow=function(rowKey, values) NULL,
-        setRow=function(rowNo, values) { rows[[rowNo]] <<- values },
-        setNote=function(key, value) { notes[[key]] <<- value }
+
+    owner <- list(options=list(
+        translate=function(text,n=1) {
+            paste0("translated: ",text)
+        }
+    ))
+
+    table <- jmvcore::Table$new(
+        options=jmvcore::Options$new(),
+        name="frequency",
+        rows=0
     )
-    tables <- list(get=function(key) table)
-    data <- data.frame(x=ordered(c("Missing", "other", "Missing", NA),
-                                levels=c("Missing", "other")))
-    saRa:::.saraInitFrequencyTables(tables, data[FALSE,,drop=FALSE], "x",
-                                   cumulative=TRUE, self=owner)
-    saRa:::.saraPopulateFrequencyTables(tables, data, "x",
-                                       cumulative=TRUE, self=owner)
-    expect_identical(names(columns), c("levels", "counts", "cumcounts", "pc", "cumpc"))
-    expect_identical(columns$counts$title, "translated: Counts")
-    expect_identical(columns$pc$format, "pc")
-    expect_identical(columns$cumpc$format, "pc")
-    expect_identical(vapply(rows, `[[`, character(1), "levels"),
-                     c("Missing", "other", "translated: Missing"))
-    expect_equal(vapply(rows, `[[`, numeric(1), "counts"), c(2, 1, 1))
-    expect_equal(rows[[1]]$pc, 2/3)
-    expect_match(notes$valid, "^translated: Percentages")
+
+    tables <- list(
+        get=function(key) table
+    )
+
+    data <- data.frame(
+        x=ordered(
+            c("Missing","other","Missing",NA),
+            levels=c("Missing","other")
+        )
+    )
+
+    saRa:::.saraInitFrequencyTables(
+        tables,
+        data[FALSE,,drop=FALSE],
+        "x",
+        cumulative=TRUE,
+        self=owner
+    )
+
+    saRa:::.saraPopulateFrequencyTables(
+        tables,
+        data,
+        "x",
+        cumulative=TRUE,
+        self=owner
+    )
+
+    columns <- table$columns
+    rows <- table$asDF
+
+    expect_identical(
+        names(columns),
+        c("levels","counts","cumcounts","pc","cumpc")
+    )
+
+    expect_identical(
+        columns$counts$title,
+        "translated: Counts"
+    )
+
+    expect_identical(
+        columns$pc$format,
+        "pc"
+    )
+
+    expect_identical(
+        columns$cumpc$format,
+        "pc"
+    )
+
+    expect_identical(
+        rows$levels,
+        c("Missing","other","translated: Missing")
+    )
+
+    expect_equal(
+        rows$counts,
+        c(2,1,1)
+    )
+
+    expect_equal(
+        rows$pc[1],
+        2/3
+    )
+
+    expect_match(
+        table$notes[["valid"]]$note,
+        "^translated: Percentages"
+    )
+
+    expect_identical(
+        unlist(table$rowKeys,use.names=FALSE),
+        c("1","2","3")
+    )
 })
 
 test_that("summary headings translate complete templates and keep column keys", {

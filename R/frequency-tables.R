@@ -40,8 +40,19 @@
         if (odds) columns$odds <- c(.("Odds"), "number")
         for (name in names(columns)) {
             spec <- columns[[name]]
+            format <- if (name %in% c("pc", "cumpc")) "pc" else ""
+            # Preserve existing columns and their cells when possible.
+            if (name %in% names(table$columns)) {
+                column <- table$getColumn(name)
+                if (identical(column$type, spec[2]) &&
+                    identical(column$format, format)) {
+                    if (!identical(column$title, spec[1]))
+                        column$setTitle(spec[1])
+                    next
+                }
+            }
             table$addColumn(name=name, title=spec[1], type=spec[2],
-                            format=if (name %in% c("pc", "cumpc")) "pc" else "")
+                            format=format)
         }
     }
 }
@@ -51,18 +62,46 @@
         table <- tables$get(var)
         values <- .saraFrequencyRows(data[[var]], cumulative, odds, numericValues, self=self)
         values$levels[nrow(values)] <- .("Missing")
-        table$deleteRows()
         # Positional keys distinguish a category literally named Missing from missing data.
-        for (i in seq_len(nrow(values))) {
-            key <- as.character(i)
-            table$addRow(rowKey=key, values=list())
-            table$setRow(rowNo=i, values=as.list(values[i,,drop=FALSE]))
+        keys <- as.character(seq_len(nrow(values)))
+        sameStructure <- table$rowCount == nrow(values) &&
+            identical(names(table$columns), names(values)) &&
+            identical(unlist(table$rowKeys, use.names=FALSE), keys)
+
+        if (sameStructure) {
+            actual <- table$asDF
+            rownames(actual) <- NULL
+            rownames(values) <- NULL
+            sameStructure <- identical(names(actual), names(values)) &&
+                nrow(actual) == nrow(values) &&
+                identical(actual$levels, values$levels)
         }
-        table$setNote("valid", if (numericValues)
+
+        if (!sameStructure) {
+            table$deleteRows()
+            for (i in seq_len(nrow(values)))
+                table$addRow(rowKey=keys[i],
+                             values=as.list(values[i,,drop=FALSE]))
+        } else if (!identical(actual, values)) {
+            # Preserve existing rows and update only changed cells.
+            for (name in names(values)) {
+                if (identical(actual[[name]], values[[name]]))
+                    next
+                for (i in seq_len(nrow(values))) {
+                    if (!identical(actual[[name]][i], values[[name]][i]))
+                        table$setCell(rowNo=i, col=name,
+                                      value=values[[name]][i])
+                }
+            }
+        }
+        note <- if (numericValues)
             .("Percentages use non-missing observations. Cumulative values follow ascending numeric order and exclude missing observations.")
             else if (cumulative)
             .("Percentages use non-missing observations. Cumulative values follow the defined category order and exclude missing observations.")
-            else .("Percentages and odds use non-missing observations. Odds are infinite when all valid observations belong to one category."))
+            else .("Percentages and odds use non-missing observations. Odds are infinite when all valid observations belong to one category.")
+        existingNote <- table$notes[["valid"]]
+        if (is.null(existingNote) || !identical(existingNote$note, note))
+            table$setNote("valid", note)
     }
 }
 
