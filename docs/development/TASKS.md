@@ -12,10 +12,10 @@ Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](
 
 ## 4E.2B — Global UI and YAML audit fixes
 
-- **Priority and state** — Current maintenance task, candidate pending manual jamovi acceptance. 4E.1 inventory and 4E.2A source inspection are complete.
+- **Priority and state** — Complete and integrated into `maintenance/1.0.1`. 4E.1 inventory and 4E.2A source inspection are complete.
 - **Objective** — Address the audited YAML scalar, file-ending and UI enablement findings while preserving identifiers, selections and statistical results.
 - **Dependencies** — Check actual source and native compiler behavior. Use the approved baseline and installed toolchain. Verify the active jamovi runtime before manual validation.
-- **Authorization** — The maintainer approved implementation, the three additional result titles conditional on preserved semantics, branch `task/4e-ui-dependencies`, tests, build, local installation, and candidate commit and push. The maintainer performs and accepts manual jamovi validation and separately approves integration. Further scope changes require approval.
+- **Authorization** — The maintainer approved implementation, the three additional result titles conditional on preserved semantics, branch `task/4e-ui-dependencies`, tests, build, local installation, and candidate commit and push. On 2026-12-02 the maintainer accepted 4E.2D and the independent ChatGPT audit, and approved integration, post-integration tests, documentation, commits and push. Further scope changes require approval.
 
 ### Implemented scope
 
@@ -36,6 +36,14 @@ F4E-01 review confirmed that the three corresponding UI controls already use `na
 - Check orientation controls with each applicable bar, mosaic, heatmap and alluvial plot selected alone and with none selected. Verify selection retention when controls are disabled.
 - Verify EN, ES and CA and unchanged statistical results. Record the runtime, dataset, actions, expected results and observed PASS/FAIL/NA. Obtain maintainer acceptance before integration.
 
-The automated checks and local installation are complete. Manual acceptance and integration approval are pending. See [Report](REPORT.md).
+Acceptance completed with 23/23 manual checks on Linux and post-integration automated checks. F4E-01 through F4E-04 are resolved. See [Report](REPORT.md) for the individual resolutions and evidence.
 
-The later sequence is 4E.3 visual consistency, 4E.4 selection and edge cases, 4E.5 fixes and 4E.6 closure.
+## 4E.3 — Visual consistency
+
+- **Priority and state** — Next maintenance task. Initial read-only source audit recorded in [Report](REPORT.md). Visual observations in jamovi are pending.
+- **Objective** — Check consistency of panel headings, control grouping and alignment, and labels in EN, ES and CA. Check for wrapping and clipping at ordinary and narrow panel widths.
+- **Dependencies** — Accepted 4E.2B code and matching Linux jamovi installation. Use the validated multilingual layout checkpoint `1580ed8` as a reference and compare analyses with similar control groups.
+- **Authorization** — Read-only audit approved on 2026-12-02. Functional changes require separate approval.
+- **Acceptance** — Record analysis, panel or result, locale, viewport or panel width, expected and observed behavior, and evidence for each finding. Keep phase 4E.4 selection and edge cases, and phase 6 terminology and statistical result presentation, in their roadmap positions. Bring proposed changes to the maintainer for scope approval.
+
+The later sequence is 4E.4 selection and edge cases, 4E.5 fixes and 4E.6 closure.

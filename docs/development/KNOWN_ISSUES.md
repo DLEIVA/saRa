@@ -9,4 +9,3 @@
 - F6 presentation: CI precision, Lorenz newlines, Wilcoxon description, NaN display. See ROADMAP.
 - Flatpak deployment metadata reports 2.7.27. The jamovi executable and jmvtools both report 2.7.30. The bundled jamovi jmvcore is 2.7.12 and the local R environment uses 28.3. Record each reading with its source.
 - System Node 12.22.9 cannot load the existing frequency-selector test’s `node:assert/strict` import. Node 16.14.2 bundled with jmvtools passed all 22 assertions.
-- The 4E.2B candidate quotes the three additional F4E-01 `title: N` declarations, two in `jamovi/umw.r.yaml` and one in `jamovi/wilcoxt.r.yaml`. The native generated results were identical. Manual acceptance is pending.

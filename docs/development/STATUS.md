@@ -1,4 +1,4 @@
-# Development status — handoff, 2026-12-01
+# Development status — handoff, 2026-12-02
 
 Repository DLEIVA/saRa. Base release v1.0.0, c94720b9640e21bed63f0f031fe55c97c4a37393, accepted for the jamovi library (publication not independently checked). The approved baseline audit covered `maintenance/1.0.1` at commit `5f91c10087d5e5557f39a9a83c555442ca6213c1`. Metadata still 1.0.0 intentionally until release preparation. `feature/regression` remains at the release base; do not merge obsolete historical translations branches.
 
@@ -8,10 +8,10 @@ Completed maintenance checkpoints: f2c832f cleanup; e8394a9 palettes; cdb2db5 na
 
 Phase 0C establishes the shared workflow in [AGENTS.md](../../AGENTS.md). ChatGPT Módulo saRa can consult the development documents published directly on GitHub. See [Tasks](TASKS.md) for authorization and priority, and [Report](REPORT.md) for the latest technical evidence.
 
-## 4E.2B candidate pending manual jamovi acceptance
+## 4E.2B integrated and 4E.2D accepted
 
-The candidate on `task/4e-ui-dependencies` implements the authorized YAML and UI changes, including the three additional result titles. Native preparation, build and automated checks passed. The local jamovi installation was verified against the candidate archive. See [Tasks](TASKS.md) for scope and [Report](REPORT.md) for test evidence and the manual checklist.
+On 2026-12-02 the maintainer accepted manual Linux jamovi validation of `191a961` (23/23 PASS, no incidents) and the independent ChatGPT audit, and authorized integration. `maintenance/1.0.1` advanced from `05f04b2` to the approved candidate. `task/4e-ui-dependencies` retains `191a961` as a historical reference. F4E-01 through F4E-04 are resolved. F4-08 and the upstream issues remain open as documented in [Known issues](KNOWN_ISSUES.md).
 
-The maintainer performs manual jamovi validation. Keep the candidate on the work branch until the maintainer accepts the checks and authorizes integration. The later sequence is 4E.3 visual consistency, 4E.4 selection and edge cases, 4E.5 fixes and 4E.6 closure.
+4E.3 visual consistency is next. The maintainer authorized a read-only audit. The initial source inventory and the pending jamovi checks are in [Report](REPORT.md). Functional changes require separate authorization. The subsequent sequence is 4E.4 selection and edge cases, 4E.5 fixes and 4E.6 closure.
 
 Baseline toolchain: R 4.6.2, local jmvcore 28.3, jmvtools 28.4, testthat 3.3.2, devtools 2.5.2 and yaml 2.3.12. Flatpak metadata reports 2.7.27, while the jamovi executable and jmvtools report 2.7.30. The jamovi runtime includes jmvcore 2.7.12. Record both jamovi version readings in future validation. Windows compatibility pending phase 9 (R 4.5.2, jamovi 2.7.14 previously).
