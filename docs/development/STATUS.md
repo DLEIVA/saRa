@@ -12,6 +12,10 @@ Phase 0C establishes the shared workflow in [AGENTS.md](../../AGENTS.md). ChatGP
 
 On 2026-12-02 the maintainer accepted manual Linux jamovi validation of `191a961` (23/23 PASS, no incidents) and the independent ChatGPT audit, and authorized integration. `maintenance/1.0.1` advanced from `05f04b2` to the approved candidate. `task/4e-ui-dependencies` retains `191a961` as a historical reference. F4E-01 through F4E-04 are resolved. F4-08 and the upstream issues remain open as documented in [Known issues](KNOWN_ISSUES.md).
 
-4E.3 visual consistency is next. The maintainer authorized a read-only audit. The initial source inventory and the pending jamovi checks are in [Report](REPORT.md). Functional changes require separate authorization. The subsequent sequence is 4E.4 selection and edge cases, 4E.5 fixes and 4E.6 closure.
+## 4E.3 accepted and 4E.4 audited on Linux
+
+On 2026-12-02 the maintainer accepted 4E.3 on `ff82ebe` with 36/36 PASS across all 12 analyses in EN, ES and CA. No visual corrections are required.
+
+4E.4 source and automated checks found two reproducible saRa issues in Mixed Data and paired Wilcoxon. The known jmvcore empty-selection failure also reproduces with the Flatpak's bundled jmvcore 2.7.12. See [Report](REPORT.md) for severity, reproduction and the remaining manual jamovi checks. 4E.4 manual validation is pending. Functional changes for 4E.5 require separate approval.
 
 Baseline toolchain: R 4.6.2, local jmvcore 28.3, jmvtools 28.4, testthat 3.3.2, devtools 2.5.2 and yaml 2.3.12. Flatpak metadata reports 2.7.27, while the jamovi executable and jmvtools report 2.7.30. The jamovi runtime includes jmvcore 2.7.12. Record both jamovi version readings in future validation. Windows compatibility pending phase 9 (R 4.5.2, jamovi 2.7.14 previously).

@@ -40,10 +40,17 @@ Acceptance completed with 23/23 manual checks on Linux and post-integration auto
 
 ## 4E.3 — Visual consistency
 
-- **Priority and state** — Next maintenance task. Initial read-only source audit recorded in [Report](REPORT.md). Visual observations in jamovi are pending.
+- **Priority and state** — Closed. On 2026-12-02 the maintainer accepted Linux visual validation on `ff82ebe` with 36/36 PASS across 12 analyses in EN, ES and CA. No visual corrections are required.
 - **Objective** — Check consistency of panel headings, control grouping and alignment, and labels in EN, ES and CA. Check for wrapping and clipping at ordinary and narrow panel widths.
 - **Dependencies** — Accepted 4E.2B code and matching Linux jamovi installation. Use the validated multilingual layout checkpoint `1580ed8` as a reference and compare analyses with similar control groups.
 - **Authorization** — Read-only audit approved on 2026-12-02. Functional changes require separate approval.
 - **Acceptance** — Record analysis, panel or result, locale, viewport or panel width, expected and observed behavior, and evidence for each finding. Keep phase 4E.4 selection and edge cases, and phase 6 terminology and statistical result presentation, in their roadmap positions. Bring proposed changes to the maintainer for scope approval.
 
-The later sequence is 4E.4 selection and edge cases, 4E.5 fixes and 4E.6 closure.
+## 4E.4 — Variable selection, initial states and edge cases
+
+- **Priority and state** — Automated audit complete on `ff82ebe`. Manual jamovi validation is pending. Two functional findings in saRa and the known upstream empty-selection behavior are documented in [Report](REPORT.md).
+- **Dependencies** — 4E.3 accepted. Coverage from existing R and JavaScript tests and the matching installed candidate was used to focus new read-only probes.
+- **Authorization** — The maintainer approved the 12-analysis audit and documentation commit and push on `maintenance/1.0.1` on 2026-12-02. Functional and methodological changes require separate approval.
+- **Acceptance** — Record the outcome of the remaining session and selection checks. Use those observations to confirm GUI exposure, prioritize fixes and request approval for 4E.5. Terminology remains in phases 6–8.
+
+4E.5 fixes and 4E.6 closure follow.
