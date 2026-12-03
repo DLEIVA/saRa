@@ -9,13 +9,7 @@
       geom=list("geom",list(prob=o$geomp), .("Geometric"),c(0,Inf)),
       hypergeom=list("hyper",list(m=o$hyperm,n=o$hypern,k=o$hyperk), .("Hypergeometric"),c(max(0,o$hyperk-o$hypern),min(o$hyperm,o$hyperk))))
   } else {
-    spec <- switch(o$cdistros,
-      norm=list("norm",list(mean=o$mu,sd=o$sigma), .("Normal"),c(-Inf,Inf)),
-      tdist=list("t",list(df=o$tnu),"t",c(-Inf,Inf)),
-      chisqdist=list("chisq",list(df=o$chinu),"χ²",c(0,Inf)),
-      fdist=list("f",list(df1=o$f1nu,df2=o$f2nu),"F",c(0,Inf)),
-      exp=list("exp",list(rate=o$rate), .("Exponential"),c(0,Inf)),
-      unif=list("unif",list(min=o$unifmin,max=o$unifmax), .("Uniform"),c(o$unifmin,o$unifmax)))
+    spec <- .saraContinuousDistributionSpec(o,self)
     if(is.null(spec)) jmvcore::reject(.("Unknown continuous distribution"),code="invalid_distribution_parameters")
     positive <- setdiff(names(spec[[2]]),c("mean","min","max"))
     valid <- all(vapply(spec[[2]],function(x) length(x)==1L && is.finite(x),logical(1)))
@@ -23,6 +17,18 @@
        (o$cdistros=="unif" && o$unifmin>=o$unifmax))
       jmvcore::reject(.("Distribution parameters must be finite, scales and degrees of freedom positive, and minimum smaller than maximum"),code="invalid_distribution_parameters")
   }
+  .saraDistributionFunctions(spec)
+}
+.saraContinuousDistributionSpec <- function(o, self) {
+  switch(o$cdistros,
+      norm=list("norm",list(mean=o$mu,sd=o$sigma), .("Normal"),c(-Inf,Inf)),
+      tdist=list("t",list(df=o$tnu),"t",c(-Inf,Inf)),
+      chisqdist=list("chisq",list(df=o$chinu),"χ²",c(0,Inf)),
+      fdist=list("f",list(df1=o$f1nu,df2=o$f2nu),"F",c(0,Inf)),
+      exp=list("exp",list(rate=o$rate), .("Exponential"),c(0,Inf)),
+      unif=list("unif",list(min=o$unifmin,max=o$unifmax), .("Uniform"),c(o$unifmin,o$unifmax)))
+}
+.saraDistributionFunctions <- function(spec) {
   evaluate <- function(prefix,x,...) do.call(get(paste0(prefix,spec[[1]]),envir=asNamespace("stats")),c(list(x),spec[[2]],list(...)))
   list(d=function(x) evaluate("d",x),p=function(x,...) evaluate("p",x,...),
        q=function(x,...) evaluate("q",x,...),label=spec[[3]],support=spec[[4]])

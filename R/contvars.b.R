@@ -32,141 +32,14 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             (!is.finite(self$options$unifmin) || !is.finite(self$options$unifmax) ||
              self$options$unifmin >= self$options$unifmax))
           jmvcore::reject(.("Uniform minimum must be smaller than maximum"), code="invalid_distribution_parameters")
-        ContInfoTab <- self$results$ContInfoTab
-        Contprobstab <- self$results$Contprobstab
-        Contquantstab <- self$results$Contquantstab
-        
-        if (cdistros=='norm'){
-          cdistroslabel <- .('Normal')
-          param1 <- paste('μ:',self$options$mu)
-          param2 <- paste('σ:',self$options$sigma)  
-          paramlabel <- paste(param1,param2,sep='; ')
-        } else if (cdistros=='tdist'){
-          cdistroslabel <- 't'
-          param1 <- paste('\u03BD:',self$options$tnu)
-          paramlabel <- param1
-        } else if (cdistros=='chisqdist'){
-          cdistroslabel <- '\u03c7\u00B2'
-          param1 <- paste('\u03BD:',self$options$chinu)
-          paramlabel <- param1
-        } else if (cdistros=='fdist'){
-          cdistroslabel <- 'F'
-          param1 <- paste('\u03BD\u2081:',self$options$f1nu)
-          param2 <- paste('\u03BD\u2082:',self$options$f2nu)          
-          paramlabel <- paste(param1,param2,sep='; ')
-        } else if (cdistros=='exp'){
-          cdistroslabel <- .('Exponential')
-          param1 <- paste('\u03bb:',self$options$rate)
-          paramlabel <- param1            
-        } else if (cdistros=='unif'){
-          cdistroslabel <- .('Uniform')
-          param1 <- paste('\u03b1:',self$options$unifmin)
-          param2 <- paste('\u03b2:',self$options$unifmax)
-          paramlabel <- paste(param1,param2,sep='; ')            
-        }
-        Info <- matrix(NA,nrow=1,ncol=2)
-        
-        Info[1,1] <- cdistroslabel
-        Info[1,2] <- paramlabel
-        
-        ContInfoTab$setRow(rowNo=1, values=list(
-          DistributionColumn=Info[1,1],
-          ParametersColumn=Info[1,2]))
-        
-        ContvarValues <- private$.getcontProbValues()
-        
-        if(length(ContvarValues)>0){        
-        
-        ProbRowNo <- 1
-        
-        for(i in 1:length(ContvarValues)){
-          varname <- paste0('x = ',ContvarValues[i])
-          pdfval <- if(cdistros=='norm'){
-            dnorm(ContvarValues[i],self$options$mu,self$options$sigma)
-          } else if(cdistros=='tdist'){
-            dt(ContvarValues[i],self$options$tnu)
-          } else if(cdistros=='chisqdist'){
-            dchisq(ContvarValues[i],self$options$chinu)                
-          } else if(cdistros=='fdist'){
-            df(ContvarValues[i],self$options$f1nu,self$options$f2nu)
-          } else if(cdistros=='exp'){
-            dexp(ContvarValues[i],self$options$rate)
-          } else if(cdistros=='unif'){
-            dunif(ContvarValues[i],self$options$unifmin,self$options$unifmax)
-          }
-          cdfval <- if(cdistros=='norm'){
-            pnorm(ContvarValues[i],self$options$mu,self$options$sigma)
-          } else if(cdistros=='tdist'){
-            pt(ContvarValues[i],self$options$tnu)
-          } else if(cdistros=='chisqdist'){
-            pchisq(ContvarValues[i],self$options$chinu)                
-          } else if(cdistros=='fdist'){
-            pf(ContvarValues[i],self$options$f1nu,self$options$f2nu)
-          } else if(cdistros=='exp'){
-            pexp(ContvarValues[i],self$options$rate)
-          } else if(cdistros=='unif'){
-            punif(ContvarValues[i],self$options$unifmin,self$options$unifmax)
-          }
-          survval <- if(cdistros=='norm'){
-            pnorm(ContvarValues[i],self$options$mu,self$options$sigma,lower.tail=FALSE)
-          } else if(cdistros=='tdist'){
-            pt(ContvarValues[i],self$options$tnu,lower.tail=FALSE)
-          } else if(cdistros=='chisqdist'){
-            pchisq(ContvarValues[i],self$options$chinu,lower.tail=FALSE)                
-          } else if(cdistros=='fdist'){
-            pf(ContvarValues[i],self$options$f1nu,self$options$f2nu,lower.tail=FALSE)
-          } else if(cdistros=='exp'){
-            pexp(ContvarValues[i],self$options$rate,lower.tail=FALSE)
-          } else if(cdistros=='unif'){
-            punif(ContvarValues[i],self$options$unifmin,self$options$unifmax,lower.tail=FALSE)
-          }
-          
-          Contprobstab$setRow(rowNo=ProbRowNo, values=list(`contvarValues`=varname,
-                                                           `contpdf`=pdfval,`contcdf`=cdfval,`contsurv`=survval))
-          ProbRowNo <- ProbRowNo + 1
-        }
-        }
-        ContquantValues <- private$.getcontQuantValues()
-        
-        if(length(ContquantValues)>0){
-          
-          ProbRowNo <- 1
-          
-          for(i in 1:length(ContquantValues)){
-            varname <- jmvcore::format(.("Prob = {probability}"),
-              probability=as.character(ContquantValues[i]))
-            lTail <- if(cdistros=='norm'){
-              qnorm(ContquantValues[i],self$options$mu,self$options$sigma)
-            } else if(cdistros=='tdist'){
-              qt(ContquantValues[i],self$options$tnu)
-            } else if(cdistros=='chisqdist'){
-              qchisq(ContquantValues[i],self$options$chinu)                
-            } else if(cdistros=='fdist'){
-              qf(ContquantValues[i],self$options$f1nu,self$options$f2nu)
-            } else if(cdistros=='exp'){
-              qexp(ContquantValues[i],self$options$rate)
-            } else if(cdistros=='unif'){
-              qunif(ContquantValues[i],self$options$unifmin,self$options$unifmax)
-            }
-            rTail <- if(cdistros=='norm'){
-              qnorm(ContquantValues[i],self$options$mu,self$options$sigma,lower.tail=FALSE)
-            } else if(cdistros=='tdist'){
-              qt(ContquantValues[i],self$options$tnu,lower.tail=FALSE)
-            } else if(cdistros=='chisqdist'){
-              qchisq(ContquantValues[i],self$options$chinu,lower.tail=FALSE)                
-            } else if(cdistros=='fdist'){
-              qf(ContquantValues[i],self$options$f1nu,self$options$f2nu,lower.tail=FALSE)
-            } else if(cdistros=='exp'){
-              qexp(ContquantValues[i],self$options$rate,lower.tail=FALSE)
-            } else if(cdistros=='unif'){
-              qunif(ContquantValues[i],self$options$unifmin,self$options$unifmax,lower.tail=FALSE)
-            }
-            
-            Contquantstab$setRow(rowNo=ProbRowNo, values=list(`contquantValues`=varname,
-                                                              `contlTail`=lTail,`contrTail`=rTail))
-            ProbRowNo <- ProbRowNo + 1
-          }
-        }
+        spec <- .saraContinuousDistributionSpec(self$options,self)
+        distribution <- .saraDistributionFunctions(spec)
+        .saraSetContinuousInfo(self$results$ContInfoTab, cdistros, spec)
+
+        values <- private$.getcontProbValues()
+        .saraSetContinuousProbabilities(self$results$Contprobstab, values, distribution)
+        probabilities <- private$.getcontQuantValues()
+        .saraSetContinuousQuantiles(self, probabilities, distribution)
       },
       #### Plot functions ---- Adapted from distrACTION
       .initcontppdf = function() {
@@ -299,3 +172,35 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       }      
     )
 )
+
+
+.saraSetContinuousInfo <- function(table, family, spec) {
+    symbols <- switch(family, norm=c("μ:", "σ:"), tdist="ν:", chisqdist="ν:",
+        fdist=c("ν₁:", "ν₂:"), exp="λ:", unif=c("α:", "β:"))
+    parameters <- paste(symbols, unlist(spec[[2]], use.names=FALSE))
+    table$setRow(rowNo=1, values=list(
+        DistributionColumn=spec[[3]], ParametersColumn=paste(parameters, collapse="; ")))
+}
+
+.saraSetContinuousProbabilities <- function(table, values, distribution) {
+    for (row in seq_along(values)) {
+        x <- values[row]
+        table$setRow(rowNo=as.numeric(row), values=list(
+            contvarValues=paste0("x = ", x),
+            contpdf=distribution$d(x),
+            contcdf=distribution$p(x),
+            contsurv=distribution$p(x, lower.tail=FALSE)))
+    }
+}
+
+.saraSetContinuousQuantiles <- function(self, probabilities, distribution) {
+    table <- self$results$Contquantstab
+    for (row in seq_along(probabilities)) {
+        probability <- probabilities[row]
+        label <- jmvcore::format(.("Prob = {probability}"), probability=as.character(probability))
+        table$setRow(rowNo=as.numeric(row), values=list(
+            contquantValues=label,
+            contlTail=distribution$q(probability),
+            contrTail=distribution$q(probability, lower.tail=FALSE)))
+    }
+}
