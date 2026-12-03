@@ -57,4 +57,21 @@ Los OMV de datos se generan con cuatro variables enteras, dos nominales y dos or
 
 El runner mide el viewport y la escala, vuelve al origen del desplazamiento para las vistas generales y registra la geometría y los elementos cubiertos por las piezas de las tablas. Pillow compara cada par de PNG sin máscaras. Distingue igualdad exacta, discrepancias de hasta dos unidades por canal y diferencias mayores que requieren inspección. Una discrepancia de baja amplitud es una descripción numérica. Su relevancia la decide la revisión visual. `equivalence.json` registra las capas por separado. El PDF muestra capturas representativas por pares y los PNG conservan toda la resolución. `manifest.json` contiene SHA-256 de los artefactos, incluido el informe de equivalencia.
 
+## 5B.3 · Asociación ordinal y gráficos
+
+Usar el mismo runner con los módulos extraídos y sus archivos JMO. La opción de asociación ejecuta exclusivamente Ordinal Data.
+
+```bash
+audit_dir=$(mktemp -d)
+TMPDIR="$audit_dir" python3 -B tests/gui/e2e/run_bivariate.py \
+  --stable /ruta/5A/saRa --stable-archive /ruta/5A/saRa_35f5be7.jmo \
+  --candidate /ruta/5B/saRa --candidate-archive /ruta/5B/saRa_497e15d.jmo \
+  --stable-build 35f5be7 --candidate-build 497e15d --ordinal-association \
+  --output "$audit_dir/evidence"
+```
+
+El OMV amplía el fixture de GUI-2 con una variable ordinal constante. Se activan los ocho índices y se recorren nueve estados de tablas. Un oráculo enumera pares completos y contrasta los cinco recuentos, los ocho índices a la precisión visible y las notas localizadas. El estado recuperado debe reproducir las tablas iniciales, incluidas las notas.
+
+Cada gráfico se activa por separado y se captura con filas y columnas en el eje X. La espera exige un recurso nuevo respecto a la orientación anterior, decodificación correcta, dos cuadros de animación y estabilidad del recurso hasta la captura. El PNG completo del recurso se archiva junto a la captura del viewport desplazado al gráfico. Se comparan ambas imágenes y se conservan los mapas de diferencias. El PDF empareja los PNG completos de los gráficos con muestras de tablas para la revisión.
+
 [Informe técnico y estado](../../../docs/development/GUI_VALIDATION.md)

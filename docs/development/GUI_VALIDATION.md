@@ -133,3 +133,40 @@ SHA-256 de los OMV reproducibles.
 - CA `abad28c556c787806f206c304e352833c17572698083f8c49d203414240d28f6`
 
 El [paquete completo de Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation/GUI-2) contiene el informe compacto, JSON, los PNG originales, los mapas y recortes de diferencias, los OMV y un PDF representativo de 12 páginas. `manifest.json` registra los hashes SHA-256 de todos los archivos del paquete y `equivalence.json` registra las huellas individuales de ambos módulos.
+
+## 5B.3 · Asociación ordinal en jamovi
+
+La revisión independiente de 5B.2 fue aprobada por ChatGPT Módulo saRa. El mantenedor autorizó 5B.3 en `task/5-refactoring`. Al inicio, Git 2.34.1 confirmó que HEAD, la referencia de seguimiento y GitHub coincidían en `f6b0b78`. Las referencias de mantenimiento y GUI eran `2b1d7b7` y `b353c63`.
+
+### Identidad de los módulos
+
+| Build | Commit | SHA-256 del JMO |
+| --- | --- | --- |
+| 5A | `35f5be7acc6e226fac1247b991b860b95711883a` | `a28df5ea1a81637da1d93c356950a46460ded837209151246a666665fd132a48` |
+| 5B | `497e15d01bacf146e299160749491425bc352b0f` | `60193aba550256332b9065a7903dc27f9de4f84bca6f6caf2cf464e5781a4594` |
+
+Se reutilizó el JMO de 5A y se compiló 5B en un worktree separado con jmvtools 28.4, R integrado 4.5.0 y una copia de la caché. El compilador detectó jamovi 2.7.30 (metadatos Flatpak 2.7.27). El runner contrastó los 881 archivos de cada módulo con su JMO. Los catálogos compilados ES y CA coinciden byte a byte. Se usaron perfiles Flatpak desechables, X11 anidado y viewport 1280 × 800 a escala 1. Python 3.13.9, websocket-client 1.8.0 y Pillow 12.0.0.
+
+### Comprobaciones
+
+- Fixture de GUI-2 con ocho filas, siete pares completos, empates y niveles declarados sin observaciones, ampliado con una variable constante. El oráculo independiente enumera pares y comprueba los cinco recuentos, los ocho índices a precisión visible y la nota localizada para los cuatro índices indefinidos. Se comprueban ejes intercambiados, selecciones parciales, retirada, restauración y recuperación de la selección original.
+- Bar plot, Heatmap y Alluvial plot por separado, con filas y columnas en X. Se comprueba que cambia el recurso, que el PNG se decodifica, que llegan dos cuadros de animación y que el recurso sigue vigente al capturar. La captura del viewport muestra la parte visible del gráfico. El PNG del recurso conserva el gráfico completo de 900 × 400.
+- Ocho pruebas Python aprobadas, sintaxis Bash válida y los tres hashes del fixture original de GUI-2 reproducidos. La compilación solo generó el metadato de build en el worktree temporal. Las pruebas completas de R de 5B.2 se conservaron como evidencia previa.
+- El intento continuo terminó con SIGTERM tras las dos primeras sesiones. La matriz definitiva se ejecutó por idioma y guardó un manifiesto por pareja.
+
+### Resultados definitivos
+
+| Capa | Resultado |
+| --- | --- |
+| Funcional, estadística y lingüística | 6/6 sesiones por capa, una por build e idioma. |
+| Estados estructurados | 45/45 idénticos. También coincidieron la geometría registrada y la cobertura de las piezas. |
+| Gráficos | 18/18 recursos PNG y 18/18 capturas de viewport idénticos. |
+| Imágenes totales | 82/90 pares idénticos. Las diferencias de los ocho pares restantes se conservaron. |
+
+Cada diferencia ocupó cinco píxeles de un rectángulo de 3 × 3 del icono de búsqueda, con un máximo de 11 unidades por canal. Se observaron variaciones en la misma región entre el ensayo EN y la ejecución definitiva de `497e15d`. Las regiones de las tablas coincidieron píxel a píxel. El paquete contiene los PNG originales, mapas y recortes, los JSON, tres PDF emparejados, los OMV sintéticos y los manifiestos SHA-256. La revisión visual humana y la aceptación manual siguen pendientes.
+
+Dropbox confirmó `INFORME.md` y `evidencia-5B.3.zip` en la carpeta [5B](https://www.dropbox.com/home/saRa_GUI_Validation/5B). El ZIP contiene 294 archivos verificados. Su SHA-256 es `a7c426368e73d4ee1ad81b20ffd4b45e274d08dd9742b7f2ebbc5ec61378883c`.
+
+### Revisión manual pendiente
+
+Para cada idioma, cotejar las piezas PNG de la tabla de pares, los índices y las notas en el estado constante. Verificar los resultados al retirar y recuperar la variable. Abrir los PNG completos de los gráficos en ambas orientaciones para revisar títulos, ejes, leyendas y niveles no observados. Examinar los mapas de diferencias junto a sus dos originales. Registrar la aceptación manual por separado.

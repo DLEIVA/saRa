@@ -26,9 +26,13 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). The independent ChatGPT Módulo saRa review of closure commit `2b1d7b7` was approved.
 
+## 5B.3 — Validación gráfica ordinal
+
+Se completó la equivalencia automatizada de `497e15d` frente a `35f5be7` en EN, ES y CA. Coincidieron los 45 estados y los 18 gráficos completos. Las ocho diferencias del icono de búsqueda están archivadas. Pendientes la inspección visual humana y la aceptación manual en jamovi. Las evidencias están en Dropbox y se detallan en [validación gráfica](GUI_VALIDATION.md#5b3--asociación-ordinal-en-jamovi).
+
 ## 5B.2 — Equivalencia estadística
 
-Auditoría completada para `497e15d`. Las 125 comparaciones coincidieron en R integrado y ambas suites completas reprodujeron las incidencias conocidas de 5A con 18 PASS adicionales. Pendientes 5B.3 y la aceptación manual en jamovi. Véase [Report](REPORT.md#5b2--auditoría-de-equivalencia-estadística).
+Auditoría completada para `497e15d`. Las 125 comparaciones coincidieron en R integrado y ambas suites completas reprodujeron las incidencias conocidas de 5A con 18 PASS adicionales. ChatGPT Módulo saRa aprobó la revisión independiente de 5B.2. Véase [Report](REPORT.md#5b2--auditoría-de-equivalencia-estadística).
 
 ## 5B.1 — Asociación ordinal
 

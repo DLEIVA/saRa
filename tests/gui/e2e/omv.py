@@ -7,24 +7,27 @@ from zipfile import ZipFile, ZipInfo
 from scenarios import COLUMNS, PAIRS, ROWS
 
 
-def columns():
+def columns(constant=False):
     for measure, prefix in (("Nominal", "Nom"), ("Ordinal", "Ord")):
         yield prefix + "Rows", measure, ROWS
         yield prefix + "Cols", measure, COLUMNS
+    if constant:
+        yield "OrdConstant", "Ordinal", ("Constant",)
 
 
-def make_fixture(path, locale):
+def make_fixture(path, locale, constant=False):
     fields = []
     levels = {}
     data = bytearray()
-    for index, (name, measure, labels) in enumerate(columns()):
+    for index, (name, measure, labels) in enumerate(columns(constant)):
         fields.append({"name": name, "id": index + 1, "columnType": "Data",
                        "dataType": "Integer", "measureType": measure, "type": "integer",
                        "trimLevels": False})
         codes = {label: n + 1 for n, label in enumerate(labels)}
         levels[name] = {"labels": [[code, label, str(code), True, False, False] for label, code in codes.items()]}
         data.extend(struct.pack(f"<{len(PAIRS)}i",
-                                *(codes.get(pair[index % 2], -2147483648) for pair in PAIRS)))
+                                *(codes.get(pair[index % 2], -2147483648) if name != "OrdConstant"
+                                  else 1 for pair in PAIRS)))
     with ZipFile(path, "w") as archive:
         archive.writestr(ZipInfo("meta"), "Manifest-Version: 1.0\nData-Archive-Version: 1.0.2\n"
                          "jamovi-Archive-Version: 11.0\nCreated-By: saRa GUI-2 fixture\n")

@@ -4,6 +4,7 @@ import json
 import math
 
 from desktop import until
+from ordinal import INDICES, PLOTS, association_reference, capture_plot, check_association, plot_source
 from scenarios import contingency_reference, require
 
 
@@ -104,7 +105,7 @@ def check_table(freq, rows, columns, variable_names, pairs, metrics, tr):
                 check_rendered_number(actual, value, metric)
 
 
-def scenario(gui, case, tr, capture):
+def scenario(gui, case, tr, capture, ordinal_association=False):
     nominal = case["analysis"] == "bivcat"
     prefix = "Nom" if nominal else "Ord"
     row_var, col_var = (prefix + "Rows", prefix + "Cols")
@@ -118,13 +119,26 @@ def scenario(gui, case, tr, capture):
         "Row", "Column", "Total"]
     for option in cell_controls:
         set_control(gui, "label", tr(option), '.querySelector("input").checked', True)
-    for group in ("Statistics", "Plots"):
+    def expand(group, expanded):
         set_control(gui, "button[aria-level]", tr(group),
-                    '.getAttribute("aria-expanded")', "false")
+                    '.getAttribute("aria-expanded")', str(expanded).lower())
+
+    expand("Statistics", ordinal_association)
+    expand("Plots", False)
+    if ordinal_association:
+        for index in INDICES:
+            set_control(gui, "label", tr(index), '.querySelector("input").checked', True)
 
     def capture_step(stage, row=None, col=None):
         expected_targets = {"Rows": [row] if row else [], "Columns": [col] if col else []}
         complete = row is not None and col is not None
+        row_levels, col_levels, observations = rows, columns, pairs
+        if row == col_var:
+            row_levels, col_levels = columns, rows
+            observations = [(b, a) for a, b in pairs]
+        if col == "OrdConstant":
+            col_levels = ["Constant"]
+            observations = [(a, "Constant") for a, _ in pairs]
 
         def ready(state):
             selected = target_state(gui)
@@ -133,7 +147,7 @@ def scenario(gui, case, tr, capture):
                 return False
             freq = table(state)
             if complete:
-                return (freq and len(freq["rows"]) == 4 * len(metrics) and
+                return (freq and len(freq["rows"]) == (len(row_levels) + 1) * len(metrics) and
                         col in freq["header"][0] and row in freq["header"][-1] and
                         freq["rows"][-len(metrics)][-1] == "7" and
                         len(state["tables"]) >= 2 and
@@ -149,7 +163,7 @@ def scenario(gui, case, tr, capture):
         context, state = gui.settle(ready)
         title = tr("Categorical Data" if nominal else "Ordinal Data")
         require(title in state["titles"], f"Localized analysis title: {state['titles']}")
-        for group, expanded in (("Cells", "true"), ("Statistics", "false"), ("Plots", "false")):
+        for group, expanded in (("Cells", "true"), ("Statistics", str(ordinal_association).lower()), ("Plots", "false")):
             require(any(c["label"] == tr(group) and c["expanded"] == expanded
                         for c in state["controls"]), f"Unexpected layout for {group} at {stage}")
         checked = {c["label"] for c in state["controls"] if c["checked"]}
@@ -166,11 +180,10 @@ def scenario(gui, case, tr, capture):
                 require(all(note in " ".join(cell for line in entry["footer"] for cell in line)
                             for entry in state["tables"] if entry["id"] != FREQ),
                         "Localized note on unused categories")
-            if row == row_var:
-                check_table(table(state), rows, columns, (row, col), pairs, metrics, tr)
-            else:
-                check_table(table(state), columns, rows, (row, col),
-                            [(b, a) for a, b in pairs], metrics, tr)
+            check_table(table(state), row_levels, col_levels, (row, col), observations, metrics, tr)
+            if ordinal_association:
+                counts, indices = association_reference(observations, row_levels, col_levels)
+                check_association(state, row, col, counts, indices, tr)
         capture(stage, context, state, target_state(gui))
         return state["tables"]
 
@@ -194,3 +207,37 @@ def scenario(gui, case, tr, capture):
     transfer(gui, col_var, 1)
     restored = capture_step("restored", row_var, col_var)
     require(complete == restored, "Restored result tables match original orientation")
+
+    if ordinal_association:
+        transfer(gui, col_var, 1, remove=True)
+        transfer(gui, "OrdConstant", 1)
+        capture_step("constant", row_var, "OrdConstant")
+        transfer(gui, "OrdConstant", 1, remove=True)
+        transfer(gui, col_var, 1)
+        recovered = capture_step("recovered", row_var, col_var)
+        require(complete == recovered, "Recovered tables and notes match the original result")
+        expand("Plots", True)
+        check_plots(gui, tr, capture, complete)
+
+
+def check_plots(gui, tr, capture, expected_tables):
+    context = until(gui.results_context, "Plot results frame")
+    for plot, label in PLOTS.items():
+        previous = plot_source(gui, context, plot)
+        set_control(gui, "label", tr(label), '.querySelector("input").checked', True)
+        first = None
+        for axis in ("xrows", "xcols"):
+            set_control(gui, f"label:has(#{axis})", tr("Rows" if axis == "xrows" else "Columns"),
+                        '.querySelector("input").checked', True)
+            context, state = gui.settle(lambda s: s["tables"] == expected_tables and
+                                        tr(label) in s["titles"])
+            asset, png = capture_plot(gui, context, plot, previous, tr(label))
+            previous = asset["source"]
+            if axis == "xrows":
+                first = png
+            else:
+                require(first != png, f"{label} changed after switching orientation")
+            capture(f"{plot}-{axis}", context, state, target_state(gui),
+                    plot=(plot, asset, png))
+        set_control(gui, "label", tr(label), '.querySelector("input").checked', False)
+        gui.settle(lambda s: s["tables"] == expected_tables and tr(label) not in s["titles"])

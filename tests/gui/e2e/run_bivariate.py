@@ -14,6 +14,7 @@ from bivariate import scenario
 from desktop import PAINT, TABLES, desktop, until
 from equivalence import visual_difference
 from omv import make_fixture, read_fixture
+from ordinal import plot_node, plot_source
 from run import sha256, terminate, write_json
 from scenarios import contingency_cases, require
 
@@ -56,7 +57,7 @@ def viewport(gui):
     return gui.js("[innerWidth, innerHeight, devicePixelRatio, visualViewport.scale]")
 
 
-def snapshot(gui, path, context, state, targets, stage):
+def snapshot(gui, path, context, state, targets, stage, plot=None):
     opt, _ = gui.options()
     for frame in (opt, context, None):
         gui.js(RESET, frame)
@@ -71,15 +72,34 @@ def snapshot(gui, path, context, state, targets, stage):
             return {id: node.dataset.name, visible: !!node.querySelector('table')?.getClientRects().length,
                 box: [rect.x, rect.y, rect.width, rect.height]};
         })""", context)
+    assets = []
+    if plot:
+        name, asset, content = plot
+        size = asset["size"]
+        raw = path.with_name(path.name + "-render.png")
+        raw.write_bytes(content)
+        with Image.open(raw) as image:
+            image.load()
+            require(list(image.size) == size, "Captured plot dimensions match the decoded image")
+        assets.append({"file": raw.name, "size": size})
+        gui.js(f"{plot_node(name)}.scrollIntoView("
+               "{block:'center', inline:'start', behavior:'instant'})", context)
+        gui.js("new Promise(resolve => requestAnimationFrame(() => "
+               "requestAnimationFrame(() => resolve(true))))", context)
+        until(lambda: gui.js(PAINT, context), "Paint after scrolling to plot")
     png = path.with_suffix(".png")
     gui.cdp.screenshot(gui.page, png)
+    if plot:
+        require(plot_source(gui, context, name) == asset["source"],
+                "Plot resource changed while capturing the viewport")
     tiles = []
-    if stage == "both":
+    if stage in ("both", "constant", "recovered"):
         tiles = gui.tiled(context, TILING, path.with_name(path.name + "-table"),
                           paint_context=context)
     require(gui.state(context) == state, "DOM changed while recording the baseline geometry")
     return {"state": state, "targets": targets, "viewport": measured, "geometry": geometry,
-            "scroll_origin": [0, 0], "png": png.name, "tiles": tiles}
+            "scroll_origin": "plot" if plot else [0, 0],
+            "png": png.name, "tiles": tiles, "assets": assets}
 
 
 def save(gui, path):
@@ -119,14 +139,14 @@ def roundtrip(module, locale, caption, original, saved, reopened):
             "reopened_sha256": sha256(reopened)}
 
 
-def pdf(output, samples):
+def pdf(output, samples, stable_build, candidate_build):
     if not samples:
         return
     pages = []
     for case, stable, candidate in samples:
         page = Image.new("RGB", (1100, 382), "white")
         drawer = ImageDraw.Draw(page)
-        drawer.text((12, 9), case + "    Stable b8f0774 / Candidate 35f5be7", fill="black")
+        drawer.text((12, 9), f"{case}    Base {stable_build} / Candidate {candidate_build}", fill="black")
         for index, file in enumerate((stable, candidate)):
             with Image.open(file) as original:
                 image = original.convert("RGB")
@@ -143,7 +163,13 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--locale", choices=LOCALES, action="append")
     parser.add_argument("--analysis", choices=("bivcat", "bivord"), action="append")
+    parser.add_argument("--ordinal-association", action="store_true",
+                        help="Run the 5B.3 ordinal association and plot checks instead of GUI-2")
+    parser.add_argument("--stable-build", default="b8f0774")
+    parser.add_argument("--candidate-build", default="35f5be7")
     args = parser.parse_args()
+    require(not args.ordinal_association or not args.analysis or args.analysis == ["bivord"],
+            "The ordinal association scenario requires bivord")
     output = args.output.resolve()
     require(not output.is_relative_to(Path(__file__).resolve().parents[3]),
             "Use an evidence directory outside the checkout")
@@ -158,13 +184,14 @@ def main():
     locale_list = args.locale or LOCALES
     for locale in locale_list:
         path = output / f"fixture-{locale}.omv"
-        make_fixture(path, locale)
+        make_fixture(path, locale, constant=args.ordinal_association)
         fixtures[locale] = {"sha256": sha256(path), "metadata": read_fixture(path)}
     cases = [case for case in contingency_cases()
-             if not args.analysis or case["analysis"] in args.analysis]
+             if case["analysis"] in (["bivord"] if args.ordinal_association
+                                    else args.analysis or ["bivcat", "bivord"])]
     for name, module, archive, expected in (
-            ("stable", args.stable, args.stable_archive, "b8f0774"),
-            ("candidate", args.candidate, args.candidate_archive, "35f5be7")):
+            ("stable", args.stable, args.stable_archive, args.stable_build),
+            ("candidate", args.candidate, args.candidate_archive, args.candidate_build)):
         builds[name] = module_identity(module, archive)
         require(builds[name]["build"] == expected, f"Requested {name} build")
         folder = output / name
@@ -186,13 +213,13 @@ def main():
                                  "synthetic.omv") as gui:
                         until(lambda: gui.locale() == locale, "Configured language")
 
-                        def capture(stage, context, state, targets):
+                        def capture(stage, context, state, targets, plot=None):
                             key = f"{prefix}-{stage}"
-                            data = snapshot(gui, folder / key, context, state, targets, stage)
+                            data = snapshot(gui, folder / key, context, state, targets, stage, plot)
                             records[name, key] = data
                             write_json(folder / f"{key}.json", data)
 
-                        scenario(gui, case, tr, capture)
+                        scenario(gui, case, tr, capture, ordinal_association=args.ordinal_association)
                         if case["analysis"] == "bivcat":
                             require(save(gui, saved) == read_fixture(original),
                                     "Saved OMV retained metadata and data")
@@ -218,6 +245,8 @@ def main():
         same_coverage = ([tile["elements"] for tile in a["tiles"]] ==
                          [tile["elements"] for tile in b["tiles"]])
         result["tile_coverage_identical"] = same_coverage
+        matches.extend((left["file"], right["file"]) for left, right in
+                       zip(a["assets"], b["assets"], strict=True))
         if same_coverage:
             matches.extend((left["file"], right["file"]) for left, right in
                            zip(a["tiles"], b["tiles"], strict=True))
@@ -231,9 +260,12 @@ def main():
                 last, other = matches[-1]
                 samples.append((key + " (last tile)", output / "stable" / last,
                                 output / "candidate" / other))
+        for left, right in zip(a["assets"], b["assets"], strict=True):
+            samples.append((key, output / "stable" / left["file"],
+                            output / "candidate" / right["file"]))
         comparisons.append(result)
-    pdf(output / "equivalence.pdf", samples)
-    expected_states = len(locale_list) * len(cases) * 7
+    pdf(output / "equivalence.pdf", samples, args.stable_build, args.candidate_build)
+    expected_states = len(locale_list) * len(cases) * (15 if args.ordinal_association else 7)
     passed = (not any(session.get("status") == "failed" for session in sessions)
               and len(comparisons) == expected_states
               and all(entry["structured_identical"] for entry in comparisons))

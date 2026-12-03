@@ -1,5 +1,9 @@
 # Latest technical report
 
+## 5B.3 — Validación gráfica automatizada de la asociación ordinal
+
+Tras aprobarse la revisión independiente de 5B.2, se compararon `35f5be7` y `497e15d` en seis sesiones aisladas en EN, ES y CA. Los 45 estados estructurados coincidieron, incluidos los cinco recuentos de pares, los ocho índices y las notas. Coincidieron los 18 PNG completos de barplot, heatmap y alluvial y sus 18 vistas de pantalla. De los 90 pares de imágenes, 82 fueron exactos. Los otros ocho difirieron en cinco píxeles por imagen del icono de búsqueda. Se archivaron los originales y los mapas. Pasaron ocho pruebas Python. Véanse la identidad de los builds, la evidencia y la lista de revisión manual pendiente en [validación gráfica](GUI_VALIDATION.md#5b3--asociación-ordinal-en-jamovi).
+
 ## 5B.2 — Auditoría de equivalencia estadística
 
 Tras la aprobación independiente de 5B.1 por ChatGPT Módulo saRa, el mantenedor autorizó 5B.2 y su publicación. Al inicio, Git 2.34.1 confirmó el árbol limpio y la coincidencia de las referencias locales, de seguimiento y remotas en `58751ea` (refactorización), `2b1d7b7` (mantenimiento) y `b353c63` (GUI). Las diferencias entre el candidato funcional `497e15d` y `58751ea` son documentales.

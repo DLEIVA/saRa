@@ -13,6 +13,8 @@ from PIL import Image
 from desktop import temporary_profile
 from equivalence import visual_difference
 from omv import make_fixture, read_fixture
+from ordinal import association_reference
+from scenarios import COLUMNS, PAIRS, ROWS
 
 
 class FixtureTests(unittest.TestCase):
@@ -35,6 +37,31 @@ class FixtureTests(unittest.TestCase):
                          [3, "UnusedRow", "3", True, False, False])
         self.assertNotIn(3, metadata["values"][16:24])
         self.assertEqual(metadata["values"][23], -2147483648)
+
+
+    def test_ordinal_constant_is_declared_and_complete(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "ordinal.omv"
+            make_fixture(path, "es", constant=True)
+            data = read_fixture(path)
+        field = data["fields"][-1]
+        self.assertEqual((field["name"], field["measure"]), ("OrdConstant", "Ordinal"))
+        self.assertEqual(field["levels"], [[1, "Constant", "1", True, False, False]])
+        self.assertEqual(data["values"][-8:], [1] * 8)
+
+
+class OrdinalReferenceTests(unittest.TestCase):
+    def test_ties_missing_levels_and_constant(self):
+        counts, indices = association_reference(PAIRS, ROWS, COLUMNS)
+        self.assertEqual(counts, (6, 1, 9, 9, 4))
+        self.assertEqual(indices, (5/7, 5/21, 5/12, 15/49, 5/12, 5/12, 5/12, 5/17))
+        constant = [(row, "Constant") for row, _ in PAIRS]
+        counts, indices = association_reference(constant, ROWS, ["Constant"])
+        self.assertEqual(counts, (0, 0, 9, 21, 9))
+        self.assertEqual(indices, (None, 0, None, None, None, 0, 0, 0))
+        swapped = [(col, row) for row, col in constant]
+        _, indices = association_reference(swapped, ["Constant"], ROWS)
+        self.assertEqual(indices, (None, 0, None, None, 0, None, 0, 0))
 
 
 class ProfileTests(unittest.TestCase):
