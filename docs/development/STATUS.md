@@ -26,6 +26,10 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). The independent ChatGPT Módulo saRa review of closure commit `2b1d7b7` was approved.
 
+## 5B.1 — Asociación ordinal
+
+El punto de control `497e15d` separa el cálculo, la presentación, las notas y la preparación de gráficos. La comparación inicial en R local fue exacta y las 451 aserciones específicas pasaron. Base funcional `35f5be7`, infraestructura GUI-2 integrada en `2ff81e5`. El punto de control queda pendiente de aceptación manual en jamovi. 5B.2 y 5C siguen pendientes. Véase [Report](REPORT.md#5b1--punto-de-control-de-asociación-ordinal).
+
 ## Phase 5A — Shared contingency-table constructor
 
 The maintainer authorized 5A on `task/5-refactoring` from `maintenance/1.0.1` at `2b1d7b7`. Candidate `35f5be7` extracts the shared nominal and ordinal table construction. The before/after comparison matched 75 states in each R runtime. See [Report](REPORT.md) for reproduction and validation. ChatGPT Módulo saRa aprobó técnicamente GUI-2 y el mantenedor aceptó 5A por equivalencia automatizada. La inspección visual humana y la aceptación manual siguen pendientes. El mantenedor autorizó iniciar 5B.1.

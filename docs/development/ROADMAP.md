@@ -6,8 +6,9 @@
 3. Native i18n, dynamic templates, Spanish/Catalan catalogue recovery and technical audit (done).
 4. UI and behavior (closed in 4E.6): A inventory, B dependencies, C layout, D frequency updates and E global audit. Linux acceptance and fast-forward integration are recorded in [Report](REPORT.md). F4-08 panel scroll persists and phase 4D has no demonstrated GUI performance gain. F4E.4-06 remains a design decision about explicitly admitting ordinal variables in Categorical Data. Upstream issues remain tracked in [Known issues](KNOWN_ISSUES.md).
 5. Behaviour-preserving refactoring from `2b1d7b7`.
-   - 5A — Shared nominal and ordinal contingency-table constructor. Implemented on the work branch, pending independent review.
-   - 5B — Decompose ordinal association.
+   - 5A — Shared nominal and ordinal contingency-table constructor. Aceptada por equivalencia automatizada.
+   - 5B.1 — Separar cálculo, presentación, notas y preparación de gráficos ordinales. Equivalencia inicial verificada en R local.
+   - 5B.2 — Pendiente.
    - 5C — Decompose Wilcoxon.
    - 5D — Refactor continuous distributions.
    - 5E — Initialize and prepare Categorical Data plots.
