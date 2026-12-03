@@ -40,7 +40,6 @@ options:
       title: "Std. Deviation (σ)"
       type: Number
       default: 1
-      min: 0
       description:
           R: >
             a number specifying standard deviation in normal distribution 
@@ -49,7 +48,6 @@ options:
       title: df (ν)
       type: Number
       default: 10      
-      min: 0
       description:
           R: >
             Degrees of freedom for the t distribution  
@@ -58,7 +56,6 @@ options:
       title: df (ν)
       type: Number
       default: 10      
-      min: 0
       description:
           R: >
             Degrees of freedom for the \u03c6\u00B2 distribution  
@@ -67,7 +64,6 @@ options:
       title: df numerator (ν1)
       type: Number
       default: 10      
-      min: 0
       description:
           R: >
             Degrees of freedom in the numerator for the F distribution  
@@ -76,7 +72,6 @@ options:
       title: df denominator (ν2)
       type: Number
       default: 10      
-      min: 0
       description:
           R: >
             Degrees of freedom in the denominator for the F distribution 
@@ -85,7 +80,6 @@ options:
       title: Rate (λ)
       type: Number
       default: 10
-      min: 0
       description:
           R: >
             a number specifying rate (lambda) in the exponential distribution            

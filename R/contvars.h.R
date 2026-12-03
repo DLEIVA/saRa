@@ -57,33 +57,27 @@ contvarsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..sigma <- jmvcore::OptionNumber$new(
                 "sigma",
                 sigma,
-                default=1,
-                min=0)
+                default=1)
             private$..tnu <- jmvcore::OptionNumber$new(
                 "tnu",
                 tnu,
-                default=10,
-                min=0)
+                default=10)
             private$..chinu <- jmvcore::OptionNumber$new(
                 "chinu",
                 chinu,
-                default=10,
-                min=0)
+                default=10)
             private$..f1nu <- jmvcore::OptionNumber$new(
                 "f1nu",
                 f1nu,
-                default=10,
-                min=0)
+                default=10)
             private$..f2nu <- jmvcore::OptionNumber$new(
                 "f2nu",
                 f2nu,
-                default=10,
-                min=0)
+                default=10)
             private$..rate <- jmvcore::OptionNumber$new(
                 "rate",
                 rate,
-                default=10,
-                min=0)
+                default=10)
             private$..unifmin <- jmvcore::OptionNumber$new(
                 "unifmin",
                 unifmin,

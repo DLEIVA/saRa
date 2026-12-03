@@ -62,7 +62,7 @@ Acceptance completed with 23/23 manual checks on Linux and post-integration auto
 | --- | --- | --- |
 | 4E.5A | F4E.4-02, F4E.4-03 | Implemented and tested. |
 | 4E.5B | F4E.4-01, F4E.4-04 | Implemented and tested. |
-| 4E.5C | F4E.4-05 | Pending. |
+| 4E.5C | F4E.4-05 | Implemented and tested. |
 | 4E.5D | F4E.4-07 | Pending. |
 | 4E.5E | Integrated audit, build, installation and publication | Pending. |
 

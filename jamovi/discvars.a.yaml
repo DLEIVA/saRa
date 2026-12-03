@@ -29,7 +29,6 @@ options:
     - name: binomn
       title: Number of trials
       type: Integer
-      min: 0
       default: 10
       description:
           R: >
@@ -38,8 +37,6 @@ options:
     - name: binomp
       title: Probability
       type: Number
-      min: 0.
-      max: 1.
       default: 0.5
       description:
           R: >
@@ -48,7 +45,6 @@ options:
     - name: lambda
       title: "Mean (\u03BB)"
       type: Number
-      min: 0
       default: 10      
       description:
           R: >
@@ -65,8 +61,6 @@ options:
     - name: negbinomp
       title: Probability
       type: Number
-      min: 0.
-      max: 1.
       default: 0.5
       description:
           R: >
@@ -75,8 +69,6 @@ options:
     - name: geomp
       title: Probability
       type: Number
-      min: 0.
-      max: 1.      
       default: 0.5
       description:
           R: >
@@ -85,7 +77,6 @@ options:
     - name: hyperm
       title: Successes
       type: Integer
-      min: 0
       default: 10
       description:
           R: >
@@ -94,7 +85,6 @@ options:
     - name: hypern
       title: Failures
       type: Integer
-      min: 0
       default: 10
       description:
           R: >

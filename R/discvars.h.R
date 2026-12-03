@@ -52,18 +52,14 @@ discvarsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..binomn <- jmvcore::OptionInteger$new(
                 "binomn",
                 binomn,
-                min=0,
                 default=10)
             private$..binomp <- jmvcore::OptionNumber$new(
                 "binomp",
                 binomp,
-                min=0,
-                max=1,
                 default=0.5)
             private$..lambda <- jmvcore::OptionNumber$new(
                 "lambda",
                 lambda,
-                min=0,
                 default=10)
             private$..negbinomr <- jmvcore::OptionInteger$new(
                 "negbinomr",
@@ -72,24 +68,18 @@ discvarsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..negbinomp <- jmvcore::OptionNumber$new(
                 "negbinomp",
                 negbinomp,
-                min=0,
-                max=1,
                 default=0.5)
             private$..geomp <- jmvcore::OptionNumber$new(
                 "geomp",
                 geomp,
-                min=0,
-                max=1,
                 default=0.5)
             private$..hyperm <- jmvcore::OptionInteger$new(
                 "hyperm",
                 hyperm,
-                min=0,
                 default=10)
             private$..hypern <- jmvcore::OptionInteger$new(
                 "hypern",
                 hypern,
-                min=0,
                 default=10)
             private$..hyperk <- jmvcore::OptionInteger$new(
                 "hyperk",
