@@ -1,5 +1,23 @@
 # Latest technical report
 
+## 5C.2 — Auditoría de equivalencia de Wilcoxon
+
+Al retomar la auditoría, HEAD, el seguimiento y GitHub coincidían en `43bb0e7`, con árbol limpio. El candidato funcional es `8818d5a` y la referencia anterior al refactor es `958aa3e`. Se reutilizaron las 44 comparaciones y las 481 aserciones específicas de 5C.1 en R local.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Equivalencia en R integrado 4.5.0, jmvcore 2.7.12 | **44/44 exactas**, incluidos tipos de celda, notas, estado de gráficos y estado final del generador aleatorio. El mismo aviso de resta de factores ordenados apareció en ambas capturas. |
+| Suite completa en R local 4.6.2, jmvcore 28.3 | **3487 PASS**, 0 FAIL, 0 WARN, 3 SKIP conocidos. |
+| Suite completa en R integrado | **3485 PASS**, 4 FAIL, 3 WARN, 0 SKIP. Coinciden los mensajes y las ubicaciones de las incidencias de 5B.2. |
+| JavaScript y Python | Evidencia previa de **34/34** y **8/8** reutilizada tras confirmar la identidad de los archivos de cada prueba y su infraestructura. |
+| Catálogos ES y CA | **595/595** claves y traducciones por idioma en una nueva extracción, idénticas a los PO versionados. |
+
+Se ejecutaron los scripts de captura de 5C.1 sobre copias aisladas y se compararon con `identical(num.eq=FALSE, single.NA=FALSE)`. Para los casos bootstrap se conservó la semilla 14031 y se usaron 499 réplicas. Las ejecuciones integradas usaron Rscript por consola en Flatpak.
+
+Ambas suites registran 15 PASS nuevos de Wilcoxon y ocho comprobaciones menos en el chequeo estático de `test-categorical-plot-theme.R`, que recorre el cuerpo de `.run()`. La auditoría compensó ese cambio de alcance recorriendo el archivo completo, incluidos los helpers. Las 23 llamadas con espacio de nombres coincidieron en ambos commits y las ocho funciones distintas son exportaciones públicas. La reconstrucción y el callback, los esquemas, las opciones, los identificadores y los catálogos versionados se conservaron. Los scripts, las capturas y los logs de auditoría se conservan fuera del repositorio.
+
+Quedan pendientes la validación gráfica de 5C.3 y la aceptación manual en jamovi. Se mantiene la lista de comprobaciones manuales de 5C.1.
+
 ## 5C.1 — Descomposición de Wilcoxon
 
 - Git 2.34.1 confirmó el árbol limpio y la coincidencia entre las referencias locales, de seguimiento y remotas en `958aa3e` (refactorización), `2b1d7b7` (mantenimiento) y `b353c63` (GUI).

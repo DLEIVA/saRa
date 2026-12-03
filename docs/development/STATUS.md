@@ -26,9 +26,13 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). The independent ChatGPT Módulo saRa review of closure commit `2b1d7b7` was approved.
 
+## 5C.2 — Equivalencia de Wilcoxon
+
+Auditoría completada para `8818d5a`. Coincidieron 44/44 capturas en R integrado y las suites completas reprodujeron las incidencias conocidas de 5B.2. Pendientes 5C.3 y la aceptación manual en jamovi. Véase [Report](REPORT.md#5c2--auditoría-de-equivalencia-de-wilcoxon).
+
 ## 5C.1 — Wilcoxon
 
-El candidato `8818d5a` conserva la salida de Wilcoxon en 44 comparaciones estrictas y supera 481 aserciones específicas en R local. Pendientes 5C.2, 5C.3 y la aceptación manual en jamovi. Véase [Report](REPORT.md#5c1--descomposición-de-wilcoxon).
+El candidato `8818d5a` conserva la salida de Wilcoxon en 44 comparaciones estrictas y supera 481 aserciones específicas en R local. La auditoría posterior se documenta en 5C.2. Véase [Report](REPORT.md#5c1--descomposición-de-wilcoxon).
 
 ## 5B — Aceptación automatizada
 

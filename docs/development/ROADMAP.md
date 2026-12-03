@@ -11,7 +11,7 @@
    - 5B.2 — Auditoría de equivalencia estadística completada para `497e15d`.
    - 5B.3 — Validación gráfica completada y 5B cerrada por equivalencia automatizada. Pendientes la inspección visual humana y la aceptación manual en jamovi.
    - 5C.1 — Descomposición de Wilcoxon. Equivalencia inicial verificada en R local.
-   - 5C.2 — Auditoría completa pendiente.
+   - 5C.2 — Auditoría de equivalencia completada para `8818d5a`.
    - 5C.3 — Validación gráfica pendiente.
    - 5D — Refactor continuous distributions.
    - 5E — Initialize and prepare Categorical Data plots.
