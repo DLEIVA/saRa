@@ -1,6 +1,10 @@
 
 # This file is a generated template, your changes will not be overwritten
 
+.saraCompleteWilcoxonPair <- function(pair) {
+    !is.null(pair$i1) && !is.null(pair$i2)
+}
+
 wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     "wilcoxTClass",
     inherit = wilcoxTBase,
@@ -9,6 +13,8 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         
         data <- self$data
         selectedPairs <- self$options$pairs
+        if (self$options$missps == "listwise")
+          selectedPairs <- Filter(.saraCompleteWilcoxonPair, selectedPairs)
         selectedVariables <- unique(unlist(lapply(selectedPairs, function(pair) c(pair$i1, pair$i2))))
         if (length(selectedVariables) > 0) data <- data[selectedVariables]
         
@@ -19,7 +25,7 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         
         confInt <- self$options$ciWidthps / 100
         
-        if (self$options$get('missps') == 'listwise')
+        if (self$options$missps == "listwise" && length(selectedVariables) > 0L)
           data <- jmvcore::naOmit(data)
         
         confInt <- self$options$get("ciWidthps") / 100
@@ -35,7 +41,7 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           name1 <- pair$i1
           name2 <- pair$i2
           
-          if (is.null(name1) || is.null(name2))
+          if (!.saraCompleteWilcoxonPair(pair))
             next()
           
           data[[name1]] <- jmvcore::toNumeric(data[[name1]])
@@ -215,7 +221,16 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         hypothesis <- self$options$hypothesisps
         reps <- self$options$numR
         
-        table <- self$results$wilcoxttest
+        pairs <- self$options$pairs
+        oldTable <- self$results$wilcoxttest
+        # jmvcore can retain cached footnotes when rows are deleted or replaced.
+        # Rebuild this table from its generated schema with fresh cells.
+        table <- wilcoxTResults$new(self$options)$wilcoxttest
+        for (note in oldTable$notes)
+          if (!note$init) table$setNote(note$key, note$note, init=FALSE)
+        self$results$add(table)
+        if (!any(vapply(pairs, .saraCompleteWilcoxonPair, logical(1))))
+          table$setVisible(FALSE)
         cisMed <- self$results$cisMedps
         cisHL <- self$results$cisHLps
         
@@ -229,7 +244,9 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         cisHL$getColumn('cilHL')$setSuperTitle(ciTitle)
         cisHL$getColumn('ciuHL')$setSuperTitle(ciTitle)
         
-        if (hypothesis == 'oneGreater')
+        if (!length(pairs))
+          table$setNote("hyp", NULL)
+        else if (hypothesis == 'oneGreater')
           table$setNote("hyp", jmvcore::format("H\u2090 \u03BE\u2009<sub>{}</sub> > 0", .("Measure 1 - Measure 2")))
         else if (hypothesis == 'twoGreater')
           table$setNote("hyp", jmvcore::format("H\u2090 \u03BE\u2009<sub>{}</sub> < 0", .("Measure 1 - Measure 2")))
@@ -239,7 +256,6 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if(self$options$ciMediansps & self$options$ciMethodps=='boot')
           cisMed$setNote("numR", jmvcore::format(.("Number of bootstrap replicates: {replicates}"),replicates=reps))
         
-        pairs <- self$options$pairs
         descTable <- self$results$descps
         plots <- self$results$plotsps
         
@@ -247,7 +263,7 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           
           pair <- pairs[[i]]
           
-          table$setRow(rowKey=pair, list(
+          table$addRow(rowKey=pair, values=list(
             `var1`=pair$i1,
             `var2`=pair$i2))
           
