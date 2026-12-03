@@ -170,3 +170,7 @@ Dropbox confirmó `INFORME.md` y `evidencia-5B.3.zip` en la carpeta [5B](https:/
 ### Revisión manual pendiente
 
 Para cada idioma, cotejar las piezas PNG de la tabla de pares, los índices y las notas en el estado constante. Verificar los resultados al retirar y recuperar la variable. Abrir los PNG completos de los gráficos en ambas orientaciones para revisar títulos, ejes, leyendas y niveles no observados. Examinar los mapas de diferencias junto a sus dos originales. Registrar la aceptación manual por separado.
+
+### Aceptación automatizada de 5B
+
+ChatGPT Módulo saRa aprobó la revisión independiente del checkpoint `958aa3e`. El mantenedor cerró 5B por equivalencia automatizada para el candidato `497e15d`. La inspección visual humana y la aceptación manual siguen pendientes.

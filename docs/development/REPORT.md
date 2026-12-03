@@ -1,5 +1,18 @@
 # Latest technical report
 
+## 5C.1 — Descomposición de Wilcoxon
+
+- Git 2.34.1 confirmó el árbol limpio y la coincidencia entre las referencias locales, de seguimiento y remotas en `958aa3e` (refactorización), `2b1d7b7` (mantenimiento) y `b353c63` (GUI).
+- El candidato `8818d5a` separa la selección para eliminación listwise, los estadísticos T, z, p y correlación de rangos, la escritura de tablas, las notas y el estado de los gráficos. Conserva los helpers de intervalos de mediana, Hodges–Lehmann y gráficos, y el orden de las llamadas al bootstrap. La reconstrucción y localización de tablas en `.init()` y el callback de renderizado permanecen idénticos a la base.
+- Captura de referencia previa a la edición en R 4.6.2, jmvcore 28.3, DescTools 0.99.60 y boot 1.3.32, con copias aisladas de `958aa3e` y `8818d5a`. Coincidieron 44/44 estados mediante `identical(num.eq=FALSE, single.NA=FALSE)`. Se registraron tablas, columnas, valores y tipos de celdas, notas, estado de gráficos y estado final del generador aleatorio. Las notas R6 se compararon por clave, texto y marca de inicialización.
+- La matriz contiene 24 combinaciones de eliminación, hipótesis, intervalos exactos o bootstrap y visibilidad de la tabla de medianas, más ocho casos de borde y opciones y 12 estados de retirada y restauración en sesiones con títulos EN, ES y CA. Los pares contienen empates, ceros, ausentes, casos insuficientes e incompletos. Para repetir el bootstrap se restaura la semilla 14031 por caso y se usan 499 réplicas. El aviso de resta entre factores ordenados se reprodujo en ambas capturas. La comparación detectó una coerción intermedia de medianas enteras a doble y la versión final conserva el tipo de cada celda.
+- Las pruebas específicas de Wilcoxon, títulos reconstruidos y traducciones en testthat 3.3.2 dieron 481 PASS, 0 FAIL, 0 WARN y 0 SKIP. Dos regresiones fijan el bootstrap con solo gráficos (pares válidos, orden e intervalos) y los tipos de las celdas de mediana. Se verificaron los literales traducibles, los esquemas y las correcciones F4E.4-02, F4E.4-03 y F4E.5-03.
+- Pendientes 5C.2, 5C.3 y la aceptación manual en jamovi. Para la revisión manual, seleccionar dos pares con ausentes en filas distintas, alternar listwise y per-analysis y comparar T, z, p, tamaños del efecto e intervalos con la referencia. Retirar y restaurar los pares en EN, ES y CA y verificar la visibilidad, el título, las notas y los gráficos.
+
+## 5B — Aceptación técnica y automatizada
+
+ChatGPT Módulo saRa aprobó la revisión independiente de 5B.3 y el mantenedor cerró 5B por equivalencia automatizada bajo el criterio aplicado en 5A. El candidato funcional es `497e15d` y el checkpoint gráfico es `958aa3e`. La revisión se apoya en la auditoría de R y la comparación gráfica automatizada documentadas abajo. La inspección visual humana y la aceptación manual en jamovi siguen pendientes.
+
 ## 5B.3 — Validación gráfica automatizada de la asociación ordinal
 
 Tras aprobarse la revisión independiente de 5B.2, se compararon `35f5be7` y `497e15d` en seis sesiones aisladas en EN, ES y CA. Los 45 estados estructurados coincidieron, incluidos los cinco recuentos de pares, los ocho índices y las notas. Coincidieron los 18 PNG completos de barplot, heatmap y alluvial y sus 18 vistas de pantalla. De los 90 pares de imágenes, 82 fueron exactos. Los otros ocho difirieron en cinco píxeles por imagen del icono de búsqueda. Se archivaron los originales y los mapas. Pasaron ocho pruebas Python. Véanse la identidad de los builds, la evidencia y la lista de revisión manual pendiente en [validación gráfica](GUI_VALIDATION.md#5b3--asociación-ordinal-en-jamovi).

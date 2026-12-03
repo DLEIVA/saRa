@@ -9,8 +9,10 @@
    - 5A — Shared nominal and ordinal contingency-table constructor. Aceptada por equivalencia automatizada.
    - 5B.1 — Separar cálculo, presentación, notas y preparación de gráficos ordinales. Equivalencia inicial verificada en R local.
    - 5B.2 — Auditoría de equivalencia estadística completada para `497e15d`.
-   - 5B.3 — Validación gráfica automatizada completada. Pendientes la inspección visual humana y la aceptación manual en jamovi.
-   - 5C — Decompose Wilcoxon.
+   - 5B.3 — Validación gráfica completada y 5B cerrada por equivalencia automatizada. Pendientes la inspección visual humana y la aceptación manual en jamovi.
+   - 5C.1 — Descomposición de Wilcoxon. Equivalencia inicial verificada en R local.
+   - 5C.2 — Auditoría completa pendiente.
+   - 5C.3 — Validación gráfica pendiente.
    - 5D — Refactor continuous distributions.
    - 5E — Initialize and prepare Categorical Data plots.
    - 5F — Integrated audit.
