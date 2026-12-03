@@ -17,4 +17,4 @@
 - F4E.4-06 (design pending) — Categorical Data retains a selected column after nominal-to-ordinal conversion, while its supplier offers nominal columns only.
 - F4E.4-07 (saRa) — Ordinal Data can retain numeric results after numeric-to-text conversion. Result eligibility and calculation can diverge from client controls.
 
-See [Report](REPORT.md) for reproduction, severity and proposed acceptance checks.
+The 4E.5 candidate addresses F4E.4-01–05 and F4E.4-07. They remain pending manual jamovi acceptance. F4E.4-06 and the upstream issues remain open. See [Report](REPORT.md) for reproduction, severity and acceptance checks.

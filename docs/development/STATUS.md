@@ -18,6 +18,6 @@ On 2026-12-02 the maintainer accepted 4E.3 on `ff82ebe` with 36/36 PASS across a
 
 4E.4B was completed on Linux on 2026-12-03 at `1c64713`. The record comprises 14 checks explicitly graded by the maintainer and five subsequent checks evidenced by screenshots and assessed technically. See [Report](REPORT.md).
 
-4E.5 is authorized on `task/4e-edge-cases` from `3b1e0bf`. Blocks A through D implement the approved fixes and pass focused tests in both R runtimes. Block E follows the approved batch order in [Tasks](TASKS.md). F4E.4-06 remains a design decision. F4-08 and the existing upstream issues remain open. F6-05 through F6-07 are future work.
+4E.5 is complete as a candidate on `task/4e-edge-cases` and awaits manual jamovi acceptance. Installed saRa 1.0.0 identifies code commit `dd271ad`. See [Report](REPORT.md) for the automated evidence and six manual checks. `maintenance/1.0.1` remains at `3b1e0bf` until manual acceptance and separate integration approval. F4E.4-06 remains a design decision. F4-08 and the existing upstream issues remain open. F6-05 through F6-07 are future work.
 
 Baseline toolchain: R 4.6.2, local jmvcore 28.3, jmvtools 28.4, testthat 3.3.2, devtools 2.5.2 and yaml 2.3.12. Flatpak metadata reports 2.7.27, while the jamovi executable and jmvtools report 2.7.30. The jamovi runtime includes jmvcore 2.7.12. Record both jamovi version readings in future validation. Windows compatibility pending phase 9 (R 4.5.2, jamovi 2.7.14 previously).
