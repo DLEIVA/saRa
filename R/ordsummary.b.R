@@ -504,7 +504,8 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       out <- sapply(column,function(x) classout(x,.anom,.extrem))
       return(out)
     },
-    .computeIndicesOrd = function(column, numeric) {
+    .computeIndicesOrd = function(column,
+                                  numeric=tryCatch(.saraNumeric(column,self=self),error=function(e) NULL)) {
       .saraOrdinalSummary(column,self$options,list(
         inner=function() self$options$NPerc/100,
         percentiles=function() private$.getPcValues()), self=self, numeric=numeric)
