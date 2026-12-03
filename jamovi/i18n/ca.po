@@ -1612,6 +1612,14 @@ msgstr "No hi ha observacions finites disponibles."
 msgid "No observations with valid group membership are available."
 msgstr "No hi ha observacions amb pertinença vàlida a un grup."
 
+#: R/bivmix.b.R
+msgid ""
+"No valid observations are available for the selected variable and grouping "
+"variable."
+msgstr ""
+"No hi ha observacions vàlides per a la variable i la variable d'agrupació "
+"seleccionades."
+
 #: bivnum/options/marg/none.title
 #: bivnum/options/line/none.title
 msgid "None"

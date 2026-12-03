@@ -15,7 +15,7 @@ test_that("Mixed Data leaves unused groups empty and keeps observed results", {
         expect_false(any(grepl("positive values", result$indicesnum$footnotes)))
         plots <- result$plots$get("score")
         for (name in c("hist","box","qq"))
-            expect_null(plots$get(name)$state)
+            expect_identical(plots$get(name)$state$labels, list(x="score", s1="group"))
     }
     noLevels <- data
     noLevels$group <- factor(rep(NA_character_, nrow(data)))

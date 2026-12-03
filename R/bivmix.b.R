@@ -336,36 +336,28 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         box   <- group$get('box')
         qq    <- group$get('qq')
         
-        hasData <- any(complete.cases(data[c(var, groupBy)]))
+        state <- list(names=list(x="x", s1="s1"), labels=list(x=var, s1=groupBy))
+        if (self$options$hist || self$options$dens || self$options$norm)
+          hist$setState(state)
+        if (self$options$box || self$options$violin || self$options$dot)
+          box$setState(state)
         if (self$options$qq)
-          qq$setState(if (hasData) var else NULL)
-        
-        if (
-          self$options$hist ||
-          self$options$dens ||
-          self$options$norm ||
-          self$options$box ||
-          self$options$violin ||
-          self$options$dot
-        ) {
-          
-          state <- if (hasData)
-            list(names=list(x="x", s1="s1"), labels=list(x=var, s1=groupBy))
-          
-          if (self$options$hist || self$options$dens || self$options$norm)
-            hist$setState(state)
-          
-          if (self$options$box || self$options$violin || self$options$dot)
-            box$setState(state)
-        }
+          qq$setState(state)
       }
+    },
+    .emptyGroupedPlot = function(ggtheme) {
+      message <- .("No valid observations are available for the selected variable and grouping variable.")
+      message <- paste(strwrap(message, width=48), collapse="\n")
+      ggplot2::ggplot() + ggtheme +
+        ggplot2::annotate("text", x=0, y=0, label=message, size=3.5) +
+        ggplot2::theme_void()
     },
       .histogram = function(image, ggtheme, theme, ...) {
         if (is.null(image$state))
           return(FALSE)
-        
+
         data <- .saraPlotFrame(self$data, image$state)
-      if (nrow(data) == 0L) return(FALSE)
+        if (nrow(data) == 0L) return(private$.emptyGroupedPlot(ggtheme))
         names <- image$state$names
         labels <- image$state$labels
         groupBy <- self$options$groupBy
@@ -412,7 +404,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             )
           }
           
-          densDAT <- do.call(rbind,lapply(split(datos,datos$s1),function(group) {
+          densDAT <- do.call(rbind,lapply(split(datos,datos$s1,drop=TRUE),function(group) {
             out <- .getDensity(group); out$s1 <- group$s1[1]; out
           }))
         }
@@ -443,7 +435,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         return(FALSE)
       
       data <- .saraPlotFrame(self$data, image$state)
-      if (nrow(data) == 0L) return(FALSE)
+      if (nrow(data) == 0L) return(private$.emptyGroupedPlot(ggtheme))
       type <- image$state$type
       names <- image$state$names
       labels <- image$state$labels
@@ -555,7 +547,9 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     },
     .qq = function(image, ggtheme, theme, ...) {
       if (is.null(image$state)) return(FALSE)
-      .saraQQPlot(self$data, image$state, self$options$groupBy, ggtheme,
+      if (nrow(.saraPlotFrame(self$data, image$state)) == 0L)
+        return(private$.emptyGroupedPlot(ggtheme))
+      .saraQQPlot(self$data, image$state$labels$x, self$options$groupBy, ggtheme,
         self=self)
     },
     #### Clear tables ----
