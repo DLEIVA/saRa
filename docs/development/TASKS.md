@@ -93,11 +93,26 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 
 | Block | Scope | State |
 | --- | --- | --- |
-| 5A | Shared nominal and ordinal contingency-table constructor | Implemented and tested in `35f5be7`. Independent review pending. |
-| 5B | Decompose ordinal association | Pending. |
+| 5A | Shared nominal and ordinal contingency-table constructor | Aceptada por equivalencia automatizada de `35f5be7` tras la aprobación técnica de GUI-2. |
+| 5B.1 | Separar cálculo, presentación, notas y preparación de gráficos ordinales | Autorizada. |
+| 5B.2 | Continuación de 5B | Pendiente. |
 | 5C | Decompose Wilcoxon | Pending. |
 | 5D | Refactor continuous distributions | Pending. |
 | 5E | Initialize and prepare Categorical Data plots | Pending. |
 | 5F | Integrated audit | Pending. |
 
 5A acceptance evidence covers incomplete selections, unused levels, frequencies, percentages, totals, nominal expected counts, option transitions, and result schema and translations. See [Report](REPORT.md).
+
+## GUI-0 y GUI-1 — Validación gráfica
+
+- **GUI-0** — Viabilidad aprobada por ChatGPT Módulo saRa, tras revisar GitHub, Dropbox, la equivalencia seleccionada/restaurada y EN/ES/CA.
+- **GUI-1** — Infraestructura para Numerical Data en perfiles aislados. Revisión técnica de `91455e0` aprobada por ChatGPT Módulo saRa. Véase GUI-2 para los escenarios bivariantes.
+- **Autorización** — El mantenedor autorizó rama independiente desde `2b1d7b7`, ejecución aislada de jamovi, publicación de la infraestructura en `task/gui-validation` y conservación de evidencia sintética en Dropbox.
+- **Aceptación y resultados** — Véase [validación gráfica](GUI_VALIDATION.md). La aceptación manual y cualquier integración requieren autorización específica.
+
+## GUI-2 — Equivalencia gráfica automatizada de 5A
+
+- **Autorización** — Infraestructura y publicación en `task/gui-validation`, compilación de `35f5be7` en worktree independiente y ejecución en perfiles desechables. El registro de pruebas se guarda en Dropbox.
+- **Alcance** — Categorical Data y Ordinal Data en EN, ES y CA. Siete estados de selección por análisis, porcentajes y márgenes, niveles vacíos y esperadas nominales. Guardado y reapertura de OMV en un perfil independiente.
+- **Evidencia** — [GUI-2](GUI_VALIDATION.md#gui-2--equivalencia-gráfica-de-5a) incluye resultados, hashes y la guía de revisión.
+- **Aceptación** — Aprobación técnica de ChatGPT Módulo saRa y aceptación automatizada por equivalencia autorizada por el mantenedor. Pendientes la inspección visual humana y la aceptación manual.

@@ -23,3 +23,7 @@
 
 ## 1.1.0 feature/regression
 Independent Linear Regression analysis, not an add-on. Integrate validated maintenance changes after 1.0.1. Preserve existing regression helper/tests on feature branch until reviewed. OLS model builder with main terms, interactions, raw/orthogonal polynomials, natural/B splines, blocks and formula display; model fit, coefficients/CIs, global and joint tests, block comparisons. Diagnostics: RESET, Shapiro/Lilliefors/AD, BP/Koenker/GQ/HMC (confirm specifications), multi-lag DW/bootstrap, automatic ACF, residual vs fitted, QQ, scale-location, leverage/Cook, influence table and independent influence plot (leverage vs externally studentized residual, Cook area, guides and IDs). Bootstrap defaults not finalized (earlier 5000; later proposal 999 editable). Full EN/ES/CA and native APIs. Confirm detailed statistical methods before implementation.
+
+## Validación gráfica
+
+GUI-0 aprobada como prueba de viabilidad. GUI-1 superó la revisión técnica en su rama independiente. GUI-2 compara los builds estable y 5A en los dos análisis bivariantes. Véase [validación gráfica](GUI_VALIDATION.md) para resultados y revisión pendiente.

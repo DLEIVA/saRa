@@ -6,13 +6,13 @@ Existing evidence for Numerical Data on saRa 1.0.0 build `b8f0774` documents sev
 
 ## 5A — Shared contingency-table constructor
 
-The maintainer approved the independent review of `2b1d7b7` and authorized 5A only. The maintenance checkout and live SSH reference matched `2b1d7b7bde308fbfab6b3565c09aa25b73f27fe3`. The work branch `task/5-refactoring` was created from that commit with a clean tree. Code candidate `35f5be7` awaits independent review and any subsequent manual jamovi acceptance.
+The maintainer approved the independent review of `2b1d7b7` and authorized 5A only. The maintenance checkout and live SSH reference matched `2b1d7b7bde308fbfab6b3565c09aa25b73f27fe3`. The work branch `task/5-refactoring` was created from that commit with a clean tree. El candidato funcional es `35f5be7`. Véase el registro de aceptación automatizada de GUI-2.
 
 - **Scope** — Original audit item 20 and historical A26 distinguish earlier calculation helpers and nominal dispatcher work from outstanding result construction. Both bivariate constructors built the same row label column, measure-label columns, per-level columns, totals and incomplete-selection placeholders. Both also built the same one-variable row grid. The nominal table alone includes expected counts, the `.total[exp]` key and an extra term in the count-label visibility expression.
 - **Structure** — Both initializers call `.saraInitContingencyTable()` in [contingency-tables.R](../../R/contingency-tables.R). The metric definitions drive column order, type, format, visibility and totals from one place. The helper adds each text placeholder column once when measures are off and a column variable is present. It derives row keys directly from the selected variable's levels or the existing placeholder keys. The nominal caller opts into expected counts. Calculation, population, association and plot paths stay with their respective analyses. The shared univariate frequency helpers retain their separate table model.
 - **Reference comparison** — Captured 75 before/after states independently in local R and bundled R using the fixture in [test-5a-contingency-tables.R](../../tests/testthat/test-5a-contingency-tables.R). It reuses analysis instances across five selections (empty, row only, column only and both orientations), toggles the individual measures, enables all and returns to observed counts. The fixture has intentionally ordered levels, missing observations and unused levels on each axis. The capture records public table and column properties, row keys, cell values and annotations, and the analysis error flag. Exact `identical()` comparison passed for all 75 states in each runtime. The new persistent tests assert schema keys, placeholders, empty margins, observed and expected values, the three percentage bases and totals. The prior translation test now calls the common constructor and asserts the translated synthetic total, literal data label and nominal-only expected-count label.
 - **Validation** — Local R 4.6.2 with jmvcore 28.3 and bundled R 4.5.0 with jmvcore 2.7.12 both passed 357 focused assertions, with zero failures, warnings and skips. The full local suite gave 3462 PASS, 0 FAIL, 0 WARN and the same 3 SKIP. The full bundled suite gave 3460 PASS, 4 FAIL, 3 WARN and 0 SKIP, with the same failure and warning locations as 4E.6. Both suites gained 59 passing assertions. Node 16.14.2 passed all 34 JavaScript assertions. Native catalogue extraction matched all 595 keys and translations per ES/CA catalogue. The package metadata, YAML, JS and PO files are identical to the baseline.
-- **Handoff** — The candidate is for independent review on the work branch. Maintenance remains at `2b1d7b7` and the installed module remains the previously accepted build. 5B awaits review and authorization.
+- **Handoff** — La evidencia corresponde al candidato de la rama de trabajo y a la base `2b1d7b7`.
 
 To reproduce the reference comparison, use isolated source copies of `2b1d7b7` and `35f5be7`, and use the same test file from `35f5be7` with both. Run the following in a fresh R process for each source copy, with the matching runtime's libraries. Write each capture outside the checkout and compare the two objects with `identical(readRDS(before), readRDS(after), num.eq=FALSE, single.NA=FALSE)` in that runtime.
 
@@ -24,6 +24,16 @@ fixture$test_that <- function(...) NULL
 sys.source(test_file, fixture)
 saveRDS(fixture$.contingencyMatrix(), capture_path, version=2)
 ```
+
+## GUI-2 — Equivalencia automatizada del candidato 5A
+
+Tras la aprobación técnica de ChatGPT Módulo saRa, el mantenedor aceptó 5A por equivalencia automatizada y autorizó incorporar la infraestructura de `b353c63` a `task/5-refactoring`. Antes de 5B.1, la comparación de Git con `35f5be7` confirmó que solo cambiaron la documentación de desarrollo y las pruebas de infraestructura GUI. La inspección visual humana y la aceptación manual siguen pendientes.
+
+La matriz de los builds `b8f0774` y `35f5be7` pasó 12/12 sesiones funcionales, estadísticas y lingüísticas en EN, ES y CA. Los 42 pares de estados estructurados y los seis ciclos OMV coincidieron. Pillow obtuvo 52/57 pares de PNG exactos y localizó las cinco diferencias restantes en el suavizado de los iconos. Las tablas coincidieron píxel a píxel. Véase [GUI-2](GUI_VALIDATION.md#gui-2--equivalencia-gráfica-de-5a) para los hashes, las evidencias y la aceptación visual y manual pendiente.
+
+## GUI-1 — Infraestructura gráfica reutilizable
+
+Implementada en [tests/gui/e2e](../../tests/gui/e2e/README.md), en `task/gui-validation` desde `2b1d7b7`. Numerical Data sobre `b8f0774` completó dos series EN/ES/CA con seis sesiones independientes, 24 estados y tres comparaciones exactas del DOM entre series. Las capas funcional, estadística y de internacionalización pasaron en las seis sesiones. La evidencia PNG/JSON/HTML y el PDF están fuera del repositorio. La revisión visual, la aceptación manual y la ejecución de los escenarios bivariantes preparados siguen pendientes. Véase [validación gráfica](GUI_VALIDATION.md) para el inventario, las versiones y los resultados.
 
 ## 4E.6 — Phase 4 closure, 2026-12-03
 
