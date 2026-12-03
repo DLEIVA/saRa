@@ -9,6 +9,8 @@ Base `3b1e0bf9cf67805d39f101d8ecf7692aedbcf7a5` on `task/4e-edge-cases`. The bas
 
 - **4E.5C, distributions** — Removed the unconditional option bounds for family-specific parameters. The existing active-family checks remain in the R result and plot paths, and shared input bounds and parameter types and defaults remain in the generated options. Native preparation changed only the two expected generated R files. The focused run gave 695 PASS, 0 FAIL, 0 WARN and 0 SKIP in local R. Bundled R gave 98 PASS, 0 FAIL, 0 WARN and 0 SKIP for the new cases. Pending manual jamovi acceptance.
 
+- **4E.5D, Ordinal Data** — In jamovi sessions, numeric-only summaries and plots use stored scores and rebuild statistics when eligibility changes. In mixed selections the numeric cells remain valid and text cells are unavailable. Plain ordered factors supplied through the R API keep their existing behavior. Local focused run yielded 654 PASS, 0 FAIL, 0 WARN and 0 SKIP. Bundled R gave 24 PASS, 0 FAIL, 0 WARN and 0 SKIP on the new regressions. Node 16.14.2 passed all 34 assertions, including 12 added for Range and IQR preference retention. Pending manual jamovi acceptance. [jamovi data handling](https://dev.jamovi.org/tutorial/tuts0202-handling-data/) · [Engine factor conversion](https://github.com/jamovi/jamovi/blob/main/engine/engine/readdf.cpp)
+
 
 ## 4E.4B — Manual validation and technical follow-up (2026-12-03)
 

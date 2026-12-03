@@ -8,6 +8,8 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     #### Member variables ----
     colArgs = NA,
     .levels = NULL,
+    .ordinalScores = list(),
+    .numericColumns = logical(),
     #### Init + run functions ----
     .init = function() {
       private$colArgs <- list(
@@ -32,23 +34,47 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         .saraInitFrequencyTables(self$results$frequencies, self$data,
                                 self$options$vars, cumulative=TRUE,
           self=self)
+      vars <- self$options$vars
+      private$.ordinalScores <- lapply(self$data[vars], function(column) {
+        scores <- attr(column, "values", exact=TRUE)
+        if (is.numeric(scores)) setNames(scores, levels(column))
+      })
       private$.addQuantiles()
-      private$.initIndicesTableOrd()
+      private$.initIndicesTableOrd(private$.numericOrdinals())
       private$.initPlotsOrd()
     },
     .run = function(){
       if (length(self$options$vars) > 0) {
-        results <- private$.compute()
+        numeric <- private$.numericOrdinals()
+        if (nzchar(self$analysisId) &&
+            !identical(vapply(numeric, is.numeric, logical(1)), private$.numericColumns))
+          private$.initIndicesTableOrd(numeric)
+        results <- private$.compute(numeric)
         if (self$options$freq)
           .saraPopulateFrequencyTables(self$results$frequencies, self$data,
                                       self$options$vars, cumulative=TRUE,
           self=self)
         private$.populateIndicesTableOrd(results)
-        private$.preparePlotsOrd()
+        private$.preparePlotsOrd(numeric)
       }
     },
     #### Compute results ----
-    .compute = function() {
+    .numericOrdinals = function() {
+      vars <- self$options$vars
+      setNames(lapply(vars, function(var) {
+        column <- self$data[[var]]
+        if (nzchar(self$analysisId) && is.ordered(column) &&
+            is.null(attr(column, "values", exact=TRUE))) {
+          # Row-weight expansion can drop the stored scores from a factor.
+          scores <- private$.ordinalScores[[var]]
+          if (is.null(scores) || !all(levels(column) %in% names(scores)))
+            return(NULL)
+          attr(column, "values") <- unname(scores[levels(column)])
+        }
+        tryCatch(.saraNumeric(column, self=self), error=function(e) NULL)
+      }), vars)
+    },
+    .compute = function(numeric) {
       data <- self$data
       vars <- self$options$vars
       indic <- list()
@@ -57,14 +83,22 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if (!is.ordered(column)) jmvcore::reject(.("Select ordinal variables with ordered levels"), code="requires_ordinal_variables")
         #if (private$.treatAsFactor(column)) {            
         #}
-        indic[[var]] <- private$.computeIndicesOrd(column)
+        indic[[var]] <- private$.computeIndicesOrd(column, numeric[[var]])
       }
       
       return(list(indic=indic))
     },
     #### Init tables ----
-    .initIndicesTableOrd = function() {
+    .initIndicesTableOrd = function(numeric) {
+      inJamovi <- nzchar(self$analysisId)
       table <- self$results$indicesord
+      if (inJamovi) {
+        fresh <- ordSummaryResults$new(self$options)$indicesord
+        for (note in table$notes)
+          if (!note$init) fresh$setNote(note$key,note$note,init=FALSE)
+        self$results$add(fresh)
+        table <- fresh
+      }
       
       #        if (self$options$indic != "columns") {
       #          table$setVisible(FALSE)
@@ -72,16 +106,21 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       #        }
       
       vars <- self$options$vars
-      data <- self$data
-      
       colArgs <- private$colArgs
+      isNumeric <- vapply(numeric, is.numeric, logical(1))
+      private$.numericColumns <- isNumeric
+      numericOnly <- if (inJamovi)
+        c("trimean","avquartile","midrange","range","iqr","qd","mad","rcv",
+          "ir","h1","h3","k2","k3")
+      else "range"
+      hasNumeric <- if (inJamovi) any(isNumeric) else .saraFrequencyHasNumeric(self$data,vars)
       
       for (i in seq_along(colArgs$name)) {
         if (private$.skipOption(colArgs$visible[i]))
           next
         
         name <- colArgs$name[i]
-        if (name == "range" && !.saraFrequencyHasNumeric(data, vars)) next
+        if (name %in% numericOnly && !hasNumeric) next
         title <- colArgs$title[i]
         format <- colArgs$format[i]
         type <- colArgs$type[i]
@@ -103,12 +142,18 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             name=subName,
             title=vars[k],
             type=if (name %in% c("median","mode","min","max","q1","q2","q3") || startsWith(name,"perc")) {
-              if (is.numeric(tryCatch(.saraNumeric(data[[vars[k]]]),error=function(e) NULL))) "number" else "text"
+              if (isNumeric[k]) "number" else "text"
             } else type,
             format=format,
             visible=visible
           )
         }
+      }
+      if (inJamovi) {
+        if (length(table$columns) > 0L)
+          table$addRow("1")
+        else if (length(vars) > 0L)
+          table$setVisible(FALSE)
       }
     },
     #### Init plots ----
@@ -161,6 +206,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       #          return()
       
       table <- self$results$indicesord
+      if (table$rowCount == 0L) return(invisible(NULL))
       vars <- self$options$vars
       availableColumns <- vapply(table$columns, function(column) column$name, character(1))
       
@@ -207,7 +253,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       }
     },
     #### Plot functions ----
-    .preparePlotsOrd = function() {
+    .preparePlotsOrd = function(numeric) {
       data <- self$data
       plots <- self$results$plots
       vars <- self$options$vars
@@ -247,9 +293,9 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           self$options$violin ||
           self$options$dot
         ){
-          numeric <- tryCatch(.saraNumeric(column),error=function(e) NULL)
-          if (!is.numeric(numeric)) {
+          if (!is.numeric(numeric[[var]])) {
             box$setVisible(FALSE)
+            box$setState(NULL)
           } else {
             box$setVisible(TRUE)
             box$setState(list(names=list(x="x"),labels=list(x=var)))
@@ -458,10 +504,10 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       out <- sapply(column,function(x) classout(x,.anom,.extrem))
       return(out)
     },
-    .computeIndicesOrd = function(column) {
+    .computeIndicesOrd = function(column, numeric) {
       .saraOrdinalSummary(column,self$options,list(
         inner=function() self$options$NPerc/100,
-        percentiles=function() private$.getPcValues()), self=self)
+        percentiles=function() private$.getPcValues()), self=self, numeric=numeric)
     }
   )
 )

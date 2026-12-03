@@ -256,8 +256,8 @@
 }
 
 # Text ordinals use inverse empirical CDF categories, never interpolated codes.
-.saraOrdinalSummary <- function(column, options, accessors=list(), self=list(options=jmvcore::Options$new())) {
-  numeric <- tryCatch(.saraNumeric(column,self=self),error=function(e) NULL)
+.saraOrdinalSummary <- function(column, options, accessors=list(), self=list(options=jmvcore::Options$new()),
+                                numeric=tryCatch(.saraNumeric(column,self=self),error=function(e) NULL)) {
   if (is.numeric(numeric)) return(.saraComputeNumeric(numeric,options,accessors,self=self))
   if (!is.ordered(column)) stop(.("Select ordinal variables with ordered levels"))
   x <- column[!is.na(column)]

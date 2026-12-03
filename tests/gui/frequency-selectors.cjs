@@ -68,3 +68,20 @@ for (const value of [true,false]) {
 }
 
 console.log('PASS: Range value preserved across variable and metadata transitions');
+
+/* Metadata changes on the selected column affect both controls without editing values. */
+const metadata = {
+    vars: control(['ordinal']),
+    ordinalSupplier: control([item('ordinal','ordinal','decimal')]),
+    range: control(true),
+    iqr: control(false)
+};
+for (const [storage, enabled] of [['decimal',true],['text',false],['integer',true]]) {
+    metadata.ordinalSupplier.setValue([item('ordinal','ordinal',storage)]);
+    ord.ordinalSupplier_changed(metadata);
+    assert.equal(metadata.range.enable,enabled);
+    assert.equal(metadata.iqr.enable,enabled);
+    assert.equal(metadata.range.value(),true);
+    assert.equal(metadata.iqr.value(),false);
+}
+console.log('PASS: Range and IQR retain preferences through numeric-to-text metadata changes');
