@@ -209,3 +209,7 @@ Dropbox confirmó `INFORME.md` y `evidencia-5C.3.zip` en la carpeta [5C](https:/
 ### Revisión manual pendiente
 
 En cada idioma, cotejar la tabla de cada par y las notas en los estados listwise, corto, cero e insuficiente. Confirmar que al retirar los pares desaparece la tabla y que vuelve con el título localizado y la nota de empates original. Consultar los PDF y los PNG completos para revisar leyendas, medianas e intervalos. Registrar la aceptación manual por separado.
+
+### Aceptación automatizada de 5C
+
+ChatGPT Módulo saRa aprobó la revisión independiente del checkpoint `a34022f`. El mantenedor cerró 5C por equivalencia automatizada para el candidato `8818d5a`. La inspección visual humana y la aceptación manual siguen pendientes.

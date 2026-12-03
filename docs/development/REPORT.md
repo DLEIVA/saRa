@@ -1,5 +1,17 @@
 # Latest technical report
 
+## 5D.1 — Distribuciones continuas
+
+- HEAD, seguimiento y remoto coincidían en `a34022f`, con árbol limpio. Mantenimiento estaba en `2b1d7b7` y la rama GUI en `b353c63`.
+- El candidato `02520b6` comparte la especificación de las seis familias y las funciones de evaluación con los gráficos. `.run()` conserva la validación de tablas y separa la escritura de parámetros, probabilidades y cuantiles. Se mantienen los argumentos de R, `lower.tail=FALSE`, los identificadores, las notas, los mensajes, los esquemas y los catálogos. La validación y la parametrización de las familias discretas se conservan.
+- Capturas aisladas en R 4.6.2, jmvcore 28.3 y testthat 3.3.2. Coincidieron con `identical(num.eq=FALSE, single.NA=FALSE)` las **25 capturas directas de tablas y errores**, los **63 estados de cambio de familia** y los **77 casos de gráficos**. La matriz incluye los extremos de ambas colas, datos no válidos y advertencias, parámetros inactivos inválidos, límites de representación, datos de las capas y mensajes en EN, ES y CA. Los cambios de familia retienen el valor inválido al reutilizar las opciones y reconstruir la instancia de R, y reproducen la aceptación, el rechazo y la recuperación exigidos por F4E.4-05. Los scripts, las capturas RDS y los registros quedan fuera del repositorio.
+- Ocho archivos de pruebas específicas dieron 894 PASS, 0 FAIL, 0 WARN y 0 SKIP. La regresión nueva protege la supervivencia y el cuantil superior cuando redondear el complemento haría perder precisión. Las advertencias de la matriz de entradas límite coinciden con la referencia.
+- Pendientes 5D.2, 5D.3 y la aceptación manual en jamovi. Para revisar manualmente el candidato, alternar las seis familias, introducir valores extremos y comprobar los cuantiles y las notas del gráfico. Cambiar de familia con un parámetro inactivo inválido y volver a activarlo para confirmar el rechazo localizado y la recuperación al restaurar un valor válido.
+
+## 5C — Aceptación técnica y automatizada
+
+ChatGPT Módulo saRa aprobó la revisión independiente de 5C.3 y el mantenedor cerró 5C por equivalencia automatizada bajo el criterio aplicado en 5A y 5B. El candidato funcional es `8818d5a` y el checkpoint gráfico es `a34022f`. La inspección visual humana y la aceptación manual en jamovi siguen pendientes.
+
 ## 5C.3 — Validación gráfica automatizada de Wilcoxon
 
 Tras la aprobación independiente de 5C.2 se compararon `497e15d` y `8818d5a` en seis perfiles aislados en EN, ES y CA. Los 36 estados estructurados y los 57 pares de imágenes coincidieron exactamente. Los nueve PNG de gráficos completos incluyen tres con intervalos exactos y seis bootstrap, reproducidos con la semilla fija del helper de producción. Se verificaron F4E.4-02, F4E.4-03 y F4E.5-03. Pasaron diez pruebas Python. Véanse la identidad de los builds, la evidencia y la lista de revisión manual pendiente en [validación gráfica](GUI_VALIDATION.md#5c3--wilcoxon-en-jamovi).
