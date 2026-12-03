@@ -80,7 +80,18 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 - **Evidence** — The integrated tree matches the accepted candidate outside development documentation. Full R, JavaScript and i18n checks matched the baselines. Both work branches remain historical references. See [Report](REPORT.md).
 - **Disposition** — F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are closed. Carry forward F4-08, F4E.4-06, F6-01–07 including initial states, jmvcore upstream issues and the phase 9 cross-platform audit.
 
-## Phase 5 — Inventory of long routines
+## Phase 5 — Behaviour-preserving refactoring
 
-- **State and authorization** — Read-only inventory complete. Refactoring has not started and requires separate maintainer authorization.
-- **Evidence** — The [inventory](REPORT.md) records current functions, responsibilities, prior audit findings and existing test coverage.
+- **Baseline** — Independent review of phase 4 closure `2b1d7b7` approved. The [inventory](REPORT.md) records current functions, prior audit findings and existing test coverage.
+- **Authorization** — The maintainer approved creating `task/5-refactoring` and implementing, testing, committing and publishing 5A only. Candidate integration and module installation require separate approval.
+
+| Block | Scope | State |
+| --- | --- | --- |
+| 5A | Shared nominal and ordinal contingency-table constructor | Implemented and tested in `35f5be7`. Independent review pending. |
+| 5B | Decompose ordinal association | Pending. |
+| 5C | Decompose Wilcoxon | Pending. |
+| 5D | Refactor continuous distributions | Pending. |
+| 5E | Initialize and prepare Categorical Data plots | Pending. |
+| 5F | Integrated audit | Pending. |
+
+5A acceptance evidence covers incomplete selections, unused levels, frequencies, percentages, totals, nominal expected counts, option transitions, and result schema and translations. See [Report](REPORT.md).

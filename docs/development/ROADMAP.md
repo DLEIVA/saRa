@@ -5,7 +5,13 @@
 2. Native plot palettes and native table footnotes (done).
 3. Native i18n, dynamic templates, Spanish/Catalan catalogue recovery and technical audit (done).
 4. UI and behavior (closed in 4E.6): A inventory, B dependencies, C layout, D frequency updates and E global audit. Linux acceptance and fast-forward integration are recorded in [Report](REPORT.md). F4-08 panel scroll persists and phase 4D has no demonstrated GUI performance gain. F4E.4-06 remains a design decision about explicitly admitting ordinal variables in Categorical Data. Upstream issues remain tracked in [Known issues](KNOWN_ISSUES.md).
-5. Refactor long routines: Wilcoxon, shared bivariate contingency/frequency builder, ordinal association, continuous distributions, categorical summary. The read-only inventory is complete. Refactoring awaits authorization.
+5. Behaviour-preserving refactoring from `2b1d7b7`.
+   - 5A — Shared nominal and ordinal contingency-table constructor. Implemented on the work branch, pending independent review.
+   - 5B — Decompose ordinal association.
+   - 5C — Decompose Wilcoxon.
+   - 5D — Refactor continuous distributions.
+   - 5E — Initialize and prepare Categorical Data plots.
+   - 5F — Integrated audit.
 6. Terminology and presentation (F6-01 through F6-07 remain open): title case result/group headings, sentence case controls/columns, consistent Goodman–Kruskal, Somers d, Theil U, box plot, negative binomial, geometric SD; clarify f statistic, SP50/SP80, Spearman rho, typos. Effective median CI display up to two decimals without redundant zeros, retain full precision and consistent MW/Wilcoxon headers/notes/plots. Preserve newline in Lorenz unavailable reason. Fix incorrect t-test wording in Wilcoxon pairs description. Review NaN presentation without changing statistical meaning.
    - F6-05 — Unify initial analysis states so the title appears first and pertinent results are added when available.
    - F6-06 — Omit normality notes when no variables or pertinent results are present.

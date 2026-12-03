@@ -1,5 +1,26 @@
 # Latest technical report
 
+## 5A — Shared contingency-table constructor
+
+The maintainer approved the independent review of `2b1d7b7` and authorized 5A only. The maintenance checkout and live SSH reference matched `2b1d7b7bde308fbfab6b3565c09aa25b73f27fe3`. The work branch `task/5-refactoring` was created from that commit with a clean tree. Code candidate `35f5be7` awaits independent review and any subsequent manual jamovi acceptance.
+
+- **Scope** — Original audit item 20 and historical A26 distinguish earlier calculation helpers and nominal dispatcher work from outstanding result construction. Both bivariate constructors built the same row label column, measure-label columns, per-level columns, totals and incomplete-selection placeholders. Both also built the same one-variable row grid. The nominal table alone includes expected counts, the `.total[exp]` key and an extra term in the count-label visibility expression.
+- **Structure** — Both initializers call `.saraInitContingencyTable()` in [contingency-tables.R](../../R/contingency-tables.R). The metric definitions drive column order, type, format, visibility and totals from one place. The helper adds each text placeholder column once when measures are off and a column variable is present. It derives row keys directly from the selected variable's levels or the existing placeholder keys. The nominal caller opts into expected counts. Calculation, population, association and plot paths stay with their respective analyses. The shared univariate frequency helpers retain their separate table model.
+- **Reference comparison** — Captured 75 before/after states independently in local R and bundled R using the fixture in [test-5a-contingency-tables.R](../../tests/testthat/test-5a-contingency-tables.R). It reuses analysis instances across five selections (empty, row only, column only and both orientations), toggles the individual measures, enables all and returns to observed counts. The fixture has intentionally ordered levels, missing observations and unused levels on each axis. The capture records public table and column properties, row keys, cell values and annotations, and the analysis error flag. Exact `identical()` comparison passed for all 75 states in each runtime. The new persistent tests assert schema keys, placeholders, empty margins, observed and expected values, the three percentage bases and totals. The prior translation test now calls the common constructor and asserts the translated synthetic total, literal data label and nominal-only expected-count label.
+- **Validation** — Local R 4.6.2 with jmvcore 28.3 and bundled R 4.5.0 with jmvcore 2.7.12 both passed 357 focused assertions, with zero failures, warnings and skips. The full local suite gave 3462 PASS, 0 FAIL, 0 WARN and the same 3 SKIP. The full bundled suite gave 3460 PASS, 4 FAIL, 3 WARN and 0 SKIP, with the same failure and warning locations as 4E.6. Both suites gained 59 passing assertions. Node 16.14.2 passed all 34 JavaScript assertions. Native catalogue extraction matched all 595 keys and translations per ES/CA catalogue. The package metadata, YAML, JS and PO files are identical to the baseline.
+- **Handoff** — The candidate is for independent review on the work branch. Maintenance remains at `2b1d7b7` and the installed module remains the previously accepted build. 5B awaits review and authorization.
+
+To reproduce the reference comparison, use isolated source copies of `2b1d7b7` and `35f5be7`, and use the same test file from `35f5be7` with both. Run the following in a fresh R process for each source copy, with the matching runtime's libraries. Write each capture outside the checkout and compare the two objects with `identical(readRDS(before), readRDS(after), num.eq=FALSE, single.NA=FALSE)` in that runtime.
+
+
+```r
+pkgload::load_all()
+fixture <- new.env()
+fixture$test_that <- function(...) NULL
+sys.source(test_file, fixture)
+saveRDS(fixture$.contingencyMatrix(), capture_path, version=2)
+```
+
 ## 4E.6 — Phase 4 closure, 2026-12-03
 
 The maintainer accepted `b8f0774c5adccbb6e140b1aa72f67ab93317bca6` on Linux with 6 PASS, 0 FAIL, 0 NA and no incidents. OR-EN, OR-ES, OR-CA, W-EN, W-ES and W-CA all passed. The maintainer also approved the independent ChatGPT Módulo saRa review.
