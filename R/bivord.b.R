@@ -9,7 +9,7 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     #colArgs = NA,
     #### Init + run functions ----
     .init=function() {
-      private$.FREQSTable()
+      .saraInitContingencyTable(self)
       private$.initCOMPTable()      
       private$.initASSOCTable()
       private$.initBarPlot()
@@ -171,184 +171,6 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     },
     
     #### Init tables ----
-    .FREQSTable = function(){
-      rowVarName <- self$options$rows
-      colVarName <- self$options$cols
-
-      freqs <- self$results$freqs
-      
-      data <- self$data
-      
-      subNames  <- c('[count]', '[pcRow]', '[pcCol]', '[pcTot]')
-      subTitles <- c(.('Observed'), .('% within row'), .('% within column'), .('% of total'))
-      visible   <- c('(obs)', '(pcRow)', '(pcCol)', '(pcTot)')
-      types     <- c('integer', 'number', 'number', 'number')
-      formats   <- c('', 'pc', 'pc', 'pc')      
-      
-      if( ! is.null(rowVarName) & ! is.null(colVarName) &
-          (self$options$obs | self$options$pcRow | self$options$pcCol |
-           self$options$pcTot)){
-        title <- rowVarName
-        
-        freqs$addColumn(
-          name=title,
-          title=title,
-          type='text')
-        
-        superTitle <- colVarName
-        levels <- base::levels(data[[colVarName]])
-        
-        # iterate over the sub rows
-        
-        for (j in seq_along(subNames)) {
-          subName <- subNames[[j]]
-          if(subName == '[count]')
-            v <- '(obs && (pcRow || pcCol || pcTot))'
-          else
-            v <- visible[j]
-          
-          freqs$addColumn(
-            name=paste0('type', subName),
-            title=' ',
-            type='text',
-            visible=v)
-        }
-        
-        for (i in seq_along(levels)) {
-          level <- levels[[i]]
-          
-          for (j in seq_along(subNames)) {
-            subName <- subNames[[j]]
-            freqs$addColumn(
-              name=paste0(i, subName),
-              title=level,
-              superTitle=superTitle,
-              type=types[j],
-              format=formats[j],
-              visible=visible[j])
-          }
-        }
-      } else if((self$options$obs |
-                 self$options$pcRow | self$options$pcCol |
-                 self$options$pcTot) == FALSE){
-        if(! is.null(rowVarName)){   
-          title <- rowVarName
-        } else{
-          title <- '.'
-        }
-        
-        freqs$addColumn(
-          name=title,
-          title=title,
-          type='text')
-        
-        if(! is.null(colVarName)){
-          superTitle <- colVarName
-          levels <- base::levels(data[[colVarName]])
-          
-          for (i in seq_along(levels)) {
-            level <- levels[[i]]
-            
-            for (j in seq_along(subNames)) {
-              freqs$addColumn(
-                name=paste0(i),
-                title=level,
-                superTitle=superTitle,
-                type='text')
-            }
-          }
-        } else{
-          superTitle <- '.'
-          levels <- c('.', '.')
-          
-          for (j in seq_along(subNames)) {
-            subName <- subNames[[j]]
-            if(subName == '[count]')
-              v <- '(obs && (pcRow || pcCol || pcTot))'
-            else
-              v <- visible[j]
-            
-            freqs$addColumn(
-              name=paste0('type', subName),
-              title=' ',
-              type='text',
-              visible=v)
-          }
-          
-          for (i in seq_along(levels)) {
-            level <- levels[[i]]
-            
-            for (j in seq_along(subNames)) {
-              subName <- subNames[[j]]
-              freqs$addColumn(
-                name=paste0(i, subName),
-                title=level,
-                superTitle=superTitle,
-                type=types[j],
-                format=formats[j],
-                visible=visible[j])
-            }
-          }        
-        }
-      }
-      
-      # add the Total column
-      
-      if (self$options$obs ){
-        freqs$addColumn(
-          name='.total[count]',
-          title=.('Total'),
-          type='integer')}
-      
-      if (self$options$pcRow) {
-        freqs$addColumn(
-          name='.total[pcRow]',
-          title=.('Total'),
-          type='number',
-          format='pc')
-      }
-      
-      if (self$options$pcCol) {
-        freqs$addColumn(
-          name='.total[pcCol]',
-          title=.('Total'),
-          type='number',
-          format='pc')
-      }
-      
-      if (self$options$pcTot) {
-        freqs$addColumn(
-          name='.total[pcTot]',
-          title=.('Total'),
-          type='number',
-          format='pc')
-      }
-      
-      # populate the first column with the levels of the row variable
-      
-      values <- list()
-      for (i in seq_along(subNames))
-        values[[paste0('type', subNames[i])]] <- subTitles[i]
-      
-      rows <- private$.grid(data=data, incRows=TRUE)
-      
-      nextIsNewGroup <- TRUE
-      
-      for (i in seq_len(nrow(rows))) {
-        
-        for (name in colnames(rows)) {
-          value <- as.character(rows[i, name])
-          if (value == '.total' ||
-              (is.null(self$options$rows) && name == '.' && value == 'Total'))
-            value <- .('Total')
-          values[[name]] <- value
-        }
-        
-        key <- paste0(rows[i,], collapse='`')
-        freqs$addRow(rowKey=key, values=values)
-        
-      }
-    },
     .initASSOCTable = function(){
       asocind <- self$results$asocind
       asocind$addRow(rowKey=1, values=list())
@@ -567,23 +389,6 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     },
     #### Helper functions ----
     
-    .grid=function(data, incRows=FALSE) {
-
-      rowVarName <- self$options$rows
-      
-      expand <- list()
-      
-      if (incRows) {
-        if (is.null(rowVarName))
-          expand[['.']] <- c('.', '. ', ('Total'))
-        else
-          expand[[rowVarName]] <- c(base::levels(data[[rowVarName]]), '.total')
-      }
-      
-      rows <- rev(expand.grid(expand))
-      
-      rows
-    },
     .skipOption = function(visible) {
       return(! self$options[[ gsub("[()]", "", visible) ]])
     }

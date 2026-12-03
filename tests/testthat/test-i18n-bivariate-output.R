@@ -162,9 +162,7 @@ test_that("G1-02: synthetic Mann-Whitney groups are translated", {
 
 test_that("G1-03: contingency totals preserve keys and data labels", {
 
-    for (className in c("bivcatClass","bivordClass")) {
-
-        generator <- getFromNamespace(className,"saRa")
+    for (includeExpected in c(TRUE,FALSE)) {
 
         rows <- list()
 
@@ -200,39 +198,9 @@ test_that("G1-03: contingency totals preserve keys and data labels", {
             list(freqs=table)
         )
 
-        context$private <- new.env(parent=emptyenv())
-
-        grid <- generator$private_methods$.grid
-        environment(grid) <- context
-        context$private$.grid <- grid
-
-        # Locate the frequency-table initialiser by its
-        # actual use of the shared grid helper.
-
-        methods <- generator$private_methods
-
-        candidates <- names(methods)[vapply(
-            methods,
-            function(fun) {
-                is.function(fun) &&
-                    any(grepl(
-                        "private$.grid",
-                        deparse(body(fun)),
-                        fixed=TRUE
-                    ))
-            },
-            logical(1)
-        )]
-
-        expect_length(candidates,1L)
-
-        init <- methods[[candidates[1L]]]
-
-        environment(init) <- context
-
         # No row variable: synthetic Total row.
 
-        init()
+        saRa:::.saraInitContingencyTable(context$self, includeExpected)
 
         keys <- vapply(
             rows,function(row) row$key,character(1)
@@ -254,7 +222,7 @@ test_that("G1-03: contingency totals preserve keys and data labels", {
         context$self$options$rows <- "Row"
         context$self$options$cols <- "Col"
 
-        init()
+        saRa:::.saraInitContingencyTable(context$self, includeExpected)
 
         keys <- vapply(
             rows,function(row) row$key,character(1)
@@ -262,6 +230,11 @@ test_that("G1-03: contingency totals preserve keys and data labels", {
 
         expect_true("Total" %in% keys)
         expect_true(".total" %in% keys)
+
+        expect_identical(
+            rows[[match("Total",keys)]]$values[["type[expected]"]],
+            if (includeExpected) "translated: Expected" else NULL
+        )
 
         expect_identical(
             rows[[match("Total",keys)]]$values[["Row"]],
