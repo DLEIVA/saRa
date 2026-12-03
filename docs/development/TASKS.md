@@ -99,7 +99,7 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 | 5B.3 | Validación gráfica automatizada de la asociación ordinal | Completada para `497e15d`. 45/45 estados y 18/18 gráficos completos idénticos. Diferencias en ocho capturas registradas. Inspección visual humana y aceptación manual pendientes. |
 | 5C.1 | Descomposición de Wilcoxon | Verificada en R local para `8818d5a`. 44/44 estados y 481 aserciones. |
 | 5C.2 | Auditoría completa de equivalencia de Wilcoxon | Completada para `8818d5a`. 44/44 capturas en R integrado y suites completas cotejadas con 5B.2. |
-| 5C.3 | Validación gráfica de Wilcoxon | Pendiente. |
+| 5C.3 | Validación gráfica de Wilcoxon | Completada para `8818d5a`. 36/36 estados y 57/57 imágenes idénticas. Inspección visual humana y aceptación manual pendientes. |
 | 5D | Refactor continuous distributions | Pending. |
 | 5E | Initialize and prepare Categorical Data plots | Pending. |
 | 5F | Integrated audit | Pending. |
@@ -113,6 +113,10 @@ Tras la aprobación independiente de 5B.2, el mantenedor autorizó compilar `497
 El mantenedor autorizó cerrar 5B por equivalencia automatizada tras la revisión independiente de `958aa3e`, e implementar, verificar y publicar exclusivamente 5C.1 en `task/5-refactoring`.
 
 El mantenedor autorizó retomar y publicar exclusivamente la auditoría 5C.2 en `task/5-refactoring`, reutilizando las comprobaciones satisfactorias.
+
+Tras la aprobación independiente de 5C.2, el mantenedor autorizó compilar `8818d5a` en un worktree separado, ejecutar perfiles aislados, guardar las evidencias en Dropbox y publicar 5C.3 en `task/5-refactoring`.
+
+En 5F, ampliar el chequeo estático de `test-categorical-plot-theme.R` para recorrer las funciones auxiliares extraídas durante la refactorización y comprobar sus llamadas a API pública con las garantías actuales.
 
 5A acceptance evidence covers incomplete selections, unused levels, frequencies, percentages, totals, nominal expected counts, option transitions, and result schema and translations. See [Report](REPORT.md).
 

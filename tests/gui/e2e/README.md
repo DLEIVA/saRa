@@ -75,3 +75,11 @@ El OMV amplía el fixture de GUI-2 con una variable ordinal constante. Se activa
 Cada gráfico se activa por separado y se captura con filas y columnas en el eje X. La espera exige un recurso nuevo respecto a la orientación anterior, decodificación correcta, dos cuadros de animación y estabilidad del recurso hasta la captura. El PNG completo del recurso se archiva junto a la captura del viewport desplazado al gráfico. Se comparan ambas imágenes y se conservan los mapas de diferencias. El PDF empareja los PNG completos de los gráficos con muestras de tablas para la revisión.
 
 [Informe técnico y estado](../../../docs/development/GUI_VALIDATION.md)
+
+## 5C.3 · Wilcoxon
+
+Usar el runner con `--wilcoxon`, `--stable-build 497e15d` y `--candidate-build 8818d5a`, pasando ambos módulos extraídos y sus JMO como en 5B.3. Usar `--locale en`, `--locale es` o `--locale ca` para ejecutar una pareja de perfiles por separado.
+
+El fixture CSV contiene siete columnas numéricas y 14 filas. El escenario comprueba doce estados. El oráculo Python determina los casos completos, los rangos promediados, los estadísticos T y z, ambas probabilidades y la correlación. La referencia de los intervalos se puede regenerar con `wilcoxon-reference.R fixture-en.csv wilcoxon-reference.json` mediante Rscript 4.5.0 con DescTools, boot y jsonlite del entorno jamovi. Incluye la nota y el encabezado del IC de Hodges–Lehmann cuando el nivel efectivo difiere del solicitado.
+
+Se guarda el PNG completo de cada intervalo de mediana, además del viewport desplazado al primer gráfico. El recurso debe estar decodificado y seguir vigente tras la pintura. Los intervalos bootstrap son reproducibles por la semilla 104729 del helper existente. La ejecución exige que sus PNG completos y los de intervalos exactos coincidan píxel a píxel. Las diferencias del viewport se conservan para revisión.

@@ -17,6 +17,7 @@ from omv import make_fixture, read_fixture
 from ordinal import plot_node, plot_source
 from run import sha256, terminate, write_json
 from scenarios import contingency_cases, require
+import wilcoxon
 
 
 LOCALES = ("en", "es", "ca")
@@ -57,7 +58,7 @@ def viewport(gui):
     return gui.js("[innerWidth, innerHeight, devicePixelRatio, visualViewport.scale]")
 
 
-def snapshot(gui, path, context, state, targets, stage, plot=None):
+def snapshot(gui, path, context, state, targets, stage, plot=None, images=(), tile_tables=False):
     opt, _ = gui.options()
     for frame in (opt, context, None):
         gui.js(RESET, frame)
@@ -73,32 +74,35 @@ def snapshot(gui, path, context, state, targets, stage, plot=None):
                 box: [rect.x, rect.y, rect.width, rect.height]};
         })""", context)
     assets = []
-    if plot:
-        name, asset, content = plot
+    plots = [plot] if plot else images
+    for index, (name, asset, content) in enumerate(plots):
         size = asset["size"]
-        raw = path.with_name(path.name + "-render.png")
+        suffix = "-render.png" if len(plots) == 1 else f"-{index+1:02d}-render.png"
+        raw = path.with_name(path.name + suffix)
         raw.write_bytes(content)
         with Image.open(raw) as image:
             image.load()
             require(list(image.size) == size, "Captured plot dimensions match the decoded image")
         assets.append({"file": raw.name, "size": size})
-        gui.js(f"{plot_node(name)}.scrollIntoView("
+    if plots:
+        first = plots[0][0]
+        gui.js(f"{plot_node(first)}.scrollIntoView("
                "{block:'center', inline:'start', behavior:'instant'})", context)
         gui.js("new Promise(resolve => requestAnimationFrame(() => "
                "requestAnimationFrame(() => resolve(true))))", context)
         until(lambda: gui.js(PAINT, context), "Paint after scrolling to plot")
     png = path.with_suffix(".png")
     gui.cdp.screenshot(gui.page, png)
-    if plot:
+    for name, asset, _ in plots:
         require(plot_source(gui, context, name) == asset["source"],
                 "Plot resource changed while capturing the viewport")
     tiles = []
-    if stage in ("both", "constant", "recovered"):
+    if tile_tables or stage in ("both", "constant", "recovered"):
         tiles = gui.tiled(context, TILING, path.with_name(path.name + "-table"),
                           paint_context=context)
     require(gui.state(context) == state, "DOM changed while recording the baseline geometry")
     return {"state": state, "targets": targets, "viewport": measured, "geometry": geometry,
-            "scroll_origin": "plot" if plot else [0, 0],
+            "scroll_origin": "plot" if plots else [0, 0],
             "png": png.name, "tiles": tiles, "assets": assets}
 
 
@@ -165,11 +169,15 @@ def main():
     parser.add_argument("--analysis", choices=("bivcat", "bivord"), action="append")
     parser.add_argument("--ordinal-association", action="store_true",
                         help="Run the 5B.3 ordinal association and plot checks instead of GUI-2")
+    parser.add_argument("--wilcoxon", action="store_true",
+                        help="Run the Wilcoxon scenario instead of GUI-2")
     parser.add_argument("--stable-build", default="b8f0774")
     parser.add_argument("--candidate-build", default="35f5be7")
     args = parser.parse_args()
     require(not args.ordinal_association or not args.analysis or args.analysis == ["bivord"],
             "The ordinal association scenario requires bivord")
+    require(not args.wilcoxon or not (args.ordinal_association or args.analysis),
+            "Wilcoxon runs as its own scenario")
     output = args.output.resolve()
     require(not output.is_relative_to(Path(__file__).resolve().parents[3]),
             "Use an evidence directory outside the checkout")
@@ -182,13 +190,20 @@ def main():
     comparisons = []
     roundtrips = {}
     locale_list = args.locale or LOCALES
+    fixture_suffix = "csv" if args.wilcoxon else "omv"
     for locale in locale_list:
-        path = output / f"fixture-{locale}.omv"
+        path = output / f"fixture-{locale}.{fixture_suffix}"
+        if args.wilcoxon:
+            wilcoxon.make_wilcoxon_fixture(path)
+            fixtures[locale] = {"sha256": sha256(path)}
+            continue
         make_fixture(path, locale, constant=args.ordinal_association)
         fixtures[locale] = {"sha256": sha256(path), "metadata": read_fixture(path)}
     cases = [case for case in contingency_cases()
              if case["analysis"] in (["bivord"] if args.ordinal_association
                                     else args.analysis or ["bivcat", "bivord"])]
+    if args.wilcoxon:
+        cases = [{"analysis": "wilcoxT"}]
     for name, module, archive, expected in (
             ("stable", args.stable, args.stable_archive, args.stable_build),
             ("candidate", args.candidate, args.candidate_archive, args.candidate_build)):
@@ -197,7 +212,7 @@ def main():
         folder = output / name
         folder.mkdir()
         for locale in locale_list:
-            original = output / f"fixture-{locale}.omv"
+            original = output / f"fixture-{locale}.{fixture_suffix}"
             translations = catalog(args.stable, locale)
 
             def tr(text):
@@ -210,16 +225,21 @@ def main():
                 saved = folder / f"{prefix}-saved.omv"
                 try:
                     with desktop(module, locale, lambda p: shutil.copyfile(original, p),
-                                 "synthetic.omv") as gui:
+                                 f"synthetic.{fixture_suffix}") as gui:
                         until(lambda: gui.locale() == locale, "Configured language")
 
-                        def capture(stage, context, state, targets, plot=None):
+                        def capture(stage, context, state, targets, plot=None, images=()):
                             key = f"{prefix}-{stage}"
-                            data = snapshot(gui, folder / key, context, state, targets, stage, plot)
+                            tile = args.wilcoxon and stage in ("listwise", "short")
+                            data = snapshot(gui, folder / key, context, state, targets, stage,
+                                            plot=plot, images=images, tile_tables=tile)
                             records[name, key] = data
                             write_json(folder / f"{key}.json", data)
 
-                        scenario(gui, case, tr, capture, ordinal_association=args.ordinal_association)
+                        if args.wilcoxon:
+                            wilcoxon.scenario(gui, tr, capture)
+                        else:
+                            scenario(gui, case, tr, capture, ordinal_association=args.ordinal_association)
                         if case["analysis"] == "bivcat":
                             require(save(gui, saved) == read_fixture(original),
                                     "Saved OMV retained metadata and data")
@@ -265,10 +285,14 @@ def main():
                             output / "candidate" / right["file"]))
         comparisons.append(result)
     pdf(output / "equivalence.pdf", samples, args.stable_build, args.candidate_build)
-    expected_states = len(locale_list) * len(cases) * (15 if args.ordinal_association else 7)
+    stage_count = len(wilcoxon.STAGES) if args.wilcoxon else 15 if args.ordinal_association else 7
+    expected_states = len(locale_list) * len(cases) * stage_count
     passed = (not any(session.get("status") == "failed" for session in sessions)
               and len(comparisons) == expected_states
               and all(entry["structured_identical"] for entry in comparisons))
+    if args.wilcoxon:
+        passed = passed and all(v["status"] == "pixel_identical" for entry in comparisons
+                                for v in entry["visual"] if v["image"].endswith("-render.png"))
     write_json(output / "equivalence.json", {"builds": builds, "fixtures": fixtures,
                "sessions": sessions, "omv_roundtrips": roundtrips, "comparisons": comparisons,
                "expected_pairs": expected_states, "structural_pass": passed,

@@ -71,7 +71,8 @@ def check_association(state, row, col, counts, indices, tr):
 
 
 def plot_node(plot):
-    return f'document.querySelector(\'.jmv-results-image-image[data-address={plot}]\')'
+    selector = f".jmv-results-image-image[data-address={json.dumps(plot)}]"
+    return f"document.querySelector({json.dumps(selector)})"
 
 
 def plot_source(gui, context, plot):
@@ -113,7 +114,8 @@ def capture_plot(gui, context, plot, previous, title):
 
     value = until(finished, f"Plot {plot} did not finish painting")
     require(all(size > 0 for size in value["size"]), "Decoded plot dimensions")
-    require(gui.js(f"{plot_node(plot)}.closest('jmv-results-image')"
-                   ".querySelector('h2').innerText.trim()", context) == title,
-            f"Localized plot title: {title}")
+    if title is not None:
+        require(gui.js(f"{plot_node(plot)}.closest('jmv-results-image')"
+                       ".querySelector('h2').innerText.trim()", context) == title,
+                f"Localized plot title: {title}")
     return value, base64.b64decode(value["png"], validate=True)

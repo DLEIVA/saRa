@@ -174,3 +174,38 @@ Para cada idioma, cotejar las piezas PNG de la tabla de pares, los índices y la
 ### Aceptación automatizada de 5B
 
 ChatGPT Módulo saRa aprobó la revisión independiente del checkpoint `958aa3e`. El mantenedor cerró 5B por equivalencia automatizada para el candidato `497e15d`. La inspección visual humana y la aceptación manual siguen pendientes.
+
+## 5C.3 · Wilcoxon en jamovi
+
+La revisión independiente de 5C.2 fue aprobada por ChatGPT Módulo saRa. El mantenedor autorizó 5C.3 en `task/5-refactoring`. Al inicio HEAD, seguimiento y remoto coincidían en `fd96658`. Mantenimiento estaba en `2b1d7b7` y la rama GUI en `b353c63`.
+
+| Build | SHA-256 del JMO |
+| --- | --- |
+| 5B `497e15d` | `60193aba550256332b9065a7903dc27f9de4f84bca6f6caf2cf464e5781a4594` |
+| 5C `8818d5a` | `4deb312d59252ed8d755dc19b218065d17f1a06fc906afcde6390d0e6d97c94d` |
+
+Se reutilizó el archivo verificado de 5B y se compiló 5C en un worktree separado con jmvtools 28.4, R integrado 4.5.0 y una copia de la caché. El compilador detectó jamovi 2.7.30 (metadatos Flatpak 2.7.27). El runner comparó todos los archivos de cada módulo con su JMO. Los dos catálogos compilados ES y CA coincidieron byte a byte. Se usaron perfiles Flatpak desechables en Xephyr, viewport 1280 × 800 y escala 1.
+
+### Comprobaciones
+
+- Fixture CSV determinista de 14 filas. El oráculo independiente verifica T, z, ambos p, correlación biserial, medianas, Hodges–Lehmann, intervalos y las tres filas de rangos. Se combinaron empates, ceros, un único par válido, intervalos no disponibles y un IC efectivo de Hodges–Lehmann del 88 % cuando se pide 95 %.
+- F4E.4-02. El oráculo obtiene 13 y 12 pares válidos por análisis, o 11 en ambos con eliminación listwise. Añadir un par incompleto con un dato válido conserva los resultados listwise de los otros dos pares. F4E.4-03. Retirar todos los pares oculta la tabla T. Restaurar el primer par recupera sus valores y notas. F4E.5-03. El título reconstruido coincide con el catálogo de cada idioma.
+- La captura espera un recurso de imagen decodificado, deja pasar dos cuadros de animación y confirma su vigencia tras capturar. Se guardó el PNG completo de cada gráfico y la captura correspondiente del viewport. El bootstrap usa 999 réplicas y el helper de producción fija la semilla 104729 y restaura el estado aleatorio. La repetición EN de 5B reprodujo los tres PNG byte a byte. La referencia numérica de intervalos se regeneró con R 4.5.0, DescTools y boot y coincidió byte a byte con el JSON versionado.
+- Diez pruebas Python aprobadas y sintaxis Bash válida. El código funcional y el chequeo estático de fase 4 quedaron intactos. Se registró en 5F la ampliación futura del chequeo a las funciones auxiliares. Se reutilizó la auditoría estadística completa de 5C.2.
+
+### Resultados
+
+| Capa | Resultado |
+| --- | --- |
+| Funcional, estadística y lingüística | 6/6 sesiones por capa, una por build e idioma. |
+| Comparación estructurada | 36/36 estados idénticos, con las mismas tablas, notas, títulos, controles, selecciones, geometría y cobertura. |
+| Gráficos completos | 9/9 PNG idénticos píxel a píxel, tres exactos y seis bootstrap. |
+| Imágenes totales | 57/57 pares idénticos píxel a píxel, incluidos los seis viewports de gráficos. |
+
+El paquete contiene los CSV sintéticos, JSON, PNG originales, PDF con los gráficos emparejados y manifiestos SHA-256. La comparación automatizada encontró igualdad exacta en las imágenes capturadas. La inspección visual humana y la aceptación manual siguen pendientes.
+
+Dropbox confirmó `INFORME.md` y `evidencia-5C.3.zip` en la carpeta [5C](https://www.dropbox.com/home/saRa_GUI_Validation/5C). El ZIP contiene 199 archivos verificados. Su SHA-256 es `768b1503cf7a4ac3f61fd080973430ffd97666933579d01a0a81b0657f8fe193`.
+
+### Revisión manual pendiente
+
+En cada idioma, cotejar la tabla de cada par y las notas en los estados listwise, corto, cero e insuficiente. Confirmar que al retirar los pares desaparece la tabla y que vuelve con el título localizado y la nota de empates original. Consultar los PDF y los PNG completos para revisar leyendas, medianas e intervalos. Registrar la aceptación manual por separado.

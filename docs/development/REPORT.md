@@ -1,5 +1,9 @@
 # Latest technical report
 
+## 5C.3 — Validación gráfica automatizada de Wilcoxon
+
+Tras la aprobación independiente de 5C.2 se compararon `497e15d` y `8818d5a` en seis perfiles aislados en EN, ES y CA. Los 36 estados estructurados y los 57 pares de imágenes coincidieron exactamente. Los nueve PNG de gráficos completos incluyen tres con intervalos exactos y seis bootstrap, reproducidos con la semilla fija del helper de producción. Se verificaron F4E.4-02, F4E.4-03 y F4E.5-03. Pasaron diez pruebas Python. Véanse la identidad de los builds, la evidencia y la lista de revisión manual pendiente en [validación gráfica](GUI_VALIDATION.md#5c3--wilcoxon-en-jamovi).
+
 ## 5C.2 — Auditoría de equivalencia de Wilcoxon
 
 Al retomar la auditoría, HEAD, el seguimiento y GitHub coincidían en `43bb0e7`, con árbol limpio. El candidato funcional es `8818d5a` y la referencia anterior al refactor es `958aa3e`. Se reutilizaron las 44 comparaciones y las 481 aserciones específicas de 5C.1 en R local.

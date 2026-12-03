@@ -12,10 +12,10 @@
    - 5B.3 — Validación gráfica completada y 5B cerrada por equivalencia automatizada. Pendientes la inspección visual humana y la aceptación manual en jamovi.
    - 5C.1 — Descomposición de Wilcoxon. Equivalencia inicial verificada en R local.
    - 5C.2 — Auditoría de equivalencia completada para `8818d5a`.
-   - 5C.3 — Validación gráfica pendiente.
+   - 5C.3 — Validación gráfica automatizada completada. Pendientes la inspección visual humana y la aceptación manual en jamovi.
    - 5D — Refactor continuous distributions.
    - 5E — Initialize and prepare Categorical Data plots.
-   - 5F — Integrated audit.
+   - 5F — Auditoría integrada y ampliación del chequeo estático a las funciones auxiliares extraídas.
 6. Terminology and presentation (F6-01 through F6-07 remain open): title case result/group headings, sentence case controls/columns, consistent Goodman–Kruskal, Somers d, Theil U, box plot, negative binomial, geometric SD; clarify f statistic, SP50/SP80, Spearman rho, typos. Effective median CI display up to two decimals without redundant zeros, retain full precision and consistent MW/Wilcoxon headers/notes/plots. Preserve newline in Lorenz unavailable reason. Fix incorrect t-test wording in Wilcoxon pairs description. Review NaN presentation without changing statistical meaning.
    - F6-05 — Unify initial analysis states so the title appears first and pertinent results are added when available.
    - F6-06 — Omit normality notes when no variables or pertinent results are present.

@@ -1,0 +1,83 @@
+{
+  "exact-13-Before-After": {
+    "median": [
+      [3, 11],
+      [4, 13]
+    ],
+    "hl": [-1, -3.00003002694758, 0.999974288110062],
+    "note": null,
+    "level": 0.95
+  },
+  "exact-12-BeforeB-AfterB": {
+    "median": [
+      [25, 32],
+      [25, 33]
+    ],
+    "hl": [-1, -3.00006161711022, 1.00002592731525],
+    "note": null,
+    "level": 0.95
+  },
+  "exact-13-Before-Equal": {
+    "median": [
+      [3, 11],
+      [3, 11]
+    ],
+    "hl": [null, null, null],
+    "note": "Hodges-Lehmann confidence interval is unavailable because all paired differences are zero.",
+    "level": null
+  },
+  "exact-1-Before-Sparse": {
+    "median": [
+      [null, null],
+      [null, null]
+    ],
+    "hl": [4, null, null],
+    "note": "Hodges-Lehmann confidence interval is unavailable because only one complete pair is available.",
+    "level": null
+  },
+  "exact-4-Before-Short": {
+    "median": [
+      [null, null],
+      [null, null]
+    ],
+    "hl": [2.5, 1, 4],
+    "note": null,
+    "level": 0.88
+  },
+  "exact-11-Before-After": {
+    "median": [
+      [4, 12],
+      [4, 15]
+    ],
+    "hl": [-1, -3.00003002694758, 0.999974288110062],
+    "note": null,
+    "level": 0.95
+  },
+  "boot-11-Before-After": {
+    "median": [
+      [5, 11],
+      [5, 14]
+    ],
+    "hl": [-1, -3.00003002694758, 0.999974288110062],
+    "note": null,
+    "level": 0.95
+  },
+  "exact-11-BeforeB-AfterB": {
+    "median": [
+      [24, 32],
+      [24, 33]
+    ],
+    "hl": [-1, -3.00006161711022, 1.00002592731525],
+    "note": null,
+    "level": 0.95
+  },
+  "boot-11-BeforeB-AfterB": {
+    "median": [
+      [25, 31],
+      [28, 35]
+    ],
+    "hl": [-1, -3.00006161711022, 1.00002592731525],
+    "note": null,
+    "level": 0.95
+  }
+}
