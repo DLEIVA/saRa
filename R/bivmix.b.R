@@ -12,6 +12,8 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     .groupByGrid = NULL,
     #### Init + run functions ----
     .init = function() {
+      private$.levels <- NULL
+      private$.groupByGrid <- NULL
       if (length(self$options$vars) == 0L ||
           is.null(self$options$groupBy))
         return(invisible(NULL))
@@ -142,7 +144,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         type <- colArgs$type[i]
         visible <- colArgs$visible[i]
         
-          for (j in 1:nrow(grid)) {
+          for (j in seq_len(nrow(grid))) {
             post <- paste0(
               "[", name, paste0(grid[j,], collapse = ""), "]"
             )
@@ -334,8 +336,9 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         box   <- group$get('box')
         qq    <- group$get('qq')
         
+        hasData <- any(complete.cases(data[c(var, groupBy)]))
         if (self$options$qq)
-          qq$setState(var)
+          qq$setState(if (hasData) var else NULL)
         
         if (
           self$options$hist ||
@@ -346,16 +349,14 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           self$options$dot
         ) {
           
-          if (length(na.omit(column)) > 0) {
-            names <- list("x"="x", "s1"="s1")
-            labels <- list("x"=var, "s1"=groupBy)
+          state <- if (hasData)
+            list(names=list(x="x", s1="s1"), labels=list(x=var, s1=groupBy))
           
           if (self$options$hist || self$options$dens || self$options$norm)
-            hist$setState(list(names=names, labels=labels))
+            hist$setState(state)
           
           if (self$options$box || self$options$violin || self$options$dot)
-            box$setState(list(names=names, labels=labels))
-          }
+            box$setState(state)
         }
       }
     },
@@ -578,7 +579,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       iter <- 1
       for (i in seq_along(vars)) {
         if (length(groupBy) > 0) {
-          for (j in 1:nrow(grid)) {
+          for (j in seq_len(nrow(grid))) {
             for (k in seq_along(colNames)) {
               name <- colNames[k]
               post <- paste0("[", name, paste0(grid[j,], collapse = ""), "]")
@@ -623,9 +624,11 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         
         r <- indic[[vars[i]]]
         if (length(groupBy) > 0) {
-          for (j in 1:nrow(grid)) {
+          for (j in seq_len(nrow(grid))) {
             indices <- grid[j,]
             stats <- do.call("[", c(list(r), indices))[[1]]
+            if (!is.list(stats))
+              stats <- private$.computeIndicesNum(numeric())
             
             for (k in seq_along(colNames)) {
               if (private$.skipOption(private$colArgs$visible[k]))
@@ -646,13 +649,13 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               footnotes <- c(footnotes, subName)
             }
             
-            if (self$options$geommean && is.na(stats[['geommean']])) {
+            if (stats$n > 0L && self$options$geommean && is.na(stats[['geommean']])) {
               post <- paste0("[geommean", paste0(grid[j,], collapse = ""), "]")
               subName <- paste0(vars[i], post)
               footnotes2 <- c(footnotes2, subName)
             }
             
-            if (self$options$geomsd && is.na(stats[['geomsd']])) {
+            if (stats$n > 0L && self$options$geomsd && is.na(stats[['geomsd']])) {
               post <- paste0("[geomsd", paste0(grid[j,], collapse = ""), "]")
               subName <- paste0(vars[i], post)
               footnotes3 <- c(footnotes3, subName)
@@ -725,8 +728,9 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       }
       for(var in vars) {
         groups <- self$data[[groupBy]][complete.cases(self$data[c(var,groupBy)])]
-        if(length(unique(groups))<2L) table$setNote(paste0("groups_",var),
-          jmvcore::format(.("At least two observed groups are required for effect sizes: {variable}"),variable=var))
+        note <- if (length(unique(groups)) < 2L)
+          jmvcore::format(.("At least two observed groups are required for effect sizes: {variable}"),variable=var)
+        table$setNote(paste0("groups_",var), note)
       }
     },    
     

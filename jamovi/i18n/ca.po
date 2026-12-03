@@ -2127,15 +2127,12 @@ msgid "Probability of superiority (2 levels)"
 msgstr "Probabilitat de superioritat (2 nivells)"
 
 #: R/umw.b.R
-msgid ""
-"Probability of superiority measures group 1 relative to group 2, counting "
-"ties as one half. Rank-biserial correlation follows jamovi's sign "
-"convention: negative values indicate higher values in group 1."
-msgstr ""
-"La probabilitat de superioritat mesura la superioritat del grup 1 respecte "
-"del grup 2, comptant els empats amb un pes d’un mig. La correlació biserial "
-"per rangs segueix la convenció de signes de jamovi: els valors negatius "
-"indiquen valors més alts en el grup 1."
+msgid "Probability of superiority measures group 1 relative to group 2, counting ties as one half."
+msgstr "La probabilitat de superioritat mesura la superioritat del grup 1 respecte del grup 2, comptant els empats amb un pes d’un mig."
+
+#: R/umw.b.R
+msgid "Rank-biserial correlation follows jamovi's sign convention: negative values indicate higher values in group 1."
+msgstr "La correlació biserial per rangs segueix la convenció de signes de jamovi: els valors negatius indiquen valors més alts en el grup 1."
 
 #: umw/options/ciHL.description.ui
 #: wilcoxT/options/ciHLps.description.ui

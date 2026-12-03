@@ -5,6 +5,8 @@
 Base `3b1e0bf9cf67805d39f101d8ecf7692aedbcf7a5` on `task/4e-edge-cases`. The base, its tracking reference and live GitHub agreed before branching. The working tree was clean.
 
 - **4E.5A, Wilcoxon** — Listwise deletion only uses variables from complete pairs. Recreate the primary table from its generated schema with fresh cells using public result APIs. Retain user notes and hide the table when no complete pair remains. A reused-analysis regression covers partial removal, full removal and re-addition with different tie counts. Local R 4.6.2 and jmvcore 28.3 passed 618 focused assertions, including 25 new ones. Bundled R 4.5.0 and jmvcore 2.7.12 passed the 25 new assertions with the installed native libraries. Both runs had zero failures, warnings and skips. Pending manual jamovi acceptance.
+- **4E.5B, Mixed Data and Mann–Whitney** — Declared empty groups use the existing empty numeric summary, producing N=0 and missing statistics. Empty group grids are safe, grouping metadata is refreshed on initialization, and plots with no complete grouped observations have no state. Mann–Whitney uses two separate notes with EN/ES/CA text, clearing each when disabled. Local focused run yielded 954 PASS, 0 FAIL, 0 WARN and one existing jmvcore 28.3 skip. Bundled R yielded 46 PASS, 0 FAIL, 0 WARN and 0 SKIP on the new regressions. Pending manual jamovi acceptance.
+
 
 ## 4E.4B — Manual validation and technical follow-up (2026-12-03)
 

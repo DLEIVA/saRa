@@ -11,7 +11,14 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         depVarNames <- self$options$vars
         varNames <- c(groupVarName, depVarNames)
         
-        if (is.null(groupVarName) || length(depVarNames) == 0)
+        mwtestTable <- self$results$mwutest
+        ready <- !is.null(groupVarName) && length(depVarNames) > 0L
+        mwtestTable$setNote("direction", NULL)
+        mwtestTable$setNote("superiorityDirection", if (ready && self$options$pSup)
+          .("Probability of superiority measures group 1 relative to group 2, counting ties as one half."))
+        mwtestTable$setNote("rankBiserialDirection", if (ready && self$options$rankCorr)
+          .("Rank-biserial correlation follows jamovi's sign convention: negative values indicate higher values in group 1."))
+        if (!ready)
           return()
         
         data <- jmvcore::select(self$data, varNames)
@@ -20,11 +27,9 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           data[[name]] <- jmvcore::toNumeric(data[[name]])
         data[[groupVarName]] <- droplevels(as.factor(data[[groupVarName]]))
         
-        mwtestTable <- self$results$mwutest
         cismedTable <- self$results$cisMed
         cishlTable <- self$results$cisHL
         descTable <- self$results$desc
-        mwtestTable$setNote("direction",.("Probability of superiority measures group 1 relative to group 2, counting ties as one half. Rank-biserial correlation follows jamovi's sign convention: negative values indicate higher values in group 1."))
 
         confInt <- self$options$ciWidth / 100
 
