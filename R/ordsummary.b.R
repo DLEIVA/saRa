@@ -126,6 +126,10 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         type <- colArgs$type[i]
         visible <- colArgs$visible[i]
         
+        # Column defaults populate existing cells when the column is added.
+        if (inJamovi && table$rowCount == 0L)
+          table$addRow("1")
+
         post <- paste0("[", name, "]")
         table$addColumn(
           name=paste0("stat", post),
@@ -149,12 +153,8 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           )
         }
       }
-      if (inJamovi) {
-        if (length(table$columns) > 0L)
-          table$addRow("1")
-        else if (length(vars) > 0L)
-          table$setVisible(FALSE)
-      }
+      if (inJamovi && length(table$columns) == 0L && length(vars) > 0L)
+        table$setVisible(FALSE)
     },
     #### Init plots ----
     .initPlotsOrd = function() {

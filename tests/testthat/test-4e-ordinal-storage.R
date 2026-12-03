@@ -29,6 +29,8 @@ test_that("Ordinal Data follows jamovi stored scores throughout metadata changes
 
     table <- run()
     expect_true(table$visible)
+    expect_identical(table$getCell("stat[range]",rowNo=1)$value,"Range")
+    expect_identical(table$getCell("stat[iqr]",rowNo=1)$value,"IQR")
     expect_equal(table$asDF[["digits[range]"]],9)
     expect_equal(table$asDF[["digits[iqr]"]],4.5)
     expect_true(analysis$results$plots$get("digits")$get("box")$visible)
@@ -47,6 +49,8 @@ test_that("Ordinal Data follows jamovi stored scores throughout metadata changes
     analysis <- configure(c("digits","labelled"))
     table <- run()
     expect_true(table$visible)
+    expect_identical(table$getCell("stat[range]",rowNo=1)$value,"Range")
+    expect_identical(table$getCell("stat[iqr]",rowNo=1)$value,"IQR")
     expect_equal(table$asDF[["labelled[range]"]],10)
     expect_equal(table$asDF[["labelled[iqr]"]],5)
     expect_true(is.na(table$asDF[["digits[range]"]]))
@@ -57,6 +61,8 @@ test_that("Ordinal Data follows jamovi stored scores throughout metadata changes
     attr(data$digits,"values") <- c(0,2,9)
     table <- run()
     expect_true(table$visible)
+    expect_identical(table$getCell("stat[range]",rowNo=1)$value,"Range")
+    expect_identical(table$getCell("stat[iqr]",rowNo=1)$value,"IQR")
     expect_equal(table$asDF[["digits[range]"]],9)
     expect_equal(table$asDF[["digits[iqr]"]],4.5)
     expect_length(table$getCell("digits[iqr]",rowNo=1)$footnotes,0L)
@@ -66,6 +72,40 @@ test_that("Ordinal Data follows jamovi stored scores throughout metadata changes
 test_that("Plain R ordered factors retain numeric-label behavior", {
     data <- data.frame(digits=ordered(c("0","2","9"),levels=c("0","2","9")))
     result <- saRa::ordSummary(data, vars="digits", range=TRUE, iqr=TRUE)
+    expect_identical(result$indicesord$getCell("stat[range]",rowNo=1)$value,"Range")
+    expect_identical(result$indicesord$getCell("stat[iqr]",rowNo=1)$value,"IQR")
     expect_equal(result$indicesord$asDF[["digits[range]"]],9)
     expect_equal(result$indicesord$asDF[["digits[iqr]"]],4.5)
+})
+
+test_that("Ordinal Data populates every enabled statistic label in jamovi", {
+    labels <- c(n="N", missing="Missing", median="Median", mode="Mode",
+        trimean="Trimean", avquartile="Midhinge", midrange="Mid-range",
+        range="Range", iqr="IQR", qd="QD", mad="MAD",
+        rcv="Quartile coefficient of dispersion", ir="50% inner range",
+        min="Min", max="Max", q1="Q1", q2="Q2", q3="Q3", perc1="Percentile 25",
+        h1="SP50", h3="SP80", k2="K2", k3="K3")
+    data <- data.frame(score=ordered(as.character(1:9), levels=as.character(1:9)))
+    attr(data$score,"values") <- 1:9
+    enabled <- c(setdiff(names(labels), c("ir","perc1")), "irange", "pc")
+    options <- do.call(saRa:::ordSummaryOptions$new,
+        c(list(vars="score", freq=FALSE, NPerc=50, pcValues="25"),
+            setNames(rep(list(TRUE), length(enabled)), enabled)))
+    analysis <- saRa:::ordSummaryClass$new(options=options, analysisId="1")
+    analysis$.setReadDatasetHeaderSource(function(vars) {
+        header <- data[FALSE,,drop=FALSE]
+        attr(header$score,"values") <- attr(data$score,"values")
+        header
+    })
+    analysis$.setReadDatasetSource(function(vars) data)
+    analysis$optionsChangedHandler("vars")
+    analysis$run()
+    table <- analysis$results$indicesord
+    for (name in names(labels))
+        expect_identical(table$getCell(paste0("stat[",name,"]"),rowNo=1)$value,
+            labels[[name]])
+    expect_equal(table$asDF[["score[n]"]],9)
+    expect_equal(table$asDF[["score[median]"]],5)
+    expect_equal(table$asDF[["score[range]"]],8)
+    expect_equal(table$asDF[["score[iqr]"]],4)
 })
