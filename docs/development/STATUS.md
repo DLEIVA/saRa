@@ -1,4 +1,4 @@
-# Development status — handoff, 2026-12-02
+# Development status — handoff, 2026-12-03
 
 Repository DLEIVA/saRa. Base release v1.0.0, c94720b9640e21bed63f0f031fe55c97c4a37393, accepted for the jamovi library (publication not independently checked). The approved baseline audit covered `maintenance/1.0.1` at commit `5f91c10087d5e5557f39a9a83c555442ca6213c1`. Metadata still 1.0.0 intentionally until release preparation. `feature/regression` remains at the release base; do not merge obsolete historical translations branches.
 
@@ -16,6 +16,8 @@ On 2026-12-02 the maintainer accepted manual Linux jamovi validation of `191a961
 
 On 2026-12-02 the maintainer accepted 4E.3 on `ff82ebe` with 36/36 PASS across all 12 analyses in EN, ES and CA. No visual corrections are required.
 
-4E.4 source and automated checks found two reproducible saRa issues in Mixed Data and paired Wilcoxon. The known jmvcore empty-selection failure also reproduces with the Flatpak's bundled jmvcore 2.7.12. See [Report](REPORT.md) for severity, reproduction and the remaining manual jamovi checks. 4E.4 manual validation is pending. Functional changes for 4E.5 require separate approval.
+4E.4B manual validation was completed on Linux on 2026-12-03 at `1c64713`. The maintainer's original record is 19/19 checks performed, 10 PASS and 9 FAIL. The subsequent audit keeps those counts and records seven findings plus the separate M02 assessment. See [Report](REPORT.md).
+
+4E.5 is planned and awaits implementation approval. The proposed order starts with the Wilcoxon result and stale-footnote fixes, then Mixed Data, Mann–Whitney, distributions and Ordinal Data. Categorical Data's selection policy remains a design decision. F4-08 and the existing upstream issues remain open. F6-05 through F6-07 are future work. See [Tasks](TASKS.md).
 
 Baseline toolchain: R 4.6.2, local jmvcore 28.3, jmvtools 28.4, testthat 3.3.2, devtools 2.5.2 and yaml 2.3.12. Flatpak metadata reports 2.7.27, while the jamovi executable and jmvtools report 2.7.30. The jamovi runtime includes jmvcore 2.7.12. Record both jamovi version readings in future validation. Windows compatibility pending phase 9 (R 4.5.2, jamovi 2.7.14 previously).

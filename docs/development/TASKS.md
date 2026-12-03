@@ -48,9 +48,15 @@ Acceptance completed with 23/23 manual checks on Linux and post-integration auto
 
 ## 4E.4 — Variable selection, initial states and edge cases
 
-- **Priority and state** — Automated audit complete on `ff82ebe`. Manual jamovi validation is pending. Two functional findings in saRa and the known upstream empty-selection behavior are documented in [Report](REPORT.md).
-- **Dependencies** — 4E.3 accepted. Coverage from existing R and JavaScript tests and the matching installed candidate was used to focus new read-only probes.
-- **Authorization** — The maintainer approved the 12-analysis audit and documentation commit and push on `maintenance/1.0.1` on 2026-12-02. Functional and methodological changes require separate approval.
-- **Acceptance** — Record the outcome of the remaining session and selection checks. Use those observations to confirm GUI exposure, prioritize fixes and request approval for 4E.5. Terminology remains in phases 6–8.
+- **Priority and state** — 4E.4B manual validation and technical follow-up complete. The maintainer recorded 19/19 checks performed, 10 PASS and 9 FAIL on Linux on 2026-12-03 at `1c64713`. The independent technical assessment of M02 leaves the original record intact.
+- **Evidence** — The seven findings and proposed scope, regression cases and acceptance criteria are documented in [Report](REPORT.md).
+- **Authorization** — The maintainer approved the technical audit and 4E.5 planning, and a documentation-only commit and push on `maintenance/1.0.1`.
 
-4E.5 fixes and 4E.6 closure follow.
+## 4E.5 — Correct audited functional findings
+
+- **Priority and state** — Plan prepared. Implementation awaits explicit approval. Start with F4E.4-02 (valid Wilcoxon results lost) and F4E.4-03 (stale footnotes). Follow with F4E.4-01, F4E.4-04, F4E.4-05 and F4E.4-07 in small batches.
+- **Scope decisions** — Confirm the proposed empty-group outputs for Mixed Data and the handling of ordinal metadata, including compatibility for plain R factors with numeric labels. Keep F4E.4-06 pending a decision on whether Categorical Data should offer ordinals or enforce nominal eligibility on existing selections. M02 requires no fix. F6-05 through F6-07 are future work.
+- **Verification** — Add focused regression cases from [Report](REPORT.md), reuse existing tests, and run the complete validation protocol before candidate acceptance. For GUI-dependent cases the maintainer runs and accepts the listed same-session checks. Keep upstream skips narrow. Preserve the relevant option/result identifiers, saved values and existing numerical behavior for valid, complete inputs.
+- **Authorization** — Functional changes, related methodological decisions and publication of a new candidate require separate approvals under [AGENTS.md](../../AGENTS.md).
+
+4E.6 closes the audit after accepted fixes and disposition of remaining findings.
