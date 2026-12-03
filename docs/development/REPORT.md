@@ -1,6 +1,42 @@
 # Latest technical report
 
-## 4E.5 — Candidate pending manual jamovi acceptance
+## 4E.5F — Manual validation on Linux, 2026-12-03
+
+The maintainer reported 18 PASS, 3 FAIL and 0 NA for candidate `dd271ad`.
+
+| Analysis | PASS | FAIL | NA |
+| --- | ---: | ---: | ---: |
+| Wilcoxon | 5 | 0 | 0 |
+| Mixed Data | 4 | 0 | 0 |
+| Mann–Whitney | 5 | 0 | 0 |
+| Distributions | 4 | 0 | 0 |
+| Ordinal Data | 0 | 3 | 0 |
+
+Mixed Data included PASS for MX04 with an unused level. The maintainer also reported blank plots when there were no valid grouped observations (F4E.5-01). All three Ordinal Data checks failed on the same missing statistic labels (F4E.5-02). Calculations and preference retention during storage changes behaved as expected.
+
+## 4E.5G — Corrective candidate pending manual jamovi acceptance
+
+The starting branch `task/4e-edge-cases` was clean, and local HEAD, the tracking ref and the live SSH ref matched at `307068767ccc6854ac1366635212e601fb6ca410`. This was the documentation commit following code candidate `dd271ad`. The two code commits are `1e7bcbf` (Mixed Data) and `9731cee` (Ordinal Data). The candidate build uses `9731cee`.
+
+- **Mixed Data (F4E.5-01)** — Initialize the selected image states and render a translated message when the plot input contains no finite numeric value with valid group membership. The three image callbacks cover histogram, density, normal curve, box plot, violin, data points and Q-Q. The normal curve groups only observed plot rows. Tests render all seven options with zero rows, all-missing groups, nonoverlapping valid numeric and group values, and observed groups with an unused level.
+- **Ordinal Data (F4E.5-02)** — Before editing, a public jmvcore table probe returned `"Range"` with row-first creation and `NULL` with column-first creation. The new label assertions also reproduced the failure against the original analysis. Create the row before adding the first eligible column and retain the existing translation and result population paths. Tests check all 23 enabled statistic labels, including percentile and inner range, plus values, notes, visibility, preference retention and direct R behavior.
+- **R tests** — Focused tests in local R 4.6.2 with jmvcore 28.3 and bundled R 4.5.0 with jmvcore 2.7.12 each gave 224 PASS, 0 FAIL, 0 WARN and 0 SKIP. The full local suite gave 3370 PASS, 0 FAIL, 0 WARN and 3 existing SKIP (baseline 3216 PASS). The full bundled suite gave 3368 PASS, 4 FAIL, 3 WARN and 0 SKIP (baseline 3214 PASS, 4 FAIL, 3 WARN and 0 SKIP on `dd271ad`; earlier comparator `3b1e0bf` had 3021 PASS with the same failures and warnings). The bundled failures are the known empty-selection assertion and three native footnote-cache assertions. The warnings are the existing empty-minimum warnings in distribution plots. Each full suite gained 154 passing assertions.
+- **Toolchain and i18n** — Git 2.34.1, OpenSSH 8.9p1, jmvtools 28.4, devtools 2.5.2, testthat 3.3.2 and yaml 2.3.12 locally. Node 16.14.2 passed all 34 JavaScript assertions. Native catalogue extraction matched the 595 keys and translations per locale in the tracked ES and CA files. There were no missing or obsolete messages and no fuzzy entries. EN is the source language.
+- **Build and local installation** — Flatpak metadata reports 2.7.27, the jamovi executable reports 2.7.30.0 and native jmvtools detection reports 2.7.30. The native build reused the existing dependency cache, produced saRa 1.0.0 with build `9731cee` and left the generated R headers identical to the tracked files. The generated module YAML adds the build hash. Compiled ES and CA catalogues have the same 595 keys and the exact new translations. The archive SHA-256 is `634c03f9138587641ec6577af6d0a685c7aa971f18a396112e8a987ebf8cbbbe`. The install command exited successfully and logged a desktop bus warning. The first file comparison ran before installation had settled. The repeated comparison verified all 881 installed files byte for byte. The installed package passed the same 224 focused assertions with zero failures, warnings and skips. The maintenance branch remains at `3b1e0bf`.
+
+### Reduced manual validation for 4E.5G
+
+Open the Linux candidate with build `9731cee` in the module metadata. Record the jamovi executable version, locale and PASS/FAIL/NA. Keep each analysis instance open during the transitions.
+
+| Check | Actions and expected results |
+| --- | --- |
+| MX-G1 | Use a numeric column `score` with values 1, 2, 4, 5, 7, 9. Use a nominal grouping column `group` with declared levels A, B and C and all observations missing. Enable histogram, density, normal curve, box plot, violin, data points and Q-Q one at a time, then together. Each requested image displays the message for the selected variable and grouping variable. Repeat in EN, ES and CA. |
+| MX-G2 | In the same analysis, fill `group` with A, A, A, B, B, B, leaving C unused. Each requested plot shows valid data for A and B. Clear the group values again and verify the explanatory images return. |
+| OR-G1 | Use an integer ordinal with scores 0, 2 and 9. Enable the statistics, including Range and IQR. Verify that every displayed statistic has a label, including dynamic percentile and inner range labels when selected. Range is 9 and IQR is 4.5. Repeat the label check in EN, ES and CA. |
+| OR-G2 | In the same analysis, change the ordinal from integer to text while retaining its labels. General statistics keep their labels and results, numeric-only statistics disappear and the saved Range and IQR selections return when the column is restored to integer. |
+| OR-G3 | While the first ordinal uses text storage, add a second integer ordinal with scores 0, 4 and 10. Range and IQR labels are visible, their values for the numeric ordinal are 10 and 5, and their cells for the text ordinal are unavailable with the relevant explanation. Restore integer storage for the first ordinal and verify the original values and labels return, with the text-only explanation cleared. |
+
+## 4E.5A–E — Original candidate and pre-validation evidence
 
 Base `3b1e0bf9cf67805d39f101d8ecf7692aedbcf7a5` on `task/4e-edge-cases`. The base, its tracking reference and live GitHub agreed before branching. The working tree was clean.
 

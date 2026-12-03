@@ -17,4 +17,7 @@
 - F4E.4-06 (design pending) — Categorical Data retains a selected column after nominal-to-ordinal conversion, while its supplier offers nominal columns only.
 - F4E.4-07 (saRa) — Ordinal Data can retain numeric results after numeric-to-text conversion. Result eligibility and calculation can diverge from client controls.
 
-The 4E.5 candidate addresses F4E.4-01–05 and F4E.4-07. They remain pending manual jamovi acceptance. F4E.4-06 and the upstream issues remain open. See [Report](REPORT.md) for reproduction, severity and acceptance checks.
+- F4E.5-01 (saRa) — Mixed Data plots were blank when the selected variable and grouping variable had no valid observations together. 4E.5G adds a translated message to each requested plot family and preserves plots for observed groups alongside unused levels. Pending reduced manual validation.
+- F4E.5-02 (saRa) — Ordinal Data rebuilt the statistics table without statistic labels in jamovi. 4E.5G creates the result row before adding the first eligible column so the public API populates the label cells. Pending reduced manual validation.
+
+The maintainer passed the scored 4E.5F Linux checks for F4E.4-01–05. The Ordinal Data storage behavior in F4E.4-07 retained the expected calculations and preferences, and the three checks failed on the common label regression F4E.5-02. F4E.4-06 and the upstream issues remain open. See [Report](REPORT.md) for evidence and acceptance checks.
