@@ -2,6 +2,12 @@
 
 Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](VALIDATION.md). Record the priority, state, scope, dependencies, acceptance criteria and explicit authorizations for each task.
 
+## GUI-0 — Desktop GUI feasibility
+
+- **State** — Pilot documented from archived evidence. Numerical Data on `b8f0774` demonstrated Linux desktop automation and DOM extraction in EN, ES and CA. Visual stabilization, native dialogs, CI, OMV reopening and the remaining analyses are outside the completed checks.
+- **Evidence** — [GUI validation](GUI_VALIDATION.md) records the cases, toolchain and Dropbox evidence inventory.
+- **Authorization** — The maintainer authorized preservation of synthetic evidence in Dropbox and a documentation-only commit and push on `task/5-refactoring`. Implementing a GUI suite requires separate authorization.
+
 ## Phase 0C — Shared coordination workflow
 
 - **Priority and state** — Coordination protocol established in this documentation revision.

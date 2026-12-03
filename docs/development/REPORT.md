@@ -1,5 +1,9 @@
 # Latest technical report
 
+## GUI-0 — Desktop GUI feasibility
+
+Existing evidence for Numerical Data on saRa 1.0.0 build `b8f0774` documents seven captured states, including selection, removal, restoration and restarts in ES, CA and EN. The selected and restored table snapshots are byte-identical. The locale checks used the synthetic fixture and verified N=480 and the same counts. The review matched all 14 original PNG and JSON hashes and identified visual capture limitations in states 04–07. See [GUI validation](GUI_VALIDATION.md) for the pilot, scope, limitations and implementation proposal.
+
 ## 5A — Shared contingency-table constructor
 
 The maintainer approved the independent review of `2b1d7b7` and authorized 5A only. The maintenance checkout and live SSH reference matched `2b1d7b7bde308fbfab6b3565c09aa25b73f27fe3`. The work branch `task/5-refactoring` was created from that commit with a clean tree. Code candidate `35f5be7` awaits independent review and any subsequent manual jamovi acceptance.

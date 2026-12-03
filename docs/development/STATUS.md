@@ -31,3 +31,7 @@ Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolve
 The maintainer authorized 5A on `task/5-refactoring` from `maintenance/1.0.1` at `2b1d7b7`. Candidate `35f5be7` extracts the shared nominal and ordinal table construction. The before/after comparison matched 75 states in each R runtime. See [Report](REPORT.md) for reproduction and validation. Independent review is pending. The candidate awaits integration and installation approval, and 5B has not started.
 
 Baseline toolchain: R 4.6.2, local jmvcore 28.3, jmvtools 28.4, testthat 3.3.2, devtools 2.5.2 and yaml 2.3.12. Flatpak metadata reports 2.7.27, while the jamovi executable and jmvtools report 2.7.30. The jamovi runtime includes jmvcore 2.7.12. Record both jamovi version readings in future validation. Windows compatibility pending phase 9 (R 4.5.2, jamovi 2.7.14 previously).
+
+## GUI-0 — Desktop GUI pilot
+
+Archived evidence establishes feasibility for Numerical Data on stable build `b8f0774` in EN, ES and CA. The evidence review used the existing artifacts. See [GUI validation](GUI_VALIDATION.md) for the Dropbox inventory, visual capture limitations and outstanding checks. This pilot leaves 5A manual acceptance pending.
