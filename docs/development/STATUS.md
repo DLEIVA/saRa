@@ -22,6 +22,8 @@ On 2026-12-03 the maintainer reported 18 PASS, 3 FAIL and 0 NA for Linux manual 
 
 The maintainer validated F4E.5-01 and F4E.5-02 on Linux in 4E.5H with candidate `9731cee`. The five checks gave 4 PASS, 1 FAIL and 0 NA. OR-G1 failed solely because the Ordinal Data statistics table title remained in English in ES and CA (F4E.5-03).
 
-4E.5I corrects the titles of the rebuilt Ordinal Data and Wilcoxon tables on `task/4e-edge-cases`. Code candidate `b8f0774` awaits the title-only manual checks in [Report](REPORT.md). `maintenance/1.0.1` remains at `3b1e0bf` pending manual acceptance and separate integration approval. F4E.4-06 remains a design decision. F4-08 and the existing upstream issues remain open. F6-05 through F6-07 are future work.
+On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no incidents, and approved the independent ChatGPT Módulo saRa review. `maintenance/1.0.1` integrated `task/4e-edge-cases` by fast-forward from `3b1e0bf` to `510b792`. The integrated code matches the installed and accepted `b8f0774`.
+
+Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). Refactoring awaits authorization.
 
 Baseline toolchain: R 4.6.2, local jmvcore 28.3, jmvtools 28.4, testthat 3.3.2, devtools 2.5.2 and yaml 2.3.12. Flatpak metadata reports 2.7.27, while the jamovi executable and jmvtools report 2.7.30. The jamovi runtime includes jmvcore 2.7.12. Record both jamovi version readings in future validation. Windows compatibility pending phase 9 (R 4.5.2, jamovi 2.7.14 previously).

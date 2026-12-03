@@ -68,10 +68,19 @@ Acceptance completed with 23/23 manual checks on Linux and post-integration auto
 | 4E.5F | Linux manual validation | `dd271ad`: 18 PASS, 3 FAIL, 0 NA. All scored failures concern Ordinal Data labels. |
 | 4E.5G | F4E.5-01, F4E.5-02 | Corrections validated in 4E.5H. |
 | 4E.5H | Reduced Linux manual validation | `9731cee` gave 4 PASS, 1 FAIL and 0 NA. OR-G1 failed solely on the untranslated table title. |
-| 4E.5I | F4E.5-03 (low priority) | Ordinal Data and Wilcoxon table titles corrected in `b8f0774`. Title-only manual acceptance pending. |
+| 4E.5I | F4E.5-03 (low priority) | Ordinal Data and Wilcoxon table titles corrected in `b8f0774`. Accepted on Linux with 6/6 PASS and independent ChatGPT review approval. |
 
 On 2026-12-03 the maintainer authorized only the Mixed Data plot messages and the Ordinal Data statistic labels, with separate correction commits, focused tests in both R runtimes, full-suite, JavaScript and i18n checks, and native build, installation and publication by SSH on the existing branch. See [Report](REPORT.md) for the automated evidence and reduced manual checklist.
 
 The maintainer authorized the localized title correction, dedicated EN/ES/CA tests, validation in both R runtimes, the full suite, JavaScript and i18n checks, and commit, build, installation and publication on the same work branch. Integration remains a separate decision.
 
-4E.6 closes the audit after accepted fixes and disposition of remaining findings.
+## 4E.6 — Phase 4 closure
+
+- **State** — Closed. On 2026-12-03 the maintainer accepted `b8f0774` and authorized fast-forward integration, post-integration validation, documentation and SSH publication on `maintenance/1.0.1`. The branch advanced from `3b1e0bf` to `510b792` before the closure documentation.
+- **Evidence** — The integrated tree matches the accepted candidate outside development documentation. Full R, JavaScript and i18n checks matched the baselines. Both work branches remain historical references. See [Report](REPORT.md).
+- **Disposition** — F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are closed. Carry forward F4-08, F4E.4-06, F6-01–07 including initial states, jmvcore upstream issues and the phase 9 cross-platform audit.
+
+## Phase 5 — Inventory of long routines
+
+- **State and authorization** — Read-only inventory complete. Refactoring has not started and requires separate maintainer authorization.
+- **Evidence** — The [inventory](REPORT.md) records current functions, responsibilities, prior audit findings and existing test coverage.

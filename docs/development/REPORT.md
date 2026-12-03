@@ -1,5 +1,46 @@
 # Latest technical report
 
+## 4E.6 — Phase 4 closure, 2026-12-03
+
+The maintainer accepted `b8f0774c5adccbb6e140b1aa72f67ab93317bca6` on Linux with 6 PASS, 0 FAIL, 0 NA and no incidents. OR-EN, OR-ES, OR-CA, W-EN, W-ES and W-CA all passed. The maintainer also approved the independent ChatGPT Módulo saRa review.
+
+Before integration, the clean work branch, its tracking ref and the live SSH ref matched at `510b79243865d8c511dce255f14f98b3720f5324`. Its parent is the accepted code commit and the only differences are development documents. The local, tracking and live maintenance refs matched at `3b1e0bf9cf67805d39f101d8ecf7692aedbcf7a5`. After confirming ancestry, `git merge --ff-only` advanced `maintenance/1.0.1` to `510b792`. The integrated tree was compared with the accepted code across all paths outside `docs/development`. The accepted saRa 1.0.0 archive SHA-256 remains `e435ed2204001925de196361a3b8fd866bf4670f97a19a0f1a4aa2183af7fb7c`, its build metadata identifies `b8f0774`, and all 881 installed files matched it byte for byte. The accepted build and installation were reused.
+
+| Check | Post-integration result |
+| --- | --- |
+| Local R 4.6.2, jmvcore 28.3 | 3403 PASS, 0 FAIL, 0 WARN, 3 SKIP. Same locations for the narrow upstream skips. |
+| Bundled R 4.5.0, jmvcore 2.7.12 | 3401 PASS, 4 FAIL, 3 WARN, 0 SKIP. Failure and warning locations matched the accepted candidate. |
+| JavaScript, bundled Node 16.14.2 | 34/34 PASS. |
+| YAML and i18n | Parsed 12 analysis, 12 result and 12 UI YAML files. Native catalogue extraction matched 595/595 keys and translations per ES/CA catalogue. The installed archive also contains 595 keys per locale. |
+
+The four bundled failures are the empty-selection assertion in `test-interface-dependencies.R:263` and the footnote-cache assertions in `test-jmvcore-footnote-cache.R:45,74,75`. The three warnings are the minimum-of-empty-input warnings from distribution plot checks at `test-audit-review.R:88` and twice at `test-translation-output.R:1287`. The local skips are the documented jmvcore 28.3 empty-selection case and two cache cases. Local jmvtools is 28.4, devtools 2.5.2, testthat 3.3.2 and yaml 2.3.12. The accepted installation uses Flatpak deployment metadata 2.7.27, jamovi executable 2.7.30.0 and native compiler detection 2.7.30.
+
+### Whole-phase audit
+
+| Phase | Evidence at closure |
+| --- | --- |
+| 4A — Inventory | The development roadmap records the inventory complete. Closure checked the 12 analysis/result/UI schema sets and reviewed the later per-analysis 4E inventory evidence. |
+| 4B — Dependencies | Setup and saved-option changes at `b6c7584`, followed by the audited 4E.2B binding and scalar corrections at `191a961`. The maintainer accepted 23/23 manual checks in 4E.2D. F4E-01–04 are resolved. |
+| 4C — Layout | Multilingual changes at `1580ed8` were followed by the 4E.3 visual check on `ff82ebe`. The maintainer accepted 36/36 checks across the 12 analyses in EN/ES/CA. |
+| 4D — Frequency updates | At `5f91c10`, 10/10 filtering and weights checks and 6/6 OMV/locale checks passed. The 1183/1183 helper checks are automated evidence. No GUI speedup was demonstrated and F4-08 remains open. |
+| 4E — Global audit and correction | 4E.4B recorded 14 maintainer grades and five screenshot-based technical assessments. 4E.5F scored 18 PASS and 3 FAIL, 4E.5H scored 4 PASS and 1 FAIL, and 4E.5I closed the remaining title finding with 6/6 PASS. |
+
+The final disposition is recorded in [Known issues](KNOWN_ISSUES.md). F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08 panel scrolling, F4E.4-06 explicit ordinal admission in Categorical Data, F6-01–07 terminology and presentation including initial analysis states, the published and proposed jmvcore issues, and the phase 9 cross-platform audit all remain open. The earlier GUI evidence was reviewed for closure. The newly run checks were the post-integration automated checks above.
+
+### Phase 5 — Read-only inventory of long functions
+
+The original [audit item 20](../../audit/JAMOVI_AUDIT_RESPONSE_2026-11-27.md) records work already done in numeric helpers, ordinal summary and the nominal dispatcher. The [historical A26 finding](../../audit/history/pre-consolidation-2026-11-27/AUDIT_TRACKER.md) records the remaining analysis-specific decomposition. The spans below are inclusive source lines at `b8f0774`, including comments and whitespace. They describe the current responsibilities and existing tests for a future phase 5 review.
+
+| Area | Current function and size | Responsibilities and existing coverage |
+| --- | --- | --- |
+| Wilcoxon | [`.run()` in wilcoxt.b.R](../../R/wilcoxt.b.R#L12-L218), 207 lines | Complete-pair selection, missing-data policy, test and interval dispatch, rank results, notes and plot state. Rank and interval helpers already exist. See the Wilcoxon HL and 4E pair-lifecycle tests. |
+| Bivariate contingency/frequency builder | [Nominal `.FREQSTable()`](../../R/bivcat.b.R#L157-L342), 186 lines, and [ordinal `.FREQSTable()`](../../R/bivord.b.R#L174-L351), 178 lines | Both construct frequency schemas, total columns and incomplete-selection layouts. Expected counts and the related visibility rules are nominal-specific. Preserve table keys and empty-level behavior. See nominal refactor, categorical table visibility and bivariate output tests. |
+| Ordinal association | [`.run()` in bivord.b.R](../../R/bivord.b.R#L20-L171), 152 lines | Frequency population and plot preparation precede concordance/discordance, tie handling, association measures and their explanatory notes. `.saraWilson()` is already shared. See ordinal association notes, audit statistics and bivariate output tests. |
+| Continuous distributions | [`.run()` in contvars.b.R](../../R/contvars.b.R#L21-L170), 150 lines | Active-family validation and repeated density, cumulative, survival and quantile dispatch populate the result tables. `.saraDistribution()` already serves the plot path. Existing coverage includes active/inactive options, boundaries and display windows. |
+| Categorical summary | [`.preparePlots()`](../../R/catsummary.b.R#L239-L381), 143 lines, and [`.initPlots()`](../../R/catsummary.b.R#L110-L191), 82 lines | Initializes five plot types and prepares their frequency data, geometry and ordering. The frequency table already delegates to shared helpers. Existing tests cover categorical plot ordering, themes, palettes and frequency tables. |
+
+The inventory is complete. Refactoring has not started.
+
 ## 4E.5H — Reduced manual validation on Linux
 
 The maintainer reported 4 PASS, 1 FAIL and 0 NA for candidate `9731cee`. MX-G1, MX-G2, OR-G2 and OR-G3 passed. OR-G1 failed solely because the title `Statistics` remained in English when the interface was set to Spanish or Catalan. The maintainer validated F4E.5-01 and F4E.5-02 and opened F4E.5-03 at low priority.
@@ -13,7 +54,7 @@ The clean `task/4e-edge-cases` checkout, its tracking ref and the live SSH ref m
 - **JavaScript and internationalization** — Node 16.14.2 passed all 34 assertions. Native catalogue extraction matched the 595 keys and translations per ES/CA catalogue. The two titles use existing keys.
 - **Build and installation** — The Flatpak metadata reports 2.7.27, the executable reports 2.7.30.0 and jmvtools detects 2.7.30. Native preparation reproduced the tracked R headers. The saRa 1.0.0 build reused the existing dependency cache and produced archive SHA-256 `e435ed2204001925de196361a3b8fd866bf4670f97a19a0f1a4aa2183af7fb7c`. Both compiled catalogues are byte-identical to `9731cee`. Installation exited successfully with engine shutdown messages including `ConnectionLostException`. All 881 installed files matched the archive byte for byte. The installed module with actual EN/ES/CA catalogues passed all 33 title regression assertions with 0 FAIL, 0 WARN and 0 SKIP.
 
-### Manual acceptance for 4E.5I
+### Manual checklist used for 4E.5I
 
 Use the Linux module with build `b8f0774`. In each locale, open Ordinal Data with an integer ordinal, enable general statistics and Range, then switch the column to text and back. Open Wilcoxon with a complete pair and enable the main result table. Remove and restore that pair in the same analysis. Check both table titles before and after each change and record PASS/FAIL/NA.
 
