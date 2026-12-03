@@ -27,3 +27,7 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). Refactoring awaits authorization.
 
 Baseline toolchain: R 4.6.2, local jmvcore 28.3, jmvtools 28.4, testthat 3.3.2, devtools 2.5.2 and yaml 2.3.12. Flatpak metadata reports 2.7.27, while the jamovi executable and jmvtools report 2.7.30. The jamovi runtime includes jmvcore 2.7.12. Record both jamovi version readings in future validation. Windows compatibility pending phase 9 (R 4.5.2, jamovi 2.7.14 previously).
+
+## GUI-1 — Infraestructura gráfica
+
+ChatGPT Módulo saRa aprobó GUI-0 como prueba de viabilidad. El mantenedor autorizó GUI-1 en `task/gui-validation`, una rama que parte de `2b1d7b7`. Véase [validación gráfica](GUI_VALIDATION.md) para el alcance, las evidencias y la aceptación pendiente. La revisión de 5A se lleva en su rama de trabajo.

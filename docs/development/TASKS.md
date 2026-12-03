@@ -84,3 +84,10 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 
 - **State and authorization** — Read-only inventory complete. Refactoring has not started and requires separate maintainer authorization.
 - **Evidence** — The [inventory](REPORT.md) records current functions, responsibilities, prior audit findings and existing test coverage.
+
+## GUI-0 y GUI-1 — Validación gráfica
+
+- **GUI-0** — Viabilidad aprobada por ChatGPT Módulo saRa, tras revisar GitHub, Dropbox, la equivalencia seleccionada/restaurada y EN/ES/CA.
+- **GUI-1** — Infraestructura implementada para Numerical Data con perfiles aislados, DOM, espera de renderizado y evidencia estructurada y visual. Escenarios bivariantes preparados con oráculos sintéticos. Pendientes la ejecución de esos escenarios y la aceptación visual.
+- **Autorización** — El mantenedor autorizó rama independiente desde `2b1d7b7`, ejecución aislada de jamovi, publicación de la infraestructura en `task/gui-validation` y conservación de evidencia sintética en Dropbox.
+- **Aceptación y resultados** — Véase [validación gráfica](GUI_VALIDATION.md). La aceptación manual y cualquier integración requieren autorización específica.

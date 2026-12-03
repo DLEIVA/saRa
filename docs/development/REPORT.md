@@ -1,5 +1,9 @@
 # Latest technical report
 
+## GUI-1 — Infraestructura gráfica reutilizable
+
+Implementada en [tests/gui/e2e](../../tests/gui/e2e/README.md), en `task/gui-validation` desde `2b1d7b7`. Numerical Data sobre `b8f0774` completó dos series EN/ES/CA con seis sesiones independientes, 24 estados y tres comparaciones exactas del DOM entre series. Las capas funcional, estadística y de internacionalización pasaron en las seis sesiones. La evidencia PNG/JSON/HTML y el PDF están fuera del repositorio. La revisión visual, la aceptación manual y la ejecución de los escenarios bivariantes preparados siguen pendientes. Véase [validación gráfica](GUI_VALIDATION.md) para el inventario, las versiones y los resultados.
+
 ## 4E.6 — Phase 4 closure, 2026-12-03
 
 The maintainer accepted `b8f0774c5adccbb6e140b1aa72f67ab93317bca6` on Linux with 6 PASS, 0 FAIL, 0 NA and no incidents. OR-EN, OR-ES, OR-CA, W-EN, W-ES and W-CA all passed. The maintainer also approved the independent ChatGPT Módulo saRa review.
