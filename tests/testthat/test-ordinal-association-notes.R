@@ -66,3 +66,24 @@ test_that("undefined ordinal indices have notes and recover after data edits", {
     expect_length(cell(index)$footnotes,0L)
   }
 })
+
+test_that("ordinal pairs and indices retain precision with missing pairs and unused levels", {
+  data <- data.frame(
+    X=ordered(c(1,1,1,2,2,3,NA), levels=1:4),
+    Y=ordered(c(1,1,2,1,2,3,2), levels=1:5))
+  expected <- c(gammaGK=3/4, tauKa=2/5, tauKb=6/11, tauKc=4/9,
+    dSommerR=6/11, dSommerC=6/11, dSommerS=6/11, eWilson=3/7)
+  result <- do.call(saRa::bivord, c(
+    list(data=data, rows="X", cols="Y"),
+    setNames(as.list(rep(TRUE, length(expected))), names(expected))))
+
+  expect_identical(result$desc$asDF$names,
+    c("Concordant pairs", "Discordant pairs", "Ties in X", "Ties in Y", "Ties in X and Y"))
+  expect_identical(result$desc$asDF$values, c(7, 1, 4, 4, 1))
+  columns <- paste0("v[", names(expected), "]")
+  for (i in seq_along(columns)) {
+    cell <- result$asocind$getCell(rowNo=1, col=columns[i])
+    expect_identical(cell$value, unname(expected[i]))
+    expect_length(cell$footnotes, 0L)
+  }
+})

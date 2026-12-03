@@ -36,140 +36,15 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       if (!any(complete.cases(data[c(rowVarName, colVarName)])))
         jmvcore::reject(.("No complete observations are available for the selected variables"), code="no_complete_observations")
 
-      freqs <- self$results$freqs
-      
-      freqRowNo <- 1
-      
-      mats <- list(table(data[[rowVarName]],data[[colVarName]]))
-      
-      nRows  <- base::nlevels(data[[rowVarName]])
-      nCols  <- base::nlevels(data[[colVarName]])
-      nCells <- nRows * nCols
-      
-      for (mat in mats) {
-        total <- sum(mat)
-        colTotals <- apply(mat, 2, sum)
-        rowTotals <- apply(mat, 1, sum)
-        
-        for (rowNo in seq_len(nRows)) {
-          
-          values <- mat[rowNo,]
-          rowTotal <- rowTotals[rowNo]
-          colTotal <- colTotals[rowNo]          
-          pcRow <- values / rowTotal
-          
-          values <- as.list(values)
-          names(values) <- paste0(1:nCols, '[count]')
-          values[['.total[count]']] <- rowTotal
-          
-          pcRow <- as.list(pcRow)
-          names(pcRow) <- paste0(1:nCols, '[pcRow]')
-          pcRow[['.total[pcRow]']] <- 1
-          
-          pcCol <- as.list(mat[rowNo,] / colTotals)
-          names(pcCol) <- paste0(1:nCols, '[pcCol]')
-          pcCol[['.total[pcCol]']] <- unname(rowTotals[rowNo] / total)
-          
-          pcTot <- as.list(mat[rowNo,] / total)
-          names(pcTot) <- paste0(1:nCols, '[pcTot]')
-          pcTot[['.total[pcTot]']] <- sum(mat[rowNo,] / total)
-          
-          values <- c(values, pcRow, pcCol, pcTot)
-          
-          freqs$setRow(rowNo=freqRowNo, values=values)
-          freqRowNo <- freqRowNo + 1
-        }
-        
-        values <- apply(mat, 2, sum)
-        rowTotal <- sum(values)
-        values <- as.list(values)
-        names(values) <- paste0(1:nCols, '[count]')
-        values[['.total[count]']] <- rowTotal
-        # 
-        pcRow <- apply(mat, 2, sum) / rowTotal
-        pcRow <- as.list(pcRow)
-        names(pcRow) <- paste0(1:nCols, '[pcRow]')
-        # 
-        pcCol <- rep(1, nCols)
-        pcCol <- as.list(pcCol)
-        names(pcCol) <- paste0(1:nCols, '[pcCol]')
-        # 
-        pcTot <- apply(mat, 2, sum) / total
-        pcTot <- as.list(pcTot)
-        names(pcTot) <- paste0(1:nCols, '[pcTot]')
-        # 
-        pcRow[['.total[pcRow]']] <- 1
-        pcCol[['.total[pcCol]']] <- 1
-        pcTot[['.total[pcTot]']] <- 1
-        # 
-        values <- c(values, pcRow, pcCol, pcTot)
-        # 
-        freqs$setRow(rowNo=freqRowNo, values=values)
-        freqRowNo <- freqRowNo + 1
-      }
-      
-      asocind <- self$results$asocind
-      desc <- self$results$desc
-      
-      othRowNo <- 1
-      
-      tabla <- table(data[[rowVarName]],data[[colVarName]])
-      n <- sum(tabla)
-      
-      filas <- row(tabla)
-      columnas <- col(tabla)
-      n <- sum(tabla)
-      q <- min(dim(tabla))
-      C <- sum(tabla * mapply(function(f, c){sum(tabla[(filas > f) &
-                                                           (columnas > c)])}, f = filas, c = columnas))
-      D <- sum(tabla * mapply(function(f, c){sum(tabla[(filas > f) &
-                                                           (columnas < c)])}, f = filas, c = columnas))
-      E.X <- (sum(apply(tabla,1,sum)^2)-n)/2
-      E.Y <- (sum(apply(tabla,2,sum)^2)-n)/2
-      E.XY <- (sum(tabla^2)-n)/2
-      
-      res <- c(C,D,E.X,E.Y,E.XY)
-      resnames <- c(.("Concordant pairs"), .("Discordant pairs"),
-        jmvcore::format(.("Ties in {variable}"), variable=rowVarName),
-        jmvcore::format(.("Ties in {variable}"), variable=colVarName),
-        jmvcore::format(.("Ties in {rowVariable} and {columnVariable}"), rowVariable=rowVarName, columnVariable=colVarName))
-      
-      for(k in 1:length(res)){
-        values <- list('names' = resnames[k], 'values' = res[k])
-        desc$setRow(rowNo=k, values=values)
-      }
-      gammaGK <- (C-D)/(C+D)        
-      tau.a <- (C-D)/choose(n,2)
-      tau.b <- (C-D)/sqrt((C+D+E.X-E.XY)*(C+D+E.Y-E.XY))
-      tau.c <- 2*q*(C-D)/(n^2*(q-1))
-      sommers.x.y <- (C-D)/(C+D+E.X-E.XY)
-      sommers.y.x <- (C-D)/(C+D+E.Y-E.XY)
-      .sommers <- (C-D)/(C+D+(E.X+E.Y)/2-E.XY)      
-      .wilson <- .saraWilson(C, D, n, E.XY)
-      
-      values <- list(`v[gammaGK]` = gammaGK,
-                     `v[tauKa]` = tau.a,
-                     `v[tauKb]` = tau.b,
-                     `v[tauKc]` = tau.c,
-                     `v[dSommerR]` = sommers.x.y,
-                     `v[dSommerC]` = sommers.y.x,
-                     `v[dSommerS]` = .sommers,
-                     `v[eWilson]` = .wilson)
-      asocind$setRow(rowNo=othRowNo, values=values)
-      # Keep defined zeros; explain only selected, undefined indices.
-      for (column in names(values)) {
-        option <- sub("^v\\[(.*)\\]$", "\\1", column)
-        if (isTRUE(self$options[[option]]) && !is.finite(values[[column]])) {
-          message <- if (n < 2L)
-            .("Requires at least two complete observations")
-          else
-            .("Statistic is undefined because its denominator is zero (constant variable or no comparable pairs)")
-          asocind$addFootnote(rowNo=othRowNo, column, message)
-        }
-      }
+      counts <- table(data[[rowVarName]], data[[colVarName]])
+      .saraSetOrdinalFrequencies(self$results$freqs, counts)
 
+      association <- .saraOrdinalAssociation(counts)
+      .saraSetOrdinalPairs(self, rowVarName, colVarName, association$pairs)
+      self$results$asocind$setRow(rowNo=1L, values=association$indices)
+      .saraAddOrdinalAssociationNotes(self, association$indices, association$n)
     },
-    
+
     #### Init tables ----
     .initASSOCTable = function(){
       asocind <- self$results$asocind
@@ -228,19 +103,14 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       if (! self$options$barplot)
         return()
       
+      # Percentage margins use the original row and column variables.
+      input <- .saraOrdinalPlotInput(self, orient=FALSE)
+      if (is.null(input))
+        return()
+
+      counts <- input$counts
       rowVarName <- self$options$rows
       colVarName <- self$options$cols
-      
-      if (is.null(rowVarName) || is.null(colVarName))
-        return()
-      
-      data <- self$data
-      
-      data <- data[stats::complete.cases(data[c(rowVarName,colVarName)]),,drop=FALSE]
-      
-      counts <- table(data[[rowVarName]],data[[colVarName]],dnn=c(rowVarName,colVarName))
-      d <- dim(counts)
-      
       tab <- as.data.frame(counts,responseName="Counts")
       names(tab) <- c(rowVarName,colVarName,"Counts")
 
@@ -261,14 +131,8 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         tab$Perc <- paste0(round(as.numeric(tab$Percentages),2),'%')
       }
       
-      if (self$options$xaxis == "xcols") {
-        xVarName <- colVarName
-        zVarName <- rowVarName
-      } else {
-        xVarName <- rowVarName
-        zVarName <- colVarName
-      }
-      
+      xVarName <- input$x
+      zVarName <- input$z
       position <- self$options$bartype
       
       if (self$options$yaxis == "ycounts") {
@@ -308,25 +172,13 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       if (! self$options$heatmap)
         return()
       
-      rowVarName <- self$options$rows
-      colVarName <- self$options$cols
-      
-      if (is.null(rowVarName) || is.null(colVarName))
+      input <- .saraOrdinalPlotInput(self)
+      if (is.null(input))
         return()
-      
-      data <- self$data
-      
-      data <- data[stats::complete.cases(data[c(rowVarName,colVarName)]),,drop=FALSE]
-      
-      if (self$options$xaxis == "xcols") {
-        xVarName <- colVarName
-        zVarName <- rowVarName
-      } else {
-        xVarName <- rowVarName
-        zVarName <- colVarName
-      }
-      
-      tabla <- as.data.frame(table(data[[xVarName]], data[[zVarName]], dnn=c(xVarName, zVarName)))
+
+      xVarName <- input$x
+      zVarName <- input$z
+      tabla <- as.data.frame(input$counts)
       names(tabla) <- c(xVarName,zVarName,"Freq")
       p <- ggplot2::ggplot(tabla,ggplot2::aes(x=.data[[xVarName]], y=.data[[zVarName]])) +
         ggplot2::geom_tile(ggplot2::aes(fill = Freq), colour ="black") +
@@ -343,25 +195,13 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       if (! self$options$alluvial)
         return()
       
-      rowVarName <- self$options$rows
-      colVarName <- self$options$cols
-      
-      if (is.null(rowVarName) || is.null(colVarName))
+      input <- .saraOrdinalPlotInput(self)
+      if (is.null(input))
         return()
-      
-      data <- self$data
-      
-      data <- data[stats::complete.cases(data[c(rowVarName,colVarName)]),,drop=FALSE]
-      
-      if (self$options$xaxis == "xcols") {
-        xVarName <- colVarName
-        zVarName <- rowVarName
-      } else {
-        xVarName <- rowVarName
-        zVarName <- colVarName
-      }
-      
-      tabla <- as.data.frame(table(data[[xVarName]], data[[zVarName]], dnn=c(xVarName, zVarName)))
+
+      xVarName <- input$x
+      zVarName <- input$z
+      tabla <- as.data.frame(input$counts)
       names(tabla) <- c(xVarName,zVarName,"Freq")
       p <- ggplot2::ggplot(data = tabla,
                            ggplot2::aes(axis1=.data[[xVarName]], axis2=.data[[zVarName]], y=.data[["Freq"]])) +
@@ -394,3 +234,136 @@ bivordClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     }
     )
 )
+
+.saraSetOrdinalFrequencies <- function(freqs, mat) {
+    nRows <- nrow(mat)
+    nCols <- ncol(mat)
+    total <- sum(mat)
+    colTotals <- apply(mat, 2, sum)
+    rowTotals <- apply(mat, 1, sum)
+
+    for (rowNo in seq_len(nRows)) {
+
+      values <- mat[rowNo,]
+      rowTotal <- rowTotals[rowNo]
+      pcRow <- values / rowTotal
+
+      values <- as.list(values)
+      names(values) <- paste0(1:nCols, '[count]')
+      values[['.total[count]']] <- rowTotal
+
+      pcRow <- as.list(pcRow)
+      names(pcRow) <- paste0(1:nCols, '[pcRow]')
+      pcRow[['.total[pcRow]']] <- 1
+
+      pcCol <- as.list(mat[rowNo,] / colTotals)
+      names(pcCol) <- paste0(1:nCols, '[pcCol]')
+      pcCol[['.total[pcCol]']] <- unname(rowTotals[rowNo] / total)
+
+      pcTot <- as.list(mat[rowNo,] / total)
+      names(pcTot) <- paste0(1:nCols, '[pcTot]')
+      pcTot[['.total[pcTot]']] <- sum(mat[rowNo,] / total)
+
+      values <- c(values, pcRow, pcCol, pcTot)
+
+      freqs$setRow(rowNo=rowNo, values=values)
+    }
+
+    values <- apply(mat, 2, sum)
+    rowTotal <- sum(values)
+    values <- as.list(values)
+    names(values) <- paste0(1:nCols, '[count]')
+    values[['.total[count]']] <- rowTotal
+    pcRow <- apply(mat, 2, sum) / rowTotal
+    pcRow <- as.list(pcRow)
+    names(pcRow) <- paste0(1:nCols, '[pcRow]')
+    pcCol <- rep(1, nCols)
+    pcCol <- as.list(pcCol)
+    names(pcCol) <- paste0(1:nCols, '[pcCol]')
+    pcTot <- apply(mat, 2, sum) / total
+    pcTot <- as.list(pcTot)
+    names(pcTot) <- paste0(1:nCols, '[pcTot]')
+    pcRow[['.total[pcRow]']] <- 1
+    pcCol[['.total[pcCol]']] <- 1
+    pcTot[['.total[pcTot]']] <- 1
+    values <- c(values, pcRow, pcCol, pcTot)
+    freqs$setRow(rowNo=nRows + 1L, values=values)
+}
+
+.saraOrdinalAssociation <- function(tabla) {
+    n <- sum(tabla)
+    filas <- row(tabla)
+    columnas <- col(tabla)
+    q <- min(dim(tabla))
+    C <- sum(tabla * mapply(function(f, c){sum(tabla[(filas > f) &
+                                                         (columnas > c)])}, f = filas, c = columnas))
+    D <- sum(tabla * mapply(function(f, c){sum(tabla[(filas > f) &
+                                                         (columnas < c)])}, f = filas, c = columnas))
+    E.X <- (sum(apply(tabla,1,sum)^2)-n)/2
+    E.Y <- (sum(apply(tabla,2,sum)^2)-n)/2
+    E.XY <- (sum(tabla^2)-n)/2
+
+    gammaGK <- (C-D)/(C+D)
+    tau.a <- (C-D)/choose(n,2)
+    tau.b <- (C-D)/sqrt((C+D+E.X-E.XY)*(C+D+E.Y-E.XY))
+    tau.c <- 2*q*(C-D)/(n^2*(q-1))
+    sommers.x.y <- (C-D)/(C+D+E.X-E.XY)
+    sommers.y.x <- (C-D)/(C+D+E.Y-E.XY)
+    .sommers <- (C-D)/(C+D+(E.X+E.Y)/2-E.XY)
+    .wilson <- .saraWilson(C, D, n, E.XY)
+
+    values <- list(`v[gammaGK]` = gammaGK,
+                   `v[tauKa]` = tau.a,
+                   `v[tauKb]` = tau.b,
+                   `v[tauKc]` = tau.c,
+                   `v[dSommerR]` = sommers.x.y,
+                   `v[dSommerC]` = sommers.y.x,
+                   `v[dSommerS]` = .sommers,
+                   `v[eWilson]` = .wilson)
+    list(n=n, pairs=c(C, D, E.X, E.Y, E.XY), indices=values)
+}
+
+.saraSetOrdinalPairs <- function(self, rowVarName, colVarName, pairs) {
+    desc <- self$results$desc
+    resnames <- c(.("Concordant pairs"), .("Discordant pairs"),
+      jmvcore::format(.("Ties in {variable}"), variable=rowVarName),
+      jmvcore::format(.("Ties in {variable}"), variable=colVarName),
+      jmvcore::format(.("Ties in {rowVariable} and {columnVariable}"), rowVariable=rowVarName, columnVariable=colVarName))
+
+    for (k in seq_along(pairs)) {
+      values <- list('names' = resnames[k], 'values' = pairs[k])
+      desc$setRow(rowNo=k, values=values)
+    }
+}
+
+.saraAddOrdinalAssociationNotes <- function(self, values, n) {
+    asocind <- self$results$asocind
+    # Keep defined zeros; explain only selected, undefined indices.
+    for (column in names(values)) {
+      option <- sub("^v\\[(.*)\\]$", "\\1", column)
+      if (isTRUE(self$options[[option]]) && !is.finite(values[[column]])) {
+        message <- if (n < 2L)
+          .("Requires at least two complete observations")
+        else
+          .("Statistic is undefined because its denominator is zero (constant variable or no comparable pairs)")
+        asocind$addFootnote(rowNo=1L, column, message)
+      }
+    }
+}
+
+.saraOrdinalPlotInput <- function(self, orient=TRUE) {
+    rowVarName <- self$options$rows
+    colVarName <- self$options$cols
+    if (is.null(rowVarName) || is.null(colVarName))
+        return()
+
+    data <- self$data
+    data <- data[stats::complete.cases(data[c(rowVarName, colVarName)]), , drop=FALSE]
+    axes <- c(rowVarName, colVarName)
+    if (self$options$xaxis == "xcols")
+        axes <- rev(axes)
+
+    vars <- if (orient) axes else c(rowVarName, colVarName)
+    counts <- table(data[[vars[1]]], data[[vars[2]]], dnn=vars)
+    list(counts=counts, x=axes[1], z=axes[2])
+}
