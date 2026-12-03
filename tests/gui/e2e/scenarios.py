@@ -100,22 +100,17 @@ def numerical(gui, locale, capture):
 
 
 def contingency_cases():
-    """Contracts for directed GUI scenarios with declared factor metadata.
-
-    Seed unused levels in an OMV fixture before running these cases in jamovi.
-    CSV inference alone cannot express unused levels or ordinal order.
-    """
+    """Typed fixtures and the shared desktop sequence for both analyses."""
     for analysis in ("bivcat", "bivord"):
         yield {
             "analysis": analysis, "rows": ROWS, "columns": COLUMNS, "input": PAIRS,
             "measurement": "nominal" if analysis == "bivcat" else "ordinal",
-            "steps": ["none", "row-only", "column-only", "both", "swap", "remove"],
+            "steps": ["none", "row-only", "column-only", "both", "swapped", "removed", "restored"],
             "options": ["obs", "pcRow", "pcCol", "pcTot"] +
                        (["exp"] if analysis == "bivcat" else []),
             "checks": ["incomplete selection placeholders", "declared order and unused levels",
                        "observed counts", "row, column and total percentages",
                        "marginal and grand totals", "clear previous table on removal"],
-            "status": "prepared; typed fixture and desktop interaction pending",
         }
 
 

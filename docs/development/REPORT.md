@@ -1,5 +1,9 @@
 # Latest technical report
 
+## GUI-2 — Equivalencia automatizada del candidato 5A
+
+La matriz de los builds `b8f0774` y `35f5be7` pasó 12/12 sesiones funcionales, estadísticas y lingüísticas en EN, ES y CA. Los 42 pares de estados estructurados y los seis ciclos OMV coincidieron. Pillow obtuvo 52/57 pares de PNG exactos y localizó las cinco diferencias restantes en el suavizado de los iconos. Las tablas coincidieron píxel a píxel. Véase [GUI-2](GUI_VALIDATION.md#gui-2--equivalencia-gráfica-de-5a) para los hashes, las evidencias y la aceptación visual y manual pendiente.
+
 ## GUI-1 — Infraestructura gráfica reutilizable
 
 Implementada en [tests/gui/e2e](../../tests/gui/e2e/README.md), en `task/gui-validation` desde `2b1d7b7`. Numerical Data sobre `b8f0774` completó dos series EN/ES/CA con seis sesiones independientes, 24 estados y tres comparaciones exactas del DOM entre series. Las capas funcional, estadística y de internacionalización pasaron en las seis sesiones. La evidencia PNG/JSON/HTML y el PDF están fuera del repositorio. La revisión visual, la aceptación manual y la ejecución de los escenarios bivariantes preparados siguen pendientes. Véase [validación gráfica](GUI_VALIDATION.md) para el inventario, las versiones y los resultados.

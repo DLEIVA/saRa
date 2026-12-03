@@ -1,6 +1,7 @@
 """Isolated Flatpak session and DOM interaction."""
 
 from contextlib import contextmanager
+import errno
 import json
 import os
 from pathlib import Path
@@ -26,9 +27,31 @@ def until(probe, description, timeout=30):
 
 
 @contextmanager
-def desktop(module, locale, write_fixture):
-    with tempfile.TemporaryDirectory(prefix="sara-gui1-") as directory:
-        root = Path(directory)
+def temporary_profile():
+    root = Path(tempfile.mkdtemp(prefix="sara-gui-"))
+    try:
+        yield root
+    finally:
+        deadline = time.monotonic() + 5
+        while True:
+            try:
+                shutil.rmtree(root)
+                break
+            except FileNotFoundError:
+                if not root.exists():
+                    break
+            except OSError as error:
+                if error.errno != errno.ENOTEMPTY or time.monotonic() >= deadline:
+                    raise
+            if time.monotonic() >= deadline:
+                raise RuntimeError("Temporary profile could not be removed")
+            # A Flatpak child may finish writing preferences just after the launcher exits.
+            time.sleep(.1)
+
+
+@contextmanager
+def desktop(module, locale, write_fixture, filename="synthetic.csv"):
+    with temporary_profile() as root:
         modules = root / "home/.jamovi/modules"
         modules.mkdir(parents=True)
         shutil.copytree(module, modules / "saRa")
@@ -37,9 +60,9 @@ def desktop(module, locale, write_fixture):
         }), encoding="utf-8")
         for name in ("config", "cache", "data", "chromium"):
             (root / name).mkdir()
-        write_fixture(root / "synthetic.csv")
+        write_fixture(root / filename)
         launch = subprocess.Popen(
-            ["bash", str(HERE / "launch.sh"), str(root)], start_new_session=True)
+            ["bash", str(HERE / "launch.sh"), str(root), filename], start_new_session=True)
         client = None
         try:
             def port():
@@ -54,12 +77,14 @@ def desktop(module, locale, write_fixture):
                 return None
 
             client = CDP(until(port, "CDP endpoint did not become ready"))
-            yield Jamovi(client)
+            gui = Jamovi(client)
+            gui.fixture_path = root / filename
+            yield gui
         finally:
             if client:
                 client.socket.close()
             try:
-                os.killpg(launch.pid, signal.SIGTERM)
+                os.killpg(launch.pid, signal.SIGINT)
             except ProcessLookupError:
                 pass
             try:
@@ -182,13 +207,16 @@ class Jamovi:
         self.click_option(element("button.jmv-variable-transfer[data-name=normal]"))
 
     def results_context(self):
-        frames = self.cdp.frames(self.page)
-        for frame in frames[1:]:
+        fallback = None
+        for frame in self.cdp.frames(self.page)[1:]:
             if frame["url"].startswith("http://127.0.0.1:"):
                 context = self.world(frame)
-                if self.js("!!document.querySelector('jmv-results-table')", context):
+                if self.js("!!document.querySelector('jmv-results-group.analysis-selected')",
+                           context):
                     return context
-        return None
+                if self.js("!!document.querySelector('jmv-results-table')", context):
+                    fallback = context
+        return fallback
 
     def state(self, context):
         options, _ = self.options()
@@ -199,7 +227,7 @@ class Jamovi:
                 .filter(node => node.getClientRects().length)
                 .map(node => node.innerText.trim())""", context),
             "errors": self.js("""[...document.querySelectorAll(
-                '[role=alert], .jmv-results-error, .jmv-results-error-message')]
+                '[role=alert], .jmv-results-error, .jmv-results-error-message, .jmv-results-error-placement')]
                 .filter(node => node.getClientRects().length)
                 .map(node => node.innerText.trim()).filter(Boolean)""", context),
         }

@@ -31,3 +31,7 @@ Baseline toolchain: R 4.6.2, local jmvcore 28.3, jmvtools 28.4, testthat 3.3.2, 
 ## GUI-1 — Infraestructura gráfica
 
 ChatGPT Módulo saRa aprobó GUI-0 como prueba de viabilidad. El mantenedor autorizó GUI-1 en `task/gui-validation`, una rama que parte de `2b1d7b7`. Véase [validación gráfica](GUI_VALIDATION.md) para el alcance, las evidencias y la aceptación pendiente. La revisión de 5A se lleva en su rama de trabajo.
+
+## GUI-2 — Comparación de 5A en jamovi
+
+La revisión técnica de GUI-1 fue aprobada. GUI-2 ejecutó el escenario bivariante de referencia con los builds `b8f0774` y `35f5be7` en perfiles aislados. Véase [GUI-2](GUI_VALIDATION.md#gui-2--equivalencia-gráfica-de-5a) para los resultados automatizados, el alcance verificado y la revisión pendiente.

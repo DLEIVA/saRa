@@ -89,3 +89,46 @@ Herramientas verificadas en Linux: Git 2.34.1, Python 3.13.9, websocket-client 1
 Las evidencias están en [Dropbox GUI-1](https://www.dropbox.com/home/saRa_GUI_Validation/GUI-1). El paquete de 96 archivos incluye el fixture numérico sintético. Se verificaron los hashes del manifiesto y la cobertura registrada de los mosaicos. Los perfiles y registros internos se excluyeron del paquete.
 
 Para la revisión manual, abrir el informe y el PDF. Comprobar en cada idioma que las piezas de Numerical Data muestran el encabezamiento y la nota de frecuencias, que la tabla alcanza el nivel 40 y el acumulado 81 (100 %) y que la selección retirada deja la tabla de estadísticos sin valores. Comparar después las instantáneas de selección y restauración en el JSON.
+
+## GUI-2 · Equivalencia gráfica de 5A
+
+ChatGPT Módulo saRa aprobó la revisión técnica de GUI-1 en `91455e0b8c543358c12dde6e2326d0dc24ece10b`. GUI-2 usa [el runner bivariante](../../tests/gui/e2e/README.md) para comparar el módulo estable y 5A en Linux con el mismo runtime Flatpak, viewport CSS 1280 × 800, escala 1 y posiciones de desplazamiento reproducibles.
+
+| Build | Commit | SHA-256 del archivo JMO |
+| --- | --- | --- |
+| Estable | `b8f0774c5adccbb6e140b1aa72f67ab93317bca6` | `e435ed2204001925de196361a3b8fd866bf4670f97a19a0f1a4aa2183af7fb7c` |
+| 5A | `35f5be7acc6e226fac1247b991b860b95711883a` | `a28df5ea1a81637da1d93c356950a46460ded837209151246a666665fd132a48` |
+
+La compilación de 5A en un worktree separado usó el compilador nativo, el runtime Flatpak R 4.5.0 y una copia de la caché de dependencias del build estable. El compilador regeneró `jamovi/0000.yaml` con el hash corto solamente en el worktree de compilación. Se contrastaron los archivos de los dos módulos con sus archivos JMO y los catálogos compilados ES y CA coincidieron byte a byte. El candidato se cargó mediante una copia en cada perfil temporal. El módulo instalado del mantenedor se verificó contra el JMO estable.
+
+Los OMV deterministas tienen las mismas ocho filas en cada idioma. Siete pares son completos. Las variables tienen datos enteros, niveles nominales u ordinales declarados y un nivel fijado sin observaciones en cada eje. Se prueban las medidas activadas en conjunto, con frecuencias esperadas en Categorical Data, y siete estados de selección por análisis. El oráculo cuenta pares completos y contrasta observadas, esperadas, porcentajes y márgenes a la precisión visible. Para selecciones incompletas el nominal oculta las tablas y el ordinal conserva sus marcadores sin valores anteriores. Se comprobaron los títulos y las etiquetas de tabla y control, y la nota nominal de niveles vacíos. Los guardados OMV se comparan por contenido semántico porque el escritor nativo añade análisis y metadatos del archivo.
+
+La comparación visual conserva PNG completos y piezas de resultados con filas, títulos y notas. La vista general vuelve al origen de las regiones desplazables. Pillow informa diferencias de píxeles por magnitud, con una imagen de diferencia cuando corresponde. La aceptación visual se mantiene pendiente de revisión humana o de ChatGPT.
+
+### Revisión manual pendiente
+
+Abrir el PDF emparejado y, si un detalle requiere ampliación, comprobar el PNG de tamaño completo. Para ambos análisis y los tres idiomas, revisar los estados vacío y de selección incompleta, la tabla completa y los resultados tras recuperar la variable. Deben conservarse los nombres sintéticos, el orden de los niveles, los márgenes de nivel no observado y el total de siete pares. En Categorical Data, revisar además las esperadas y la nota de categorías vacías. Abrir la copia OMV guardada para comprobar el tipo de cada variable, el orden y la retención del nivel fijado. Registrar la aceptación manual por separado de las comparaciones de Pillow.
+
+Entorno registrado: Git 2.34.1, Python 3.13.9, websocket-client 1.8.0, Pillow 12.0.0, Xephyr 21.1.4, jamovi ejecutable 2.7.30.0 y metadata de Flatpak 2.7.27. Pasaron seis pruebas Python, la comprobación de sintaxis Bash y el caso de regresión de Numerical Data en inglés. La suite R completa no se repitió para el cambio de infraestructura.
+
+En las ejecuciones preliminares, el guardado nativo normalizó los metadatos de importación de niveles enteros. El generador adoptó esa representación y fija las fechas de las entradas ZIP. Una repetición detectó una escritura tardía al cerrar un perfil y otra detectó una casilla sin activar al inicio. Se acotó el reintento de limpieza y se añadió una comprobación del estado real después de activar cada casilla.
+
+### Resultados definitivos
+
+| Capa | Resultado |
+| --- | --- |
+| Funcional, estadística y lingüística | 12/12 sesiones por capa, con dos builds, dos análisis y tres idiomas. |
+| Comparación estructurada | 42/42 estados idénticos. Coincidieron tablas, títulos, etiquetas, notas, controles, selecciones, visibilidad, geometría registrada y cobertura de piezas. |
+| Guardado y reapertura de OMV | 6/6 ciclos idénticos por contenido. Se guardó y reabrió el análisis nominal en una sesión nueva por build e idioma. Se preservaron los tipos de las cuatro variables, los niveles, el orden, la retención de niveles vacíos y los datos. |
+| Pillow | 52/57 pares de imágenes exactos. Los otros cinco difirieron en 5–10 píxeles de los iconos de búsqueda o transferencia, con hasta 11 unidades de diferencia por canal. Las tablas coincidieron píxel a píxel. Las regiones también mostraron variación entre sesiones del mismo build. |
+| Aceptación visual y manual | Pendiente. |
+
+La prueba preliminar con grupos desplegados de forma distinta produjo una diferencia real de presentación en el panel de controles. El escenario definitivo normaliza y comprueba el estado de los grupos Celdas, Estadísticos y Gráficos antes de comparar las imágenes.
+
+SHA-256 de los OMV reproducibles.
+
+- EN `0c5df7b2a55619991a5572a39c57c2d70313a41c0175b29e4eb45596a413b3ce`
+- ES `aaf9199eab129dfde1d65e64190e543ee5b32c7835dd6c65122c38fed4518fea`
+- CA `abad28c556c787806f206c304e352833c17572698083f8c49d203414240d28f6`
+
+El [paquete completo de Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation/GUI-2) contiene el informe compacto, JSON, los PNG originales, los mapas y recortes de diferencias, los OMV y un PDF representativo de 12 páginas. `manifest.json` registra los hashes SHA-256 de todos los archivos del paquete y `equivalence.json` registra las huellas individuales de ambos módulos.

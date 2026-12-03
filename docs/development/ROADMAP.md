@@ -20,4 +20,4 @@ Independent Linear Regression analysis, not an add-on. Integrate validated maint
 
 ## Validación gráfica
 
-GUI-0 aprobada como prueba de viabilidad. GUI-1 se desarrolla en una rama independiente de la fase 5. Véase [validación gráfica](GUI_VALIDATION.md) para cobertura, evidencia y revisión pendiente.
+GUI-0 aprobada como prueba de viabilidad. GUI-1 superó la revisión técnica en su rama independiente. GUI-2 compara los builds estable y 5A en los dos análisis bivariantes. Véase [validación gráfica](GUI_VALIDATION.md) para resultados y revisión pendiente.

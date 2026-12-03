@@ -2,6 +2,7 @@
 set -euo pipefail
 
 profile=$1
+fixture=$2
 display_file=$profile/display
 # Xephyr allocates and locks the display atomically with -displayfd.
 # The wildcard record is usable for the dynamically chosen local display.
@@ -30,6 +31,6 @@ flatpak run --command=sh --nosocket=wayland --nofilesystem=home \
         set -eu
         test ! -e "$HOME/.jamovi"
         ln -s "$1/home/.jamovi" "$HOME/.jamovi"
-        exec /app/bin/jamovi "$1/synthetic.csv" --user-data-dir="$1/chromium" \
+        exec /app/bin/jamovi "$1/$2" --user-data-dir="$1/chromium" \
             --remote-debugging-address=127.0.0.1 --remote-debugging-port=0 --disable-gpu
-    ' gui-validation "$profile" >"$profile/jamovi.log" 2>&1
+    ' gui-validation "$profile" "$fixture" >"$profile/jamovi.log" 2>&1

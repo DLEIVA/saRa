@@ -37,17 +37,24 @@ La espera combina la condición esperada por el escenario, estabilidad de la ins
 - Los PNG ofrecen una vista general de los cuatro estados y piezas solapadas de todas las filas visibles por desplazamiento y de los controles desplegados en el estado seleccionado. El JSON documenta la cobertura de las piezas y las tablas de la restauración.
 - `visual-evidence.pdf` reúne las capturas del estado seleccionado en la primera serie, con una imagen por página y un rótulo de origen. Se conserva el PNG para revisar detalles finos.
 - `manifest.json` registra el build, el entorno y los hashes SHA-256 de los archivos. `synthetic.csv` registra el fixture numérico utilizado.
-- `contingency-plan.json` incluye dos escenarios bivariantes preparados y su referencia estadística calculada a partir de pares sintéticos.
+- `contingency-plan.json` incluye los dos escenarios bivariantes y su referencia estadística calculada a partir de pares sintéticos.
 
-## Escenarios bivariantes preparados
+## GUI-2 · Comparación bivariante de dos builds
 
-`contingency_cases()` define el mismo recorrido para `bivcat` y `bivord`, con identificadores de análisis y opciones de jamovi. Se puede reutilizar el adaptador de marcos, el extractor, las esperas y el generador de evidencias. El primer paso pendiente es guardar un OMV sintético desde jamovi con los pares de `input`, declarando los tres niveles de cada variable aunque el último carezca de observaciones. Para Ordinal Data se debe fijar además el orden declarado. CSV por sí solo no representa estos metadatos.
+Preparar el archivo JMO estable y compilar el candidato con el compilador nativo de jamovi desde su propio checkout. Extraer cada archivo en su directorio aislado o usar un directorio ya verificado. Pasar la subcarpeta `saRa` de la extracción y el archivo JMO correspondiente. El runner comprueba el identificador de build y compara individualmente los hashes de todos los archivos del módulo con el JMO antes de abrir el perfil de prueba.
 
-1. Abrir el análisis con ambas selecciones vacías. Seleccionar solo filas y después solo columnas. Comprobar la estructura de selección incompleta y que no se reutilicen valores anteriores.
-2. Seleccionar ambas variables. Activar observadas, porcentajes por fila, columna y total. Comprobar conteos y totales contra `contingency_reference()`, incluidos el caso incompleto descartado y los márgenes de los niveles vacíos.
-3. En Categorical Data, activar `exp` y comparar con el producto de márgenes dividido por el total. En Ordinal Data, comprobar el orden de los niveles. Las proporciones con denominador vacío aparecen como `null` en la referencia para que el escenario contraste el estado indefinido.
-4. Intercambiar ejes, comparar con la referencia transpuesta y retirar una variable. Verificar de nuevo el estado incompleto.
+```bash
+audit_dir=$(mktemp -d)
+TMPDIR="$audit_dir" python3 -B tests/gui/e2e/run_bivariate.py \
+  --stable /ruta/estable/saRa --stable-archive /ruta/estable/saRa.jmo \
+  --candidate /ruta/candidato/saRa --candidate-archive /ruta/candidato/saRa.jmo \
+  --output "$audit_dir/evidence"
+```
 
-Los escenarios bivariantes permanecen preparados para ejecución futura. La aceptación de GUI-1 cubre la matriz numérica, la reproducción y la evidencia registrada. Los diálogos nativos, CI sin escritorio, OMV y otras plataformas requieren validación propia.
+Por defecto se ejecutan `bivcat` y `bivord` en EN, ES y CA sobre `b8f0774` y `35f5be7`. Las opciones `--locale` y `--analysis` permiten ensayos parciales y el informe registra el número de pares que se pidió ejecutar. El perfil cambia en cada combinación de build, idioma y análisis.
+
+Los OMV de datos se generan con cuatro variables enteras, dos nominales y dos ordinales, con tipos y niveles fijados, incluyendo un nivel sin observaciones por eje. Las entradas ZIP tienen orden y fechas fijos. El runner recorre los estados vacío, solo fila, solo columna, completo, ejes intercambiados, retirada y recuperación. El build estable proporciona el catálogo lingüístico de referencia. Los resultados completos se contrastan con conteos y cálculos independientes derivados de los pares sintéticos. Se compara aparte la equivalencia exacta de resultados, notas, control y selección entre ambos builds. En el recorrido nominal de cada idioma se guarda el OMV desde jamovi, se abre en una sesión nueva, se comprueba que la tabla guardada aparece y se vuelve a guardar. Los dos guardados se contrastan con los tipos, datos, orden y metadatos de todos los niveles del original.
+
+El runner mide el viewport y la escala, vuelve al origen del desplazamiento para las vistas generales y registra la geometría y los elementos cubiertos por las piezas de las tablas. Pillow compara cada par de PNG sin máscaras. Distingue igualdad exacta, discrepancias de hasta dos unidades por canal y diferencias mayores que requieren inspección. Una discrepancia de baja amplitud es una descripción numérica. Su relevancia la decide la revisión visual. `equivalence.json` registra las capas por separado. El PDF muestra capturas representativas por pares y los PNG conservan toda la resolución. `manifest.json` contiene SHA-256 de los artefactos, incluido el informe de equivalencia.
 
 [Informe técnico y estado](../../../docs/development/GUI_VALIDATION.md)

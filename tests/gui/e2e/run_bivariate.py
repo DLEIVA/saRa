@@ -1,0 +1,251 @@
+"""Compare the same GUI-2 scenarios on two verified module builds."""
+
+import argparse
+import json
+from pathlib import Path
+import re
+import shutil
+import signal
+from zipfile import BadZipFile, ZipFile
+
+from PIL import Image, ImageDraw
+
+from bivariate import scenario
+from desktop import PAINT, TABLES, desktop, until
+from equivalence import visual_difference
+from omv import make_fixture, read_fixture
+from run import sha256, terminate, write_json
+from scenarios import contingency_cases, require
+
+
+LOCALES = ("en", "es", "ca")
+TILING = "jmv-results-table table caption, jmv-results-table table tr"
+RESET = """(() => {
+    window.scrollTo(0,0);
+    for (const node of document.querySelectorAll('body *')) {
+        if (node.scrollTop || node.scrollLeft) node.scrollTo(0,0);
+    }
+    return new Promise(resolve => requestAnimationFrame(() =>
+        requestAnimationFrame(() => resolve(true))));
+})()"""
+
+
+def module_identity(directory, archive):
+    match = re.search(r"^build-hash:\s*([0-9a-f]+)$",
+                      (directory / "jamovi.yaml").read_text(), re.MULTILINE)
+    require(match, "Module build-hash metadata")
+    files = {path.relative_to(directory).as_posix(): sha256(path)
+             for path in sorted(directory.rglob("*")) if path.is_file()}
+    with ZipFile(archive) as source:
+        from hashlib import sha256 as digest
+        archived = {name.removeprefix("saRa/"): digest(source.read(name)).hexdigest()
+                    for name in source.namelist() if name.startswith("saRa/") and
+                    not name.endswith("/")}
+    require(files == archived, f"Module files match the {match[1]} archive")
+    return {"build": match[1], "archive_sha256": sha256(archive), "module_files": files}
+
+
+def catalog(directory, locale):
+    if locale == "en":
+        return {}
+    path, = directory.glob(f"R/saRa/i18n/{locale}.json")
+    return json.loads(path.read_text(encoding="utf-8"))["locale_data"]["messages"]
+
+
+def viewport(gui):
+    return gui.js("[innerWidth, innerHeight, devicePixelRatio, visualViewport.scale]")
+
+
+def snapshot(gui, path, context, state, targets, stage):
+    opt, _ = gui.options()
+    for frame in (opt, context, None):
+        gui.js(RESET, frame)
+    gui.cdp.request("Input.dispatchMouseEvent", {"type": "mouseMoved", "x": 1150, "y": 110}, gui.page)
+    gui.js(RESET)
+    until(lambda: gui.js(PAINT, context), "Paint after resetting scroll")
+    measured = viewport(gui)
+    require(measured == [1280, 800, 1, 1], f"Unexpected viewport or scale: {measured}")
+    geometry = gui.js("""[...document.querySelectorAll('jmv-results-table')]
+        .map(node => {
+            const rect = node.getBoundingClientRect();
+            return {id: node.dataset.name, visible: !!node.querySelector('table')?.getClientRects().length,
+                box: [rect.x, rect.y, rect.width, rect.height]};
+        })""", context)
+    png = path.with_suffix(".png")
+    gui.cdp.screenshot(gui.page, png)
+    tiles = []
+    if stage == "both":
+        tiles = gui.tiled(context, TILING, path.with_name(path.name + "-table"),
+                          paint_context=context)
+    require(gui.state(context) == state, "DOM changed while recording the baseline geometry")
+    return {"state": state, "targets": targets, "viewport": measured, "geometry": geometry,
+            "scroll_origin": [0, 0], "png": png.name, "tiles": tiles}
+
+
+def save(gui, path):
+    before = gui.fixture_path.stat().st_mtime_ns
+    key = {"modifiers": 2, "key": "s", "code": "KeyS", "windowsVirtualKeyCode": 83,
+           "nativeVirtualKeyCode": 83}
+    for action in ("keyDown", "keyUp"):
+        gui.cdp.request("Input.dispatchKeyEvent", dict(key, type=action), gui.page)
+
+    def saved():
+        try:
+            if gui.fixture_path.stat().st_mtime_ns == before:
+                return None
+            with ZipFile(gui.fixture_path) as archive:
+                if not any(name.endswith("/analysis") for name in archive.namelist()):
+                    return None
+            return read_fixture(gui.fixture_path)
+        except (OSError, ValueError, BadZipFile):
+            return None
+
+    contents = until(saved, "jamovi did not save the opened OMV")
+    shutil.copyfile(gui.fixture_path, path)
+    return contents
+
+
+def roundtrip(module, locale, caption, original, saved, reopened):
+    with desktop(module, locale, lambda p: shutil.copyfile(saved, p), "saved.omv") as gui:
+        until(lambda: gui.locale() == locale, "Reopened document language")
+        context = until(gui.results_context, "Saved analysis after reopening")
+        until(lambda: any(t.get("caption") == caption and "7" in t["rows"][-5]
+                          for t in gui.js(TABLES, context) if len(t["rows"]) >= 5),
+              "Saved data and analysis rendered after reopening")
+        metadata = save(gui, reopened)
+    require(metadata == read_fixture(original) == read_fixture(saved),
+            "Reopened OMV retained types, levels, order, trim policy and data")
+    return {"status": "pass", "metadata": metadata, "saved_sha256": sha256(saved),
+            "reopened_sha256": sha256(reopened)}
+
+
+def pdf(output, samples):
+    if not samples:
+        return
+    pages = []
+    for case, stable, candidate in samples:
+        page = Image.new("RGB", (1100, 382), "white")
+        drawer = ImageDraw.Draw(page)
+        drawer.text((12, 9), case + "    Stable b8f0774 / Candidate 35f5be7", fill="black")
+        for index, file in enumerate((stable, candidate)):
+            with Image.open(file) as original:
+                image = original.convert("RGB")
+            image.thumbnail((545, 345), Image.Resampling.LANCZOS)
+            page.paste(image, (index * 550, 32))
+        pages.append(page)
+    pages[0].save(output, save_all=True, append_images=pages[1:], resolution=105, quality=82)
+
+
+def main():
+    signal.signal(signal.SIGTERM, terminate)
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("stable", "candidate", "stable-archive", "candidate-archive", "output"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--locale", choices=LOCALES, action="append")
+    parser.add_argument("--analysis", choices=("bivcat", "bivord"), action="append")
+    args = parser.parse_args()
+    output = args.output.resolve()
+    require(not output.is_relative_to(Path(__file__).resolve().parents[3]),
+            "Use an evidence directory outside the checkout")
+    output.mkdir()
+    builds = {}
+    fixtures = {}
+    sessions = []
+    records = {}
+    samples = []
+    comparisons = []
+    roundtrips = {}
+    locale_list = args.locale or LOCALES
+    for locale in locale_list:
+        path = output / f"fixture-{locale}.omv"
+        make_fixture(path, locale)
+        fixtures[locale] = {"sha256": sha256(path), "metadata": read_fixture(path)}
+    cases = [case for case in contingency_cases()
+             if not args.analysis or case["analysis"] in args.analysis]
+    for name, module, archive, expected in (
+            ("stable", args.stable, args.stable_archive, "b8f0774"),
+            ("candidate", args.candidate, args.candidate_archive, "35f5be7")):
+        builds[name] = module_identity(module, archive)
+        require(builds[name]["build"] == expected, f"Requested {name} build")
+        folder = output / name
+        folder.mkdir()
+        for locale in locale_list:
+            original = output / f"fixture-{locale}.omv"
+            translations = catalog(args.stable, locale)
+
+            def tr(text):
+                return translations.get(text, [text])[0] or text
+
+            for case in cases:
+                prefix = f"{locale}-{case['analysis']}"
+                status = {"build": expected, "case": prefix, "visual_acceptance": "pending"}
+                sessions.append(status)
+                saved = folder / f"{prefix}-saved.omv"
+                try:
+                    with desktop(module, locale, lambda p: shutil.copyfile(original, p),
+                                 "synthetic.omv") as gui:
+                        until(lambda: gui.locale() == locale, "Configured language")
+
+                        def capture(stage, context, state, targets):
+                            key = f"{prefix}-{stage}"
+                            data = snapshot(gui, folder / key, context, state, targets, stage)
+                            records[name, key] = data
+                            write_json(folder / f"{key}.json", data)
+
+                        scenario(gui, case, tr, capture)
+                        if case["analysis"] == "bivcat":
+                            require(save(gui, saved) == read_fixture(original),
+                                    "Saved OMV retained metadata and data")
+                    status.update(functional="pass", statistical="pass", linguistic="pass")
+                    if case["analysis"] == "bivcat":
+                        roundtrips[f"{name}-{locale}"] = roundtrip(
+                            module, locale, tr("Contingency Tables"), original, saved,
+                            folder / f"{prefix}-reopened.omv")
+                    print(name, prefix, "PASS", flush=True)
+                except (AssertionError, RuntimeError, OSError, ValueError) as error:
+                    status.update(status="failed", diagnostic=str(error))
+                    print(name, prefix, "FAIL", error, flush=True)
+
+    for name, key in sorted(records):
+        if name != "stable" or ("candidate", key) not in records:
+            continue
+        a, b = records[name, key], records["candidate", key]
+        equal = all(a[field] == b[field] for field in ("state", "targets"))
+        geometry_equal = all(a[field] == b[field] for field in ("geometry", "viewport", "scroll_origin"))
+        result = {"case": key, "structured_identical": equal,
+                  "geometry_identical": geometry_equal, "visual": []}
+        matches = [(a["png"], b["png"])]
+        same_coverage = ([tile["elements"] for tile in a["tiles"]] ==
+                         [tile["elements"] for tile in b["tiles"]])
+        result["tile_coverage_identical"] = same_coverage
+        if same_coverage:
+            matches.extend((left["file"], right["file"]) for left, right in
+                           zip(a["tiles"], b["tiles"], strict=True))
+        for left, right in matches:
+            images = output / "stable" / left, output / "candidate" / right
+            result["visual"].append({"image": left, **visual_difference(
+                *images, output / f"diff-{left}")})
+        if key.endswith("-both"):
+            samples.append((key, output / "stable" / a["png"], output / "candidate" / b["png"]))
+            if len(matches) > 1:
+                last, other = matches[-1]
+                samples.append((key + " (last tile)", output / "stable" / last,
+                                output / "candidate" / other))
+        comparisons.append(result)
+    pdf(output / "equivalence.pdf", samples)
+    expected_states = len(locale_list) * len(cases) * 7
+    passed = (not any(session.get("status") == "failed" for session in sessions)
+              and len(comparisons) == expected_states
+              and all(entry["structured_identical"] for entry in comparisons))
+    write_json(output / "equivalence.json", {"builds": builds, "fixtures": fixtures,
+               "sessions": sessions, "omv_roundtrips": roundtrips, "comparisons": comparisons,
+               "expected_pairs": expected_states, "structural_pass": passed,
+               "visual_acceptance": "pending human or ChatGPT review"})
+    write_json(output / "manifest.json", {"files": [
+        {"file": path.relative_to(output).as_posix(), "sha256": sha256(path),
+         "bytes": path.stat().st_size} for path in sorted(output.rglob("*")) if path.is_file()]})
+    return 0 if passed else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -88,6 +88,13 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 ## GUI-0 y GUI-1 — Validación gráfica
 
 - **GUI-0** — Viabilidad aprobada por ChatGPT Módulo saRa, tras revisar GitHub, Dropbox, la equivalencia seleccionada/restaurada y EN/ES/CA.
-- **GUI-1** — Infraestructura implementada para Numerical Data con perfiles aislados, DOM, espera de renderizado y evidencia estructurada y visual. Escenarios bivariantes preparados con oráculos sintéticos. Pendientes la ejecución de esos escenarios y la aceptación visual.
+- **GUI-1** — Infraestructura para Numerical Data en perfiles aislados. Revisión técnica de `91455e0` aprobada por ChatGPT Módulo saRa. Véase GUI-2 para los escenarios bivariantes.
 - **Autorización** — El mantenedor autorizó rama independiente desde `2b1d7b7`, ejecución aislada de jamovi, publicación de la infraestructura en `task/gui-validation` y conservación de evidencia sintética en Dropbox.
 - **Aceptación y resultados** — Véase [validación gráfica](GUI_VALIDATION.md). La aceptación manual y cualquier integración requieren autorización específica.
+
+## GUI-2 — Equivalencia gráfica automatizada de 5A
+
+- **Autorización** — Infraestructura y publicación en `task/gui-validation`, compilación de `35f5be7` en worktree independiente y ejecución en perfiles desechables. El registro de pruebas se guarda en Dropbox.
+- **Alcance** — Categorical Data y Ordinal Data en EN, ES y CA. Siete estados de selección por análisis, porcentajes y márgenes, niveles vacíos y esperadas nominales. Guardado y reapertura de OMV en un perfil independiente.
+- **Evidencia** — [GUI-2](GUI_VALIDATION.md#gui-2--equivalencia-gráfica-de-5a) incluye resultados, hashes y la guía de revisión.
+- **Aceptación** — Pendiente la revisión visual formal y la aceptación manual del mantenedor. Cualquier integración requiere autorización explícita.
