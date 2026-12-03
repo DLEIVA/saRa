@@ -1,5 +1,25 @@
 # Latest technical report
 
+## 5B.2 — Auditoría de equivalencia estadística
+
+Tras la aprobación independiente de 5B.1 por ChatGPT Módulo saRa, el mantenedor autorizó 5B.2 y su publicación. Al inicio, Git 2.34.1 confirmó el árbol limpio y la coincidencia de las referencias locales, de seguimiento y remotas en `58751ea` (refactorización), `2b1d7b7` (mantenimiento) y `b353c63` (GUI). Las diferencias entre el candidato funcional `497e15d` y `58751ea` son documentales.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Equivalencia en R integrado 4.5.0, jmvcore 2.7.12 | **125/125** contra `35f5be7`: 30 casos ordinales, 75 estados de contingencia y 20 configuraciones gráficas. |
+| Suite completa en R local 4.6.2, jmvcore 28.3 | **3480 PASS**, 0 FAIL, 0 WARN, 3 SKIP conocidos. |
+| Suite completa en R integrado | **3478 PASS**, 4 FAIL, 3 WARN, 0 SKIP. |
+| JavaScript y Python | **34/34** aserciones con Node 16.14.2 y **6/6** pruebas Python. |
+| Catálogos ES y CA | **595/595** claves y traducciones por idioma. La extracción de jmvtools 28.4 coincidió con ambos PO versionados. |
+
+Se reutilizaron el script y los fixtures de 5B.1 en copias aisladas de 5A y del candidato. Las dos capturas de R integrado coincidieron byte a byte y con `identical(num.eq=FALSE, single.NA=FALSE)`. La auditoría conservó la comparación específica de 5B.1 en R local como evidencia previa. El R integrado se ejecutó por consola en el mismo despliegue Flatpak documentado en GUI-2 (metadatos 2.7.27 y lectura histórica del ejecutable 2.7.30).
+
+La comparación de fuente confirmó las fórmulas de los cinco recuentos de pares y los ocho índices, los identificadores, las condiciones y textos de las notas y el conjunto de literales traducibles. El esquema generado de Ordinal Data, los YAML de análisis, resultados e interfaz y los catálogos versionados son idénticos a 5A.
+
+Las dos suites sumaron 18 PASS frente a 5A, todos en la regresión ordinal de 5B.1. Los tres SKIP locales son los mismos casos de selección vacía y caché de notas de jmvcore 28.3. En R integrado se reprodujeron los cuatro fallos de `test-interface-dependencies.R:263` y `test-jmvcore-footnote-cache.R:45,74,75`, y los tres avisos de `test-audit-review.R:88` y `test-translation-output.R:1287` (dos). Coincidieron los mensajes y las ubicaciones con el registro de 5A.
+
+El punto de control sigue pendiente de la validación gráfica automatizada 5B.3 y de la aceptación manual en jamovi. Se mantiene la lista de comprobaciones manuales de 5B.1.
+
 ## 5B.1 — Punto de control de asociación ordinal
 
 - Git 2.34.1. Al inicio, el árbol de trabajo y el índice estaban limpios salvo archivos ignorados preexistentes. Las referencias locales, de seguimiento y remotas coincidían en `2b1d7b7` (mantenimiento), `3059f21` (refactorización) y `b353c63` (GUI). El merge `2ff81e5` conserva la documentación de ambas ramas e incorpora los archivos de `tests/gui/e2e` de `b353c63`. Comparado con `35f5be7`, solo difiere en documentación e infraestructura GUI. Pasaron seis pruebas Python, la comprobación de sintaxis Bash y `git diff --check`.

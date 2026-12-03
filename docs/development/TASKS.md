@@ -95,13 +95,16 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 | --- | --- | --- |
 | 5A | Shared nominal and ordinal contingency-table constructor | Aceptada por equivalencia automatizada de `35f5be7` tras la aprobación técnica de GUI-2. |
 | 5B.1 | Separar cálculo, presentación, notas y preparación de gráficos ordinales | Verificada en R local en `497e15d`. Pendiente de aceptación manual en jamovi. |
-| 5B.2 | Continuación de 5B | Pendiente. |
+| 5B.2 | Auditoría de equivalencia estadística completa | Completada para `497e15d`. 125/125 comparaciones exactas en R integrado y suites completas cotejadas con 5A. |
+| 5B.3 | Validación gráfica automatizada | Pendiente. |
 | 5C | Decompose Wilcoxon | Pending. |
 | 5D | Refactor continuous distributions | Pending. |
 | 5E | Initialize and prepare Categorical Data plots | Pending. |
 | 5F | Integrated audit | Pending. |
 
 El mantenedor autorizó integrar GUI-2 en `task/5-refactoring`, aceptar 5A por equivalencia automatizada e implementar, verificar y publicar 5B.1 en esa rama.
+
+Tras la aprobación independiente de 5B.1, el mantenedor autorizó ejecutar y publicar 5B.2 en `task/5-refactoring`.
 
 5A acceptance evidence covers incomplete selections, unused levels, frequencies, percentages, totals, nominal expected counts, option transitions, and result schema and translations. See [Report](REPORT.md).
 

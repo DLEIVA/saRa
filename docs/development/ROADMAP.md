@@ -8,7 +8,8 @@
 5. Behaviour-preserving refactoring from `2b1d7b7`.
    - 5A — Shared nominal and ordinal contingency-table constructor. Aceptada por equivalencia automatizada.
    - 5B.1 — Separar cálculo, presentación, notas y preparación de gráficos ordinales. Equivalencia inicial verificada en R local.
-   - 5B.2 — Pendiente.
+   - 5B.2 — Auditoría de equivalencia estadística completada para `497e15d`.
+   - 5B.3 — Validación gráfica automatizada pendiente.
    - 5C — Decompose Wilcoxon.
    - 5D — Refactor continuous distributions.
    - 5E — Initialize and prepare Categorical Data plots.
