@@ -1,5 +1,28 @@
 # Latest technical report
 
+## 4E.5H — Reduced manual validation on Linux
+
+The maintainer reported 4 PASS, 1 FAIL and 0 NA for candidate `9731cee`. MX-G1, MX-G2, OR-G2 and OR-G3 passed. OR-G1 failed solely because the title `Statistics` remained in English when the interface was set to Spanish or Catalan. The maintainer validated F4E.5-01 and F4E.5-02 and opened F4E.5-03 at low priority.
+
+## 4E.5I — Localized titles for reconstructed tables
+
+The clean `task/4e-edge-cases` checkout, its tracking ref and the live SSH ref matched at `7dc4680f6302d5ec580a020a45b7a082880ab80d` before editing. The corrected code is `b8f0774`.
+
+- **Cause and scope** — jmvcore localizes the original result tree during analysis initialization before running saRa's initialization method. The generated `ordSummaryResults` and `wilcoxTResults` constructors supply English schema titles. The replacement tables are added later and retain those titles. The new tests reproduced both defects in ES and CA, and the same eight assertions failed against the actual installed `9731cee` catalogues in bundled R. The correction calls the public `self$translate()` and `setTitle()` on the fresh tables, with the title from each generated schema. The existing catalogue entries, calculations and result schemas are preserved.
+- **R tests** — Local R 4.6.2 with jmvcore 28.3 and bundled R 4.5.0 with jmvcore 2.7.12 both gave 117 PASS, 0 FAIL, 0 WARN and 0 SKIP in the three focused files. The 33 new assertions cover both replacement tables in EN/ES/CA at startup and after storage or pair changes. The full local suite gave 3403 PASS, 0 FAIL, 0 WARN and the three existing SKIP, versus 3370 PASS at `9731cee`. The full bundled suite gave 3401 PASS, 4 FAIL, 3 WARN and 0 SKIP, versus 3368 PASS with the same four failures and three warnings at `9731cee`. The affected bundled assertions and warning locations matched the baseline.
+- **JavaScript and internationalization** — Node 16.14.2 passed all 34 assertions. Native catalogue extraction matched the 595 keys and translations per ES/CA catalogue. The two titles use existing keys.
+- **Build and installation** — The Flatpak metadata reports 2.7.27, the executable reports 2.7.30.0 and jmvtools detects 2.7.30. Native preparation reproduced the tracked R headers. The saRa 1.0.0 build reused the existing dependency cache and produced archive SHA-256 `e435ed2204001925de196361a3b8fd866bf4670f97a19a0f1a4aa2183af7fb7c`. Both compiled catalogues are byte-identical to `9731cee`. Installation exited successfully with engine shutdown messages including `ConnectionLostException`. All 881 installed files matched the archive byte for byte. The installed module with actual EN/ES/CA catalogues passed all 33 title regression assertions with 0 FAIL, 0 WARN and 0 SKIP.
+
+### Manual acceptance for 4E.5I
+
+Use the Linux module with build `b8f0774`. In each locale, open Ordinal Data with an integer ordinal, enable general statistics and Range, then switch the column to text and back. Open Wilcoxon with a complete pair and enable the main result table. Remove and restore that pair in the same analysis. Check both table titles before and after each change and record PASS/FAIL/NA.
+
+| Locale | Ordinal Data | Wilcoxon |
+| --- | --- | --- |
+| EN | Statistics | Wilcoxon T test and effect sizes |
+| ES | Estadísticos | Contraste T de Wilcoxon y tamaños del efecto |
+| CA | Estadístics | Contrast T de Wilcoxon i grandàries de l’efecte |
+
 ## 4E.5F — Manual validation on Linux, 2026-12-03
 
 The maintainer reported 18 PASS, 3 FAIL and 0 NA for candidate `dd271ad`.
@@ -14,7 +37,7 @@ The maintainer reported 18 PASS, 3 FAIL and 0 NA for candidate `dd271ad`.
 
 Mixed Data included PASS for MX04 with an unused level. The maintainer also reported blank plots when there were no valid grouped observations (F4E.5-01). All three Ordinal Data checks failed on the same missing statistic labels (F4E.5-02). Calculations and preference retention during storage changes behaved as expected.
 
-## 4E.5G — Corrective candidate pending manual jamovi acceptance
+## 4E.5G — Corrective candidate and automated evidence
 
 The starting branch `task/4e-edge-cases` was clean, and local HEAD, the tracking ref and the live SSH ref matched at `307068767ccc6854ac1366635212e601fb6ca410`. This was the documentation commit following code candidate `dd271ad`. The two code commits are `1e7bcbf` (Mixed Data) and `9731cee` (Ordinal Data). The candidate build uses `9731cee`.
 

@@ -66,8 +66,12 @@ Acceptance completed with 23/23 manual checks on Linux and post-integration auto
 | 4E.5D | F4E.4-07 | Implemented and tested. |
 | 4E.5E | Integrated audit, build, installation and publication | Candidate `dd271ad` built, installed and published on `task/4e-edge-cases`. |
 | 4E.5F | Linux manual validation | `dd271ad`: 18 PASS, 3 FAIL, 0 NA. All scored failures concern Ordinal Data labels. |
-| 4E.5G | F4E.5-01, F4E.5-02 | Corrections tested. Candidate `9731cee` pending reduced manual jamovi acceptance. |
+| 4E.5G | F4E.5-01, F4E.5-02 | Corrections validated in 4E.5H. |
+| 4E.5H | Reduced Linux manual validation | `9731cee` gave 4 PASS, 1 FAIL and 0 NA. OR-G1 failed solely on the untranslated table title. |
+| 4E.5I | F4E.5-03 (low priority) | Ordinal Data and Wilcoxon table titles corrected in `b8f0774`. Title-only manual acceptance pending. |
 
 On 2026-12-03 the maintainer authorized only the Mixed Data plot messages and the Ordinal Data statistic labels, with separate correction commits, focused tests in both R runtimes, full-suite, JavaScript and i18n checks, and native build, installation and publication by SSH on the existing branch. See [Report](REPORT.md) for the automated evidence and reduced manual checklist.
+
+The maintainer authorized the localized title correction, dedicated EN/ES/CA tests, validation in both R runtimes, the full suite, JavaScript and i18n checks, and commit, build, installation and publication on the same work branch. Integration remains a separate decision.
 
 4E.6 closes the audit after accepted fixes and disposition of remaining findings.

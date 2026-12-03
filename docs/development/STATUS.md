@@ -20,6 +20,8 @@ On 2026-12-02 the maintainer accepted 4E.3 on `ff82ebe` with 36/36 PASS across a
 
 On 2026-12-03 the maintainer reported 18 PASS, 3 FAIL and 0 NA for Linux manual validation 4E.5F of `dd271ad`. Wilcoxon, Mixed Data, Mann–Whitney and distributions passed their scored checks. Ordinal Data failed all three checks because statistic labels were blank. The maintainer also reported blank Mixed Data plots when no valid grouped observations were available.
 
-4E.5G corrects those two findings on `task/4e-edge-cases`. Candidate code `9731cee` awaits the reduced manual jamovi checks in [Report](REPORT.md). `maintenance/1.0.1` remains at `3b1e0bf` pending manual acceptance and separate integration approval. F4E.4-06 remains a design decision. F4-08 and the existing upstream issues remain open. F6-05 through F6-07 are future work.
+The maintainer validated F4E.5-01 and F4E.5-02 on Linux in 4E.5H with candidate `9731cee`. The five checks gave 4 PASS, 1 FAIL and 0 NA. OR-G1 failed solely because the Ordinal Data statistics table title remained in English in ES and CA (F4E.5-03).
+
+4E.5I corrects the titles of the rebuilt Ordinal Data and Wilcoxon tables on `task/4e-edge-cases`. Code candidate `b8f0774` awaits the title-only manual checks in [Report](REPORT.md). `maintenance/1.0.1` remains at `3b1e0bf` pending manual acceptance and separate integration approval. F4E.4-06 remains a design decision. F4-08 and the existing upstream issues remain open. F6-05 through F6-07 are future work.
 
 Baseline toolchain: R 4.6.2, local jmvcore 28.3, jmvtools 28.4, testthat 3.3.2, devtools 2.5.2 and yaml 2.3.12. Flatpak metadata reports 2.7.27, while the jamovi executable and jmvtools report 2.7.30. The jamovi runtime includes jmvcore 2.7.12. Record both jamovi version readings in future validation. Windows compatibility pending phase 9 (R 4.5.2, jamovi 2.7.14 previously).
