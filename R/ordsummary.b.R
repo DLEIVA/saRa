@@ -94,6 +94,8 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       table <- self$results$indicesord
       if (inJamovi) {
         fresh <- ordSummaryResults$new(self$options)$indicesord
+        # The new table is created after jmvcore has localized the initial results.
+        fresh$setTitle(self$translate(fresh$title))
         for (note in table$notes)
           if (!note$init) fresh$setNote(note$key,note$note,init=FALSE)
         self$results$add(fresh)

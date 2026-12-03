@@ -226,6 +226,8 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         # jmvcore can retain cached footnotes when rows are deleted or replaced.
         # Rebuild this table from its generated schema with fresh cells.
         table <- wilcoxTResults$new(self$options)$wilcoxttest
+        # The new table is created after jmvcore has localized the initial results.
+        table$setTitle(self$translate(table$title))
         for (note in oldTable$notes)
           if (!note$init) table$setNote(note$key, note$note, init=FALSE)
         self$results$add(table)
