@@ -1,5 +1,42 @@
 # Latest technical report
 
+## 5E.2 — Auditoría de equivalencia de gráficos categóricos
+
+El mantenedor aprobó la revisión independiente de `b2cc623` y `86dd04c` y autorizó 5E.2. HEAD, seguimiento y remoto vivo coincidían en `86dd04c625f9dae5f0f627078e68048b580741b5`. Árbol de trabajo limpio y mantenimiento en `2b1d7b7`. Las exportaciones fijaron la referencia `6c5e44e39e90d0a94ba5cedfefbec56a0f8703ee` (árbol `dd0bfc1e7b00092bcf1459fbc937ee81dce8c17c`) y el candidato `b2cc623448ab14a7256addb43ddb59c27601a5e0` (árbol `22ce42ac5004d8959f0cf6805c605c9b651a21b1`). El candidato conserva ese SHA.
+
+### Comparación y oráculos
+
+| Evidencia | Resultado dentro de cada runtime |
+| --- | --- |
+| Matriz original | 24/24 escenarios y 45/45 resultados de callbacks exactos. Incluyen 30 PNG completos y 15 resultados sin imagen, con control externo de la semilla. Los cuatro RDS locales de 5E.1 se reprodujeron byte a byte. |
+| Transiciones reconstruidas | 9/9 estados exactos. Se comprobó retención de opciones, independencia de barras y Lollipop, retirada y recuperación de variables y ausencia de estados obsoletos. |
+| Tablas ampliadas | 15/15 configuraciones exactas en EN/ES/CA. Se verificaron conteos y denominadores, odds infinitos en la categoría única, distinción entre `Missing` literal y NA, y moda, VR, Blau, Teachman e IQV. Se comprobó el empate de moda, la nota respectiva y el efecto de `NCat` en el oráculo. Se incluyeron gráficos desactivados, frecuencias desactivadas y selección reordenada. |
+| Capas ampliadas | 90/90 configuraciones exactas. Se comprobaron los datos de capas de 60 gráficos construidos y 30 resultados sin gráfico, en tres idiomas y con temas nativos y paletas jmv/SPSS. Los oráculos comprobaron recuentos, posiciones, porcentajes, acumulados, paletas, geometrías, etiquetas y combinación de tema. |
+
+La comparación usó `identical(num.eq=FALSE, single.NA=FALSE)`. Los controles negativos rechazaron errores compartidos, ausencia de estado donde se esperaba un gráfico, niveles permutados y porcentajes con denominador que incluye NA. En la matriz ampliada local se registró la misma advertencia de depreciación de `element_rect(size=...)` en el tema SPSS de jmvcore en ambos árboles. En integrado la matriz ampliada no emitió avisos. Los cuatro helpers se comprobaron en los dos runtimes. Usan API R pública y las exportaciones `dplyr::mutate`, `dplyr::lead` y `dplyr::if_else`. El acceso a `image$.__enclos_env__$private` y la semilla de `ggrepel` se mantienen en el instrumento de prueba.
+
+### Suites e incidencias separadas
+
+| Ejecución | PASS | FAIL | WARN | SKIP |
+| --- | ---: | ---: | ---: | ---: |
+| R local, referencia | 3492 | 0 | 0 | 3 |
+| R local, candidato publicado | 3621 | 0 | 0 | 3 |
+| R integrado, referencia | 3490 | 4 | 3 | 0 |
+| R integrado, candidato publicado | 3492 | 6 | 3 | 0 |
+| R integrado, copia del candidato con adaptación de prueba | 3619 | 4 | 3 | 0 |
+
+**Selección vacía preexistente.** En ambos runtimes, ambos árboles reprodujeron `invalid 'row.names' length` en datos presentes con selección vacía. La entrada de control sin datos llegó al estado válido sin gráficos. La suite local conservó el skip por pérdida de filas en `test-interface-dependencies.R:254:13` y los skips de caché de notas en `test-jmvcore-footnote-cache.R:42:5,71:5`. La integrada conservó el fallo de selección vacía en `test-interface-dependencies.R:263:5`, los tres de caché en `test-jmvcore-footnote-cache.R:45:3,74:3,75:3`, y los avisos `no non-missing arguments to min; returning Inf` en `test-audit-review.R:88:3` y dos veces en `test-translation-output.R:1287:13`. Se cotejaron por mensaje, ubicación y naturaleza.
+
+**Compatibilidad de pruebas pendiente.** Los dos errores nuevos de la suite publicada corresponden a `test-5e1-categorical-plots.R:85:13,112:9`. jmvcore 2.7.12 carece de `Image$mode` y del parámetro de constructor correspondiente, y da `'mode' does not exist in this results element`. En ambos runtimes se comprobó la presencia de `.renderFun` y `.clearWith` y se verificaron sus valores. La copia de auditoría registró explícitamente la ausencia de `mode` solo en 2.7.12 y comprobó `raster` donde existe. En imágenes vacías el wrapper de 2.7.12 devuelve `TRUE` aunque el callback devuelva `FALSE`. La captura exige ausencia de PNG y el oráculo de capas verifica directamente el `FALSE` del callback. La adaptación quedó fuera del candidato publicado y permitió ejecutar las 129 aserciones nuevas en integrado. Queda para revisión y autorización la corrección versionada de esa prueba. [Incidencias históricas](KNOWN_ISSUES.md)
+
+### Preparación nativa y archivo
+
+R local 4.6.2 con jmvcore 28.3, ggplot2 4.0.4.9000 y ggrepel 0.9.8. R integrado 4.5.0 con jmvcore 2.7.12, ggplot2 3.5.2 y ggrepel 0.9.6. La preparación nativa y la extracción de catálogos se ejecutaron en copias aisladas de los dos árboles. Los R generados coincidieron con sus respectivos árboles y los directorios generados `build` coincidieron entre ellos. Los esquemas versionados, cabecera generada, API y catálogos quedaron idénticos entre commits. Se verificaron las 595 entradas y traducciones por idioma ES/CA contra sus PO. Los controles EN usaron los textos fuente y ES/CA los catálogos compilados de 5D.3. La prueba JS de selectores pasó con Node 16.14.2.
+
+Dropbox confirmó `/saRa_GUI_Validation/evidencia-5E.2.zip`, de 1 696 708 bytes, identificador `id:78abixtvlbgAAAAAAA3ueQ`. SHA-256 `d8317e31b39d6d55bd4904efd8ea9e77c562bd974a1f34e34d389f522fe0cdb1`. Se verificó el manifiesto de 88 archivos. El paquete contiene los scripts, registros de ambas suites integradas del candidato, RDS, entradas de traducción y comandos de reproducción. [Carpeta de evidencias](https://www.dropbox.com/home/saRa_GUI_Validation)
+
+La auditoría no detectó regresiones del producto. La suite integrada del candidato **publicado** mantiene la incidencia de portabilidad de pruebas descrita. Quedan pendientes la revisión independiente de este checkpoint, la decisión sobre la corrección versionada, la autorización de 5E.3 y la aceptación manual. El cierre de 5E y el inicio de 5F son decisiones posteriores.
+
 ## 5E.1 — Equivalencia inicial de gráficos categóricos
 
 El mantenedor aprobó el plan de `6c5e44e39e90d0a94ba5cedfefbec56a0f8703ee` y autorizó 5E.1. Al iniciar coincidieron HEAD, referencia de seguimiento y GitHub en ese commit, con árbol limpio y mantenimiento en `2b1d7b7`. El candidato funcional es `b2cc623448ab14a7256addb43ddb59c27601a5e0`. La referencia se exportó, se ejecutó y se guardó junto con su manifiesto antes de editar la fuente.
@@ -12,7 +49,7 @@ El mantenedor aprobó el plan de `6c5e44e39e90d0a94ba5cedfefbec56a0f8703ee` y au
 - Las pruebas dedicadas dieron **129 PASS**. Ocho archivos focalizados dieron **1156 PASS, 0 FAIL, 0 errores, 0 WARN y 1 SKIP** conocido de selección vacía de jmvcore 28.3. Entorno R 4.6.2, jmvcore 28.3, ggplot2 4.0.4.9000, ggrepel 0.9.8 y testthat 3.3.2. No se detectaron diferencias funcionales dentro de la equivalencia inicial.
 - Dropbox confirmó `/saRa_GUI_Validation/evidencia-5E.1.zip`, 790 602 bytes, identificador `id:78abixtvlbgAAAAAAA3uOA`. SHA-256 `8c97389509e3ab9fb3580c08cc221c0f48aec2b06fb389df3391a21f7e745d5f`. El manifiesto de 21 archivos se verificó antes del empaquetado. El ZIP contiene scripts, registros, catálogos de entrada, RDS y comandos de reproducción. [Carpeta de evidencias](https://www.dropbox.com/home/saRa_GUI_Validation)
 
-La revisión independiente de 5E.1, la auditoría completa en los dos runtimes y la validación del cliente corresponden a los pasos siguientes. Para la aceptación manual, comprobar en EN, ES y CA que al añadir dos variables el gráfico de cada una mantiene su orden y leyenda, que el nivel vacío conserva su comportamiento y que alternar frecuencias de barras y Lollipop afecta solo al gráfico seleccionado. Retirar y reponer una variable debe retirar y restaurar sus resultados según el contrato observado. [Plan y criterios](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data)
+El mantenedor aprobó 5E.1 tras revisar `b2cc623` y `86dd04c`. La auditoría 5E.2 se documenta arriba. Queda pendiente la validación del cliente. Para la aceptación manual, comprobar en EN, ES y CA que al añadir dos variables el gráfico de cada una mantiene su orden y leyenda, que el nivel vacío conserva su comportamiento y que alternar frecuencias de barras y Lollipop afecta solo al gráfico seleccionado. Retirar y reponer una variable debe retirar y restaurar sus resultados según el contrato observado. [Plan y criterios](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data)
 
 ## 5D — Aceptación automatizada
 
