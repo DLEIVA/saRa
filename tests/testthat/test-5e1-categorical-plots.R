@@ -29,8 +29,22 @@
 .cat5eImage <- function(image) {
     # These two constructor fields have no public getter in the tested R runtime.
     fields <- image$.__enclos_env__$private
+    stopifnot(is.environment(fields), exists(".renderFun", fields, inherits=FALSE),
+              exists(".clearWith", fields, inherits=FALSE))
+    hasMode <- "mode" %in% names(image)
+    constructorHasMode <- "mode" %in% names(formals(jmvcore::Image$public_methods$initialize))
+    stopifnot(identical(hasMode, constructorHasMode))
+    if (hasMode) {
+        mode <- image$mode
+        stopifnot(identical(mode, "raster"))
+    } else {
+        # The bundled jmvcore 2.7.12 has no raster mode field or constructor argument.
+        stopifnot(identical(as.character(packageVersion("jmvcore")), "2.7.12"),
+                  !exists(".mode", fields, inherits=FALSE))
+        mode <- "not provided by jmvcore 2.7.12"
+    }
     list(name=image$name, title=image$title, key=image$key, visible=image$visible,
-         width=image$width, height=image$height, mode=image$mode,
+         width=image$width, height=image$height, mode=mode,
          callback=fields$.renderFun, clearWith=fields$.clearWith, state=image$state)
 }
 
@@ -69,6 +83,19 @@
     invisible(TRUE)
 }
 
+.cat5eEmptyRender <- function(image, callback) {
+    # The registered callback and the engine wrapper have different return
+    # contracts in the bundled runtime. Neither may draw for an empty state.
+    method <- saRa:::catSummaryClass$private_methods[[callback]]
+    stopifnot(identical(method(image, NULL, NULL), FALSE))
+    path <- tempfile(fileext=".png")
+    on.exit(unlink(path))
+    grDevices::png(path, width=600, height=600, type="cairo")
+    result <- tryCatch(image$.render(), finally=grDevices::dev.off())
+    wrapperReturnsTrue <- identical(as.character(packageVersion("jmvcore")), "2.7.12")
+    stopifnot(identical(result, wrapperReturnsTrue), !file.exists(path))
+}
+
 test_that("categorical plot registration preserves the contract for selected variables", {
     data <- .cat5eData()
     vars <- c(.cat5ePrimary, .cat5eSecondary, "Sense dades")
@@ -91,6 +118,7 @@ test_that("categorical plot registration preserves the contract for selected var
             expect_identical(fields$callback, .cat5eCallbacks[[index]])
             expect_identical(fields$clearWith, deps)
             expect_identical(is.null(fields$state), var=="Sense dades")
+            if (var=="Sense dades") .cat5eEmptyRender(image, fields$callback)
         }
     }
 
