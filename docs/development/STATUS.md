@@ -26,11 +26,15 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). The independent ChatGPT Módulo saRa review of closure commit `2b1d7b7` was approved.
 
+## 5E.1 — Inicialización y preparación de gráficos categóricos
+
+Tras la aprobación del plan `6c5e44e`, 5E.1 se implementó en `b2cc623`. Coincidieron 24 escenarios, 45 resultados de callbacks y nueve estados reconstruidos con cambios de selección y opciones. La suite focalizada dio 1156 PASS y un skip conocido en R local. La revisión independiente del candidato, 5E.2, 5E.3 y la aceptación manual siguen pendientes. [Informe y evidencia](REPORT.md#5e1--equivalencia-inicial-de-gráficos-categóricos)
+
 ## 5D — Cierre por equivalencia automatizada
 
 El mantenedor aprobó documentalmente la revisión independiente de 5D.3 en `68a6c461f160d0020088c8365e5b66a9541113d9` y cerró 5D por equivalencia automatizada para el candidato funcional `02520b6`. La inspección visual humana y la aceptación manual en jamovi siguen pendientes. La condición genérica ante una media Normal `NaN` permanece registrada como preexistente. [Informe](REPORT.md#5d--aceptación-automatizada) · [Validación gráfica](GUI_VALIDATION.md#5d3--distribuciones-continuas-en-jamovi)
 
-Se autorizó exclusivamente planificar 5E en esta rama. El plan de `catSummary` queda disponible para revisión independiente. La implementación de 5E, el inicio de 5F y la integración en mantenimiento siguen pendientes de autorización. [Plan de 5E](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data)
+Se autorizó la planificación de 5E en esta rama. El plan de `catSummary` fue aprobado en revisión independiente de `6c5e44e`, tras la cual se autorizó y ejecutó 5E.1. Las fases restantes, 5F y la integración siguen pendientes de autorización. [Plan de 5E](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data)
 
 ## 5D.3 — Validación gráfica automatizada
 

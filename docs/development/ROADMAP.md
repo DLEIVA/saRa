@@ -14,13 +14,13 @@
    - 5C.2 — Auditoría de equivalencia completada para `8818d5a`.
    - 5C.3 — Validación gráfica completada y 5C cerrada por equivalencia automatizada. Pendientes la inspección visual humana y la aceptación manual en jamovi.
    - 5D.1 — Refactorización de distribuciones continuas. Equivalencia inicial verificada en R local.
-   - 5D.2 — Auditoría completa pendiente.
+   - 5D.2 — Auditoría de equivalencia en R local e integrado completada y aprobada documentalmente en `e7caa28` para `02520b6`.
    - 5D.3 — Validación gráfica aprobada documentalmente en `68a6c46`. 5D cerrada por equivalencia automatizada para `02520b6`. Inspección visual humana y aceptación manual pendientes.
    - 5E — Inicializar y preparar los gráficos de Categorical Data (`catSummary`). [Plan para revisión](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data).
-     - 5E.1 — Refactorizar inicialización y preparación con contratos preservados.
+     - 5E.1 — Refactorización en `b2cc623` con equivalencia inicial verificada en R local. Revisión independiente y aceptación manual pendientes.
      - 5E.2 — Auditar equivalencia en R local e integrado y verificar preparación nativa.
      - 5E.3 — Validar gráficos y transiciones en jamovi EN/ES/CA.
-     - Autorizada la planificación. La implementación y auditorías requieren autorización posterior.
+     - Plan aprobado en `6c5e44e`, con ejecución y publicación autorizadas exclusivamente para 5E.1. 5E.2 y 5E.3 requieren autorización posterior.
    - 5F — Auditoría integrada y ampliación del chequeo estático a las funciones auxiliares extraídas.
 6. Terminology and presentation (F6-01 through F6-07 remain open): title case result/group headings, sentence case controls/columns, consistent Goodman–Kruskal, Somers d, Theil U, box plot, negative binomial, geometric SD; clarify f statistic, SP50/SP80, Spearman rho, typos. Effective median CI display up to two decimals without redundant zeros, retain full precision and consistent MW/Wilcoxon headers/notes/plots. Preserve newline in Lorenz unavailable reason. Fix incorrect t-test wording in Wilcoxon pairs description. Review NaN presentation without changing statistical meaning.
    - F6-05 — Unify initial analysis states so the title appears first and pertinent results are added when available.
