@@ -265,4 +265,4 @@ Dropbox confirmó `/saRa_GUI_Validation/evidencia-5D.3.zip`, de 13 876 796 bytes
 - Introducir `-1` en los grados de libertad de t, pasar a Normal, volver a t y corregir a `1`. Normal debe calcular inmediatamente, el valor inválido debe conservarse hasta corregirlo y el rechazo debe desaparecer tras la corrección.
 - Abrir el OMV sintético guardado. Deben conservarse los datos, las opciones, las tablas y los cinco gráficos. Registrar el entorno, el resultado y PASS/FAIL/NA.
 
-Se presenta el checkpoint para revisión independiente. No se detectaron regresiones en el alcance comprobado. Siguen pendientes la inspección visual humana, la aceptación manual y la decisión explícita de cierre de 5D. [Informe](REPORT.md#5d3--equivalencia-gráfica-de-distribuciones-continuas)
+El mantenedor aprobó documentalmente la revisión independiente de `68a6c46` y cerró 5D por equivalencia automatizada para `02520b6`. No se detectaron regresiones en el alcance comprobado. Siguen pendientes la inspección visual humana y la aceptación manual en jamovi. [Informe](REPORT.md#5d3--equivalencia-gráfica-de-distribuciones-continuas)

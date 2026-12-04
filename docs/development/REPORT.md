@@ -1,5 +1,13 @@
 # Latest technical report
 
+## 5D — Aceptación automatizada
+
+El mantenedor aprobó documentalmente la revisión independiente de `68a6c461f160d0020088c8365e5b66a9541113d9` y cerró 5D por equivalencia automatizada para `02520b6de0b5f7c490092a00f492523ba244c396`. Se mantienen la evidencia de 5D.2 y 5D.3, el registro de la condición genérica de media Normal `NaN`, y las incidencias históricas de ambas suites. La inspección visual humana y la aceptación manual en jamovi siguen pendientes. [Evidencia gráfica](GUI_VALIDATION.md#5d3--distribuciones-continuas-en-jamovi)
+
+## 5E — Revisión del alcance
+
+El inventario de fase 5 sitúa 5E en `.initPlots()` y `.preparePlots()` de `catSummary`. La inspección en `68a6c46` confirmó cinco constructores de imagen y dos rutas de recuento distintas, `table(column)` y `table(data[var])`. El plan propone examinar el registro común de imágenes y compartir únicamente los datos intermedios que preserven los tipos, atributos, orden y estados de imagen. Los renderizadores y el cálculo de las tablas son referencias de validación. Se verificaron rama, HEAD, seguimiento y remoto vivo, y mantenimiento seguía en `2b1d7b7`. La tarea fue de inspección y planificación documental. [Plan de 5E](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data)
+
 ## 5D.3 — Equivalencia gráfica de distribuciones continuas
 
 El mantenedor aprobó la revisión independiente de 5D.2 en `e7caa28a4fe72add3942066f41a46692042ca266` y autorizó la validación gráfica. Al inicio coincidieron HEAD, referencia de seguimiento y referencia viva en GitHub. Mantenimiento estaba en `2b1d7b7`. Se cotejaron `8818d5a` y `02520b6` en seis perfiles desechables EN/ES/CA y en otros seis perfiles para reabrir los OMV. El build de referencia representa el código inmediatamente anterior a 5D.1 porque `8818d5a..a34022f` solo contiene documentación e infraestructura de pruebas.
@@ -34,7 +42,7 @@ Los cinco PASS adicionales son de `test-continuous-table-tails.R`. En R local co
 - Git 2.34.1, jmvtools 28.4, devtools 2.5.2, testthat 3.3.2 y yaml 2.3.12. Flatpak indica versión de metadatos 2.7.27 y asunto 2.7.30. El compilador encontró jamovi 2.7.30. Node 16.14.2 de jmvtools ejecutó satisfactoriamente la prueba de selectores existente.
 - `jmvtools::prepare()` y `jmvtools::i18nUpdate()` terminaron en las dos copias aisladas. Los R regenerados coincidieron con sus respectivos árboles versionados y los dos árboles generados bajo `build` coincidieron entre ellos. Los YAML, cabeceras R, metadatos y definición discreta versionados son idénticos entre los commits. En ambos, las 595 claves y traducciones por idioma ES/CA extraídas coinciden semánticamente con los PO versionados. Las capturas comprobaron los textos de origen EN y las salidas localizadas ES/CA en R. La validación del cliente corresponde a 5D.3.
 - Dropbox confirmó `/saRa_GUI_Validation/evidencia-5D.2.zip`, 7 617 671 bytes, identificador `id:78abixtvlbgAAAAAAA3s5g`. SHA-256 `c737b4cd5541d9c7bba70e62071cc81ba6494417c02f8a312a832d7168389b6d`. Contiene guiones, instrucciones de reproducción, registros, códigos de salida, capturas RDS, catálogos de entrada y manifiesto interno verificado. [Carpeta de evidencias en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation)
-- La auditoría no detectó regresiones en su alcance. El candidato conserva el mismo SHA. La revisión independiente de 5D.2 fue aprobada en `e7caa28`. Se autorizó y ejecutó 5D.3. La inspección visual humana, la aceptación manual y el cierre de 5D siguen pendientes. [Plan y límites](NEXT_TASK_REVIEW.md)
+- La auditoría no detectó regresiones en su alcance. El candidato conserva el mismo SHA. La revisión independiente de 5D.2 fue aprobada en `e7caa28`. Se autorizó y ejecutó 5D.3. El mantenedor aprobó 5D.3 en `68a6c46` y cerró 5D por equivalencia automatizada. La inspección visual humana y la aceptación manual siguen pendientes. [Plan y límites](NEXT_TASK_REVIEW.md)
 
 ## 5D.1 — Distribuciones continuas
 
