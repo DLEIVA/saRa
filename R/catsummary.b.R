@@ -108,87 +108,30 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       },
       #### Init plots ----
       .initPlots = function() {
-        plots <- self$results$plots
-        
-        data <- self$data
-        vars <- self$options$vars
-  
-        for (var in vars) {
-        
-        group <- plots$get(var)
-        column <- data[[var]]
-        
-        if (self$options$pie) {
-
-          image <- jmvcore::Image$new(
-            options = self$options,
-            name = "pie",
-            renderFun = ".piePlot",
-            width = 600,
-            height= 600,
-            clearWith=list("pie")
-          )
-          
-          group$add(image)
+        specs <- list(
+          pie = list(callback=".piePlot", clearWith=list("pie")),
+          dough = list(callback=".doughnutPlot", clearWith=list("dough")),
+          lolli = list(callback=".lolliPlot", clearWith=list("lolli", "f2p.lolli")),
+          pareto = list(callback=".paretoPlot", clearWith=list("pareto")),
+          bar = list(callback=".barPlot", clearWith=list("bar", "f2p.bar"))
+        )
+        for (var in self$options$vars) {
+          group <- self$results$plots$get(var)
+          for (name in names(specs)) {
+            if (!self$options[[name]]) next
+            spec <- specs[[name]]
+            image <- jmvcore::Image$new(
+              options=self$options,
+              name=name,
+              renderFun=spec$callback,
+              width=600,
+              height=600,
+              clearWith=spec$clearWith
+            )
+            group$add(image)
+          }
         }
-        
-        if (self$options$dough) {
-          
-          image <- jmvcore::Image$new(
-            options = self$options,
-            name = "dough",
-            renderFun = ".doughnutPlot",
-            width = 600,
-            height= 600,
-            clearWith=list("dough")
-          )
-          
-          group$add(image)
-        }
-        
-        if (self$options$lolli) {
-          
-          image <- jmvcore::Image$new(
-            options = self$options,
-            name = "lolli",
-            renderFun = ".lolliPlot",
-            width = 600,
-            height= 600,
-            clearWith=list("lolli","f2p.lolli")
-          )
-          
-          group$add(image)
-        }
-        
-        if (self$options$pareto) {
-          
-          image <- jmvcore::Image$new(
-            options = self$options,
-            name = "pareto",
-            renderFun = ".paretoPlot",
-            width = 600,
-            height= 600,
-            clearWith=list("pareto")
-          )
-          
-          group$add(image)
-        }           
-        
-        if (self$options$bar) {
-          
-          image <- jmvcore::Image$new(
-            options = self$options,
-            name = "bar",
-            renderFun = ".barPlot",
-            width = 600,
-            height= 600,
-            clearWith=list("bar","f2p.bar")
-          )
-          
-          group$add(image)
-        }
-        }
-        },
+      },
       #### Populate tables ----
       .populateFreqTable = function(results) {
         if (!self$options$freq) return()
@@ -239,146 +182,65 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       .preparePlots = function() {
         data <- self$data
         plots <- self$results$plots
-        vars <- self$options$vars
-        
-          for (i in seq_along(vars)) {
-            var <- vars[i]
-            group <- plots$get(var)
-            column <- data[[var]]
-            if (!any(!is.na(column))) next
+        options <- self$options
+        vars <- options$vars
 
-            if (self$options$pie) {
-              pie  <- group$get('pie')
-              levels <- base::levels(column)
-              names <- list("x"="x", "y"="y","cumulative"="cumulative",
-                            "pct"="pct","pos"="pos", "label"="label")
-              
-              lbls <- names(table(column))
-              
-              cts <- unlist(table(column))  
-              
-              plotData <- data.frame(cts, stringsAsFactors = FALSE)
-              colnames(plotData) <- c('x','y')
-              plotData$label <- paste0(cts,' (',round(cts/sum(cts)*100,2),
-                                       "%)")
-              plotData$x <- factor(plotData$x, levels=plotData$x)
-              plotData$cumulative <-  cumsum(plotData$y)
-              plotData$pct <-  round(plotData$y/sum(plotData$y)*100,2)
-              
-              plotData <- plotData |> 
-                dplyr::mutate(csum = rev(cumsum(rev(y))), 
-                       pos = y/2 + dplyr::lead(csum, 1),
-                       pos = dplyr::if_else(is.na(pos), y/2, pos))
-              
-              labels <- list("x"=var)
-              
-              type <- `if`(is.factor(column), 'categorical')
-              pie$setState(list(data=plotData, names=names, labels=labels, 
-                                type=type))
-            }
-            
-            if (self$options$dough) {
-              dough  <- group$get('dough')
-              levels <- base::levels(column)
-              names <- list("x"="x", "y"="y","cumulative"="cumulative",
-                            "pct"="pct","ymin"="ymin", "label"="label",
-                            "labelPosition"="labelPosition")
-              
-              lbls <- names(table(column))
-              
-              cts <- unlist(table(column))  
-              
-              plotData <- data.frame(cts, stringsAsFactors = FALSE)
-              colnames(plotData) <- c('x','y')
-              plotData$x <- factor(plotData$x, levels=plotData$x)
-              plotData$cumulative <-  cumsum(plotData$y)
-              plotData$pct <-  round(plotData$y/sum(plotData$y)*100,2)
-              
-              plotData$ymin <- c(0, head(plotData$cumulative, n=-1))
-              plotData$labelPosition <- (plotData$cumulative + plotData$ymin) /2
-              plotData$label <- paste0(plotData$x, "\n ", plotData$y,
-                                       ' (',plotData$pct,'%)')
-              
-              labels <- list("x"=var)
-              
-              type <- `if`(is.factor(column), 'categorical')
-              dough$setState(list(data=plotData, names=names, labels=labels, 
-                                  type=type))
-            }
-            
-            if (self$options$lolli) {
-              lolli  <- group$get('lolli')
-              freqtype <- self$options$f2p.lolli
-              levels <- base::levels(column)
-              names <- list("x"="x", "y"="y")
-              if(freqtype=='absolutefreq'){
-                cts <- unlist(table(column))  
-              } else{
-                cts <- unlist(table(column)/sum(table(column))*100)
-              }
-              
-              lbls <- names(table(column))
-              plotData <- data.frame(cts, stringsAsFactors = FALSE)
-              colnames(plotData) <- c('x','y')
-              plotData$x <- factor(plotData$x, levels=plotData$x)
-              
-              
-              labels <- list("x"=var)
-              
-              type <- `if`(is.factor(column), 'categorical')
-              lolli$setState(list(data=plotData, names=names, labels=labels, 
-                                freqtype=freqtype, type=type))
-            }
-            
-            if (self$options$bar) {
-              bar  <- group$get('bar')
-              freqtype <- self$options$f2p.bar
-              levels <- base::levels(column)
-              names <- list("x"="x", "y"="y")
-              if (freqtype == 'absolutefreq'){
-                plotData <- as.data.frame(table(data[var]))
-              } else{
-                plotData <- as.data.frame(table(data[var])/
-                                            sum(table(data[var]))*100)
-              }
-              
-              colnames(plotData) <- as.character(unlist(names))
-              
-              labels <- list("x"=var)
-              
-              type <- `if`(is.factor(column), 'categorical')
-              bar$setState(list(data=plotData, names=names, labels=labels, 
-                                freqtype=freqtype, type=type))
-            }
+        for (i in seq_along(vars)) {
+          var <- vars[i]
+          group <- plots$get(var)
+          column <- data[[var]]
+          if (!any(!is.na(column))) next
 
-            if (self$options$pareto) {
-              pareto  <- group$get('pareto')
-              levels <- base::levels(column)
-              names <- list("x"="x", "y"="y","cumulative"="cumulative",
-                            "pct"="pct","pos"="pos")
-              
-              lbls <- names(table(column))
-              
-              cts <- unlist(table(column))  
-              
-              plotData <- data.frame(cts, stringsAsFactors = FALSE)
-              colnames(plotData) <- c('x','y')
+          labels <- list(x=var)
+          type <- if (is.factor(column)) "categorical"
+          namesXY <- list(x="x", y="y")
+          if (options$pie || options$dough || options$lolli || options$pareto) {
+            counts <- table(column)
+            countData <- .saraCategoricalCountData(counts)
+          }
 
-              plotData <- plotData[order(plotData$y,decreasing=TRUE), ]
-              plotData$x <- factor(plotData$x, levels=plotData$x)
-              plotData$cumulative <-  cumsum(plotData$y)
-              plotData$pct <-  round(plotData$y/sum(plotData$y)*100,2)
-              
-              scaleRight <- 100/sum(plotData$y)
-              
-              labels <- list("x"=var)
-              
-              type <- `if`(is.factor(column), 'categorical')
-              pareto$setState(list(data=plotData, names=names, labels=labels, 
-                                type=type, scaleRight=scaleRight))
-            }            
+          if (options$pie) {
+            names <- c(namesXY, list(cumulative="cumulative", pct="pct", pos="pos", label="label"))
+            group$get("pie")$setState(list(data=.saraCategoricalPieData(countData),
+              names=names, labels=labels, type=type))
+          }
+
+          if (options$dough) {
+            names <- c(namesXY, list(cumulative="cumulative", pct="pct", ymin="ymin",
+              label="label", labelPosition="labelPosition"))
+            group$get("dough")$setState(list(data=.saraCategoricalDoughnutData(countData),
+              names=names, labels=labels, type=type))
+          }
+
+          if (options$lolli) {
+            freqtype <- options$f2p.lolli
+            plotData <- countData
+            if (freqtype != "absolutefreq")
+              plotData <- .saraCategoricalCountData(counts/sum(counts)*100)
+            group$get("lolli")$setState(list(data=plotData, names=namesXY,
+              labels=labels, freqtype=freqtype, type=type))
+          }
+
+          if (options$bar) {
+            freqtype <- options$f2p.bar
+            if (freqtype == "absolutefreq") {
+              plotData <- as.data.frame(table(data[var]))
+            } else {
+              plotData <- as.data.frame(table(data[var])/sum(table(data[var]))*100)
+            }
+            colnames(plotData) <- as.character(unlist(namesXY))
+            group$get("bar")$setState(list(data=plotData, names=namesXY,
+              labels=labels, freqtype=freqtype, type=type))
+          }
+
+          if (options$pareto) {
+            names <- c(namesXY, list(cumulative="cumulative", pct="pct", pos="pos"))
+            plotData <- .saraCategoricalParetoData(countData)
+            group$get("pareto")$setState(list(data=plotData, names=names,
+              labels=labels, type=type, scaleRight=100/sum(plotData$y)))
+          }
         }
-        },
+      },
 
       .piePlot = function(image, ggtheme, theme, ...) {
         if (is.null(image$state))
@@ -614,3 +476,37 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       }
       )
 )
+
+.saraCategoricalCountData <- function(counts) {
+  plotData <- data.frame(unlist(counts), stringsAsFactors=FALSE)
+  colnames(plotData) <- c("x", "y")
+  plotData$x <- factor(plotData$x, levels=plotData$x)
+  plotData
+}
+
+.saraCategoricalPieData <- function(plotData) {
+  plotData$label <- paste0(plotData$y, " (", round(plotData$y/sum(plotData$y)*100, 2), "%)")
+  plotData$cumulative <- cumsum(plotData$y)
+  plotData$pct <- round(plotData$y/sum(plotData$y)*100, 2)
+  dplyr::mutate(plotData,
+    csum=rev(cumsum(rev(y))),
+    pos=y/2 + dplyr::lead(csum, 1),
+    pos=dplyr::if_else(is.na(pos), y/2, pos))
+}
+
+.saraCategoricalDoughnutData <- function(plotData) {
+  plotData$cumulative <- cumsum(plotData$y)
+  plotData$pct <- round(plotData$y/sum(plotData$y)*100, 2)
+  plotData$ymin <- c(0, head(plotData$cumulative, n=-1))
+  plotData$labelPosition <- (plotData$cumulative + plotData$ymin)/2
+  plotData$label <- paste0(plotData$x, "\n ", plotData$y, " (", plotData$pct, "%)")
+  plotData
+}
+
+.saraCategoricalParetoData <- function(plotData) {
+  plotData <- plotData[order(plotData$y, decreasing=TRUE), ]
+  plotData$x <- factor(plotData$x, levels=plotData$x)
+  plotData$cumulative <- cumsum(plotData$y)
+  plotData$pct <- round(plotData$y/sum(plotData$y)*100, 2)
+  plotData
+}
