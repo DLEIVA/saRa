@@ -2,6 +2,10 @@
 
 Auditoría del 4 de diciembre de 2026. **5D.1 está publicada y verificada en R local. Se reprodujeron las 894 aserciones y el recuento histórico de 165 coincidencias. Ocho de las 25 capturas directas coinciden por un error del script y dejan pendiente parte de la comprobación localizada.** 5D.2 y 5D.3 están pendientes de ejecución. Este informe documenta la revisión y propone sus criterios de aceptación.
 
+## Resultado posterior de 5D.2
+
+El plan de este informe recibió aprobación independiente en `0afdc6e`. Se ejecutó 5D.2 y se archivó su evidencia reproducible. Las ocho capturas localizadas se corrigieron y las 18 secuencias defectuosas se sustituyeron por las 21 secuencias verificadas del guion específico. En R local e integrado se obtuvieron **165 coincidencias exactas** en cada runtime. De ellas, 164 alcanzan el resultado o rechazo de dominio previsto y una conserva la condición genérica histórica ante una media Normal `NaN`. Pasaron además los oráculos de las once familias y las suites completas conservaron las incidencias históricas. El checkpoint documental queda pendiente de revisión independiente. El plan de 5D.3 que figura más abajo sigue pendiente de autorización. [Resultados, incidencias y manifiesto de Dropbox](REPORT.md#5d2--auditoría-de-equivalencia-en-r)
+
 ## Estado de Git y antecedentes
 
 | Referencia al inicio de la revisión | Evidencia |

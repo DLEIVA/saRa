@@ -26,6 +26,10 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). The independent ChatGPT Módulo saRa review of closure commit `2b1d7b7` was approved.
 
+## 5D.2 — Auditoría de equivalencia en R
+
+Auditoría ejecutada para `02520b6` frente a `a34022f` después de la aprobación independiente del plan `0afdc6e`. Las 25 capturas directas corregidas, 63 estados de transición y 77 casos de gráficos coinciden en cada runtime. Pasaron los oráculos independientes de seis familias continuas y cinco discretas. Las suites completas añadieron cinco aserciones aprobadas y conservaron las incidencias conocidas. El resultado técnico queda pendiente de revisión independiente. 5D.3, el cierre de 5D y la aceptación manual siguen pendientes. [Informe y evidencia](REPORT.md#5d2--auditoría-de-equivalencia-en-r)
+
 ## 5D.1 — Distribuciones continuas
 
 El candidato `02520b6` conserva la salida de las seis familias en 165 comparaciones estrictas y supera 894 aserciones específicas en R local. Pendientes 5D.2, 5D.3 y la aceptación manual en jamovi. Véase [Report](REPORT.md#5d1--distribuciones-continuas).

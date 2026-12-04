@@ -1,5 +1,33 @@
 # Latest technical report
 
+## 5D.2 — Auditoría de equivalencia en R
+
+El plan publicado en `0afdc6e20fb090414cb869aa40c0a65da900fbef` recibió aprobación independiente y autorización de ejecución. Al inicio coincidieron HEAD, seguimiento y referencia viva de `task/5-refactoring`, con árbol limpio. Referencia anterior a 5D.1 `a34022f2c1659ef7b6e2d3c1a7ee9e270f7f8dcc` y candidato `02520b6de0b5f7c490092a00f492523ba244c396`. Se utilizaron exportaciones de ambos commits y el entorno instalado.
+
+### Corrección de la matriz y oráculos
+
+- Las ocho capturas directas ES/CA heredadas instanciaban el análisis sin datos. Con un `data.frame()` vacío se obtuvieron las seis tablas esperadas y los dos rechazos localizados. Se verificaron los nombres de distribución, la fila de probabilidad y el código `invalid_distribution_parameters` con los catálogos compilados de 5C. La captura incluye el código y las clases observados. Normal y la plantilla de probabilidad pueden tener el mismo texto que el original según el catálogo.
+- Se retiraron las 18 secuencias agrupadas que acumulaban 54 errores del script. Las sustituyen las **21 secuencias y 63 estados** del guion específico, con los mismos seis parámetros, tres valores límite por parámetro y tres casos adicionales para la Uniforme. Comprueban valor retenido, resultado válido, rechazo de la familia afectada y retorno al resultado válido original. Se reutilizan las opciones y se reconstruye la instancia en cada estado.
+- Los controles de las capturas distinguen una tabla o gráfico válido de un rechazo esperado por mensaje y clase. La inyección de un error compartido y de un éxito inesperado ante un caso de rechazo hace fallar los controles. El oráculo numérico también detecta deliberadamente el redondeo de una supervivencia Poisson de aproximadamente `4.13e-21` a cero.
+- En cada runtime coincidieron con `identical(num.eq=FALSE, single.NA=FALSE)` las **25 capturas directas corregidas, los 63 estados y los 77 casos de gráficos**. El total histórico sigue siendo **165** con la matriz corregida. Ahora las ocho coincidencias que antes eran errores del instrumento verifican las salidas previstas. Dentro del total, la media Normal `NaN` conserva la condición genérica de R preexistente `missing value where TRUE/FALSE needed`. Se contabiliza como paridad de condición conocida, no como rechazo de dominio válido. Los otros **164** casos alcanzan el resultado o rechazo de dominio previsto.
+- Los oráculos llaman directamente a `stats` con argumentos propios para Normal, t, χ², F, Exponencial, Uniforme, Binomial, Poisson, Binomial negativa, Geométrica e Hipergeométrica. Contrastan cinco series de tablas y cinco del evaluador compartido por familia, **110 series por commit y runtime**, con extremos de ambas colas, probabilidades 0 y 1, supervivencia directa y cuantiles superiores. Coincidieron con el oráculo y entre commits. El extremo infinito de F conserva los `NaN` y advertencias numéricas de la referencia. La suite existente comprueba también el uso de Poisson con un parámetro binomial inválido retenido y el rechazo al activar Binomial.
+
+### Suites completas
+
+| Entorno | Referencia | Candidato |
+| --- | --- | --- |
+| R 4.6.2 y jmvcore 28.3 | 3487 PASS, 0 FAIL, 0 WARN, 3 SKIP | 3492 PASS, 0 FAIL, 0 WARN, 3 SKIP |
+| R integrado 4.5.0 y jmvcore 2.7.12 | 3485 PASS, 4 FAIL, 3 WARN, 0 SKIP | 3490 PASS, 4 FAIL, 3 WARN, 0 SKIP |
+
+Los cinco PASS adicionales son de `test-continuous-table-tails.R`. En R local coincidieron los tres skips de selección vacía y caché de notas en `test-interface-dependencies.R:254:13` y `test-jmvcore-footnote-cache.R:42:5,71:5`. En R integrado coincidieron el fallo de selección vacía de `test-interface-dependencies.R:263:5` y los tres de caché nativa de `test-jmvcore-footnote-cache.R:45:3,74:3,75:3`. Las tres advertencias integradas conservaron el mensaje `no non-missing arguments to min; returning Inf` en `test-audit-review.R:88:3` y dos veces en `test-translation-output.R:1287:13`. La salida de las suites fue 0 en local y 1 en integrado por esos cuatro fallos históricos. [Incidencias conocidas](KNOWN_ISSUES.md) · [Antecedente 5C.2](#5c2--auditoría-de-equivalencia-de-wilcoxon)
+
+### Fuente, preparación nativa y evidencias
+
+- Git 2.34.1, jmvtools 28.4, devtools 2.5.2, testthat 3.3.2 y yaml 2.3.12. Flatpak indica versión de metadatos 2.7.27 y asunto 2.7.30. El compilador encontró jamovi 2.7.30. Node 16.14.2 de jmvtools ejecutó satisfactoriamente la prueba de selectores existente.
+- `jmvtools::prepare()` y `jmvtools::i18nUpdate()` terminaron en las dos copias aisladas. Los R regenerados coincidieron con sus respectivos árboles versionados y los dos árboles generados bajo `build` coincidieron entre ellos. Los YAML, cabeceras R, metadatos y definición discreta versionados son idénticos entre los commits. En ambos, las 595 claves y traducciones por idioma ES/CA extraídas coinciden semánticamente con los PO versionados. Las capturas comprobaron los textos de origen EN y las salidas localizadas ES/CA en R. La validación del cliente corresponde a 5D.3.
+- Dropbox confirmó `/saRa_GUI_Validation/evidencia-5D.2.zip`, 7 617 671 bytes, identificador `id:78abixtvlbgAAAAAAA3s5g`. SHA-256 `c737b4cd5541d9c7bba70e62071cc81ba6494417c02f8a312a832d7168389b6d`. Contiene guiones, instrucciones de reproducción, registros, códigos de salida, capturas RDS, catálogos de entrada y manifiesto interno verificado. [Carpeta de evidencias en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation)
+- La auditoría no detectó regresiones en su alcance. El candidato conserva el mismo SHA. La revisión independiente del checkpoint de 5D.2, la autorización de 5D.3, la inspección visual humana, la aceptación manual y el cierre de 5D siguen pendientes. [Plan y límites](NEXT_TASK_REVIEW.md)
+
 ## 5D.1 — Distribuciones continuas
 
 - HEAD, seguimiento y remoto coincidían en `a34022f`, con árbol limpio. Mantenimiento estaba en `2b1d7b7` y la rama GUI en `b353c63`.
