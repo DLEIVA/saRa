@@ -213,3 +213,56 @@ En cada idioma, cotejar la tabla de cada par y las notas en los estados listwise
 ### Aceptación automatizada de 5C
 
 ChatGPT Módulo saRa aprobó la revisión independiente del checkpoint `a34022f`. El mantenedor cerró 5C por equivalencia automatizada para el candidato `8818d5a`. La inspección visual humana y la aceptación manual siguen pendientes.
+
+
+## 5D.3 — Distribuciones continuas en jamovi
+
+La revisión independiente de `e7caa28` aprobó 5D.2. El mantenedor autorizó compilar el candidato, ejecutar perfiles aislados en EN/ES/CA, guardar y reabrir un OMV sintético, archivar las evidencias y publicar el checkpoint documental de 5D.3. HEAD, seguimiento y remoto vivo coincidían en `e7caa28` al inicio.
+
+| Build 1.0.0 | SHA-256 del archivo JMO |
+| --- | --- |
+| Referencia `8818d5a`, equivalente en código a `a34022f` | `4deb312d59252ed8d755dc19b218065d17f1a06fc906afcde6390d0e6d97c94d` |
+| Candidato `02520b6de0b5f7c490092a00f492523ba244c396` | `d37149a06ff858026e0836cedaa80c641bf2592f6af99fc334a51c37e603d152` |
+
+El compilador nativo detectó jamovi 2.7.30. Los metadatos de Flatpak indican 2.7.27 y el asunto del despliegue indica 2.7.30. Se reutilizó la caché del build de 5C con R integrado 4.5.0. El primer intento se detuvo porque Flatpak no veía la caché aislada. El build válido montó solo la copia de trabajo y su caché, con acceso a home y red revocado. Los 881 archivos de cada módulo extraído coincidieron con su JMO. Los catálogos ES y CA de los dos builds coincidieron byte a byte. El runner copió esos módulos verificados a perfiles desechables, con Xephyr, viewport 1280 × 800 y escala 1.
+
+### Cobertura y resultado
+
+- Seis familias por sesión: Normal, t, χ², F, Exponencial y Uniforme. Se contrastaron densidad, acumulada, supervivencia, intervalo y cuantil. El oráculo independiente llamó directamente a `stats`, con parámetros propios, para verificar celdas a la precisión visible, colas extremas e infinitos. Para Normal, la supervivencia visible en `x=10` fue `7.62e−24`; para Uniforme se comprobó densidad cero fuera de soporte, CDF 0 por debajo y 1 por encima y un cuantil superior de 1 en el límite.
+- Se leyeron los títulos numéricos y las notas en los PNG completos mediante Tesseract 4.1.1. Pasaron 30 títulos por sesión, 180 en total. Las ventanas previstas para t(1) y F(2,2) dieron 9.03 % y 8.33 % de masa omitida, respectivamente, como muestran sus notas. Los gráficos de cuantiles infinitos incluyen la nota de representación finita. También se verificaron títulos de análisis, tablas, encabezados de gráficos y controles en los tres idiomas.
+- En la misma instancia, t con grados de libertad `-1` mostró el rechazo localizado de la ruta gráfica, con celdas vacías y sin recursos de imagen activos. Normal calculó con los grados de libertad inválidos retenidos en el campo inactivo. Al volver a t reapareció el rechazo. Al corregir a `1` regresaron las tablas y los cinco gráficos de referencia de t. La condición genérica ante una media Normal `NaN` es preexistente según 5D.2 y se deja registrada sin intervención.
+- Se guardó y reabrió el OMV sintético de cada sesión en un perfil nuevo, con los mismos datos, tablas y cinco gráficos completos. El análisis persistido se cotejó con el esquema protobuf del runtime. Se comparó el contenido completo del mensaje tras excluir exclusivamente el campo `index`, que cambia al restaurar la sesión. Los valores del índice quedan registrados en el JSON.
+- El capturador espera un recurso actual decodificado y dos cuadros de animación, y confirma que el recurso sigue vigente tras la captura. El primer recorrido conservó los 120 gráficos completos y 33 estados exactos, con una discrepancia ES de viewport por un gráfico aún cargando. El recorrido definitivo exigió también los cinco gráficos completos al recuperar Normal y obtuvo igualdad en los viewports. El primer recorrido permanece en la evidencia con mapas y recortes, incluidos cambios menores en bordes de casillas y estado de la cinta. Pasaron diez pruebas Python y la comprobación de sintaxis Bash.
+
+| Capa | Resultado final |
+| --- | --- |
+| Perfiles | 6/6 sesiones principales y 6/6 reaperturas, con códigos de salida 0 |
+| Estados estructurados | 33/33 exactos |
+| PNG completos | 135/135 exactos, incluidos gráficos iniciales, recuperación y reapertura |
+| Viewports | 30/30 exactos |
+| Total de imágenes | 165/165 pares exactos, sin máscaras |
+
+### Reproducción y archivo
+
+La cápsula incluye el escenario, los oráculos, los comandos nativos y de ejecución, los registros, el esquema de reproducción, los JSON, los PNG, los mapas de diferencia del primer recorrido, los OMV y el manifiesto SHA-256. El `README.md` del ZIP identifica las variables de los módulos y el esquema protobuf del runtime. Los comandos de repetición, desde el checkout con las herramientas del proyecto y las variables indicadas, son:
+
+```bash
+export TMPDIR="$audit_dir" PYTHONPATH=tests/gui/e2e
+Rscript --vanilla "$audit_dir/evidence/oracle.R" "$audit_dir/evidence/oracle.json"
+bash "$audit_dir/evidence/matrix.sh" en es ca
+python3 -B "$audit_dir/evidence/check_dom.py" "$audit_dir/evidence"
+python3 -B "$audit_dir/evidence/check_render.py" "$audit_dir/evidence"
+python3 -B "$audit_dir/evidence/compare.py" "$audit_dir/evidence"
+python3 -B -m unittest discover -s tests/gui/e2e -p 'test_*.py'
+bash -n tests/gui/e2e/launch.sh
+```
+
+Dropbox confirmó `/saRa_GUI_Validation/evidencia-5D.3.zip`, de 13 876 796 bytes, identificador `id:78abixtvlbgAAAAAAA3txw`. El manifiesto interno cubre 431 archivos y se verificó antes del empaquetado. SHA-256 del ZIP `442e4a7ec170709aae95dad4cb2bf68b2e94be1ea84646a39742f993814aa830`. [Carpeta de evidencias en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation)
+
+### Revisión manual pendiente
+
+- Abrir las distribuciones continuas en el candidato y cotejar los títulos y notas de los PNG de referencia en EN, ES y CA. Los gráficos de t y F deben mostrar la masa fuera de la ventana y los cuantiles infinitos deben conservar su nota.
+- Introducir `-1` en los grados de libertad de t, pasar a Normal, volver a t y corregir a `1`. Normal debe calcular inmediatamente, el valor inválido debe conservarse hasta corregirlo y el rechazo debe desaparecer tras la corrección.
+- Abrir el OMV sintético guardado. Deben conservarse los datos, las opciones, las tablas y los cinco gráficos. Registrar el entorno, el resultado y PASS/FAIL/NA.
+
+Se presenta el checkpoint para revisión independiente. No se detectaron regresiones en el alcance comprobado. Siguen pendientes la inspección visual humana, la aceptación manual y la decisión explícita de cierre de 5D. [Informe](REPORT.md#5d3--equivalencia-gráfica-de-distribuciones-continuas)

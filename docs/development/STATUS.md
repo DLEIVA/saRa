@@ -26,9 +26,13 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). The independent ChatGPT Módulo saRa review of closure commit `2b1d7b7` was approved.
 
+## 5D.3 — Validación gráfica automatizada
+
+El mantenedor aprobó 5D.2 tras la revisión independiente de `e7caa28` y autorizó 5D.3. En EN, ES y CA, la referencia `8818d5a` y el candidato `02520b6` coincidieron en 33 estados estructurados y 165 pares de imágenes, incluidos 135 gráficos completos. Pasaron los oráculos numéricos, la transición con grados de libertad inválidos y la reapertura del OMV sintético. Se conserva como incidencia preexistente la condición genérica ante una media Normal `NaN`. Quedan pendientes la revisión independiente de este checkpoint, la aceptación manual y la decisión de cierre de 5D. [Validación gráfica](GUI_VALIDATION.md#5d3--distribuciones-continuas-en-jamovi)
+
 ## 5D.2 — Auditoría de equivalencia en R
 
-Auditoría ejecutada para `02520b6` frente a `a34022f` después de la aprobación independiente del plan `0afdc6e`. Las 25 capturas directas corregidas, 63 estados de transición y 77 casos de gráficos coinciden en cada runtime. Pasaron los oráculos independientes de seis familias continuas y cinco discretas. Las suites completas añadieron cinco aserciones aprobadas y conservaron las incidencias conocidas. El resultado técnico queda pendiente de revisión independiente. 5D.3, el cierre de 5D y la aceptación manual siguen pendientes. [Informe y evidencia](REPORT.md#5d2--auditoría-de-equivalencia-en-r)
+Auditoría ejecutada para `02520b6` frente a `a34022f` después de la aprobación independiente del plan `0afdc6e`. Las 25 capturas directas corregidas, 63 estados de transición y 77 casos de gráficos coinciden en cada runtime. Pasaron los oráculos independientes de seis familias continuas y cinco discretas. Las suites completas añadieron cinco aserciones aprobadas y conservaron las incidencias conocidas. El mantenedor aprobó el resultado tras la revisión independiente del checkpoint `e7caa28` y autorizó la validación gráfica de 5D.3. [Informe y evidencia](REPORT.md#5d2--auditoría-de-equivalencia-en-r)
 
 ## 5D.1 — Distribuciones continuas
 

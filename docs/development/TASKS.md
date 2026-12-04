@@ -101,8 +101,8 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 | 5C.2 | Auditoría completa de equivalencia de Wilcoxon | Completada para `8818d5a`. 44/44 capturas en R integrado y suites completas cotejadas con 5B.2. |
 | 5C.3 | Validación gráfica de Wilcoxon | Completada para `8818d5a`. 36/36 estados y 57/57 imágenes idénticas. Inspección visual humana y aceptación manual pendientes. |
 | 5D.1 | Refactorización de distribuciones continuas | Verificada en R local para `02520b6`. 165 comparaciones exactas y 894 aserciones. |
-| 5D.2 | Auditoría completa de equivalencia | Ejecutada para `02520b6` en R local e integrado. Pendiente de revisión independiente. |
-| 5D.3 | Validación gráfica | Pendiente. |
+| 5D.2 | Auditoría completa de equivalencia | Aprobada tras la revisión independiente de `e7caa28` para `02520b6` en R local e integrado. |
+| 5D.3 | Validación gráfica | Ejecutada para `02520b6` en EN/ES/CA. 33/33 estados y 165/165 pares de imágenes exactos. Pendiente de revisión independiente y aceptación manual. |
 | 5E | Initialize and prepare Categorical Data plots | Pending. |
 | 5F | Integrated audit | Pending. |
 
@@ -120,7 +120,9 @@ Tras la aprobación independiente de 5C.2, el mantenedor autorizó compilar `881
 
 El mantenedor autorizó cerrar 5C por equivalencia automatizada tras la revisión independiente de `a34022f`, e implementar, verificar y publicar exclusivamente 5D.1 en `task/5-refactoring`.
 
-Tras aprobar la revisión independiente de `0afdc6e`, el mantenedor autorizó exclusivamente 5D.2 en `task/5-refactoring`, con archivo de evidencias en Dropbox y publicación documental. 5D.3 sigue pendiente de autorización, así como el cierre de 5D y cualquier integración. [Evidencia de 5D.2](REPORT.md#5d2--auditoría-de-equivalencia-en-r)
+Tras aprobar la revisión independiente de `0afdc6e`, el mantenedor autorizó exclusivamente 5D.2 en `task/5-refactoring`, con archivo de evidencias en Dropbox y publicación documental. [Evidencia de 5D.2](REPORT.md#5d2--auditoría-de-equivalencia-en-r)
+
+Tras aprobar 5D.2 en `e7caa28`, el mantenedor autorizó exclusivamente 5D.3, incluidos la compilación aislada, el guardado y reapertura de un OMV sintético, el archivo de la evidencia en Dropbox y el checkpoint documental en `task/5-refactoring`. El cierre de 5D, 5E y la integración quedan pendientes. [Evidencia de 5D.3](GUI_VALIDATION.md#5d3--distribuciones-continuas-en-jamovi)
 
 En 5F, ampliar el chequeo estático de `test-categorical-plot-theme.R` para recorrer las funciones auxiliares extraídas durante la refactorización y comprobar sus llamadas a API pública con las garantías actuales.
 

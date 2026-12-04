@@ -1,5 +1,13 @@
 # Latest technical report
 
+## 5D.3 — Equivalencia gráfica de distribuciones continuas
+
+El mantenedor aprobó la revisión independiente de 5D.2 en `e7caa28a4fe72add3942066f41a46692042ca266` y autorizó la validación gráfica. Al inicio coincidieron HEAD, referencia de seguimiento y referencia viva en GitHub. Mantenimiento estaba en `2b1d7b7`. Se cotejaron `8818d5a` y `02520b6` en seis perfiles desechables EN/ES/CA y en otros seis perfiles para reabrir los OMV. El build de referencia representa el código inmediatamente anterior a 5D.1 porque `8818d5a..a34022f` solo contiene documentación e infraestructura de pruebas.
+
+La ejecución final obtuvo **33/33 estados estructurados y 165/165 pares de imágenes exactos**, incluidos **135/135 gráficos completos**. Los oráculos numéricos comprobaron las tablas de las seis familias, 180 títulos numéricos en recursos PNG, infinitos, soporte de la Uniforme y la masa fuera de las ventanas de t y F. El rechazo localizado con gráficos activos limpió las celdas y retiró los recursos de imagen. Los grados de libertad inválidos se conservaron al pasar a Normal. Volver a t reprodujo el rechazo y restaurar el valor válido recuperó tablas y gráficos. La reapertura reprodujo las tablas, los cinco gráficos y el contenido del análisis guardado en cada ejecución. El índice transitorio del análisis pasó de 2 a 0 y se excluyó explícitamente de la comparación protobuf.
+
+En el primer recorrido, un viewport ES se capturó antes de que terminara de llegar el gráfico al alternar a Normal. Tras exigir los cinco PNG decodificados y vigentes también para ese estado, la matriz repetida obtuvo igualdad exacta en todos los viewports. Se archivaron la comparación anterior, los mapas y las capturas correspondientes. No se detectaron regresiones funcionales en el alcance auditado. La condición genérica de media Normal `NaN` se registra como preexistente por la evidencia de 5D.2 y queda fuera de las correcciones de esta fase. [Procedimiento, hashes y evidencias](GUI_VALIDATION.md#5d3--distribuciones-continuas-en-jamovi)
+
 ## 5D.2 — Auditoría de equivalencia en R
 
 El plan publicado en `0afdc6e20fb090414cb869aa40c0a65da900fbef` recibió aprobación independiente y autorización de ejecución. Al inicio coincidieron HEAD, seguimiento y referencia viva de `task/5-refactoring`, con árbol limpio. Referencia anterior a 5D.1 `a34022f2c1659ef7b6e2d3c1a7ee9e270f7f8dcc` y candidato `02520b6de0b5f7c490092a00f492523ba244c396`. Se utilizaron exportaciones de ambos commits y el entorno instalado.
@@ -26,7 +34,7 @@ Los cinco PASS adicionales son de `test-continuous-table-tails.R`. En R local co
 - Git 2.34.1, jmvtools 28.4, devtools 2.5.2, testthat 3.3.2 y yaml 2.3.12. Flatpak indica versión de metadatos 2.7.27 y asunto 2.7.30. El compilador encontró jamovi 2.7.30. Node 16.14.2 de jmvtools ejecutó satisfactoriamente la prueba de selectores existente.
 - `jmvtools::prepare()` y `jmvtools::i18nUpdate()` terminaron en las dos copias aisladas. Los R regenerados coincidieron con sus respectivos árboles versionados y los dos árboles generados bajo `build` coincidieron entre ellos. Los YAML, cabeceras R, metadatos y definición discreta versionados son idénticos entre los commits. En ambos, las 595 claves y traducciones por idioma ES/CA extraídas coinciden semánticamente con los PO versionados. Las capturas comprobaron los textos de origen EN y las salidas localizadas ES/CA en R. La validación del cliente corresponde a 5D.3.
 - Dropbox confirmó `/saRa_GUI_Validation/evidencia-5D.2.zip`, 7 617 671 bytes, identificador `id:78abixtvlbgAAAAAAA3s5g`. SHA-256 `c737b4cd5541d9c7bba70e62071cc81ba6494417c02f8a312a832d7168389b6d`. Contiene guiones, instrucciones de reproducción, registros, códigos de salida, capturas RDS, catálogos de entrada y manifiesto interno verificado. [Carpeta de evidencias en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation)
-- La auditoría no detectó regresiones en su alcance. El candidato conserva el mismo SHA. La revisión independiente del checkpoint de 5D.2, la autorización de 5D.3, la inspección visual humana, la aceptación manual y el cierre de 5D siguen pendientes. [Plan y límites](NEXT_TASK_REVIEW.md)
+- La auditoría no detectó regresiones en su alcance. El candidato conserva el mismo SHA. La revisión independiente de 5D.2 fue aprobada en `e7caa28`. Se autorizó y ejecutó 5D.3. La inspección visual humana, la aceptación manual y el cierre de 5D siguen pendientes. [Plan y límites](NEXT_TASK_REVIEW.md)
 
 ## 5D.1 — Distribuciones continuas
 

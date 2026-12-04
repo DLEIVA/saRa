@@ -4,7 +4,11 @@ Auditoría del 4 de diciembre de 2026. **5D.1 está publicada y verificada en R 
 
 ## Resultado posterior de 5D.2
 
-El plan de este informe recibió aprobación independiente en `0afdc6e`. Se ejecutó 5D.2 y se archivó su evidencia reproducible. Las ocho capturas localizadas se corrigieron y las 18 secuencias defectuosas se sustituyeron por las 21 secuencias verificadas del guion específico. En R local e integrado se obtuvieron **165 coincidencias exactas** en cada runtime. De ellas, 164 alcanzan el resultado o rechazo de dominio previsto y una conserva la condición genérica histórica ante una media Normal `NaN`. Pasaron además los oráculos de las once familias y las suites completas conservaron las incidencias históricas. El checkpoint documental queda pendiente de revisión independiente. El plan de 5D.3 que figura más abajo sigue pendiente de autorización. [Resultados, incidencias y manifiesto de Dropbox](REPORT.md#5d2--auditoría-de-equivalencia-en-r)
+El plan de este informe recibió aprobación independiente en `0afdc6e`. Se ejecutó 5D.2 y se archivó su evidencia reproducible. Las ocho capturas localizadas se corrigieron y las 18 secuencias defectuosas se sustituyeron por las 21 secuencias verificadas del guion específico. En R local e integrado se obtuvieron **165 coincidencias exactas** en cada runtime. De ellas, 164 alcanzan el resultado o rechazo de dominio previsto y una conserva la condición genérica histórica ante una media Normal `NaN`. Pasaron además los oráculos de las once familias y las suites completas conservaron las incidencias históricas. El checkpoint `e7caa28` fue aprobado en revisión independiente y el mantenedor autorizó 5D.3. [Resultados, incidencias y manifiesto de Dropbox](REPORT.md#5d2--auditoría-de-equivalencia-en-r)
+
+## Resultado posterior de 5D.3
+
+Tras la aprobación independiente de 5D.2 en `e7caa28`, se ejecutó 5D.3 en `task/5-refactoring`. La comparación en EN/ES/CA verificó **33 estados, 165 pares de imágenes y 135 gráficos completos exactos**. Se validaron las seis familias, las cinco salidas gráficas, los oráculos numéricos, el rechazo localizado y recuperación en la instancia abierta, y el guardado y reapertura de OMV sintético. La incidencia preexistente de media Normal `NaN` se conserva. El plan de las secciones siguientes queda como antecedente. Quedan pendientes la revisión independiente del nuevo checkpoint, la aceptación manual y la decisión de cierre. [Resultados, comandos y manifiesto de 5D.3](GUI_VALIDATION.md#5d3--distribuciones-continuas-en-jamovi)
 
 ## Estado de Git y antecedentes
 
