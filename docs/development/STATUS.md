@@ -26,9 +26,13 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). The independent ChatGPT Módulo saRa review of closure commit `2b1d7b7` was approved.
 
+## 5E.2 — Compatibilidad de pruebas verificada
+
+La aprobación de 5E.2 estaba condicionada a resolver dos errores de prueba en jmvcore 2.7.12. `5bd42c5` modifica únicamente la prueba. Las suites completas dieron 3621 PASS locales y 3619 PASS integrados, con solo las incidencias históricas. Se cumplió el criterio para comenzar 5E.3. [Informe](REPORT.md#5e2--cierre-de-la-incidencia-de-portabilidad-de-pruebas)
+
 ## 5E.2 — Auditoría de equivalencia de gráficos categóricos
 
-Auditoría ejecutada para `b2cc623` frente a `6c5e44e`. Coincidieron por runtime 24 escenarios, 45 resultados de callbacks, nueve transiciones reconstruidas, 15 configuraciones de tablas y 90 de capas. La suite integrada del candidato publicado muestra dos errores de prueba por consultar `Image$mode`, campo ausente en jmvcore 2.7.12. La copia de auditoría con adaptación explícita de ese campo mantuvo la verificación de `renderFun` y `clearWith`, y reprodujo únicamente las incidencias históricas. El candidato queda intacto. Quedan pendientes la revisión independiente de 5E.2, la decisión sobre la prueba, 5E.3 y la aceptación manual. [Informe y evidencia](REPORT.md#5e2--auditoría-de-equivalencia-de-gráficos-categóricos)
+Auditoría ejecutada para `b2cc623` frente a `6c5e44e`. Coincidieron por runtime 24 escenarios, 45 resultados de callbacks, nueve transiciones reconstruidas, 15 configuraciones de tablas y 90 de capas. La suite integrada del candidato publicado muestra dos errores de prueba por consultar `Image$mode`, campo ausente en jmvcore 2.7.12. La copia de auditoría con adaptación explícita de ese campo mantuvo la verificación de `renderFun` y `clearWith`, y reprodujo únicamente las incidencias históricas. El candidato queda intacto. La revisión independiente aprobó la equivalencia condicionada a la corrección de la prueba, ya verificada en `5bd42c5`. La aceptación manual sigue pendiente. [Informe y evidencia](REPORT.md#5e2--auditoría-de-equivalencia-de-gráficos-categóricos)
 
 ## 5E.1 — Inicialización y preparación de gráficos categóricos
 

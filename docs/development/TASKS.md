@@ -104,8 +104,8 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 | 5D.2 | Auditoría completa de equivalencia | Aprobada tras la revisión independiente de `e7caa28` para `02520b6` en R local e integrado. |
 | 5D.3 | Validación gráfica | Aprobada documentalmente en `68a6c46`. 33/33 estados y 165/165 pares de imágenes exactos. 5D cerrada por equivalencia automatizada para `02520b6`. Inspección visual humana y aceptación manual pendientes. |
 | 5E.1 | Refactorizar inicialización y preparación de gráficos de `catSummary` | Implementada en `b2cc623`. Equivalencia inicial verificada en R local y revisión independiente aprobada en `86dd04c`. Aceptación manual pendiente. |
-| 5E.2 | Auditar equivalencia en R local e integrado y preparación nativa | Ejecutada. Equivalencia funcional exacta en ambos runtimes. Dos errores de portabilidad en las pruebas versionadas con jmvcore 2.7.12, verificados por separado con adaptación de auditoría. Pendiente de revisión independiente. |
-| 5E.3 | Validar gráficos en jamovi EN/ES/CA | Propuesta. Depende de la revisión independiente de 5E.2 y de la autorización de ejecución. |
+| 5E.2 | Auditar equivalencia en R local e integrado y preparación nativa | Aprobación condicionada satisfecha. Equivalencia funcional exacta en ambos runtimes. Los dos errores de portabilidad de prueba en jmvcore 2.7.12 se resolvieron en `5bd42c5`, con las suites completas verificadas. |
+| 5E.3 | Validar gráficos en jamovi EN/ES/CA | Autorizada al cumplir los criterios de compatibilidad de 5E.2 en `5bd42c5`. |
 | 5F | Integrated audit | Pending. |
 
 El mantenedor autorizó integrar GUI-2 en `task/5-refactoring`, aceptar 5A por equivalencia automatizada e implementar, verificar y publicar 5B.1 en esa rama.
@@ -128,7 +128,7 @@ Tras aprobar 5D.2 en `e7caa28`, el mantenedor autorizó exclusivamente 5D.3, inc
 
 Tras revisar `6c5e44e`, el mantenedor aprobó el plan y autorizó exclusivamente implementar, verificar y publicar 5E.1 en `task/5-refactoring`, incluida la conservación de evidencia en Dropbox. El candidato es `b2cc623`. [Evidencia de 5E.1](REPORT.md#5e1--equivalencia-inicial-de-gráficos-categóricos)
 
-Tras revisar `b2cc623` y `86dd04c`, el mantenedor aprobó 5E.1 y autorizó exclusivamente ejecutar y publicar 5E.2, con evidencias en Dropbox. La adaptación de la prueba de `Image$mode` quedó en una copia de auditoría. Cualquier ajuste versionado, 5E.3, el cierre de 5E, 5F y la integración requieren autorización posterior. [Evidencia de 5E.2](REPORT.md#5e2--auditoría-de-equivalencia-de-gráficos-categóricos)
+Tras revisar `b2cc623` y `86dd04c`, el mantenedor aprobó 5E.1 y autorizó exclusivamente ejecutar y publicar 5E.2, con evidencias en Dropbox. La adaptación de la prueba de `Image$mode` quedó en una copia de auditoría. La aprobación independiente de `5043619` condicionó 5E.2 a la corrección de pruebas. El mantenedor autorizó ese ajuste y 5E.3 una vez cumplidos los criterios. El commit `5bd42c5` los cumple. El cierre de 5E, 5F y la integración quedan pendientes. [Evidencia de 5E.2](REPORT.md#5e2--auditoría-de-equivalencia-de-gráficos-categóricos)
 
 En 5F, ampliar el chequeo estático de `test-categorical-plot-theme.R` para recorrer las funciones auxiliares extraídas durante la refactorización y comprobar sus llamadas a API pública con las garantías actuales.
 

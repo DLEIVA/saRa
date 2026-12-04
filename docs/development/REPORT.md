@@ -1,5 +1,18 @@
 # Latest technical report
 
+## 5E.2 — Cierre de la incidencia de portabilidad de pruebas
+
+El mantenedor aprobó condicionalmente la equivalencia funcional documentada en `5043619` y autorizó corregir las pruebas. `5bd42c5e9965522595f479a59e8ab86d1fdcb542` modifica exclusivamente `test-5e1-categorical-plots.R`. Comprueba la disponibilidad de `Image$mode` en la instancia y en el constructor, exige `raster` donde existe y registra su ausencia verificada en jmvcore 2.7.12. Mantiene el acceso de prueba a `renderFun` y `clearWith`, además de las aserciones de opciones, dimensiones, registro y estado. Para imágenes sin estado, comprueba el retorno directo `FALSE` del callback y que el wrapper nativo no escriba un PNG, aunque su contrato de retorno sea distinto entre versiones. El código funcional sigue siendo el de `b2cc623`.
+
+| Suite completa del commit de pruebas | PASS | FAIL | WARN | SKIP |
+| --- | ---: | ---: | ---: | ---: |
+| R local 4.6.2 y jmvcore 28.3 | 3621 | 0 | 0 | 3 |
+| R integrado 4.5.0 y jmvcore 2.7.12 | 3619 | 4 | 3 | 0 |
+
+Las incidencias coinciden por ubicación, mensaje y naturaleza con las históricas de la referencia. Los dos errores de prueba por `Image$mode` desaparecieron. Se cumplió la condición de aprobación y quedó habilitada 5E.3 según la autorización del mantenedor.
+
+Dropbox confirmó `/saRa_GUI_Validation/evidencia-5E.2-compatibilidad.zip`, de 20 601 bytes, identificador `id:78abixtvlbgAAAAAAA3umg`. SHA-256 `72cc2dae58c3e8c3810922fabeaff8cc1e036a9c80f76b613575bedd10f83553`. Contiene la prueba, las suites, los registros de referencia, el comparador y el manifiesto verificado. [Carpeta de evidencias](https://www.dropbox.com/home/saRa_GUI_Validation)
+
 ## 5E.2 — Auditoría de equivalencia de gráficos categóricos
 
 El mantenedor aprobó la revisión independiente de `b2cc623` y `86dd04c` y autorizó 5E.2. HEAD, seguimiento y remoto vivo coincidían en `86dd04c625f9dae5f0f627078e68048b580741b5`. Árbol de trabajo limpio y mantenimiento en `2b1d7b7`. Las exportaciones fijaron la referencia `6c5e44e39e90d0a94ba5cedfefbec56a0f8703ee` (árbol `dd0bfc1e7b00092bcf1459fbc937ee81dce8c17c`) y el candidato `b2cc623448ab14a7256addb43ddb59c27601a5e0` (árbol `22ce42ac5004d8959f0cf6805c605c9b651a21b1`). El candidato conserva ese SHA.
