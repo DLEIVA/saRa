@@ -36,7 +36,7 @@ ChatGPT Módulo saRa aprobó `8f6ac573`, el protocolo conjunto y el plan general
 
 La revisión independiente de 6A confirmó **33 PASS, 0 FAIL, 0 pendientes** en 3 min 28 s. Se verificaron los manifiestos de los 33 checkpoints y sus 373 artefactos. La aceptación visual pasa a la revisión acumulada de fase 6. Se corrigió la traducción de desviación estándar geométrica en ES y CA con un oráculo explícito.
 
-6B implementa la presentación textual de la confianza efectiva y la separación entre el encabezado y el motivo de Lorenz. El cliente jamovi 2.7.30 conserva el formato nativo de las celdas numéricas. Queda abierta la decisión sobre el criterio por celda de dos decimales y precisión adaptativa. La ejecución local de `ejecutar_6B.sh` deja la evidencia en Dropbox. 6C y 6D requieren autorización. [Informe](REPORT.md#6b--confianza-efectiva-y-mensajes-de-lorenz) · [Validación local](VALIDATION.md#6b--verificación-híbrida-de-presentación)
+6B implementa la presentación textual de la confianza efectiva y la separación entre el encabezado y el motivo de Lorenz. El cliente jamovi 2.7.30 conserva el formato nativo de las celdas numéricas. El mantenedor aceptó conservar el formato numérico nativo en 1.0.1 y autorizó publicar `76a8a1d`. Quedan la revisión independiente de 6B y la validación local en jamovi. La ejecución local de `ejecutar_6B.sh` deja la evidencia en Dropbox. 6C y 6D requieren autorización. [Informe](REPORT.md#6b--confianza-efectiva-y-mensajes-de-lorenz) · [Validación local](VALIDATION.md#6b--verificación-híbrida-de-presentación)
 
 ## 5E — Cierre por equivalencia automatizada
 

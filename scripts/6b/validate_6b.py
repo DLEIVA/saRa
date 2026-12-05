@@ -127,8 +127,9 @@ class Validation(previous.Validation):
         super().summary()
         report = self.output / "RESUMEN.md"
         previous.atomic(report, report.read_text() +
-                        "\nCriterio pendiente: formato de celdas numéricas con hasta dos decimales "
-                        "y límites distinguibles bajo cualquier ajuste de jamovi.\n")
+                        "\nF6-03 · Limitación aceptada para 1.0.1. Se conserva el formato numérico "
+                        "nativo de jamovi para mantener los valores, la precisión, la exportación "
+                        "y la compatibilidad OMV. Las reglas de texto se aplican donde corresponda.\n")
 
     def contracts(self, out):
         base = previous.archive_source(self.reference, self.work / "reference-contracts")

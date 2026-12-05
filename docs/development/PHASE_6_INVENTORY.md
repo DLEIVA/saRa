@@ -39,6 +39,8 @@ Las celdas usan **actual → propuesta** donde se plantean cambios. Los término
 
 ## Reglas numéricas aprobadas
 
+Para 1.0.1, las reglas siguientes se aplican a la presentación textual donde el resultado admita un rótulo independiente. En las celdas numéricas rige el formato nativo de jamovi. Se mantiene la precisión y el tipo de la celda para exportación y OMV. [Decisión F6-03](DECISIONS.md#f6-03--formato-numérico-nativo-en-101)
+
 - Aplicar el formato sólo a los textos y celdas destinados a mediana, límites del IC de mediana o nivel de confianza efectivo, según el contexto aprobado. Los estimadores, extremos, ejes, datos de gráficos, p-valores y OMV conservan su precisión. Usar el formato nativo de presentación donde exista una opción equivalente. Evitar redondear al calcular o al guardar.
 - Mostrar hasta dos decimales en el formato ordinario y retirar los ceros fraccionarios finales y el separador sobrante. Ejemplos EN: `2.00 → 2`, `2.50 → 2.5`, `2.346 → 2.35`. Probar los puntos medios con la regla de redondeo nativa aprobada. Aplicar separador coherente con el idioma del resultado, por ejemplo `2,5` en ES/CA si ésa es la convención del runtime.
 - Mostrar cero exacto como `0`, incluido cero con signo. Si un valor finito distinto de cero se mostraría como cero, usar notación científica con hasta dos decimales en la mantisa y conservar el signo, por ejemplo `0.00034 → 3.4 × 10⁻⁴`. Si dos límites distintos se vieran iguales o un nivel inferior a 100 % se mostrara como 100 %, usar el formato nativo de mayor precisión para esa cifra, verificando que se distinguen. Usar el formateador nativo cuando permita aplicar estas reglas sin perder la distinción entre cifras.

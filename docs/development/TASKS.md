@@ -109,7 +109,7 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 | 5F | Auditar la equivalencia acumulada, las suites, la API pública y EN/ES/CA | Cerrada técnicamente tras la revisión independiente de la ejecución local de `68984e9`. Fase 5 cerrada por equivalencia automatizada para `b2cc623`. [Resultados](REPORT.md#5f--cierre-técnico-y-equivalencia-acumulada) |
 | Aceptación manual 5A–5E | Validación acumulada de `b2cc623` | 5 PASS interactivos, 11 PASS y 4 FAIL visuales. Incidencias preexistentes confirmadas. Cierre condicionado aprobado por el mantenedor. Integrada por avance rápido desde `2b1d7b7` hasta `a4120f9`. F6-05 y F6-08 recogen las incidencias. [Resultados](GUI_VALIDATION.md#resultado-final-comunicado-por-el-mantenedor) |
 | 6A | F6-01 y F6-02 | Implementación autorizada y comprobaciones rápidas completas. Cierre técnico aprobado tras revisión independiente. Corrida local 33 PASS, 0 FAIL, 0 pendientes en 3 min 28 s. Aceptación visual acumulada pendiente. |
-| 6B | F6-03 y F6-04 | Autorizado. Implementadas las correcciones de terminología y los mensajes y textos de confianza. Pendientes la decisión sobre formato numérico por celda y la corrida GUI local. |
+| 6B | F6-03 y F6-04 | Autorizado. Implementadas las correcciones de terminología y los mensajes y textos de confianza. Formato numérico nativo aceptado como limitación técnica de 1.0.1. Pendientes revisión independiente y corrida GUI local. |
 | 6C | F6-05 y F6-06 | Pendiente de autorización. |
 | 6D | F6-07 y F6-08 | Pendiente de autorización. |
 
