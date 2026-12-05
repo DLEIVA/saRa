@@ -4,6 +4,18 @@
 
 Protocolo propuesto para revisión independiente. El mantenedor califica y acepta la validación. La sesión usa un único candidato acumulado, `b2cc623`, con un solo arranque de jamovi y un recorrido interactivo en el idioma habitual del mantenedor. La revisión de los otros idiomas se hace sobre las capturas verificadas. Si una anotación o un estado concreto exige interacción en otro idioma, se repite sólo ese caso. La aceptación de esta cobertura se decide al revisar el protocolo.
 
+### Materiales preparados
+
+El dossier de siete páginas conserva las capturas representativas de sus builds originales y presenta los cinco resultados esperados, las diferencias conocidas y la hoja de 20 comprobaciones. El CSV editable contiene las mismas 15 filas visuales y cinco interactivas. El kit incluye 15 fixtures, cinco por idioma, y el único JMO acumulado `b2cc623`. Los 57 archivos del manifiesto se verificaron en la copia sincronizada de Dropbox. [Materiales de aceptación](https://www.dropbox.com/home/saRa_GUI_Validation/aceptacion-fase-5)
+
+El lanzador comprueba el SHA-256 del JMO y del fixture elegido y compara por archivo el módulo instalado con el contenido del JMO. Sólo abre una copia privada del fixture. El argumento de idioma selecciona el archivo. Usar en jamovi el idioma correspondiente. Una vez autorizada y efectuada la instalación, ejecutar desde la carpeta del kit:
+
+```bash
+bash lanzar.sh ES 5A /ruta/al/modulo/instalado/saRa
+```
+
+Repetir para los demás bloques en el mismo idioma de sesión. El CSV de 5C se abre como datos y el mantenedor crea el análisis Wilcoxon con `Before/After`. El generador `scripts/5-manual/preparar.py` puede reconstruir el kit desde las evidencias originales y el JMO existente en una carpeta nueva. Sus opciones están disponibles con `--help`. La revisión visual y las cinco acciones interactivas siguen pendientes.
+
 ### Preparación y revisión visual
 
 - Reutilizar el JMO de 5E.3 de `b2cc623`. Se verificó su SHA-256 `44243e01ff858aec7d43f7ef9d5eb764c255d36e4f77ba0dc4ea01b0daf4f145` en la copia temporal del build. Verificar de nuevo el hash y la identidad instalada antes de puntuar. Si se necesita instalarlo o reconstruirlo, tramitar esa operación por separado. Registrar versión de jamovi, plataforma, idioma y tema.

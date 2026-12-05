@@ -1,5 +1,13 @@
 # Latest technical report
 
+## Preparación manual de fase 5 e inventario de fase 6
+
+El mantenedor comunicó la aprobación de `8f6ac5735021d8526bfc6144bf0426a904d5e6f6`, del protocolo conjunto 5A–5E y del plan general de fase 6. El checkout inicial estaba limpio y HEAD, seguimiento y remoto vivo coincidían. La preparación reutilizó el JMO `b2cc623448ab14a7256addb43ddb59c27601a5e0` con SHA-256 `44243e01ff858aec7d43f7ef9d5eb764c255d36e4f77ba0dc4ea01b0daf4f145` y coincidencia del `build-hash` interno. El generador local verificó los ZIP de 5B–5E y los elementos usados del manifiesto GUI-2. Produjo 15 fixtures, dossier A4 de siete páginas, hoja de 20 comprobaciones sin calificar, PNG seleccionados, mapa de diferencias de Pie para ambos temas y lanzador.
+
+Se verificaron los 57 archivos del manifiesto al guardar en la carpeta sincronizada. SHA-256 del manifiesto `211d20d1c69765aee912bc19d03c8298a2c002520b0d8d973e580cb1f4b279eb` y del dossier `465be70543e5a45af9eb8c081ffaac0accb8b0e4dc9d06e2aac9e4b75a4d26fb`. Se cotejaron 20 IDs únicos y 15 fixtures y se comprobó que el lanzador rechaza un módulo ausente. La apertura real y la puntuación quedan pendientes del mantenedor con una instalación autorizada. [Kit en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation/aceptacion-fase-5)
+
+El inventario F6-01–07 identifica rutas, funciones, IDs, traducciones actuales y propuestas, reglas de presentación numérica y los doce estados iniciales inferidos de esquemas y código, con evidencia de interfaz donde ya existe. Se propone reutilizar los oráculos, comparadores y checkpoints de 5F en la terminal Linux. La revisión de los criterios específicos precede a la autorización de implementación. [Inventario](PHASE_6_INVENTORY.md)
+
 ## 5F — Cierre técnico y equivalencia acumulada
 
 El mantenedor comunicó la aprobación de ChatGPT Módulo saRa tras revisar directamente en Dropbox la ejecución de `68984e91034c9e0187de31c69f82a811d2974270`. Autorizó cerrar 5F y la fase 5 por equivalencia automatizada para `b2cc623448ab14a7256addb43ddb59c27601a5e0`, frente a `2b1d7b7bde308fbfab6b3565c09aa25b73f27fe3`. Al documentar el cierre, HEAD, seguimiento y remoto vivo coincidían en `68984e9` y el árbol estaba limpio. El diff entre el candidato funcional y el checkpoint de ejecución conserva el árbol funcional.

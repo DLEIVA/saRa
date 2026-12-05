@@ -2,7 +2,7 @@
 
 ## Fase 6 — Terminología y presentación
 
-Plan propuesto para revisión independiente. La fase 5 está cerrada técnicamente. Se puede revisar el plan de fase 6 mientras se prepara la [validación visual y manual conjunta](GUI_VALIDATION.md#validación-visual-y-manual-conjunta-de-5a5e). Antes de implementar, el mantenedor debe aprobar los criterios de presentación, el alcance y la rama y el SHA de partida. La referencia de fase 5 incluye la aceptación manual que sigue pendiente y la integración requiere autorización expresa. Las incidencias F4-08, F4E.4-06, las de jmvcore y la auditoría multiplataforma de fase 9 conservan su propio seguimiento.
+Plan general aprobado por ChatGPT Módulo saRa sobre `8f6ac573`. Quedan para aprobación las propuestas específicas del [inventario de F6-01–07](PHASE_6_INVENTORY.md), incluidas terminología EN/ES/CA, formato numérico y estados iniciales. La fase 5 está cerrada técnicamente. Se puede revisar el plan de fase 6 mientras se prepara la [validación visual y manual conjunta](GUI_VALIDATION.md#validación-visual-y-manual-conjunta-de-5a5e). Antes de implementar, el mantenedor debe aprobar los criterios de presentación, el alcance y la rama y el SHA de partida. La referencia de fase 5 incluye la aceptación manual que sigue pendiente y la integración requiere autorización expresa. Las incidencias F4-08, F4E.4-06, las de jmvcore y la auditoría multiplataforma de fase 9 conservan su propio seguimiento.
 
 | Prioridad propuesta | Trabajo | Dependencia y criterio verificable |
 | --- | --- | --- |
