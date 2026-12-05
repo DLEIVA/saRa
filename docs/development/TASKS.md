@@ -106,7 +106,7 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 | 5E.1 | Refactorizar inicialización y preparación de gráficos de `catSummary` | Implementada en `b2cc623`. Equivalencia inicial verificada en R local y revisión independiente aprobada en `86dd04c`. Aceptación manual pendiente. |
 | 5E.2 | Auditar equivalencia en R local e integrado y preparación nativa | Aprobación condicionada satisfecha. Equivalencia funcional exacta en ambos runtimes. Los dos errores de portabilidad de prueba en jmvcore 2.7.12 se resolvieron en `5bd42c5`, con las suites completas verificadas. |
 | 5E.3 | Validar gráficos en jamovi EN/ES/CA | Ejecutada tras verificar `5bd42c5`. Matriz gráfica y reapertura de OMV completadas. Revisión técnica aprobada y 5E cerrada por equivalencia automatizada. Aceptación manual pendiente. [Evidencia](GUI_VALIDATION.md#5e3--gráficos-categóricos-en-jamovi) |
-| 5F | Auditar la equivalencia acumulada, las suites, la API pública y EN/ES/CA | Plan documentado para revisión independiente. El mantenedor autorizó sólo la planificación y su publicación. [Plan y criterios](NEXT_TASK_REVIEW.md#5f--auditoría-integrada-de-la-fase-5) |
+| 5F | Auditar la equivalencia acumulada, las suites, la API pública y EN/ES/CA | Plan técnico aprobado. Infraestructura y chequeo estático preparados. Ejecución completa pendiente en la terminal del mantenedor. [Plan y criterios](NEXT_TASK_REVIEW.md#5f--auditoría-integrada-de-la-fase-5) |
 
 El mantenedor autorizó integrar GUI-2 en `task/5-refactoring`, aceptar 5A por equivalencia automatizada e implementar, verificar y publicar 5B.1 en esa rama.
 

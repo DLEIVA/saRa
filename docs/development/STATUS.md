@@ -26,9 +26,13 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). The independent ChatGPT Módulo saRa review of closure commit `2b1d7b7` was approved.
 
+## 5F — Infraestructura local preparada
+
+Plan técnico aprobado y adaptado a la estrategia híbrida. El ejecutor local coordina 5F.1–5F.4 y deja checkpoints, capturas, logs y resumen en Dropbox. Se ampliaron las pruebas estáticas y sus controles negativos. Quedan pendientes las suites completas, la ejecución local de 5F y la revisión de sus resultados. [Comandos de terminal](VALIDATION.md#ejecución-híbrida-local-de-5f)
+
 ## 5E — Cierre por equivalencia automatizada
 
-El mantenedor aprobó la revisión técnica de `5bd42c5` y de 5E.3 en `b5910f5` y cerró 5E por equivalencia automatizada para `b2cc623`, con el criterio de 5A–5D. Se conservan las diferencias de Pie y las incidencias históricas. La inspección visual humana y la aceptación manual siguen pendientes. Se autorizó la planificación de 5F. Su ejecución requiere revisión independiente del plan y autorización posterior. [Informe](REPORT.md#5e--aceptación-automatizada) · [Plan de 5F](NEXT_TASK_REVIEW.md#5f--auditoría-integrada-de-la-fase-5)
+El mantenedor aprobó la revisión técnica de `5bd42c5` y de 5E.3 en `b5910f5` y cerró 5E por equivalencia automatizada para `b2cc623`, con el criterio de 5A–5D. Se conservan las diferencias de Pie y las incidencias históricas. La inspección visual humana y la aceptación manual siguen pendientes. El plan de 5F se aprobó posteriormente y su ejecución se adaptó a la estrategia híbrida. [Informe](REPORT.md#5e--aceptación-automatizada) · [Plan de 5F](NEXT_TASK_REVIEW.md#5f--auditoría-integrada-de-la-fase-5)
 
 ## 5E.3 — Validación gráfica ejecutada en Linux
 
@@ -50,7 +54,7 @@ Tras la aprobación del plan `6c5e44e`, 5E.1 se implementó en `b2cc623`. Coinci
 
 El mantenedor aprobó documentalmente la revisión independiente de 5D.3 en `68a6c461f160d0020088c8365e5b66a9541113d9` y cerró 5D por equivalencia automatizada para el candidato funcional `02520b6`. La inspección visual humana y la aceptación manual en jamovi siguen pendientes. La condición genérica ante una media Normal `NaN` permanece registrada como preexistente. [Informe](REPORT.md#5d--aceptación-automatizada) · [Validación gráfica](GUI_VALIDATION.md#5d3--distribuciones-continuas-en-jamovi)
 
-Se autorizó la planificación de 5E en esta rama. El plan de `catSummary` fue aprobado en revisión independiente de `6c5e44e`, tras la cual se autorizó y ejecutó 5E.1. 5E.2 se autorizó y ejecutó tras aprobar 5E.1. Se ejecutó 5E.3 tras verificar la corrección de pruebas de 5E.2. 5E quedó cerrada por equivalencia automatizada. La ejecución de 5F y la integración requieren autorización posterior. [Plan de 5E](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data)
+Se autorizó la planificación de 5E en esta rama. El plan de `catSummary` fue aprobado en revisión independiente de `6c5e44e`, tras la cual se autorizó y ejecutó 5E.1. 5E.2 se autorizó y ejecutó tras aprobar 5E.1. Se ejecutó 5E.3 tras verificar la corrección de pruebas de 5E.2. 5E quedó cerrada por equivalencia automatizada. La ejecución de 5F queda a cargo del mantenedor desde Linux. La integración requiere autorización posterior. [Plan de 5E](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data)
 
 ## 5D.3 — Validación gráfica automatizada
 

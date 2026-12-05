@@ -2,7 +2,7 @@
 
 ## 5F — Auditoría integrada de la fase 5
 
-El mantenedor autorizó preparar y publicar este plan tras cerrar 5E por equivalencia automatizada. La ejecución y cualquier corrección requieren autorización posterior. La inspección visual humana y la aceptación manual de 5A–5E siguen pendientes.
+El mantenedor aprobó el plan técnico y autorizó preparar la infraestructura y los controles estáticos con Codex. Ejecutará las verificaciones costosas desde Linux. Este checkpoint prepara la ejecución local y conserva la inspección visual humana y la aceptación manual de 5A–5E como pendientes. [Comandos, checkpoints y reanudación](VALIDATION.md#ejecución-híbrida-local-de-5f)
 
 ### 5F.1 · Fijar entradas y conciliar evidencias
 

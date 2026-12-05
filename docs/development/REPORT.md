@@ -1,5 +1,11 @@
 # Latest technical report
 
+## 5F — Preparación de la ejecución híbrida
+
+La preparación partió de `d801122be3b247b83ca5b2245600b11124917735`, con HEAD, seguimiento y remoto vivo coincidentes y árbol limpio. El software que auditará el ejecutor es `b2cc623`. Los cambios de pruebas se limitan a `test-categorical-plot-theme.R`. El chequeo recorre el AST de los siete archivos de implementación de fase 5, conserva los dos puntos de entrada anteriores y tiene controles para una exportación inexistente, `:::`, `getFromNamespace` y un helper omitido. La comprobación de despacho dinámico verifica las exportaciones estadísticas que se usan en las distribuciones.
+
+Comprobaciones rápidas en Codex: 142 PASS, 0 FAIL, 0 WARN y 0 SKIP en el archivo focalizado de cada runtime. La captura acumulada focalizada 5A–5C coincidió estrictamente en R local para 75 estados de tablas, dos orientaciones ordinales y 12 escenarios Wilcoxon. El ensayo del ejecutor verificó los archivos de evidencia, límite de fase, reanudación tras un fallo simulado y rechazo de un checkpoint alterado. Se comprobaron la sintaxis Bash y la ayuda del lanzador. Los resultados completos de 5F quedan pendientes de la ejecución local. [Protocolo y comandos](VALIDATION.md#ejecución-híbrida-local-de-5f)
+
 ## 5E — Aceptación automatizada
 
 El mantenedor comunicó la aprobación técnica de ChatGPT Módulo saRa de `5bd42c5` y de 5E.3 en `b5910f5`. Autorizó cerrar 5E para `b2cc623` por equivalencia automatizada con el criterio de 5A–5D y publicar la planificación de 5F. Al verificar el encargo, HEAD, seguimiento y remoto vivo coincidían en `b5910f5c5ac70380ffd91aab4826003b09fc663c`, el árbol estaba limpio y el remoto de mantenimiento apuntaba a `2b1d7b7`. El SHA-256 de la copia sincronizada de la evidencia 5E.3 coincidió con el registrado. Esta entrega es documental y reutiliza las validaciones anteriores.

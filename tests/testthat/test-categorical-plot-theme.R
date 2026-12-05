@@ -87,24 +87,120 @@ test_that("Pareto cumulative layers use the selected palette without changing co
     expect_identical(plot$labels$y, "Counts")
 })
 
-test_that("namespaced calls in the corrected Pareto and Wilcoxon paths are public exports", {
-    # Parsing alone accepts misspelled exported names such as ylab.(). Check the
-    # callable API as well, including the branch not exercised by numeric pairs.
-    check <- function(expression) {
-        if (rlang::is_missing(expression)) return(invisible(NULL))
-        if (is.call(expression) && identical(expression[[1]], as.name("::"))) {
-            package <- as.character(expression[[2]])
-            member <- as.character(expression[[3]])
-            expect_true(member %in% getNamespaceExports(package),
-                info=paste(package, member, sep="::"))
+# Inspect source without evaluating branches. Keep the two original method
+# bodies as roots and scan all phase 5 implementation files, including defaults.
+.phase5ApiIssues <- function(expression) {
+    issues <- character()
+    forbidden <- c("getFromNamespace", "getNamespace", "eval", "parse")
+    walk <- function(node, callable=FALSE) {
+        if (rlang::is_missing(node)) return(invisible(NULL))
+        if (is.call(node)) {
+            operator <- node[[1L]]
+            if (identical(operator, quote(`::`)) || identical(operator, quote(`:::`))) {
+                package <- as.character(node[[2L]])
+                member <- as.character(node[[3L]])
+                label <- paste0(package, as.character(operator), member)
+                public <- identical(operator, quote(`::`)) &&
+                    requireNamespace(package, quietly=TRUE) &&
+                    member %in% getNamespaceExports(package) &&
+                    (!callable || is.function(getExportedValue(package, member)))
+                if (!public || (callable && member %in% forbidden))
+                    issues <<- c(issues, label)
+            }
+            if (is.symbol(operator) && as.character(operator) %in% forbidden)
+                issues <<- c(issues, as.character(operator))
+            if (length(node) == 3L && identical(operator, quote(`$`)) &&
+                identical(node[[3L]], quote(.__enclos_env__)))
+                issues <<- c(issues, ".__enclos_env__")
         }
-        if (is.call(expression) || is.expression(expression) || is.pairlist(expression))
-            for (part in as.list(expression)) check(part)
+        if (is.call(node)) {
+            walk(node[[1L]], callable=TRUE)
+            for (part in as.list(node)[-1L]) walk(part)
+        } else if (is.expression(node) || is.pairlist(node)) {
+            for (part in as.list(node)) walk(part)
+        }
     }
-    check(body(saRa:::catSummaryClass$private_methods$.paretoPlot))
-    check(body(saRa:::wilcoxTClass$private_methods$.run))
+    walk(expression)
+    unique(issues)
+}
+
+.phase5MissingHelpers <- function(expressions, expected) {
+    definitions <- vapply(expressions, function(node) {
+        if (is.call(node) && identical(node[[1L]], quote(`<-`)) &&
+            is.symbol(node[[2L]]) && is.call(node[[3L]]) &&
+            identical(node[[3L]][[1L]], quote(`function`)))
+            as.character(node[[2L]])
+        else ""
+    }, character(1))
+    setdiff(expected, definitions)
+}
+
+test_that("namespaced calls in phase 5 implementation files use public callable exports", {
+    inventory <- list(
+        "bivcat.b.R"=character(),
+        "bivord.b.R"=c(".saraSetOrdinalFrequencies", ".saraOrdinalAssociation",
+            ".saraSetOrdinalPairs", ".saraAddOrdinalAssociationNotes", ".saraOrdinalPlotInput"),
+        "catsummary.b.R"=c(".saraCategoricalCountData", ".saraCategoricalPieData",
+            ".saraCategoricalDoughnutData", ".saraCategoricalParetoData"),
+        "contingency-tables.R"=".saraInitContingencyTable",
+        "contvars.b.R"=c(".saraSetContinuousInfo", ".saraSetContinuousProbabilities",
+            ".saraSetContinuousQuantiles"),
+        "distribution-plots.R"=c(".saraContinuousDistributionSpec", ".saraDistributionFunctions"),
+        "wilcoxt.b.R"=c(".saraWilcoxonData", ".saraWilcoxonStatistics", ".saraWilcoxonErrorNote",
+            ".saraSetWilcoxonTest", ".saraSetWilcoxonDetails", ".saraSetWilcoxonPlot",
+            ".saraSetWilcoxonHLHeading")
+    )
+    root <- testthat::test_path("..", "..", "R")
+    classes <- c("bivcat.b.R"="bivcatClass", "bivord.b.R"="bivordClass",
+        "catsummary.b.R"="catSummaryClass", "contvars.b.R"="contvarsClass",
+        "wilcoxt.b.R"="wilcoxTClass")
+    namespace <- asNamespace("saRa")
+    for (file in names(inventory)) {
+        path <- file.path(root, file)
+        if (file.exists(path)) {
+            source <- parse(path, keep.source=FALSE)
+            missing <- .phase5MissingHelpers(source, inventory[[file]])
+        } else {
+            # Installed-package checks can inspect the loaded functions even
+            # when the original R files have been replaced by a lazyload DB.
+            helpers <- mget(inventory[[file]], envir=namespace, inherits=FALSE,
+                ifnotfound=list(NULL))
+            missing <- names(helpers)[!vapply(helpers, is.function, logical(1))]
+            methods <- if (file %in% names(classes)) {
+                analysis <- get(classes[[file]], envir=namespace, inherits=FALSE)
+                c(analysis$private_methods, analysis$public_methods)
+            } else list()
+            source <- as.expression(lapply(Filter(is.function, c(helpers, methods)),
+                function(fun) as.expression(list(formals(fun), body(fun)))))
+        }
+        expect_length(missing, 0L)
+        expect_identical(.phase5ApiIssues(source), character(), info=file)
+    }
+    expect_length(.phase5ApiIssues(body(saRa:::catSummaryClass$private_methods$.paretoPlot)), 0L)
+    expect_length(.phase5ApiIssues(body(saRa:::wilcoxTClass$private_methods$.run)), 0L)
 })
 
+test_that("dynamic distribution lookup resolves to public stats functions", {
+    families <- c("norm", "t", "chisq", "f", "exp", "unif",
+        "binom", "pois", "nbinom", "geom", "hyper")
+    exports <- as.vector(outer(c("d", "p", "q"), families, paste0))
+    expect_true(all(exports %in% getNamespaceExports("stats")))
+    expect_true(all(vapply(exports, function(name)
+        is.function(getExportedValue("stats", name)), logical(1))))
+})
+
+test_that("phase 5 API audit detects hidden calls and missing helpers", {
+    expect_identical(.phase5ApiIssues(quote(function(x=ggplot2::ylab.()) {
+        if (FALSE) stats:::dnorm(x)
+        function() stats::dnorm(x)
+    })), c("ggplot2::ylab.", "stats:::dnorm"))
+    expect_identical(.phase5ApiIssues(quote({
+        getFromNamespace("dnorm", "stats")
+        utils::getFromNamespace("dnorm", "stats")
+    })), c("getFromNamespace", "utils::getFromNamespace"))
+    expect_identical(.phase5MissingHelpers(expression(covered <- function() NULL),
+        c("covered", "omitted")), "omitted")
+})
 
 test_that("polar charts hide explicit theme axes and keep doughnut labels in the legend", {
     context <- .categoricalThemeFixture()

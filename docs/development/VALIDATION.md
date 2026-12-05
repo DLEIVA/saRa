@@ -9,6 +9,29 @@
 
 The existing 4D validation fixture has 500 rows and these columns: NumericLow/Medium/High/Discrete, Ordinal1/2, Category1/2, Group, Weight, Keep, Constant, AllMissing, ID. Keep==1 yields 375 rows. Weight positive integer 1–3. Category2 contains literal Missing and actual missing values. Use actual CSV as reference; do not fabricate results.
 
+## Ejecución híbrida local de 5F
+
+Codex prepara y revisa el código, diseña pruebas y ejecuta comprobaciones rápidas. El mantenedor ejecuta las suites completas y la preparación nativa desde Linux. La misma división se aplica a fases posteriores y a `feature/regression`. Para 5F se usan los R y herramientas ya instalados, Python 3.9 o posterior, Bash y Flatpak. El ejecutor fija el árbol funcional `b2cc623`, la referencia `2b1d7b7` y el HEAD limpio que contiene las pruebas. Comprueba los runtimes históricos y la evidencia ya sincronizada. No requiere abrir jamovi ni instalar el módulo.
+
+Desde la raíz del checkout, con el checkpoint publicado en HEAD:
+
+```bash
+evidencias="$HOME/Dropbox/saRa_GUI_Validation"
+salida="$evidencias/5F-local"
+./ejecutar_5F.sh --evidencias "$evidencias" --salida "$salida" --hasta 5F.1
+./ejecutar_5F.sh --evidencias "$evidencias" --salida "$salida"
+```
+
+`--hasta` admite 5F.1, 5F.2, 5F.3 y 5F.4 y siempre incluye las unidades previas. Para dejar la ejecución en segundo plano desde la terminal, después de definir las variables:
+
+```bash
+nohup ./ejecutar_5F.sh --evidencias "$evidencias" --salida "$salida"   >"$evidencias/5F-local-terminal-$(date -u +%Y%m%dT%H%M%SZ).log" 2>&1 </dev/null &
+```
+
+Cada reanudación contrasta las versiones registradas de R, paquetes principales y jamovi. La salida conserva `RESUMEN.md`, `progreso.log`, manifiestos JSON de unidades verificadas y una carpeta con logs y artefactos por intento. Los árboles de trabajo y temporales de R quedan bajo un directorio temporal de cada invocación. Tras un corte o fallo, revisar el último `error.txt` y su log. Repetir el mismo comando sin borrar resultados. El ejecutor vuelve a verificar los artefactos del checkpoint y reanuda en la primera unidad incompleta. Si cambió el SHA, la identidad de entrada o hay un checkpoint alterado, conservar la carpeta anterior y elegir otra salida. En esta auditoría, el árbol del software, las versiones fijadas y las evidencias archivadas forman las entradas de la corrida.
+
+5F.1 verifica contratos versionados, manifiestos y runtimes. 5F.2 reutiliza las capturas R de distribuciones y datos categóricos contra los dos extremos y añade una captura acumulada de tablas bivariantes, asociación ordinal y Wilcoxon. 5F.3 ejecuta las suites completas con recuentos y firmas de incidencias históricas, y verifica Node, Python y Bash. 5F.4 ejecuta la preparación nativa aislada y coteja catálogos extraídos y archivos generados. Las matrices gráficas de 5A–5E se acreditan con sus huellas; cualquier repetición gráfica requiere autorización posterior. La ejecución conserva la inspección visual humana y la aceptación manual como pendientes. Para revisión posterior, compartir `RESUMEN.md` y los artefactos de las unidades relevantes.
+
 ## Temporary test artefacts
 
 - Create a dedicated temporary directory outside the checkout with `mktemp -d`. Set `TMPDIR` to it before launching R and direct test logs and other configurable outputs there.
