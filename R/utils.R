@@ -247,7 +247,7 @@
 }
 
 # Shared exact/bootstrap median-CI assembly. Samples retain their input order.
-.saraMedianIntervals <- function(samples, method, conf.level, R=999, details=FALSE, self=list(options=jmvcore::Options$new())) {
+.saraMedianIntervals <- function(samples, method, conf.level, R=999, details=FALSE, self=list(options=jmvcore::Options$new()), reportConfidence=FALSE) {
   if (!method %in% c("exact","boot")) stop(.("Unknown median confidence-interval method"))
   if (details) {
     records <- lapply(samples,function(x) tryCatch({
@@ -265,22 +265,57 @@
       confidence=vapply(records,function(x) x$confidence,numeric(1)),
       errors=lapply(records,function(x) x$error)))
   }
-  t(vapply(samples, function(x) {
+  intervals <- lapply(samples, function(x) {
     if (method == "exact")
-      DescTools::MedianCI(x, conf.level=conf.level, method="exact")[2:3]
-    else .saraBootstrapMedian(x, conf.level=conf.level, R=R,self=self)[2:3]
-  }, numeric(2)))
+      DescTools::MedianCI(x, conf.level=conf.level, method="exact")
+    else .saraBootstrapMedian(x, conf.level=conf.level, R=R,self=self)
+  })
+  values <- t(vapply(intervals, function(result) result[2:3], numeric(2)))
+  if (!reportConfidence) return(values)
+  levels <- vapply(intervals, function(result) {
+    level <- if (method=="exact") attr(result,"conf.level") else conf.level
+    if (length(level)!=1L || !is.finite(level) || level<=0 || level>1)
+      return(NA_real_)
+    as.numeric(level)
+  }, numeric(1))
+  list(values=values, confidence=levels)
 }
 
-.saraMedianConfidenceHeading <- function(levels,requested,self=list(options=jmvcore::Options$new())) {
+# Confidence labels are presentation text. Values and plot coordinates stay numeric.
+.saraConfidenceText <- function(percent, decimalMark=getOption("OutDec", ".")) {
+  stopifnot(length(percent)==1L, is.finite(percent), percent>=0, percent<=100)
+  if (percent==0) return("0")
+  standard <- round(percent,2)
+  if (standard==0) {
+    scientific <- formatC(percent, format="e", digits=2, decimal.mark=".")
+    parts <- strsplit(scientific, "e", fixed=TRUE)[[1]]
+    mantissa <- sub("\\.?0+$", "", parts[1])
+    exponent <- chartr("-0123456789","⁻⁰¹²³⁴⁵⁶⁷⁸⁹",as.character(as.integer(parts[2])))
+    return(paste0(sub(".",decimalMark,mantissa,fixed=TRUE), " × 10", exponent))
+  }
+  digits <- 2L
+  if (percent<100 && standard==100) {
+    for (precision in 3:16) {
+      digits <- precision
+      if (round(percent,digits)<100) break
+    }
+  }
+  text <- formatC(round(percent,digits), format="f", digits=digits, decimal.mark=".")
+  text <- sub("\\.?0+$", "", text)
+  sub(".", decimalMark, text, fixed=TRUE)
+}
+
+.saraMedianConfidenceHeading <- function(levels,requested,self=list(options=jmvcore::Options$new()), paired=FALSE) {
   valid <- levels[is.finite(levels) & levels>0 & levels<=1]
   if (length(valid)!=length(levels) || !length(valid))
     return(.("Confidence Interval (requested level; see notes)"))
-  valid <- unique(signif(valid,10))
-  if (length(valid)>1L)
+  valid <- unique(valid)
+  if (length(valid)>1L) {
+    if (paired) return(.("Confidence Interval (level reported per row)"))
     return(.("Confidence Interval (level reported per group)"))
+  }
   jmvcore::format(.("{ciWidth}% Confidence Interval"),
-    ciWidth=trimws(formatC(100*valid,format="fg",digits=8,width=0)))
+    ciWidth=.saraConfidenceText(100*valid))
 }
 
 .saraMWMedianPlotLabel <- function(state,width,self=list(options=jmvcore::Options$new())) {
@@ -445,7 +480,8 @@
   if (!is.null(state) && any(is.finite(state$median)) &&
       !any(is.finite(state$median) & is.finite(state$lower) & is.finite(state$upper)))
     return(.("Median (confidence interval unavailable)"))
-  jmvcore::format(.("Median ({ciWidth}% CI)"),ciWidth=as.character(width))
+  if (!is.finite(width)) return(.("Median (confidence intervals reported in table)"))
+  jmvcore::format(.("Median ({ciWidth}% CI)"),ciWidth=.saraConfidenceText(width))
 }
 .saraMedianPlot <- function(state, label, xLabel=NULL, yLabel=NULL,
                             ggtheme=NULL, theme=NULL, legendPosition=NULL, self=list(options=jmvcore::Options$new())) {

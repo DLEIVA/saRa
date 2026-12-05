@@ -62,3 +62,15 @@ La salida predeterminada es `~/Dropbox/saRa_GUI_Validation/6A-local`. Conserva `
 | Estadística y OMV | Nueve escenarios numéricos focalizados comparados por ID y precisión completa. Apertura y guardado de un OMV de 5E.3 por idioma, con tablas completas, datos, niveles literales, orden y opciones persistidas. |
 
 Las ayudas quedan en `ayudas-y-etiquetas.json` y se verifican sobre los metadatos compilados. El dossier conserva capturas de la interfaz para valorar la presentación. La aceptación corresponde al mantenedor.
+
+## 6B — Verificación híbrida de presentación
+
+Desde el checkout limpio de 6B, en la terminal gráfica de Linux:
+
+```bash
+./ejecutar_6B.sh
+```
+
+El ejecutor reutiliza el build aislado, las huellas, la reanudación, los perfiles desechables y los diagnósticos de 6A. La referencia numérica es `8bc8c6b`. Los checks de 6A se conservan en su corrida original. `--cache` admite la caché alternativa de 5D.3. La salida predeterminada es `~/Dropbox/saRa_GUI_Validation/6B-local`, con `RESUMEN.md`, `progreso.log` y `Dossier.html`. Repetir el mismo comando después de una interrupción conserva y verifica los checkpoints satisfactorios.
+
+Los resultados comprueban las traducciones aprobadas de desviación estándar geométrica por texto exacto, la igualdad de esquemas y datos de medianas y de gráficos, y las cabeceras y los recursos de Wilcoxon, Mann–Whitney y Lorenz en EN/ES/CA. El dossier conserva los PNG completos de Lorenz para revisar la separación del encabezado y el motivo en los casos negativo, suma cero y ausencia de observaciones. El resumen mantiene visible el criterio pendiente de formato de celdas numéricas, cualquiera que sea el resultado de los demás bloques.

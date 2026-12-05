@@ -20,6 +20,13 @@ class ContractTests(unittest.TestCase):
             js.write_text('const options = [{"name":"fstat","description":{"ui":"Help."}}];\n')
             self.assertEqual(validate.compiled_options(js)["fstat"]["description"]["ui"], "Help.")
 
+    def test_approved_wording_is_independent_of_the_catalogue(self):
+        key = "Geometric standard deviation"
+        validate.check_terminology("es", {key: "Desviación estándar geométrica"})
+        validate.check_terminology("ca", {key: "Desviació estàndard geomètrica"})
+        with self.assertRaisesRegex(RuntimeError, "Desviación estándar geométrica"):
+            validate.check_terminology("es", {key: "Desviación típica geométrica"})
+
 
 class CheckpointTests(unittest.TestCase):
     def test_verified_attempt_is_reused_and_tampering_is_rejected(self):

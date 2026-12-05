@@ -86,6 +86,16 @@ def po_entries(path):
     return {key: value for key, value in keys if key}
 
 
+def approved_terms():
+    return json.loads((SCRIPTS / "terminology.json").read_text(encoding="utf-8"))
+
+
+def check_terminology(locale, messages):
+    for source, wording in approved_terms().items():
+        require(messages.get(source) == wording[locale],
+                f"{locale}: {source} must read {wording[locale]!r}")
+
+
 def compiled_options(path):
     source = path.read_text(encoding="utf-8")
     match = re.search(r"\bconst options\s*=\s*", source)
@@ -94,7 +104,7 @@ def compiled_options(path):
     return {option["name"]: option for option in options}
 
 
-def dossier(output, units, status):
+def dossier(output, units, status, lot="6A"):
     sections = []
     for _, key, _ in units:
         marker = output / f"{key}.json"
@@ -119,18 +129,22 @@ def dossier(output, units, status):
                         f"<p>{' · '.join(links)}</p>"
                         f'<div class="grid">{"".join(figures)}</div></section>')
     atomic(output / "Dossier.html",
-           '<!doctype html><html lang="es"><meta charset="utf-8"><title>Validación 6A</title>'
+           f'<!doctype html><html lang="es"><meta charset="utf-8"><title>Validación {lot}</title>'
            '<style>body{font:16px system-ui;margin:2rem auto;max-width:1180px;padding:0 1rem}'
            '.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}'
            'img{width:100%;height:auto}figure{margin:0}section{border-top:1px solid #bbb}</style>'
-           '<h1>Validación 6A · EN/ES/CA</h1><p>Abre las capturas a tamaño completo para revisar '
+           f'<h1>Validación {lot} · EN/ES/CA</h1><p>Abre las capturas a tamaño completo para revisar '
            'las etiquetas y su legibilidad. El informe de ayuda compilada se conserva con los '
            'artefactos del bloque de contratos.</p>' + "".join(sections))
 
 
 class Validation(Audit):
-    def __init__(self, evidence, output, work, cache, head, deployment):
-        super().__init__(evidence, output, work, PRODUCT)
+    def __init__(self, evidence, output, work, cache, head, deployment, *,
+                 product=PRODUCT, reference=BASE, lot="6A"):
+        super().__init__(evidence, output, work, product)
+        self.product = product
+        self.reference = reference
+        self.lot = lot
         self.cache = cache
         self.head = head
         self.deployment = deployment
@@ -141,13 +155,13 @@ class Validation(Audit):
         passed = sum(s in ("Verificado", "Reutilizado") for s in self.status.values())
         failed = sum(s == "Error" for s in self.status.values())
         atomic(self.output / "RESUMEN.md", "\n".join([
-            "# Validación local 6A", "", f"- Candidato: `{PRODUCT}`",
+            f"# Validación local {self.lot}", "", f"- Candidato: `{self.product}`",
             f"- Automatizador: `{self.head}`", "",
             "| Comprobación | Resultado |", "| --- | --- |", *rows, "",
             f"{passed} PASS · {failed} FAIL · {len(units)-passed-failed} pendientes", "",
             "[Dossier visual](Dossier.html) · [Registro de ejecución](progreso.log)",
             "", "Revisión visual y aceptación definitiva a cargo del mantenedor.", ""]))
-        dossier(self.output, units, self.status)
+        dossier(self.output, units, self.status, self.lot)
 
     def build(self, out):
         with ZipFile(self.evidence / "evidencia-5D.3.zip") as archive:
@@ -155,23 +169,23 @@ class Validation(Audit):
         require(script.count("git archive 02520b6 ") == 1
                 and script.count("--build-hash 02520b6de0b5f7c490092a00f492523ba244c396") == 1,
                 "Unexpected archived build procedure")
-        script = script.replace("git archive 02520b6 ", f"git archive {PRODUCT} ").replace(
-            "--build-hash 02520b6de0b5f7c490092a00f492523ba244c396", f"--build-hash {PRODUCT}")
+        script = script.replace("git archive 02520b6 ", f"git archive {self.product} ").replace(
+            "--build-hash 02520b6de0b5f7c490092a00f492523ba244c396", f"--build-hash {self.product}")
         build_work = self.work / "native"
         build_work.mkdir()
         (out / "build.sh").write_text(script)
         self.cmd(["bash", out / "build.sh"], out / "build.log",
                  extra_env={"audit_dir": str(build_work), "dependency_cache": str(self.cache)})
         jmo = out / "saRa.jmo"
-        for path in git("ls-tree", "-r", "--name-only", PRODUCT, "--", "R").splitlines():
-            reviewed = subprocess.check_output(["git", "-C", ROOT, "show", f"{PRODUCT}:{path}"])
+        for path in git("ls-tree", "-r", "--name-only", self.product, "--", "R").splitlines():
+            reviewed = subprocess.check_output(["git", "-C", ROOT, "show", f"{self.product}:{path}"])
             require((build_work / "source" / path).read_bytes() == reviewed,
                     f"Native build changed reviewed R file: {path}")
         shutil.copyfile(build_work / "source/saRa_1.0.0.jmo", jmo)
         with ZipFile(jmo) as archive:
             archive.extractall(self.work / "module")
         identity = module_identity(self.work / "module/saRa", jmo)
-        require(identity["build"] == PRODUCT, "Unexpected build metadata")
+        require(identity["build"] == self.product, "Unexpected build metadata")
         json_record(out / "build.json", identity)
 
     def module(self):
@@ -181,7 +195,7 @@ class Validation(Audit):
             jmo = self.output / record["attempt"] / "saRa.jmo"
             with ZipFile(jmo) as archive:
                 archive.extractall(directory)
-            require(module_identity(directory / "saRa", jmo)["build"] == PRODUCT,
+            require(module_identity(directory / "saRa", jmo)["build"] == self.product,
                     "Unexpected checkpoint build")
         return directory / "saRa"
 
@@ -272,29 +286,31 @@ class Validation(Audit):
                 yield "6A", f"{locale}-{case}", lambda out, a=case, l=locale: self.gui(a, l, out)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(*, lot="6A", reference=BASE, product=PRODUCT, validation_type=Validation):
+    parser = argparse.ArgumentParser(description=f"Validación local de {lot} en jamovi")
     parser.add_argument("--evidencias", type=Path, default=Path.home() / "Dropbox/saRa_GUI_Validation")
     parser.add_argument("--salida", type=Path)
     parser.add_argument("--cache", type=Path, default=ROOT / "build")
     args = parser.parse_args()
     evidence, cache = args.evidencias.resolve(), args.cache.resolve()
-    output = (args.salida or evidence / "6A-local").resolve()
+    output = (args.salida or evidence / f"{lot}-local").resolve()
     require(not output.is_relative_to(ROOT) and not evidence.is_relative_to(output)
             and not any(output.is_relative_to(evidence / name) for name in
-                        ("GUI-2", "5B", "5C", "aceptacion-fase-5", "aceptacion-fase-5-automatizada-es")),
+                        ("GUI-2", "5B", "5C", "aceptacion-fase-5", "aceptacion-fase-5-automatizada-es",
+                         *(("6A-local",) if lot == "6B" else ("6B-local",)))),
             "Use a separate evidence directory outside the checkout")
     require(not git("status", "--porcelain", "--untracked-files=all"), "A clean checkout is required")
-    require(not git("diff", "--name-only", PRODUCT, "HEAD", "--", "R", "jamovi", "data",
-                    "DESCRIPTION", "NAMESPACE"), "Application tree differs from reviewed 6A")
+    head = git("rev-parse", "HEAD")
+    product = product or head
+    require(not git("diff", "--name-only", product, head, "--", "R", "jamovi", "data",
+                    "DESCRIPTION", "NAMESPACE"), "Application tree differs from the validation candidate")
     require((cache / "R4.5.0-x64-linux").is_dir(), "Cannot find the existing 5D.3 build cache")
     for name, digest in ARCHIVES.items():
         require(checksum(evidence / name) == digest, f"Incorrect archive SHA-256: {name}")
-    head = git("rev-parse", "HEAD")
     deployment = Path(subprocess.check_output(["flatpak", "info", "--show-location", APP], text=True).strip())
     installed = Path.home() / ".jamovi/modules/saRa"
     require(installed.is_dir() and not output.is_relative_to(installed), "Cannot verify installed maintenance module")
-    identity = {"head": head, "functional": PRODUCT, "reference": BASE, "archives": ARCHIVES,
+    identity = {"head": head, "functional": product, "reference": reference, "archives": ARCHIVES,
                 "runtime": deployment.name, "python": sys.version, "cache": manifest(cache),
                 "maintenance_module": manifest(installed),
                 "r": subprocess.check_output(["Rscript", "--vanilla", "-e",
@@ -312,9 +328,10 @@ def main():
         else:
             json_record(path, identity)
         try:
-            with tempfile.TemporaryDirectory(prefix="6a-", dir=profile) as work:
-                validation = Validation(evidence, output, Path(work), cache, head, deployment)
-                validation.execute("6A")
+            with tempfile.TemporaryDirectory(prefix=f"{lot.lower()}-", dir=profile) as work:
+                validation = validation_type(evidence, output, Path(work), cache, head, deployment,
+                                             product=product, reference=reference, lot=lot)
+                validation.execute(lot)
         finally:
             require(manifest(installed) == identity["maintenance_module"],
                     "Installed maintenance module changed during validation")

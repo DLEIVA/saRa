@@ -937,7 +937,7 @@ msgstr ""
 #: bivmix/options/geomsd.title
 #: numSummary/options/geomsd.title
 msgid "Geometric standard deviation"
-msgstr "Desviación típica geométrica"
+msgstr "Desviación estándar geométrica"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R

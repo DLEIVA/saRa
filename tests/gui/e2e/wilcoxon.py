@@ -163,7 +163,7 @@ def target_pairs(gui):
 
 def plot_address(gui, context, pair):
     from urllib.parse import unquote
-    key = json.dumps(dict(zip(("i1","i2"), pair)), separators=(",",":"))
+    key = json.dumps(dict(zip(("i1","i2"), pair)), ensure_ascii=False, separators=(",",":"))
     expected = f"plotsps/{key}/descps"
 
     def locate():

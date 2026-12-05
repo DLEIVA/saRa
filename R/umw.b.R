@@ -159,8 +159,8 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               if (is.finite(level) && self$options$ciMethod=="exact")
                 groupNotes <- c(groupNotes,
                   jmvcore::format(.('Requested confidence level: {requested}%; reported confidence level: {reported}%.'),
-                    requested=trimws(formatC(100*confInt,format="fg",digits=8,width=0)),
-                    reported=trimws(formatC(100*level,format="fg",digits=8,width=0))))
+                    requested=.saraConfidenceText(100*confInt),
+                    reported=.saraConfidenceText(100*level)))
               else if (!is.finite(level) && is.null(error))
                 groupNotes <- c(groupNotes,
                   .('The confidence method did not return an achieved confidence level; the requested level is shown.'))
@@ -230,10 +230,11 @@ umwClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
          ciTitleString <- .('{ciWidth}% Confidence Interval')
          
          ciTitle <- jmvcore::format(ciTitleString, ciWidth=self$options$ciWidth)
-         cisMed$getColumn('cilMed[1]')$setSuperTitle(ciTitle)
-         cisMed$getColumn('ciuMed[1]')$setSuperTitle(ciTitle)
-         cisMed$getColumn('cilMed[2]')$setSuperTitle(ciTitle)
-         cisMed$getColumn('ciuMed[2]')$setSuperTitle(ciTitle)
+         medianTitle <- jmvcore::format(ciTitleString,ciWidth=.saraConfidenceText(self$options$ciWidth))
+         cisMed$getColumn('cilMed[1]')$setSuperTitle(medianTitle)
+         cisMed$getColumn('ciuMed[1]')$setSuperTitle(medianTitle)
+         cisMed$getColumn('cilMed[2]')$setSuperTitle(medianTitle)
+         cisMed$getColumn('ciuMed[2]')$setSuperTitle(medianTitle)
          cisHL$getColumn('cilHL')$setSuperTitle(ciTitle)
          cisHL$getColumn('ciuHL')$setSuperTitle(ciTitle)
         

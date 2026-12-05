@@ -1,5 +1,15 @@
 # Latest technical report
 
+## 6B — Confianza efectiva y mensajes de Lorenz
+
+El mantenedor comunicó el dictamen independiente favorable de 6A y autorizó su cierre técnico. La corrida registró 33 PASS, 0 FAIL y 0 pendientes en 3 min 28 s, sobre `8bc8c6b` con el automatizador `19a48ca`. Se cotejaron los manifiestos de los 373 artefactos. La aceptación visual se reserva para la revisión acumulada.
+
+Se corrigieron «Desviación estándar geométrica» y «Desviació estàndard geomètrica». El contrato de 6B exige esas cadenas por separado en los PO y los catálogos compilados. El formateador de confianza aplica el redondeo de R al texto, retira ceros finales, conserva valores pequeños en notación científica y aumenta precisión para impedir mostrar como 100 % una confianza inferior. Wilcoxon toma el nivel efectivo del mismo cálculo de DescTools que produce los límites. Los gráficos conservan sus datos y coordenadas. Lorenz envuelve cada línea del mensaje por separado y conserva el motivo localizado.
+
+El formato de celdas de jamovi 2.7.30 se fija por columna y usa las preferencias del cliente. El valor del protocolo es numérico o textual, con formatos de celda de estilo, y carece de un rótulo de presentación alternativo. Sigue pendiente el criterio de hasta dos decimales sin ceros finales con ampliación de precisión para límites indistinguibles. Las celdas conservan los tipos y los valores nativos, incluidos ausente, indefinido e infinito. Los casos con causa conocida conservan sus notas.
+
+El automatizador valida la traducción aprobada, compara el esquema exacto y los resultados numéricos de los métodos exacto y bootstrap, y captura los estados de Mann–Whitney, Wilcoxon y Lorenz en EN/ES/CA. La compilación JMO y la GUI quedan para la terminal Linux. [Validación local](VALIDATION.md#6b--verificación-híbrida-de-presentación)
+
 ## 6A — Capitalización, nomenclatura y ayuda
 
 Base `769dbf3` de `maintenance/1.0.1`, rama `task/6-presentation`. Las modificaciones de ejecución del módulo se limitan a metadatos de texto de YAML, catálogos y nueve cabeceras nativas regeneradas. Los títulos de tablas y gráficos usan title case en EN en el alcance revisado, mientras que los controles mantienen sentence case. Se distinguen, por ejemplo, `Median Confidence Intervals` y `Median confidence intervals`. Se normalizaron Goodman–Kruskal, Somers’ d y Theil’s U. El cuadrado de Spearman se rotula como ρ al cuadrado y conserva `spearmanR2`. Se explicita que f es el mayor de las dos probabilidades direccionales de superioridad, se aclara la ayuda de SP50/SP80 y se corrigió la prueba indicada para los pares de Wilcoxon.

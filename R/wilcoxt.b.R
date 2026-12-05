@@ -16,6 +16,7 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         Ha <- .saraAlternative(self$options$hypothesisps)
 
         hlRecords <- list()
+        medianLevels <- numeric(0)
         for (pair in pairs) {
           if (!.saraCompleteWilcoxonPair(pair))
             next
@@ -35,14 +36,15 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           rankSummary <- .saraPairedRankSummary(column1,column2)
 
           cimed <- matrix(NaN, nrow=2, ncol=2)
+          confidence <- rep(NA_real_, 2L)
           if (self$options$ciMediansps || self$options$plotsps) {
             ciResult <- try(suppressWarnings(.saraMedianIntervals(
-              pairsData,self$options$ciMethodps,confInt,self$options$numR,self=self)),silent=TRUE)
-            if (!jmvcore::isError(ciResult))
-              cimed <- ciResult
-            else
-              self$results$cisMedps$addFootnote(rowKey=pair, 'cilMed[1]',
-                jmvcore::extractErrorMessage(ciResult))
+              pairsData,self$options$ciMethodps,confInt,self$options$numR,self=self,
+              reportConfidence=TRUE)),silent=TRUE)
+            if (!jmvcore::isError(ciResult)) {
+              cimed <- ciResult$values
+              confidence <- ciResult$confidence
+            }
           }
 
           hl <- list(values=rep(NaN, 3), note=NULL, error=NULL)
@@ -63,8 +65,32 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           .saraSetWilcoxonTest(self, pair, statistics, rankSummary$tied)
           medians <- list(med1, med2)
           .saraSetWilcoxonDetails(self, pair, medians, cimed, hl, rankSummary)
+          if (self$options$ciMediansps) {
+            medianLevels <- c(medianLevels,confidence)
+            for (g in seq_len(2L)) {
+              note <- NULL
+              if (!nrow(pairsData))
+                note <- .("No complete observations are available for the selected variables")
+              else if (jmvcore::isError(ciResult))
+                note <- .saraRankTestError(jmvcore::extractErrorMessage(ciResult),self=self)
+              else if (is.finite(confidence[g]) && self$options$ciMethodps=="exact")
+                note <- jmvcore::format(.("Requested confidence level: {requested}%; reported confidence level: {reported}%."),
+                  requested=.saraConfidenceText(100*confInt),
+                  reported=.saraConfidenceText(100*confidence[g]))
+              else if (!is.finite(confidence[g]))
+                note <- .("The confidence method did not return an achieved confidence level; the requested level is shown.")
+              if (!is.null(note))
+                self$results$cisMedps$addFootnote(rowKey=pair,paste0("cilMed[",g,"]"),note)
+            }
+          }
+
           if (self$options$plotsps)
-            .saraSetWilcoxonPlot(self, pair, pairsData, c(med1, med2), cimed)
+            .saraSetWilcoxonPlot(self, pair, pairsData, c(med1, med2), cimed, confidence)
+        }
+        if (self$options$ciMediansps) {
+          title <- .saraMedianConfidenceHeading(medianLevels,confInt,self=self,paired=TRUE)
+          for (column in c("cilMed[1]","ciuMed[1]","cilMed[2]","ciuMed[2]"))
+            self$results$cisMedps$getColumn(column)$setSuperTitle(title)
         }
         if (self$options$ciHLps)
           .saraSetWilcoxonHLHeading(self, hlRecords, confInt)
@@ -92,10 +118,11 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         ciTitleString <- .('{ciWidth}% Confidence Interval')
         
         ciTitle <- jmvcore::format(ciTitleString, ciWidth=self$options$ciWidthps)
-        cisMed$getColumn('cilMed[1]')$setSuperTitle(ciTitle)
-        cisMed$getColumn('ciuMed[1]')$setSuperTitle(ciTitle)
-        cisMed$getColumn('cilMed[2]')$setSuperTitle(ciTitle)
-        cisMed$getColumn('ciuMed[2]')$setSuperTitle(ciTitle)
+        medianTitle <- jmvcore::format(ciTitleString,ciWidth=.saraConfidenceText(self$options$ciWidthps))
+        cisMed$getColumn('cilMed[1]')$setSuperTitle(medianTitle)
+        cisMed$getColumn('ciuMed[1]')$setSuperTitle(medianTitle)
+        cisMed$getColumn('cilMed[2]')$setSuperTitle(medianTitle)
+        cisMed$getColumn('ciuMed[2]')$setSuperTitle(medianTitle)
         cisHL$getColumn('cilHL')$setSuperTitle(ciTitle)
         cisHL$getColumn('ciuHL')$setSuperTitle(ciTitle)
         
@@ -136,7 +163,16 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         }        
       },
       .desc=function(image, ggtheme, theme, ...) {
-        label <- .saraMedianPlotLabel(image$state,self$options$ciWidthps,self=self)
+        confidence <- attr(image$state,"confidence")
+        width <- self$options$ciWidthps
+        if (is.null(confidence) || !length(confidence))
+          label <- .saraMedianPlotLabel(image$state,width,self=self)
+        else if (all(is.finite(confidence)) && length(unique(confidence))==1L)
+          label <- .saraMedianPlotLabel(image$state,100*confidence[1L],self=self)
+        else if (self$options$ciMediansps)
+          label <- .saraMedianPlotLabel(image$state,NA_real_,self=self)
+        else
+          label <- .("Median")
         .saraDrawMedianPlot(image$state,label,ggtheme=ggtheme,theme=theme,
           self=self)
       }
@@ -254,13 +290,15 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     }
 }
 
-.saraSetWilcoxonPlot <- function(self, pair, pairsData, medians, cimed) {
+.saraSetWilcoxonPlot <- function(self, pair, pairsData, medians, cimed, confidence=NULL) {
     image <- self$results$plotsps$get(key=pair)$descps
     plotData <- NULL
     if (nrow(pairsData) > 0) {
         plotData <- .saraMedianPlotData(c(pair$i1,pair$i2),medians,cimed,self=self)
         if (all(is.na(plotData$median)))
             plotData <- NULL
+        else
+            attr(plotData,"confidence") <- confidence
     }
     image$setState(plotData)
 }
