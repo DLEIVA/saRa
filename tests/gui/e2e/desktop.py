@@ -102,7 +102,8 @@ def desktop(module, locale, write_fixture, filename="synthetic.csv", *,
                         lines = source.read_text(errors="replace").splitlines()
                         destination.write_text("\n".join(
                             line for line in lines if not any(token in line.lower() for token in
-                            ("http", "ws:", "wss:", "token", "password", "secret", "auth"))
+                            ("http", "ws:", "wss:", "token", "password", "secret", "auth",
+                             "access_key"))
                         ) + "\n")
 
 

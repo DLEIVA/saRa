@@ -34,7 +34,7 @@ ChatGPT Módulo saRa aprobó `8f6ac573`, el protocolo conjunto y el plan general
 
 ## Fase 6 — 6A listo para revisión independiente
 
-`task/6-presentation` parte de `769dbf3`, el cierre condicionado publicado en mantenimiento. El mantenedor autorizó 6A (F6-01 y F6-02). Se actualizaron títulos, etiquetas, descripciones y catálogos EN/ES/CA. La preparación nativa y las comprobaciones focalizadas pasaron. Quedan la revisión independiente y el recorrido local de presentación y OMV. 6B, 6C y 6D requieren autorización. [Informe](REPORT.md#6a--capitalización-nomenclatura-y-ayuda) · [Validación local](VALIDATION.md#6a--verificación-híbrida-de-presentación)
+`task/6-presentation` parte de `769dbf3`, el cierre condicionado publicado en mantenimiento. El mantenedor autorizó 6A (F6-01 y F6-02). Se actualizaron títulos, etiquetas, descripciones y catálogos EN/ES/CA. La preparación nativa y las comprobaciones focalizadas pasaron. ChatGPT Módulo saRa emitió dictamen favorable sobre `8bc8c6b`. El ejecutor local reúne compilación aislada, contratos, equivalencia focalizada y GUI/OMV EN/ES/CA. Quedan la corrida Linux y la aceptación del mantenedor. 6B, 6C y 6D requieren autorización. [Informe](REPORT.md#6a--capitalización-nomenclatura-y-ayuda) · [Validación local](VALIDATION.md#6a--verificación-híbrida-de-presentación)
 
 ## 5E — Cierre por equivalencia automatizada
 

@@ -8,6 +8,12 @@ Se compararon los 38 YAML con mantenimiento. Hubo deltas de texto en 16 archivos
 
 El ejecutor GUI de 6A reutiliza fixtures, CDP y oráculos numéricos de los recorridos ordinal y Wilcoxon de fase 5. El build local, la GUI y la reapertura del OMV quedan pendientes de la verificación híbrida. El checkpoint se publica para revisión independiente. [Comandos y comprobaciones](VALIDATION.md#6a--verificación-híbrida-de-presentación)
 
+### Automatizador de aceptación 6A
+
+La revisión independiente de `8bc8c6b01a26f49a4b28986cd6b69b1a68724da0` fue favorable. `ejecutar_6A.sh` fija ese árbol e invoca desde una sola entrada el build aislado, la integridad de esquemas y ayudas, la comparación numérica por ID y los recorridos GUI y OMV. Se reutilizan los checkpoints de 5F, el capturador CDP y los escenarios y evidencias de fase 5. Las ayudas se comprueban en el JavaScript y los catálogos compilados. El módulo instalado queda protegido y se compara por huellas antes y después.
+
+Pasaron tres pruebas nuevas del ejecutor, diez pruebas de infraestructura GUI, los comandos de ayuda y sintaxis, el cotejo con las definiciones nativas de la preparación anterior y la comparación R exacta de nueve fixtures pequeños. La compilación JMO y las sesiones gráficas se reservan para la terminal local. [Ejecución y cobertura](VALIDATION.md#6a--verificación-híbrida-de-presentación)
+
 ## Aceptación de fase 5 — recorridos automatizados
 
 El candidato es `b2cc623448ab14a7256addb43ddb59c27601a5e0`. La preparación partió de `task/5-refactoring` limpia en `8eea3976225cb0a59e103fdddd107473b7fb14d1`, igual a la referencia de seguimiento. La consulta SSH al remoto vivo no se pudo resolver por DNS.

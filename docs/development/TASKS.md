@@ -108,7 +108,7 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 | 5E.3 | Validar gráficos en jamovi EN/ES/CA | Ejecutada tras verificar `5bd42c5`. Matriz gráfica y reapertura de OMV completadas. Revisión técnica aprobada y 5E cerrada por equivalencia automatizada. Aceptación manual pendiente. [Evidencia](GUI_VALIDATION.md#5e3--gráficos-categóricos-en-jamovi) |
 | 5F | Auditar la equivalencia acumulada, las suites, la API pública y EN/ES/CA | Cerrada técnicamente tras la revisión independiente de la ejecución local de `68984e9`. Fase 5 cerrada por equivalencia automatizada para `b2cc623`. [Resultados](REPORT.md#5f--cierre-técnico-y-equivalencia-acumulada) |
 | Aceptación manual 5A–5E | Validación acumulada de `b2cc623` | 5 PASS interactivos, 11 PASS y 4 FAIL visuales. Incidencias preexistentes confirmadas. Cierre condicionado aprobado por el mantenedor. Integrada por avance rápido desde `2b1d7b7` hasta `a4120f9`. F6-05 y F6-08 recogen las incidencias. [Resultados](GUI_VALIDATION.md#resultado-final-comunicado-por-el-mantenedor) |
-| 6A | F6-01 y F6-02 | Implementación autorizada y comprobaciones rápidas completas. Pendientes revisión independiente y evidencia GUI local. |
+| 6A | F6-01 y F6-02 | Implementación autorizada y comprobaciones rápidas completas. Dictamen independiente favorable sobre `8bc8c6b`. Automatizador preparado. Pendientes corrida local y aceptación visual. |
 | 6B | F6-03 y F6-04 | Pendiente de autorización. |
 | 6C | F6-05 y F6-06 | Pendiente de autorización. |
 | 6D | F6-07 y F6-08 | Pendiente de autorización. |

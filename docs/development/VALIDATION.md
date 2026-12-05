@@ -42,30 +42,23 @@ La ejecución de fase 5 demostró este flujo de trabajo. El arranque independien
 
 ## 6A — Verificación híbrida de presentación
 
-Desde el checkout de `task/6-presentation` en el checkpoint de revisión, usar la caché existente de 5D.3 o indicar su ruta en `dependency_cache`. La compilación queda aislada y usa el Flatpak instalado. El script archivado se reutiliza con el SHA de 6A. Conservar el módulo instalado de mantenimiento y abrir las sesiones CDP con el módulo extraído.
+Desde el checkout limpio de `task/6-presentation`, en la terminal de la sesión gráfica de Linux:
 
 ```bash
-set -euo pipefail
-candidate=$(git rev-parse HEAD)
-evidence="$HOME/Dropbox/saRa_GUI_Validation"
-profile_base="$HOME/.local/share/saRa-validation"
-mkdir -p "$profile_base"
-audit_dir=$(mktemp -d "$profile_base/6A.XXXXXXXX")
-dependency_cache=$(realpath build)
-export audit_dir dependency_cache
-printf '%s  %s\n' 442e4a7ec170709aae95dad4cb2bf68b2e94be1ea84646a39742f993814aa830 \
-  "$evidence/evidencia-5D.3.zip" | sha256sum --check
-unzip -p "$evidence/evidencia-5D.3.zip" build-candidate.sh |
-  sed "s/02520b6de0b5f7c490092a00f492523ba244c396/$candidate/g; s/git archive 02520b6 /git archive $candidate /" \
-  >"$audit_dir/build.sh"
-bash "$audit_dir/build.sh" >"$audit_dir/build.log" 2>&1
-jmo="$audit_dir/source/saRa_1.0.0.jmo"
-unzip -q "$jmo" -d "$audit_dir/module"
-output="$evidence/6A-$candidate"
-python3 -B tests/gui/e2e/run_6a.py --module "$audit_dir/module/saRa" \
-  --archive "$jmo" --build "$candidate" --output "$output"
+./ejecutar_6A.sh
 ```
 
-El ejecutor verifica el JMO y su copia, ejecuta los oráculos ya existentes de ordinal y Wilcoxon en EN/ES/CA y guarda JSON, capturas y `report.json`. Conservar `build.log` con las evidencias del checkpoint. Para una repetición focalizada se puede usar `--locale es` y otra carpeta de salida.
+El ejecutor fija el candidato revisado `8bc8c6b`, comprueba las huellas de los ZIP 5D.3 y 5E.3 y utiliza la caché existente de compilación. La opción `--cache` admite una ruta alternativa. Compila en un perfil temporal accesible a Flatpak, usando el procedimiento de 5D.3 con acceso acotado y sin red. Extrae el JMO para la GUI y verifica los archivos del módulo de mantenimiento antes y después. Los perfiles de prueba usan copias desechables.
 
-Completar la revisión local sobre los estados ya preparados en 5A, 5B y 5C y una copia de un OMV anterior. Confirmar que conserva selecciones, orden, opciones y cifras con el JMO de 6A. Revisar también el control y la fila de Spearman y su cuadrado, la ayuda y fila de Mann–Whitney f, la ayuda de SP50/SP80, los controles de box plot y la ayuda de pares de Wilcoxon. Cotejar EN/ES/CA y comprobar que las etiquetas literales de datos se conservan. Guardar la evidencia fuera del checkout. La revisión de 6A conserva el cierre y las calificaciones de fase 5.
+La salida predeterminada es `~/Dropbox/saRa_GUI_Validation/6A-local`. Conserva `RESUMEN.md`, `progreso.log`, `Dossier.html`, el JMO y los manifiestos SHA-256 de cada intento satisfactorio. Repite el mismo comando tras una interrupción o un fallo corregido del entorno. Se verifican y reutilizan la compilación, los contratos, la equivalencia numérica y los casos GUI que ya pasaron. Si se altera una entrada o un checkpoint, conserva la evidencia y selecciona otra carpeta con `--salida`. Los fallos GUI dejan captura y diagnóstico del estado CDP si la página llegó a abrirse.
+
+| Criterio | Comprobación automatizada |
+| --- | --- |
+| Capitalización por contexto e IDs | Comparación de todos los YAML con mantenimiento. Se permiten cambios de texto literal. Se contrastan las cabeceras R regeneradas, los catálogos compilados completos y los títulos y controles de los recorridos CDP. |
+| Goodman–Kruskal, Somers’ d y Theil’s U | Controles y filas localizadas nominales y ordinales en EN/ES/CA. Se reutilizan las tablas, oráculos y orientaciones de fase 5. |
+| Box plot, binomial negativa y desviación estándar geométrica | Distinción `Box plot` / `Box Plots` por contexto y controles de los tres análisis descriptivos. Se verifica la opción y el resultado de binomial negativa. |
+| Spearman y Mann–Whitney f | Etiquetas compiladas, descripciones R y ayuda de f. Controles, filas, valores visibles y nombres literales de variables por CDP. |
+| SP50/SP80 y Wilcoxon | Ayudas compiladas y traducidas. Se comprueban los controles SP50/SP80 de los tres análisis, los títulos de Wilcoxon y sus valores mediante el oráculo de fase 5. |
+| Estadística y OMV | Nueve escenarios numéricos focalizados comparados por ID y precisión completa. Apertura y guardado de un OMV de 5E.3 por idioma, con tablas completas, datos, niveles literales, orden y opciones persistidas. |
+
+Las ayudas quedan en `ayudas-y-etiquetas.json` y se verifican sobre los metadatos compilados. El dossier conserva capturas de la interfaz para valorar la presentación. La aceptación corresponde al mantenedor.
