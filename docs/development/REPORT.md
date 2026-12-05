@@ -1,5 +1,20 @@
 # Latest technical report
 
+## 5F — Cierre técnico y equivalencia acumulada
+
+El mantenedor comunicó la aprobación de ChatGPT Módulo saRa tras revisar directamente en Dropbox la ejecución de `68984e91034c9e0187de31c69f82a811d2974270`. Autorizó cerrar 5F y la fase 5 por equivalencia automatizada para `b2cc623448ab14a7256addb43ddb59c27601a5e0`, frente a `2b1d7b7bde308fbfab6b3565c09aa25b73f27fe3`. Al documentar el cierre, HEAD, seguimiento y remoto vivo coincidían en `68984e9` y el árbol estaba limpio. El diff entre el candidato funcional y el checkpoint de ejecución conserva el árbol funcional.
+
+Se cotejó `5F-local/identidad.json` y el SHA-256 de los 136 archivos de los 15 manifiestos. La corrida principal reutilizó las tres unidades de 5F.1 y completó las otras doce en 6 min 2 s según `progreso.log` (07:51:57–07:57:59 UTC). Las seis unidades de equivalencia estricta coincidieron en ambos runtimes. La preparación reprodujo el R versionado y comparó árboles de salida idénticos. Los catálogos extraídos conservaron las 595 entradas de cada idioma ES/CA y sus traducciones. Pasaron las comprobaciones de Node, Python y Bash.
+
+| Suite | Referencia PASS | Candidato PASS | FAIL | WARN | SKIP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R local 4.6.2 y jmvcore 28.3 | 3403 | 3620 | 0 | 0 | 3 |
+| R integrado 4.5.0 y jmvcore 2.7.12 | 3401 | 3618 | 4 | 3 | 0 |
+
+Las incidencias de ambas suites coincidieron con las firmas históricas. Respecto a 5E.2, la diferencia de un PASS en cada suite corresponde al archivo del chequeo estático, que pasó de 143 a 142 aserciones focalizadas al ampliar la cobertura. Los resultados completos, capturas, comandos y manifiestos se conservan en `5F-local`. El resumen generado registra el estado previo a la aprobación técnica y se preserva como evidencia de ejecución. [Evidencias en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation/5F-local)
+
+El flujo híbrido permitió ejecutar las comprobaciones costosas fuera de Codex y revisar posteriormente los resultados a partir de los checkpoints. No se repitieron suites ni matrices para este cierre documental. Se mantienen las diferencias de renderizado de Pie y las incidencias históricas. Quedan pendientes la inspección visual humana, la aceptación manual y una autorización separada para integrar. [Validación conjunta](GUI_VALIDATION.md#validación-visual-y-manual-conjunta-de-5a5e) · [Plan de fase 6](NEXT_TASK_REVIEW.md#fase-6--terminología-y-presentación)
+
 ## 5F — Preparación de la ejecución híbrida
 
 La preparación partió de `d801122be3b247b83ca5b2245600b11124917735`, con HEAD, seguimiento y remoto vivo coincidentes y árbol limpio. El software que auditará el ejecutor es `b2cc623`. Los cambios de pruebas se limitan a `test-categorical-plot-theme.R`. El chequeo recorre el AST de los siete archivos de implementación de fase 5, conserva los dos puntos de entrada anteriores y tiene controles para una exportación inexistente, `:::`, `getFromNamespace` y un helper omitido. La comprobación de despacho dinámico verifica las exportaciones estadísticas que se usan en las distribuciones.

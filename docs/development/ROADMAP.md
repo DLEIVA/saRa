@@ -5,7 +5,7 @@
 2. Native plot palettes and native table footnotes (done).
 3. Native i18n, dynamic templates, Spanish/Catalan catalogue recovery and technical audit (done).
 4. UI and behavior (closed in 4E.6): A inventory, B dependencies, C layout, D frequency updates and E global audit. Linux acceptance and fast-forward integration are recorded in [Report](REPORT.md). F4-08 panel scroll persists and phase 4D has no demonstrated GUI performance gain. F4E.4-06 remains a design decision about explicitly admitting ordinal variables in Categorical Data. Upstream issues remain tracked in [Known issues](KNOWN_ISSUES.md).
-5. Behaviour-preserving refactoring from `2b1d7b7`.
+5. Refactorización desde `2b1d7b7`, cerrada técnicamente por equivalencia automatizada para `b2cc623`. Inspección visual humana y aceptación manual pendientes.
    - 5A — Shared nominal and ordinal contingency-table constructor. Aceptada por equivalencia automatizada.
    - 5B.1 — Separar cálculo, presentación, notas y preparación de gráficos ordinales. Equivalencia inicial verificada en R local.
    - 5B.2 — Auditoría de equivalencia estadística completada para `497e15d`.
@@ -21,8 +21,8 @@
      - 5E.2 — Auditoría ejecutada en R local e integrado. Equivalencia funcional exacta y preparación nativa verificada. Aprobación condicionada satisfecha con `5bd42c5` y las suites completas de ambos entornos.
      - 5E.3 — Validación gráfica y de persistencia ejecutada en jamovi EN/ES/CA. Revisión técnica aprobada. Pendientes inspección visual humana y aceptación manual.
      - Plan aprobado en `6c5e44e`. Tras aprobar 5E.1 en `86dd04c`, se autorizó y ejecutó 5E.2. 5E.3 quedó autorizada tras verificar la corrección de pruebas de 5E.2.
-   - 5F — Auditoría integrada y ampliación del chequeo estático a las funciones auxiliares extraídas. [Plan técnico aprobado](NEXT_TASK_REVIEW.md#5f--auditoría-integrada-de-la-fase-5). Infraestructura preparada. [Ejecución híbrida local pendiente](VALIDATION.md#ejecución-híbrida-local-de-5f).
-6. Terminology and presentation (F6-01 through F6-07 remain open): title case result/group headings, sentence case controls/columns, consistent Goodman–Kruskal, Somers d, Theil U, box plot, negative binomial, geometric SD; clarify f statistic, SP50/SP80, Spearman rho, typos. Effective median CI display up to two decimals without redundant zeros, retain full precision and consistent MW/Wilcoxon headers/notes/plots. Preserve newline in Lorenz unavailable reason. Fix incorrect t-test wording in Wilcoxon pairs description. Review NaN presentation without changing statistical meaning.
+   - 5F — Auditoría integrada y ampliación del chequeo estático a las funciones auxiliares extraídas. [Plan técnico aprobado](NEXT_TASK_REVIEW.md#5f--auditoría-integrada-de-la-fase-5). Ejecución híbrida local aprobada técnicamente: 15 unidades verificadas. [Informe](REPORT.md#5f--cierre-técnico-y-equivalencia-acumulada).
+6. Terminología y presentación (F6-01–07 abiertos). [Plan pendiente de revisión independiente](NEXT_TASK_REVIEW.md#fase-6--terminología-y-presentación). Alcance: title case result/group headings, sentence case controls/columns, consistent Goodman–Kruskal, Somers d, Theil U, box plot, negative binomial, geometric SD; clarify f statistic, SP50/SP80, Spearman rho, typos. Effective median CI display up to two decimals without redundant zeros, retain full precision and consistent MW/Wilcoxon headers/notes/plots. Preserve newline in Lorenz unavailable reason. Fix incorrect t-test wording in Wilcoxon pairs description. Review NaN presentation without changing statistical meaning.
    - F6-05 — Unify initial analysis states so the title appears first and pertinent results are added when available.
    - F6-06 — Omit normality notes when no variables or pertinent results are present.
    - F6-07 — Remove unnecessary blank space and review translated titles and messages in distribution error states.

@@ -32,6 +32,8 @@ Cada reanudación contrasta las versiones registradas de R, paquetes principales
 
 5F.1 verifica contratos versionados, manifiestos y runtimes. 5F.2 reutiliza las capturas R de distribuciones y datos categóricos contra los dos extremos y añade una captura acumulada de tablas bivariantes, asociación ordinal y Wilcoxon. 5F.3 ejecuta las suites completas con recuentos y firmas de incidencias históricas, y verifica Node, Python y Bash. 5F.4 ejecuta la preparación nativa aislada y coteja catálogos extraídos y archivos generados. Las matrices gráficas de 5A–5E se acreditan con sus huellas; cualquier repetición gráfica requiere autorización posterior. La ejecución conserva la inspección visual humana y la aceptación manual como pendientes. Para revisión posterior, compartir `RESUMEN.md` y los artefactos de las unidades relevantes.
 
+La ejecución de fase 5 demostró este flujo de trabajo. El arranque independiente reutilizó tres unidades y completó doce en 6 min 2 s. El mantenedor comunicó que ChatGPT Módulo saRa pudo revisar los resultados directamente en Dropbox. Para las fases posteriores y `feature/regression`, conservar la misma división de trabajo. Usar los fixtures, comparadores y evidencias previos cuando su identidad siga verificada. [Resultados de 5F](REPORT.md#5f--cierre-técnico-y-equivalencia-acumulada)
+
 ## Temporary test artefacts
 
 - Create a dedicated temporary directory outside the checkout with `mktemp -d`. Set `TMPDIR` to it before launching R and direct test logs and other configurable outputs there.
