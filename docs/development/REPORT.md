@@ -17,6 +17,10 @@ Verificados los 93 artefactos de 5A–5D. Dos preparaciones sobre una copia cons
 
 La ejecución final en ES verificó los cinco bloques y sus 167 artefactos, con 5 PASS y 0 FAIL. El mantenedor comunicó 11 PASS y 4 FAIL visuales. Se cotejaron las 12 capturas de estado ordinal de inicio y retirada de GUI-2 bajo su manifiesto fijado, el ZIP 5D.3 y los PNG completos de t recuperada. La comparación confirma dos incidencias preexistentes. Se propone cierre condicionado, pendiente de decisión expresa, y seguimiento de los cuatro FAIL en F6-05 y F6-08. El código funcional de `b2cc623` queda intacto. [Desglose y referencias](GUI_VALIDATION.md#resultado-final-comunicado-por-el-mantenedor)
 
+### Cierre condicionado e integración
+
+ChatGPT Módulo saRa emitió dictamen favorable sobre `a4120f9edd7926d88964a3b798b6ba5793139e9f`. El mantenedor aprobó el cierre condicionado por equivalencia funcional y gráfica y la integración, conservando 11 PASS y 4 FAIL visuales. Los cuatro FAIL se trasladan a F6-05 y F6-08. La rama de mantenimiento y su referencia viva partían de `2b1d7b7`, ancestro del checkpoint revisado. La rama de trabajo y su referencia viva coincidían en `a4120f9`. Pasaron `git fsck --connectivity-only --no-dangling` y la comparación del árbol funcional con `b2cc623`. La integración avanzó por fast-forward.
+
 ## Instalación para la aceptación manual y aprobación de fase 6
 
 El mantenedor comunicó que ChatGPT Módulo saRa aprobó `940dec632759bb62d460148b9c9f6843a0b381f2` y ambos bloques preparatorios. HEAD, seguimiento y remoto vivo coincidían y el árbol estaba limpio. Autorizó instalar el JMO de `b2cc623` en jamovi Linux y registrar las precisiones del inventario de fase 6.

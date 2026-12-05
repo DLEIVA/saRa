@@ -5,7 +5,7 @@
 2. Native plot palettes and native table footnotes (done).
 3. Native i18n, dynamic templates, Spanish/Catalan catalogue recovery and technical audit (done).
 4. UI and behavior (closed in 4E.6): A inventory, B dependencies, C layout, D frequency updates and E global audit. Linux acceptance and fast-forward integration are recorded in [Report](REPORT.md). F4-08 panel scroll persists and phase 4D has no demonstrated GUI performance gain. F4E.4-06 remains a design decision about explicitly admitting ordinal variables in Categorical Data. Upstream issues remain tracked in [Known issues](KNOWN_ISSUES.md).
-5. Refactorización desde `2b1d7b7`, cerrada técnicamente por equivalencia automatizada para `b2cc623`. Corrida interactiva 5/5 PASS e inspección visual 11 PASS y 4 FAIL. Propuesta de cierre condicionado por incidencias preexistentes F6-05 y F6-08, pendiente de decisión del mantenedor.
+5. Refactorización desde `2b1d7b7`, cerrada técnicamente por equivalencia automatizada para `b2cc623`. Corrida interactiva 5/5 PASS e inspección visual 11 PASS y 4 FAIL. Cierre condicionado aprobado e integrado. Las incidencias preexistentes se trasladan a F6-05 y F6-08.
    - 5A — Shared nominal and ordinal contingency-table constructor. Aceptada por equivalencia automatizada.
    - 5B.1 — Separar cálculo, presentación, notas y preparación de gráficos ordinales. Equivalencia inicial verificada en R local.
    - 5B.2 — Auditoría de equivalencia estadística completada para `497e15d`.

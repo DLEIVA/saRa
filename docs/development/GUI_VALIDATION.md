@@ -65,7 +65,7 @@ En 5B, al retirar una variable de `bivord`, permanecen visibles tres tablas sin 
 
 En 5D, el pie de los cinco gráficos t(1) en ES pierde el inicio de «El gráfico» por el borde izquierdo. Los PNG completos de 900 × 400 del estado `repaired` coinciden byte a byte entre la referencia `8818d5a`, el candidato `02520b6` y el estado `t-recuperada` de `b2cc623`. El PNG de densidad tiene SHA-256 `60fae2b5a1fb8964e2fe02f2493f9b2a27cea9857174ed2b05dfcdfccc69075f` en los tres. El recorte ya está en el recurso original, antes de mostrarlo en el dossier. Se incorpora F6-08 para adaptar los mensajes al ancho del gráfico.
 
-Los dos hallazgos son preexistentes en los escenarios comparados. Se propone que el mantenedor apruebe el cierre condicionado de fase 5, conservando los cuatro FAIL y trasladando las correcciones visuales a F6-05 y F6-08. La integración tiene autorización propia. [Corrida final en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation/aceptacion-fase-5-automatizada-es) · [Inventario de fase 6](PHASE_6_INVENTORY.md)
+Los dos hallazgos son preexistentes en los escenarios comparados. El mantenedor aprobó el cierre condicionado de fase 5, conservó los cuatro FAIL y trasladó las correcciones visuales a F6-05 y F6-08. También autorizó integrar el checkpoint revisado `a4120f9` en mantenimiento. [Corrida final en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation/aceptacion-fase-5-automatizada-es) · [Inventario de fase 6](PHASE_6_INVENTORY.md)
 
 ## 5E.3 — Gráficos categóricos en jamovi
 
