@@ -63,12 +63,12 @@ options:
             `TRUE` or `FALSE` (default: `FALSE`), provide total percentages
 
     - name: gammaGK
-      title: "Goodman-Kruskal's \u03B3"
+      title: "Goodman–Kruskal \u03B3"
       type: Bool
       default: false
       description:
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provide Goodman-Kruskal's gamma association index for ordinal variables.
+            `TRUE` or `FALSE` (default: `FALSE`), provide Goodman–Kruskal gamma association index for ordinal variables.
 
     - name: tauKa
       title: "Kendall's \u03C4-a"
@@ -95,28 +95,28 @@ options:
             `TRUE` or `FALSE` (default: `TRUE`), provide Kendall's tau-c association index for ordinal variables.     
             
     - name: dSommerR
-      title: "Somers' d (rows)"
+      title: "Somers’ d (rows)"
       type: Bool
       default: false
       description:
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provide Somers' d association index for ordinal variables (rows dependent).
+            `TRUE` or `FALSE` (default: `FALSE`), provide Somers’ d association index for ordinal variables (rows dependent).
             
     - name: dSommerC
-      title: "Somers' d (columns)"
+      title: "Somers’ d (columns)"
       type: Bool
       default: false
       description:
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provide Somers' d association index for ordinal variables (columns dependent).            
+            `TRUE` or `FALSE` (default: `FALSE`), provide Somers’ d association index for ordinal variables (columns dependent).
       
     - name: dSommerS
-      title: "Somers' d (symmetric)"
+      title: "Somers’ d (symmetric)"
       type: Bool
       default: false
       description:
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provide Somers' d association index for ordinal variables (symmetric).      
+            `TRUE` or `FALSE` (default: `FALSE`), provide Somers’ d association index for ordinal variables (symmetric).
             
     - name: eWilson
       title: "Wilson's e"

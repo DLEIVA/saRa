@@ -138,7 +138,7 @@ items:
         - name: t[lambdaGKab]
           title: ''
           type: text
-          content: "\u03BB (rows dependent)"
+          content: "Goodman–Kruskal \u03BB (rows dependent)"
           visible: (lambdaGKab)
         
         - name: v[lambdaGKab]
@@ -148,7 +148,7 @@ items:
         - name: t[lambdaGKba]
           title: ''
           type: text
-          content: "\u03BB (columns dependent)"
+          content: "Goodman–Kruskal \u03BB (columns dependent)"
           visible: (lambdaGKba)
         
         - name: v[lambdaGKba]
@@ -158,7 +158,7 @@ items:
         - name: t[lambdaGKsym]
           title: ''
           type: text
-          content: "\u03BB (symmetric)"
+          content: "Goodman–Kruskal \u03BB (symmetric)"
           visible: (lambdaGKsym)
         
         - name: v[lambdaGKsym]
@@ -168,7 +168,7 @@ items:
         - name: t[tauGKab]
           title: ''
           type: text
-          content: "\u03C4 (rows dependent)"
+          content: "Goodman–Kruskal \u03C4 (rows dependent)"
           visible: (tauGKab)
         
         - name: v[tauGKab]
@@ -178,7 +178,7 @@ items:
         - name: t[tauGKba]
           title: ''
           type: text
-          content: "\u03C4 (columns dependent)"
+          content: "Goodman–Kruskal \u03C4 (columns dependent)"
           visible: (tauGKba)
         
         - name: v[tauGKba]
@@ -188,7 +188,7 @@ items:
         - name: t[theilab]
           title: ''
           type: text
-          content: "Theil's U (rows dependent)"
+          content: "Theil’s U (rows dependent)"
           visible: (theilab)
         
         - name: v[theilab]
@@ -198,7 +198,7 @@ items:
         - name: t[theilba]
           title: ''
           type: text
-          content: "Theil's U (columns dependent)"
+          content: "Theil’s U (columns dependent)"
           visible: (theilba)
         
         - name: v[theilba]
@@ -208,7 +208,7 @@ items:
         - name: t[theilsym]
           title: ''
           type: text
-          content: "Theil's U (symmetric)"
+          content: "Theil’s U (symmetric)"
           visible: (theilsym)
         
         - name: v[theilsym]
@@ -216,7 +216,7 @@ items:
           visible: (theilsym)  
 
     - name: mosaicplot
-      title: Mosaic plot
+      title: Mosaic Plot
       type: Image
       width: 450
       height: 400
@@ -225,7 +225,7 @@ items:
       requiresData: true
           
     - name: barplot
-      title: Bar plot
+      title: Bar Plot
       type: Image
       width: 450
       height: 400

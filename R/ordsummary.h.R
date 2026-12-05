@@ -331,7 +331,7 @@ ordSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Array$new(
                 options=options,
                 name="frequencies",
-                title="Frequency distribution",
+                title="Frequency Distribution",
                 visible="(freq)",
                 items="(vars)",
                 clearWith=list(
@@ -441,9 +441,11 @@ ordSummaryBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param pcValues a comma-separated list (default: 25,50,75) specifying the
 #'   percentiles
 #' @param h1 \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
-#'   percentile skewness over the central 50\% (SP50)
+#'   percentile skewness based on the median and the bounds of the central 50\%
+#'   of the data (SP50).
 #' @param h3 \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
-#'   percentile skewness over the central 80\% (SP80)
+#'   percentile skewness based on the median and the bounds of the central 80\%
+#'   of the data (SP80).
 #' @param k2 \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide the
 #'   K2 index
 #' @param k3 \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide the

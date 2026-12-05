@@ -1,5 +1,13 @@
 # Latest technical report
 
+## 6A — Capitalización, nomenclatura y ayuda
+
+Base `769dbf3` de `maintenance/1.0.1`, rama `task/6-presentation`. Las modificaciones de ejecución del módulo se limitan a metadatos de texto de YAML, catálogos y nueve cabeceras nativas regeneradas. Los títulos de tablas y gráficos usan title case en EN en el alcance revisado, mientras que los controles mantienen sentence case. Se distinguen, por ejemplo, `Median Confidence Intervals` y `Median confidence intervals`. Se normalizaron Goodman–Kruskal, Somers’ d y Theil’s U. El cuadrado de Spearman se rotula como ρ al cuadrado y conserva `spearmanR2`. Se explicita que f es el mayor de las dos probabilidades direccionales de superioridad, se aclara la ayuda de SP50/SP80 y se corrigió la prueba indicada para los pares de Wilcoxon.
+
+Se compararon los 38 YAML con mantenimiento. Hubo deltas de texto en 16 archivos. Coincidieron IDs, opciones, tipos, valores por defecto, visibilidad, expresiones y estructura. Los dos catálogos nativos quedaron en 593 claves traducidas cada uno, con 29 altas y 31 bajas. Se conservó la traducción de todas las claves comunes. `msgfmt --check-format` pasó en ambos idiomas. R 4.6.2, jmvtools 28.4 y jmvcore 28.3. La preparación nativa aislada detectó jamovi 2.7.30 y reprodujo las cabeceras byte a byte, incluidos los espacios de fin de línea del generador. Pasaron 40 aserciones focalizadas en R y diez pruebas Python de infraestructura GUI.
+
+El ejecutor GUI de 6A reutiliza fixtures, CDP y oráculos numéricos de los recorridos ordinal y Wilcoxon de fase 5. El build local, la GUI y la reapertura del OMV quedan pendientes de la verificación híbrida. El checkpoint se publica para revisión independiente. [Comandos y comprobaciones](VALIDATION.md#6a--verificación-híbrida-de-presentación)
+
 ## Aceptación de fase 5 — recorridos automatizados
 
 El candidato es `b2cc623448ab14a7256addb43ddb59c27601a5e0`. La preparación partió de `task/5-refactoring` limpia en `8eea3976225cb0a59e103fdddd107473b7fb14d1`, igual a la referencia de seguimiento. La consulta SSH al remoto vivo no se pudo resolver por DNS.

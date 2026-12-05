@@ -72,12 +72,12 @@ options:
             `TRUE` or `FALSE` (default: `FALSE`), provide Pearson's coefficient of determination for numeric variables.
 
     - name: spearmanR2
-      title: "Spearman's R\u00B2"
+      title: "Squared Spearman's ρ"
       type: Bool
       default: false
       description:
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provide Spearman's coefficient of determination for numeric variables.
+            `TRUE` or `FALSE` (default: `FALSE`), provide the square of Spearman's rank correlation for numeric variables.
 
     - name: kendallR2
       title: "Squared Kendall's τ"

@@ -39,3 +39,33 @@ La ejecución de fase 5 demostró este flujo de trabajo. El arranque independien
 - Create a dedicated temporary directory outside the checkout with `mktemp -d`. Set `TMPDIR` to it before launching R and direct test logs and other configurable outputs there.
 - Capture the tracked, untracked and ignored Git status before and after the run. Review any new paths, including default graphics outputs such as `Rplots.pdf`. If a test writes relative to the working directory and its output cannot be redirected, run the suite from an isolated copy of the source outside the repository.
 - After checking the results, retain audit logs outside the repository and clean up only files confirmed to belong to the run. Preserve existing local files. Verify the repository status again before staging.
+
+## 6A — Verificación híbrida de presentación
+
+Desde el checkout de `task/6-presentation` en el checkpoint de revisión, usar la caché existente de 5D.3 o indicar su ruta en `dependency_cache`. La compilación queda aislada y usa el Flatpak instalado. El script archivado se reutiliza con el SHA de 6A. Conservar el módulo instalado de mantenimiento y abrir las sesiones CDP con el módulo extraído.
+
+```bash
+set -euo pipefail
+candidate=$(git rev-parse HEAD)
+evidence="$HOME/Dropbox/saRa_GUI_Validation"
+profile_base="$HOME/.local/share/saRa-validation"
+mkdir -p "$profile_base"
+audit_dir=$(mktemp -d "$profile_base/6A.XXXXXXXX")
+dependency_cache=$(realpath build)
+export audit_dir dependency_cache
+printf '%s  %s\n' 442e4a7ec170709aae95dad4cb2bf68b2e94be1ea84646a39742f993814aa830 \
+  "$evidence/evidencia-5D.3.zip" | sha256sum --check
+unzip -p "$evidence/evidencia-5D.3.zip" build-candidate.sh |
+  sed "s/02520b6de0b5f7c490092a00f492523ba244c396/$candidate/g; s/git archive 02520b6 /git archive $candidate /" \
+  >"$audit_dir/build.sh"
+bash "$audit_dir/build.sh" >"$audit_dir/build.log" 2>&1
+jmo="$audit_dir/source/saRa_1.0.0.jmo"
+unzip -q "$jmo" -d "$audit_dir/module"
+output="$evidence/6A-$candidate"
+python3 -B tests/gui/e2e/run_6a.py --module "$audit_dir/module/saRa" \
+  --archive "$jmo" --build "$candidate" --output "$output"
+```
+
+El ejecutor verifica el JMO y su copia, ejecuta los oráculos ya existentes de ordinal y Wilcoxon en EN/ES/CA y guarda JSON, capturas y `report.json`. Conservar `build.log` con las evidencias del checkpoint. Para una repetición focalizada se puede usar `--locale es` y otra carpeta de salida.
+
+Completar la revisión local sobre los estados ya preparados en 5A, 5B y 5C y una copia de un OMV anterior. Confirmar que conserva selecciones, orden, opciones y cifras con el JMO de 6A. Revisar también el control y la fila de Spearman y su cuadrado, la ayuda y fila de Mann–Whitney f, la ayuda de SP50/SP80, los controles de box plot y la ayuda de pares de Wilcoxon. Cotejar EN/ES/CA y comprobar que las etiquetas literales de datos se conservan. Guardar la evidencia fuera del checkout. La revisión de 6A conserva el cierre y las calificaciones de fase 5.

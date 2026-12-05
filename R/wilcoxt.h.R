@@ -161,7 +161,7 @@ wilcoxTResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="wilcoxttest",
-                title="Wilcoxon T test and effect sizes",
+                title="Wilcoxon T Test and Effect Sizes",
                 rows="(pairs)",
                 visible="(wilcoxon || zstatps || rankCorrps)",
                 clearWith=list(
@@ -230,7 +230,7 @@ wilcoxTResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cisMedps",
-                title="Median confidence intervals",
+                title="Median Confidence Intervals",
                 visible="(ciMediansps)",
                 rows="(pairs)",
                 clearWith=list(
@@ -279,7 +279,7 @@ wilcoxTResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cisHLps",
-                title="Hodges-Lehmann confidence intervals",
+                title="Hodges-Lehmann Confidence Intervals",
                 visible="(ciHLps)",
                 rows="(pairs)",
                 clearWith=list(
@@ -308,7 +308,7 @@ wilcoxTResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="descps",
-                title="Variable descriptives",
+                title="Variable Descriptives",
                 visible="(descps)",
                 rows=0,
                 clearWith=list(

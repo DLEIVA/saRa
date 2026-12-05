@@ -174,7 +174,7 @@ def plot_address(gui, context, pair):
     return until(locate, f"Wilcoxon plot node for {pair}")
 
 
-def scenario(gui, tr, capture, *, acceptance=False):
+def scenario(gui, tr, capture, *, acceptance=False, captions=CAPTIONS):
     reference = json.loads(Path(__file__).with_name("wilcoxon-reference.json").read_text())
     gui.open("wilcoxT")
 
@@ -222,7 +222,7 @@ def scenario(gui, tr, capture, *, acceptance=False):
         require(tr("Wilcoxon T Test") in state["titles"], f"Localized analysis title at {stage}")
         tables = {table["id"]: table for table in state["tables"]}
         if complete:
-            require([tables[key]["caption"] for key in IDS] == list(map(tr,CAPTIONS)),
+            require([tables[key]["caption"] for key in IDS] == list(map(tr, captions)),
                     f"Localized rebuilt table titles at {stage}")
             for index, pair in enumerate(pairs):
                 if all(pair):

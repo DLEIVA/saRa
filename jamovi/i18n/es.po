@@ -68,8 +68,7 @@ msgstr "%"
 msgid "% of data"
 msgstr "% de datos"
 
-#: R/bivcat.b.R
-#: R/bivord.b.R
+#: R/contingency-tables.R
 msgid "% of total"
 msgstr "% del total"
 
@@ -87,13 +86,11 @@ msgstr "% de recorte"
 msgid "% winsor"
 msgstr "% de winsorización"
 
-#: R/bivcat.b.R
-#: R/bivord.b.R
+#: R/contingency-tables.R
 msgid "% within column"
 msgstr "% por columna"
 
-#: R/bivcat.b.R
-#: R/bivord.b.R
+#: R/contingency-tables.R
 msgid "% within row"
 msgstr "% por fila"
 
@@ -148,6 +145,10 @@ msgstr "Datos para ilustrar modelos de mediación simple"
 #: bivcat/results/freqs.description
 msgid "A frequencies table"
 msgstr "Tabla de frecuencias"
+
+#: wilcoxT/options/pairs.description.ui
+msgid "A paired Wilcoxon signed-rank test is performed for each pair."
+msgstr "Se realiza una prueba de rangos con signo de Wilcoxon para cada par."
 
 #: umw/results/cisHL.description
 #: wilcoxT/results/cisHLps.description
@@ -233,8 +234,11 @@ msgid "All observations are tied"
 msgstr "Todas las observaciones están empatadas"
 
 #: bivord/options/alluvial.title
-#: bivord/results/alluvial.title
 msgid "Alluvial plot"
+msgstr "Gráfico aluvial"
+
+#: bivord/results/alluvial.title
+msgid "Alluvial Plot"
 msgstr "Gráfico aluvial"
 
 #: umw/options/hypothesis.title
@@ -315,12 +319,15 @@ msgid "Average rank"
 msgstr "Rango medio"
 
 #: bivcat/options/barplot.title
-#: bivcat/results/barplot.title
 #: bivord/options/barplot.title
-#: bivord/results/barplot.title
 #: catSummary/options/bar.title
 #: ordSummary/options/bar.title
 msgid "Bar plot"
+msgstr "Gráfico de barras"
+
+#: bivcat/results/barplot.title
+#: bivord/results/barplot.title
+msgid "Bar Plot"
 msgstr "Gráfico de barras"
 
 #: ordSummary/ui[3][0][0][0].label
@@ -465,9 +472,25 @@ msgstr "Columna"
 msgid "Columns"
 msgstr "Columnas"
 
-#: umw/options/fstat.description.ui
-msgid "compute f statistic."
-msgstr "Calcular el estadístico f."
+#: bivmix/options/h1.description.ui
+#: numSummary/options/h1.description.ui
+#: ordSummary/options/h1.description.ui
+msgid ""
+"Compute percentile skewness using the median and the bounds of the central "
+"50% of the data."
+msgstr ""
+"Calcula la asimetría percentílica usando la mediana y los límites del 50 % "
+"central de los datos."
+
+#: bivmix/options/h3.description.ui
+#: numSummary/options/h3.description.ui
+#: ordSummary/options/h3.description.ui
+msgid ""
+"Compute percentile skewness using the median and the bounds of the central "
+"80% of the data."
+msgstr ""
+"Calcula la asimetría percentílica usando la mediana y los límites del 80 % "
+"central de los datos."
 
 #: umw/options/pSup.description.ui
 msgid "compute probability of superiority index."
@@ -477,6 +500,14 @@ msgstr "Calcular el índice de probabilidad de superioridad."
 #: wilcoxT/options/rankCorrps.description.ui
 msgid "compute rank biserial correlation."
 msgstr "Calcular la correlación biserial de rangos."
+
+#: umw/options/fstat.description.ui
+msgid ""
+"Compute the Mann–Whitney f statistic, the larger of the two directional "
+"probabilities of superiority."
+msgstr ""
+"Calcula el estadístico f de Mann–Whitney, la mayor de las dos probabilidades "
+"de superioridad direccionales."
 
 #: R/bivord.b.R
 msgid "Concordant pairs"
@@ -789,7 +820,7 @@ msgstr "Excluir casos según análisis"
 msgid "Exclude cases listwise"
 msgstr "Excluir casos según lista de variables"
 
-#: R/bivcat.b.R
+#: R/contingency-tables.R
 msgid "Expected"
 msgstr "Esperadas"
 
@@ -797,7 +828,6 @@ msgstr "Esperadas"
 msgid "Expected counts"
 msgstr "Frecuencias esperadas"
 
-#: R/contvars.b.R
 #: R/distribution-plots.R
 #: contvars/options/cdistros/exp.title
 msgid "Exponential"
@@ -806,11 +836,6 @@ msgstr "Exponencial"
 #: contvars/options/cdistros/fdist.title
 msgid "F distribution"
 msgstr "Distribución F"
-
-#: umw/options/fstat.title
-#: umw/results/mwutest.columns.content
-msgid "f statistic"
-msgstr "Estadístico f"
 
 #: contvars/results/Contprobstab.columns.title
 msgid "f(x)"
@@ -875,7 +900,7 @@ msgstr "Tablas de frecuencias y odds"
 #: catSummary/results/frequencies.title
 #: numSummary/results/frequencies.title
 #: ordSummary/results/frequencies.title
-msgid "Frequency distribution"
+msgid "Frequency Distribution"
 msgstr "Distribución de frecuencias"
 
 #: numSummary/options/freq.title
@@ -949,30 +974,35 @@ msgstr "Gini y Gini normalizado"
 msgid "ginzberg"
 msgstr "ginzberg"
 
-#: bivcat/options/lambdaGKba.title
-msgid "Goodman-Kruskal λ (columns dep.)"
-msgstr "λ de Goodman-Kruskal (columnas dep.)"
-
-#: bivcat/options/lambdaGKab.title
-msgid "Goodman-Kruskal λ (rows dep.)"
-msgstr "λ de Goodman-Kruskal (filas dep.)"
-
-#: bivcat/options/lambdaGKsym.title
-msgid "Goodman-Kruskal λ (symmetric)"
-msgstr "λ de Goodman-Kruskal (simétrica)"
-
-#: bivcat/options/tauGKba.title
-msgid "Goodman-Kruskal τ (columns dep.)"
-msgstr "τ de Goodman-Kruskal (columnas dep.)"
-
-#: bivcat/options/tauGKab.title
-msgid "Goodman-Kruskal τ (rows dep.)"
-msgstr "τ de Goodman-Kruskal (filas dep.)"
-
 #: bivord/options/gammaGK.title
 #: bivord/results/asocind.columns.content
-msgid "Goodman-Kruskal's γ"
-msgstr "γ de Goodman-Kruskal"
+msgid "Goodman–Kruskal γ"
+msgstr "γ de Goodman–Kruskal"
+
+#: bivcat/options/lambdaGKba.title
+#: bivcat/results/errorind.columns.content
+msgid "Goodman–Kruskal λ (columns dependent)"
+msgstr "λ de Goodman–Kruskal (columnas dependientes)"
+
+#: bivcat/options/lambdaGKab.title
+#: bivcat/results/errorind.columns.content
+msgid "Goodman–Kruskal λ (rows dependent)"
+msgstr "λ de Goodman–Kruskal (filas dependientes)"
+
+#: bivcat/options/lambdaGKsym.title
+#: bivcat/results/errorind.columns.content
+msgid "Goodman–Kruskal λ (symmetric)"
+msgstr "λ de Goodman–Kruskal (simétrica)"
+
+#: bivcat/options/tauGKba.title
+#: bivcat/results/errorind.columns.content
+msgid "Goodman–Kruskal τ (columns dependent)"
+msgstr "τ de Goodman–Kruskal (columnas dependientes)"
+
+#: bivcat/options/tauGKab.title
+#: bivcat/results/errorind.columns.content
+msgid "Goodman–Kruskal τ (rows dependent)"
+msgstr "τ de Goodman–Kruskal (filas dependientes)"
 
 #: testnorm/results/normtests.columns.title
 #: umw/results/cisMed.columns.title
@@ -1012,7 +1042,7 @@ msgid "Group by (optional)"
 msgstr "Agrupar por (opcional)"
 
 #: umw/results/desc.title
-msgid "Group descriptives"
+msgid "Group Descriptives"
 msgstr "Estadísticos descriptivos por grupos"
 
 #: umw/options/ciMedians.title
@@ -1099,7 +1129,7 @@ msgstr ""
 
 #: umw/results/cisHL.title
 #: wilcoxT/results/cisHLps.title
-msgid "Hodges-Lehmann confidence intervals"
+msgid "Hodges-Lehmann Confidence Intervals"
 msgstr "Intervalos de confianza de Hodges-Lehmann"
 
 #: umw/results/cisHL.columns.title
@@ -1337,8 +1367,13 @@ msgid "Mann-Whitney U"
 msgstr "U de Mann-Whitney"
 
 #: umw/results/mwutest.title
-msgid "Mann-Whitney U test and effect sizes"
+msgid "Mann-Whitney U Test and Effect Sizes"
 msgstr "Contraste U de Mann-Whitney y tamaños del efecto"
+
+#: umw/options/fstat.title
+#: umw/results/mwutest.columns.content
+msgid "Mann–Whitney f statistic"
+msgstr "Estadístico f de Mann–Whitney"
 
 #: bivnum/options/marg.title
 #: bivnum/ui[2][0][0][2].label
@@ -1454,10 +1489,13 @@ msgstr "Desviación absoluta mediana (MAD)"
 msgid "Median CIs"
 msgstr "IC de medianas"
 
-#: umw/results/cisMed.title
 #: wilcoxT/options/ciMediansps.title
-#: wilcoxT/results/cisMedps.title
 msgid "Median confidence intervals"
+msgstr "Intervalos de confianza de las medianas"
+
+#: umw/results/cisMed.title
+#: wilcoxT/results/cisMedps.title
+msgid "Median Confidence Intervals"
 msgstr "Intervalos de confianza de las medianas"
 
 #: R/utils.R
@@ -1556,8 +1594,11 @@ msgid "More than one mode exists, only the first is reported"
 msgstr "Existe más de una moda; solo se muestra la primera"
 
 #: bivcat/options/mosaicplot.title
-#: bivcat/results/mosaicplot.title
 msgid "Mosaic plot"
+msgstr "Gráfico de mosaico"
+
+#: bivcat/results/mosaicplot.title
+msgid "Mosaic Plot"
 msgstr "Gráfico de mosaico"
 
 #: R/bivmix.b.R
@@ -1626,7 +1667,6 @@ msgstr ""
 msgid "None"
 msgstr "Ninguno"
 
-#: R/contvars.b.R
 #: R/distribution-plots.R
 #: contvars/options/cdistros/norm.title
 msgid "Normal"
@@ -1728,8 +1768,7 @@ msgstr "Número de ensayos (n)"
 msgid "Numerical Data"
 msgstr "Datos numéricos"
 
-#: R/bivcat.b.R
-#: R/bivord.b.R
+#: R/contingency-tables.R
 msgid "Observed"
 msgstr "Observadas"
 
@@ -2136,12 +2175,12 @@ msgid "Probability of superiority (2 levels)"
 msgstr "Probabilidad de superioridad (2 niveles)"
 
 #: R/umw.b.R
-msgid "Probability of superiority measures group 1 relative to group 2, counting ties as one half."
-msgstr "La probabilidad de superioridad mide la superioridad del grupo 1 respecto al grupo 2, contando los empates con un peso de un medio."
-
-#: R/umw.b.R
-msgid "Rank-biserial correlation follows jamovi's sign convention: negative values indicate higher values in group 1."
-msgstr "La correlación biserial por rangos sigue la convención de signos de jamovi: los valores negativos indican valores más altos en el grupo 1."
+msgid ""
+"Probability of superiority measures group 1 relative to group 2, counting "
+"ties as one half."
+msgstr ""
+"La probabilidad de superioridad mide la superioridad del grupo 1 respecto al "
+"grupo 2, contando los empates con un peso de un medio."
 
 #: umw/options/ciHL.description.ui
 #: wilcoxT/options/ciHLps.description.ui
@@ -2348,6 +2387,14 @@ msgstr "Suma de rangos"
 msgid "Rank-biserial correlation"
 msgstr "Correlación biserial de rangos"
 
+#: R/umw.b.R
+msgid ""
+"Rank-biserial correlation follows jamovi's sign convention: negative values "
+"indicate higher values in group 1."
+msgstr ""
+"La correlación biserial por rangos sigue la convención de signos de jamovi: "
+"los valores negativos indican valores más altos en el grupo 1."
+
 #: contvars/options/rate.title
 #: contvars/ui[0][1][1][0]/exp/rate.label
 msgid "Rate (λ)"
@@ -2523,17 +2570,17 @@ msgstr "Suavizado"
 
 #: bivord/options/dSommerC.title
 #: bivord/results/asocind.columns.content
-msgid "Somers' d (columns)"
+msgid "Somers’ d (columns)"
 msgstr "d de Somers (columnas)"
 
 #: bivord/options/dSommerR.title
 #: bivord/results/asocind.columns.content
-msgid "Somers' d (rows)"
+msgid "Somers’ d (rows)"
 msgstr "d de Somers (filas)"
 
 #: bivord/options/dSommerS.title
 #: bivord/results/asocind.columns.content
-msgid "Somers' d (symmetric)"
+msgid "Somers’ d (symmetric)"
 msgstr "d de Somers (simétrica)"
 
 #: R/bivmix.b.R
@@ -2553,18 +2600,18 @@ msgid "Spearman's correlation"
 msgstr "Correlación de Spearman"
 
 #: bivnum/results/asocind.columns.content
-msgid "Spearman's r"
-msgstr "r de Spearman"
-
-#: bivnum/options/spearmanR2.title
-#: bivnum/results/asocind.columns.content
-msgid "Spearman's R²"
-msgstr "R² de Spearman"
+msgid "Spearman's ρ"
+msgstr "ρ de Spearman"
 
 #: bivnum/options/kendallR2.title
 #: bivnum/results/asocind.columns.content
 msgid "Squared Kendall's τ"
 msgstr "τ de Kendall al cuadrado"
+
+#: bivnum/options/spearmanR2.title
+#: bivnum/results/asocind.columns.content
+msgid "Squared Spearman's ρ"
+msgstr "ρ de Spearman al cuadrado"
 
 #: bivcat/options/bartype/stack.title
 #: bivmix/options/dotType/stack.title
@@ -2740,12 +2787,6 @@ msgstr ""
 "casos según lista de variables» excluye una fila de todos los análisis si "
 "tiene algún valor perdido en las variables seleccionadas."
 
-#: wilcoxT/options/pairs.description.ui
-msgid ""
-"the pairs of measurements -- a separate t-test is performed for each pair of "
-"measurements."
-msgstr "Pares de medidas: se realiza un contraste de Wilcoxon para cada par."
-
 #: R/normality-plot-messages.R
 msgid "The variable is constant or its standard deviation is not finite."
 msgstr "La variable es constante o su desviación típica no es finita."
@@ -2755,27 +2796,18 @@ msgid "the variable specifying the groups; must have 2 levels."
 msgstr "La variable que identifica los grupos; debe tener 2 niveles."
 
 #: bivcat/options/theilba.title
-msgid "Theil's index (columns dep.)"
-msgstr "Índice de Theil (columnas dep.)"
-
-#: bivcat/options/theilab.title
-msgid "Theil's index (rows dep.)"
-msgstr "Índice de Theil (filas dep.)"
-
-#: bivcat/options/theilsym.title
-msgid "Theil's index (symmetric)"
-msgstr "Índice de Theil (simétrico)"
-
 #: bivcat/results/errorind.columns.content
-msgid "Theil's U (columns dependent)"
+msgid "Theil’s U (columns dependent)"
 msgstr "U de Theil (columnas dependientes)"
 
+#: bivcat/options/theilab.title
 #: bivcat/results/errorind.columns.content
-msgid "Theil's U (rows dependent)"
+msgid "Theil’s U (rows dependent)"
 msgstr "U de Theil (filas dependientes)"
 
+#: bivcat/options/theilsym.title
 #: bivcat/results/errorind.columns.content
-msgid "Theil's U (symmetric)"
+msgid "Theil’s U (symmetric)"
 msgstr "U de Theil (simétrica)"
 
 #: R/utils.R
@@ -2818,8 +2850,7 @@ msgstr "Empates en {rowVariable} y {columnVariable}"
 msgid "Ties in {variable}"
 msgstr "Empates en {variable}"
 
-#: R/bivcat.b.R
-#: R/bivord.b.R
+#: R/contingency-tables.R
 #: bivcat/options/pcTot.title
 #: bivord/options/pcTot.title
 msgid "Total"
@@ -2846,7 +2877,6 @@ msgstr "Media recortada"
 msgid "Trimmed percentage per tail"
 msgstr "Porcentaje de recorte por cola"
 
-#: R/contvars.b.R
 #: R/distribution-plots.R
 #: contvars/options/cdistros/unif.title
 msgid "Uniform"
@@ -2928,7 +2958,7 @@ msgid "Variable contains infinite values"
 msgstr "La variable contiene valores infinitos"
 
 #: wilcoxT/results/descps.title
-msgid "Variable descriptives"
+msgid "Variable Descriptives"
 msgstr "Estadísticos descriptivos de las variables"
 
 #: R/utils.R
@@ -2987,7 +3017,7 @@ msgid "Wilcoxon T Test"
 msgstr "Contraste T de Wilcoxon"
 
 #: wilcoxT/results/wilcoxttest.title
-msgid "Wilcoxon T test and effect sizes"
+msgid "Wilcoxon T Test and Effect Sizes"
 msgstr "Contraste T de Wilcoxon y tamaños del efecto"
 
 #: bivord/options/eWilson.title
@@ -3103,26 +3133,6 @@ msgstr "η² (k niveles)"
 #: R/bivmix.b.R
 msgid "η²<sub>H</sub> (Kruskal-Wallis)"
 msgstr "η²<sub>H</sub> (Kruskal-Wallis)"
-
-#: bivcat/results/errorind.columns.content
-msgid "λ (columns dependent)"
-msgstr "λ (columnas dependientes)"
-
-#: bivcat/results/errorind.columns.content
-msgid "λ (rows dependent)"
-msgstr "λ (filas dependientes)"
-
-#: bivcat/results/errorind.columns.content
-msgid "λ (symmetric)"
-msgstr "λ (simétrica)"
-
-#: bivcat/results/errorind.columns.content
-msgid "τ (columns dependent)"
-msgstr "τ (columnas dependientes)"
-
-#: bivcat/results/errorind.columns.content
-msgid "τ (rows dependent)"
-msgstr "τ (filas dependientes)"
 
 #: bivcat/options/phiind.title
 msgid "φ index"

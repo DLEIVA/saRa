@@ -1,6 +1,6 @@
 test_that("Rebuilt Ordinal Data and Wilcoxon tables retain their localized titles", {
     titles <- list(
-        en=c("Statistics", "Wilcoxon T test and effect sizes"),
+        en=c("Statistics", "Wilcoxon T Test and Effect Sizes"),
         es=c("Estadísticos", "Contraste T de Wilcoxon y tamaños del efecto"),
         ca=c("Estadístics", "Contrast T de Wilcoxon i grandàries de l’efecte")
     )

@@ -1,6 +1,6 @@
 # Fase 6 · Inventario aprobado
 
-Fuente verificada en `8f6ac573`, con árbol funcional `b2cc623`. ChatGPT Módulo saRa aprobó el inventario de `940dec6` y el mantenedor confirmó estos criterios. La implementación requiere autorización posterior.
+Fuente verificada en `8f6ac573`, con árbol funcional `b2cc623`. ChatGPT Módulo saRa aprobó el inventario de `940dec6` y el mantenedor confirmó estos criterios. El mantenedor autorizó 6A después del cierre condicionado de fase 5.
 
 - En inglés se mantienen **Somers’ d** y **Theil’s U**, con posesivo. Los calificadores de dirección y las traducciones siguen la convención del idioma.
 - La capitalización se decide por idioma y contexto: títulos de resultados y secciones, controles y columnas. Conservar nombres propios, siglas y etiquetas de usuario.
@@ -80,4 +80,4 @@ Para cada fila comprobar inicio, selección parcial donde exista, selección/par
 | `tests/testthat/test-categorical-plot-theme.R` y herramientas GUI | Mantener cobertura estática y controles negativos. Para F6-03 usar pruebas focalizadas de medianas/IC y traducción, y para F6-05–07 el selector y los escenarios de estados de resultados. Reutilizar carga OMV y capturas ya archivadas. |
 | Preparación nativa, catálogos y suites de ambos runtimes | Ejecutar desde Linux con el entorno existente. Comparar catálogo semántico por idioma y los cambios esperados; preservar las firmas históricas. Codex prepara el diff y los oráculos y diagnostica discrepancias a partir del resumen y los logs de Dropbox. |
 
-Inventario y criterios revisados y aprobados. La implementación sigue pendiente de autorización expresa.
+Inventario y criterios revisados y aprobados. [Lotes y autorización vigente](NEXT_TASK_REVIEW.md#fase-6--terminología-y-presentación).

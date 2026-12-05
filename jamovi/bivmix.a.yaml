@@ -298,16 +298,20 @@ options:
       type: Bool
       default: false
       description:
+          ui: >
+            Compute percentile skewness using the median and the bounds of the central 50% of the data.
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provide percentile skewness over the central 50% (SP50)
+            `TRUE` or `FALSE` (default: `FALSE`), provide percentile skewness based on the median and the bounds of the central 50% of the data (SP50).
             
     - name: h3
       title: Percentile skewness (SP80)
       type: Bool
       default: false
       description:
+          ui: >
+            Compute percentile skewness using the median and the bounds of the central 80% of the data.
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provide percentile skewness over the central 80% (SP80)            
+            `TRUE` or `FALSE` (default: `FALSE`), provide percentile skewness based on the median and the bounds of the central 80% of the data (SP80).
             
     - name: beta2
       title: "Pearson's \u03B2\u2082 (kurtosis)"

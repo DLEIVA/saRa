@@ -6,7 +6,7 @@ refs: [DescTools]
 
 items:
 - name: wilcoxttest
-  title: Wilcoxon T test and effect sizes
+  title: Wilcoxon T Test and Effect Sizes
   description: a table containing the Wilcoxon T test results
   type: Table
   rows: (pairs)
@@ -65,7 +65,7 @@ items:
     content: '.'
     visible: (rankCorrps)
 - name: cisMedps
-  title: Median confidence intervals
+  title: Median Confidence Intervals
   type: Table
   description: a table containing confidence interval estimates for the medians
   visible: (ciMediansps)
@@ -105,7 +105,7 @@ items:
     title: Upper bound
     type: number
 - name: cisHLps
-  title: Hodges-Lehmann confidence intervals
+  title: Hodges-Lehmann Confidence Intervals
   type: Table
   description: a table containing confidence interval estimates for HL estimator
   visible: (ciHLps)
@@ -130,7 +130,7 @@ items:
     title: Upper bound
     type: number
 - name: descps
-  title: Variable descriptives
+  title: Variable Descriptives
   type: Table
   description: a table containing the group descriptives
   visible: (descps)

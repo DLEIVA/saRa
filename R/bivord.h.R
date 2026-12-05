@@ -262,7 +262,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[gammaGK]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Goodman-Kruskal's \u03B3", 
+                        `content`="Goodman\u2013Kruskal \u03B3", 
                         `visible`="(gammaGK)"),
                     list(
                         `name`="v[gammaGK]", 
@@ -302,7 +302,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[dSommerR]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Somers' d (rows)", 
+                        `content`="Somers\u2019 d (rows)", 
                         `visible`="(dSommerR)"),
                     list(
                         `name`="v[dSommerR]", 
@@ -312,7 +312,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[dSommerC]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Somers' d (columns)", 
+                        `content`="Somers\u2019 d (columns)", 
                         `visible`="(dSommerC)"),
                     list(
                         `name`="v[dSommerC]", 
@@ -322,7 +322,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[dSommerS]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Somers' d (symmetric)", 
+                        `content`="Somers\u2019 d (symmetric)", 
                         `visible`="(dSommerS)"),
                     list(
                         `name`="v[dSommerS]", 
@@ -360,7 +360,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Image$new(
                 options=options,
                 name="alluvial",
-                title="Alluvial plot",
+                title="Alluvial Plot",
                 width=450,
                 height=400,
                 renderFun=".alluvial",
@@ -376,7 +376,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Image$new(
                 options=options,
                 name="barplot",
-                title="Bar plot",
+                title="Bar Plot",
                 width=450,
                 height=400,
                 renderFun=".barPlot",
@@ -431,7 +431,7 @@ bivordBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param pcTot \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
 #'   total percentages
 #' @param gammaGK \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
-#'   Goodman-Kruskal's gamma association index for ordinal variables.
+#'   Goodman–Kruskal gamma association index for ordinal variables.
 #' @param tauKa \code{TRUE} or \code{FALSE} (default: \code{TRUE}), provide
 #'   Kendall's tau-a association index for ordinal variables.
 #' @param tauKb \code{TRUE} or \code{FALSE} (default: \code{TRUE}), provide
@@ -439,12 +439,12 @@ bivordBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param tauKc \code{TRUE} or \code{FALSE} (default: \code{TRUE}), provide
 #'   Kendall's tau-c association index for ordinal variables.
 #' @param dSommerR \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
-#'   provide Somers' d association index for ordinal variables (rows dependent).
+#'   provide Somers’ d association index for ordinal variables (rows dependent).
 #' @param dSommerC \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
-#'   provide Somers' d association index for ordinal variables (columns
+#'   provide Somers’ d association index for ordinal variables (columns
 #'   dependent).
 #' @param dSommerS \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
-#'   provide Somers' d association index for ordinal variables (symmetric).
+#'   provide Somers’ d association index for ordinal variables (symmetric).
 #' @param eWilson \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
 #'   Wilson's e association index for ordinal variables.
 #' @param barplot \code{TRUE} or \code{FALSE} (default: \code{FALSE}), show

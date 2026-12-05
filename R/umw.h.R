@@ -191,7 +191,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="mwutest",
-                title="Mann-Whitney U test and effect sizes",
+                title="Mann-Whitney U Test and Effect Sizes",
                 rows="(vars)",
                 visible="(mwu || zstat || pSup || rankCorr || fstat)",
                 clearWith=list(
@@ -293,7 +293,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="name[fstat]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="f statistic", 
+                        `content`="Mann\u2013Whitney f statistic", 
                         `visible`="(fstat)"),
                     list(
                         `name`="stat[fstat]", 
@@ -303,7 +303,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cisMed",
-                title="Median confidence intervals",
+                title="Median Confidence Intervals",
                 visible="(ciMedians)",
                 rows="(vars)",
                 clearWith=list(
@@ -353,7 +353,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cisHL",
-                title="Hodges-Lehmann confidence intervals",
+                title="Hodges-Lehmann Confidence Intervals",
                 visible="(ciHL)",
                 rows="(vars)",
                 clearWith=list(
@@ -383,7 +383,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="desc",
-                title="Group descriptives",
+                title="Group Descriptives",
                 visible="(desc)",
                 rows="(vars)",
                 clearWith=list(
@@ -507,8 +507,9 @@ umwBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   probability of superiority index
 #' @param rankCorr \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
 #'   compute rank biserial correlation.
-#' @param fstat \code{TRUE} or \code{FALSE} (default: \code{FALSE}), compute f
-#'   statistic.
+#' @param fstat \code{TRUE} or \code{FALSE} (default: \code{FALSE}), compute
+#'   the Mann–Whitney f statistic, the larger of the two directional
+#'   probabilities of superiority.
 #' @param hypothesis \code{'different'} (default), \code{'oneGreater'} or
 #'   \code{'twoGreater'}, the alternative hypothesis; group 1 different to group
 #'   2, group 1 greater than group 2, and group 2 greater than group 1

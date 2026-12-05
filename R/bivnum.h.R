@@ -183,7 +183,7 @@ bivnumResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[spearmanR]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Spearman's r", 
+                        `content`="Spearman's \u03C1", 
                         `visible`="(spearmanR)"),
                     list(
                         `name`="v[spearmanR]", 
@@ -213,7 +213,7 @@ bivnumResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[spearmanR2]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Spearman's R\u00B2", 
+                        `content`="Squared Spearman's \u03C1", 
                         `visible`="(spearmanR2)"),
                     list(
                         `name`="v[spearmanR2]", 
@@ -283,7 +283,7 @@ bivnumBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param pearsonR2 \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
 #'   provide Pearson's coefficient of determination for numeric variables.
 #' @param spearmanR2 \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
-#'   provide Spearman's coefficient of determination for numeric variables.
+#'   provide the square of Spearman's rank correlation for numeric variables.
 #' @param kendallR2 \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
 #'   provide squared Kendall's tau-b association index for numeric variables.
 #' @param scat \code{TRUE} or \code{FALSE} (default: \code{FALSE}), show

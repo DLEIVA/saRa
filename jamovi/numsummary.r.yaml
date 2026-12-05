@@ -9,7 +9,7 @@ refs: ["WRS2", "solanas2005"]
 
 items:
     - name: frequencies
-      title: Frequency distribution
+      title: Frequency Distribution
       type: Array
       description: Observed numerical values and cumulative frequencies
       visible: (freq)

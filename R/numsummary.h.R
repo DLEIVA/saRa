@@ -493,7 +493,7 @@ numSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Array$new(
                 options=options,
                 name="frequencies",
-                title="Frequency distribution",
+                title="Frequency Distribution",
                 visible="(freq)",
                 items="(vars)",
                 clearWith=list(
@@ -627,9 +627,11 @@ numSummaryBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param gamma1 \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
 #'   the Fisher's \u03B3\u2081 index
 #' @param h1 \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
-#'   percentile skewness over the central 50\% (SP50)
+#'   percentile skewness based on the median and the bounds of the central 50\%
+#'   of the data (SP50).
 #' @param h3 \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
-#'   percentile skewness over the central 80\% (SP80)
+#'   percentile skewness based on the median and the bounds of the central 80\%
+#'   of the data (SP80).
 #' @param beta2 \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
 #'   the Pearson's \u03B2\u2082 index
 #' @param gamma2 \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide

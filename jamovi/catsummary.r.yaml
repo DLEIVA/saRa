@@ -15,7 +15,7 @@ items:
       rows: 1
       columns: []
     - name: frequencies
-      title: Frequency distribution
+      title: Frequency Distribution
       type: Array
       description: Frequencies Distribution
       visible: (freq)

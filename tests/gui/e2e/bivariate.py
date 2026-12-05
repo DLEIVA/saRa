@@ -105,7 +105,7 @@ def check_table(freq, rows, columns, variable_names, pairs, metrics, tr):
                 check_rendered_number(actual, value, metric)
 
 
-def scenario(gui, case, tr, capture, ordinal_association=False, *, acceptance=False):
+def scenario(gui, case, tr, capture, ordinal_association=False, *, acceptance=False, result_labels=None):
     nominal = case["analysis"] == "bivcat"
     prefix = "Nom" if nominal else "Ord"
     row_var, col_var = (prefix + "Rows", prefix + "Cols")
@@ -193,7 +193,7 @@ def scenario(gui, case, tr, capture, ordinal_association=False, *, acceptance=Fa
         complete = capture_step("both", row_var, col_var)
         if ordinal_association:
             expand("Plots", True)
-            check_plots(gui, tr, capture, complete, together=True)
+            check_plots(gui, tr, capture, complete, together=True, result_labels=result_labels)
             expand("Plots", False)
         transfer(gui, col_var, 1, remove=True)
         if ordinal_association:
@@ -237,10 +237,11 @@ def scenario(gui, case, tr, capture, ordinal_association=False, *, acceptance=Fa
         recovered = capture_step("recovered", row_var, col_var)
         require(complete == recovered, "Recovered tables and notes match the original result")
         expand("Plots", True)
-        check_plots(gui, tr, capture, complete)
+        check_plots(gui, tr, capture, complete, result_labels=result_labels)
 
 
-def check_plots(gui, tr, capture, expected_tables, *, together=False):
+def check_plots(gui, tr, capture, expected_tables, *, together=False, result_labels=None):
+    titles = {plot: tr((result_labels or {}).get(plot, label)) for plot, label in PLOTS.items()}
     context = until(gui.results_context, "Plot results frame")
     if together:
         previous = {plot: plot_source(gui, context, plot) for plot in PLOTS}
@@ -251,9 +252,9 @@ def check_plots(gui, tr, capture, expected_tables, *, together=False):
             set_control(gui, f"label:has(#{axis})", tr(axis_label),
                         '.querySelector("input").checked', True)
             context, state = gui.settle(lambda s: s["tables"] == expected_tables and
-                                        all(tr(label) in s["titles"] for label in PLOTS.values()))
+                                        all(title in s["titles"] for title in titles.values()))
             for plot, label in PLOTS.items():
-                asset, png = capture_plot(gui, context, plot, previous[plot], tr(label))
+                asset, png = capture_plot(gui, context, plot, previous[plot], titles[plot])
                 previous[plot] = asset["source"]
                 if axis == "xrows":
                     row_images[plot] = png
@@ -271,8 +272,8 @@ def check_plots(gui, tr, capture, expected_tables, *, together=False):
             set_control(gui, f"label:has(#{axis})", tr("Rows" if axis == "xrows" else "Columns"),
                         '.querySelector("input").checked', True)
             context, state = gui.settle(lambda s: s["tables"] == expected_tables and
-                                        tr(label) in s["titles"])
-            asset, png = capture_plot(gui, context, plot, previous, tr(label))
+                                        titles[plot] in s["titles"])
+            asset, png = capture_plot(gui, context, plot, previous, titles[plot])
             previous = asset["source"]
             if axis == "xrows":
                 first = png
@@ -281,4 +282,4 @@ def check_plots(gui, tr, capture, expected_tables, *, together=False):
             capture(f"{plot}-{axis}", context, state, target_state(gui),
                     plot=(plot, asset, png))
         set_control(gui, "label", tr(label), '.querySelector("input").checked', False)
-        gui.settle(lambda s: s["tables"] == expected_tables and tr(label) not in s["titles"])
+        gui.settle(lambda s: s["tables"] == expected_tables and titles[plot] not in s["titles"])

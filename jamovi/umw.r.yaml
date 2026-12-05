@@ -6,7 +6,7 @@ refs: [DescTools, rcompanion]
 
 items:
 - name: mwutest
-  title: Mann-Whitney U test and effect sizes
+  title: Mann-Whitney U Test and Effect Sizes
   description: a table containing the Mann-Whitney U test results
   type: Table
   rows: (vars)
@@ -94,14 +94,14 @@ items:
   - name: name[fstat]
     title: ''
     type: text
-    content: f statistic
+    content: Mann–Whitney f statistic
     visible: (fstat)
   - name: stat[fstat]
     title: Statistic
     content: '.'
     visible: (fstat)
 - name: cisMed
-  title: Median confidence intervals
+  title: Median Confidence Intervals
   type: Table
   description: a table containing confidence interval estimates for the medians
   visible: (ciMedians)
@@ -142,7 +142,7 @@ items:
     title: Upper bound
     type: number
 - name: cisHL
-  title: Hodges-Lehmann confidence intervals
+  title: Hodges-Lehmann Confidence Intervals
   type: Table
   description: a table containing confidence interval estimates for HL estimator
   visible: (ciHL)
@@ -168,7 +168,7 @@ items:
     title: Upper bound
     type: number
 - name: desc
-  title: Group descriptives
+  title: Group Descriptives
   type: Table
   description: a table containing the group descriptives
   visible: (desc)

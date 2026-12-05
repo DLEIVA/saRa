@@ -174,7 +174,7 @@ catSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Array$new(
                 options=options,
                 name="frequencies",
-                title="Frequency distribution",
+                title="Frequency Distribution",
                 visible="(freq)",
                 items="(vars)",
                 template=jmvcore::Table$new(

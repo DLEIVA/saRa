@@ -42,7 +42,7 @@ items:
         - name: t[gammaGK]
           title: ''
           type: text
-          content: "Goodman-Kruskal's \u03B3"
+          content: "Goodman–Kruskal \u03B3"
           visible: (gammaGK)
         
         - name: v[gammaGK]
@@ -82,7 +82,7 @@ items:
         - name: t[dSommerR]
           title: ''
           type: text
-          content: "Somers' d (rows)"
+          content: "Somers’ d (rows)"
           visible: (dSommerR)
         
         - name: v[dSommerR]
@@ -92,7 +92,7 @@ items:
         - name: t[dSommerC]
           title: ''
           type: text
-          content: "Somers' d (columns)"
+          content: "Somers’ d (columns)"
           visible: (dSommerC)
         
         - name: v[dSommerC]
@@ -102,7 +102,7 @@ items:
         - name: t[dSommerS]
           title: ''
           type: text
-          content: "Somers' d (symmetric)"
+          content: "Somers’ d (symmetric)"
           visible: (dSommerS)
         
         - name: v[dSommerS]
@@ -140,7 +140,7 @@ items:
         - xaxis
 
     - name: alluvial
-      title: Alluvial plot
+      title: Alluvial Plot
       type: Image
       width: 450
       height: 400
@@ -156,7 +156,7 @@ items:
         - xaxis
 
     - name: barplot
-      title: Bar plot
+      title: Bar Plot
       type: Image
       width: 450
       height: 400

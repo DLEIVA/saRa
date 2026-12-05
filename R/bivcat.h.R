@@ -433,7 +433,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[lambdaGKab]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="\u03BB (rows dependent)", 
+                        `content`="Goodman\u2013Kruskal \u03BB (rows dependent)", 
                         `visible`="(lambdaGKab)"),
                     list(
                         `name`="v[lambdaGKab]", 
@@ -443,7 +443,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[lambdaGKba]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="\u03BB (columns dependent)", 
+                        `content`="Goodman\u2013Kruskal \u03BB (columns dependent)", 
                         `visible`="(lambdaGKba)"),
                     list(
                         `name`="v[lambdaGKba]", 
@@ -453,7 +453,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[lambdaGKsym]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="\u03BB (symmetric)", 
+                        `content`="Goodman\u2013Kruskal \u03BB (symmetric)", 
                         `visible`="(lambdaGKsym)"),
                     list(
                         `name`="v[lambdaGKsym]", 
@@ -463,7 +463,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[tauGKab]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="\u03C4 (rows dependent)", 
+                        `content`="Goodman\u2013Kruskal \u03C4 (rows dependent)", 
                         `visible`="(tauGKab)"),
                     list(
                         `name`="v[tauGKab]", 
@@ -473,7 +473,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[tauGKba]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="\u03C4 (columns dependent)", 
+                        `content`="Goodman\u2013Kruskal \u03C4 (columns dependent)", 
                         `visible`="(tauGKba)"),
                     list(
                         `name`="v[tauGKba]", 
@@ -483,7 +483,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[theilab]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Theil's U (rows dependent)", 
+                        `content`="Theil\u2019s U (rows dependent)", 
                         `visible`="(theilab)"),
                     list(
                         `name`="v[theilab]", 
@@ -493,7 +493,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[theilba]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Theil's U (columns dependent)", 
+                        `content`="Theil\u2019s U (columns dependent)", 
                         `visible`="(theilba)"),
                     list(
                         `name`="v[theilba]", 
@@ -503,7 +503,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[theilsym]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Theil's U (symmetric)", 
+                        `content`="Theil\u2019s U (symmetric)", 
                         `visible`="(theilsym)"),
                     list(
                         `name`="v[theilsym]", 
@@ -512,7 +512,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Image$new(
                 options=options,
                 name="mosaicplot",
-                title="Mosaic plot",
+                title="Mosaic Plot",
                 width=450,
                 height=400,
                 renderFun=".mosaicPlot",
@@ -521,7 +521,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Image$new(
                 options=options,
                 name="barplot",
-                title="Bar plot",
+                title="Bar Plot",
                 width=450,
                 height=400,
                 renderFun=".barPlot",

@@ -89,14 +89,14 @@ options:
             `TRUE` or `FALSE` (default: `FALSE`), compute rank biserial correlation.
             
     - name: fstat
-      title: f statistic
+      title: Mann–Whitney f statistic
       type: Bool
       default: false
       description:
           ui: >
-            compute f statistic.
+            Compute the Mann–Whitney f statistic, the larger of the two directional probabilities of superiority.
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), compute f statistic.
+            `TRUE` or `FALSE` (default: `FALSE`), compute the Mann–Whitney f statistic, the larger of the two directional probabilities of superiority.
             
             
     - name: hypothesis

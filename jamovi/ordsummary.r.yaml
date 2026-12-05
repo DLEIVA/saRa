@@ -8,7 +8,7 @@ refs: ["solanas2005"]
 
 items:
     - name: frequencies
-      title: Frequency distribution
+      title: Frequency Distribution
       type: Array
       description: Ordered frequencies and cumulative frequencies
       visible: (freq)
