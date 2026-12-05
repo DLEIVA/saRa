@@ -38,9 +38,12 @@ with ZipFile(sys.argv[1]) as archive:
         if (module / relative).read_bytes() != archive.read(name):
             sys.exit(f"El módulo instalado difiere del JMO en {relative}.")
 PY
-work=$(mktemp -d)
+# Flatpak uses a private /tmp. Mount only the new session directory.
+profile_parent="$HOME/.var/app/org.jamovi.jamovi/data/saRa-validation"
+mkdir -p -- "$profile_parent"
+work=$(mktemp -d "$profile_parent/manual-5.XXXXXXXX")
 fixture="$work/$block-$lang.$ext"
 cp -- "$root/fixtures/$block-$lang.$ext" "$fixture"
 chmod u+w "$fixture"
 printf 'Copia de trabajo: %s\n' "$fixture"
-exec flatpak run --filesystem="$work" org.jamovi.jamovi "$fixture"
+flatpak run --filesystem="$work" org.jamovi.jamovi "$fixture"

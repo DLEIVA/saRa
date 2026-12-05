@@ -105,7 +105,7 @@ def check_table(freq, rows, columns, variable_names, pairs, metrics, tr):
                 check_rendered_number(actual, value, metric)
 
 
-def scenario(gui, case, tr, capture, ordinal_association=False):
+def scenario(gui, case, tr, capture, ordinal_association=False, *, acceptance=False):
     nominal = case["analysis"] == "bivcat"
     prefix = "Nom" if nominal else "Ord"
     row_var, col_var = (prefix + "Rows", prefix + "Cols")
@@ -187,6 +187,26 @@ def scenario(gui, case, tr, capture, ordinal_association=False):
         capture(stage, context, state, target_state(gui))
         return state["tables"]
 
+    if acceptance:
+        transfer(gui, row_var, 0)
+        transfer(gui, col_var, 1)
+        complete = capture_step("both", row_var, col_var)
+        if ordinal_association:
+            expand("Plots", True)
+            check_plots(gui, tr, capture, complete, together=True)
+            expand("Plots", False)
+        transfer(gui, col_var, 1, remove=True)
+        if ordinal_association:
+            transfer(gui, "OrdConstant", 1)
+            capture_step("constant", row_var, "OrdConstant")
+            transfer(gui, "OrdConstant", 1, remove=True)
+        else:
+            capture_step("removed", row=row_var)
+        transfer(gui, col_var, 1)
+        require(complete == capture_step("restored", row_var, col_var),
+                "Restored result tables and notes match the original")
+        return
+
     capture_step("none")
     transfer(gui, row_var, 0)
     capture_step("row-only", row=row_var)
@@ -220,8 +240,29 @@ def scenario(gui, case, tr, capture, ordinal_association=False):
         check_plots(gui, tr, capture, complete)
 
 
-def check_plots(gui, tr, capture, expected_tables):
+def check_plots(gui, tr, capture, expected_tables, *, together=False):
     context = until(gui.results_context, "Plot results frame")
+    if together:
+        previous = {plot: plot_source(gui, context, plot) for plot in PLOTS}
+        for label in PLOTS.values():
+            set_control(gui, "label", tr(label), '.querySelector("input").checked', True)
+        row_images = {}
+        for axis, axis_label in (("xrows", "Rows"), ("xcols", "Columns")):
+            set_control(gui, f"label:has(#{axis})", tr(axis_label),
+                        '.querySelector("input").checked', True)
+            context, state = gui.settle(lambda s: s["tables"] == expected_tables and
+                                        all(tr(label) in s["titles"] for label in PLOTS.values()))
+            for plot, label in PLOTS.items():
+                asset, png = capture_plot(gui, context, plot, previous[plot], tr(label))
+                previous[plot] = asset["source"]
+                if axis == "xrows":
+                    row_images[plot] = png
+                else:
+                    require(row_images[plot] != png, f"{label} changed after switching orientation")
+                capture(f"{plot}-{axis}", context, state, target_state(gui),
+                        plot=(plot, asset, png))
+        return
+
     for plot, label in PLOTS.items():
         previous = plot_source(gui, context, plot)
         set_control(gui, "label", tr(label), '.querySelector("input").checked', True)

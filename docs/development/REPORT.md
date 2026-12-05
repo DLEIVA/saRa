@@ -1,5 +1,22 @@
 # Latest technical report
 
+## Aceptación de fase 5 — recorridos automatizados
+
+El candidato es `b2cc623448ab14a7256addb43ddb59c27601a5e0`. La preparación partió de `task/5-refactoring` limpia en `8eea3976225cb0a59e103fdddd107473b7fb14d1`, igual a la referencia de seguimiento. La consulta SSH al remoto vivo no se pudo resolver por DNS.
+
+`ejecutar_aceptacion_5.sh` reutiliza los escenarios CDP bivariantes y Wilcoxon, el oráculo archivado de distribuciones y el escenario archivado de categorías con reapertura del OMV. Verifica el JMO instalado y las entradas históricas, conserva capturas y huellas por bloque y genera el dossier HTML. Con Python 3.13.9 pasaron las diez pruebas de infraestructura GUI y la prueba dedicada de reanudación, fallo y detección de alteración. Pasaron la sintaxis de los tres lanzadores, dos preparaciones consecutivas con el JMO y los archivos reales, y `git diff --check`. La corrida GUI en ES registró PASS en 5A–5C y timeout en 5D. La inspección visual y la aceptación permanecen pendientes. [Protocolo](GUI_VALIDATION.md#validación-visual-y-manual-conjunta-de-5a5e)
+
+
+En 5D el log registra el rechazo localizado. El predicado rechazaba cualquier `backgroundImage` no vacío, incluido `none`, que es el valor asignado por el cliente instalado cuando retira el recurso. El escenario 5D.3 sólo considera activos los fondos `url(...)`. El ejecutor recupera ese criterio y la estabilidad del estado original. La espera de pintura sigue en la captura. Si vence un plazo, quedan el PNG y un JSON con el estado del DOM, el mensaje, las celdas que siguen pobladas y las direcciones de recursos activos. El intento original carece de un estado posterior al error para comprobar las tres condiciones en esa corrida.
+
+Se verificaron los 75 artefactos de 5A–5C contra sus manifiestos. Dos preparaciones sobre una copia de la salida conservaron `resultados.json` byte a byte. Pasaron la prueba de reanudación existente y un chequeo focalizado con el estado archivado y fallos simulados por separado para mensaje, celdas y gráficos. La reanudación conserva la identidad original y registra por separado la corrección del ejecutor. Pendiente la comprobación GUI de 5D y 5E desde la terminal local.
+
+La reanudación en ES confirmó 5D PASS. El intento `5E-rks58ru8` caducó al buscar «Datos categóricos». El protobuf del OMV contiene el análisis `saRa/catSummary` con el título de resultados «Análisis univariado de datos categóricos». La reapertura archivada de 5E.3 esperaba las tablas y cotejaba el análisis guardado con protobuf. El ejecutor selecciona ahora el contenedor `catSummary`, comprueba el panel `saRa-catSummary` y valida el título localizado por separado. Ante timeout conserva el PNG y el estado CDP si la página está disponible y registra la fase y la indisponibilidad de CDP si el arranque no llegó a exponerla.
+
+Verificados los 93 artefactos de 5A–5D. Dos preparaciones sobre una copia conservaron el resumen JSON por bloque byte a byte. El chequeo focalizado simuló selección por ID, rechazo de título inesperado y diagnóstico con y sin CDP. Sólo queda ejecutar 5E en la terminal Linux y revisar el dossier.
+
+La ejecución final en ES verificó los cinco bloques y sus 167 artefactos, con 5 PASS y 0 FAIL. El mantenedor comunicó 11 PASS y 4 FAIL visuales. Se cotejaron las 12 capturas de estado ordinal de inicio y retirada de GUI-2 bajo su manifiesto fijado, el ZIP 5D.3 y los PNG completos de t recuperada. La comparación confirma dos incidencias preexistentes. Se propone cierre condicionado, pendiente de decisión expresa, y seguimiento de los cuatro FAIL en F6-05 y F6-08. El código funcional de `b2cc623` queda intacto. [Desglose y referencias](GUI_VALIDATION.md#resultado-final-comunicado-por-el-mantenedor)
+
 ## Instalación para la aceptación manual y aprobación de fase 6
 
 El mantenedor comunicó que ChatGPT Módulo saRa aprobó `940dec632759bb62d460148b9c9f6843a0b381f2` y ambos bloques preparatorios. HEAD, seguimiento y remoto vivo coincidían y el árbol estaba limpio. Autorizó instalar el JMO de `b2cc623` en jamovi Linux y registrar las precisiones del inventario de fase 6.

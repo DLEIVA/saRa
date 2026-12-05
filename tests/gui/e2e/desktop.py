@@ -27,8 +27,8 @@ def until(probe, description, timeout=30):
 
 
 @contextmanager
-def temporary_profile():
-    root = Path(tempfile.mkdtemp(prefix="sara-gui-"))
+def temporary_profile(parent=None):
+    root = Path(tempfile.mkdtemp(prefix="sara-gui-", dir=parent))
     try:
         yield root
     finally:
@@ -50,8 +50,9 @@ def temporary_profile():
 
 
 @contextmanager
-def desktop(module, locale, write_fixture, filename="synthetic.csv"):
-    with temporary_profile() as root:
+def desktop(module, locale, write_fixture, filename="synthetic.csv", *,
+            profile_parent=None, logs=None):
+    with temporary_profile(profile_parent) as root:
         modules = root / "home/.jamovi/modules"
         modules.mkdir(parents=True)
         shutil.copytree(module, modules / "saRa")
@@ -92,6 +93,17 @@ def desktop(module, locale, write_fixture, filename="synthetic.csv"):
             except subprocess.TimeoutExpired:
                 os.killpg(launch.pid, signal.SIGKILL)
                 launch.wait()
+            if logs is not None:
+                for name in ("xephyr.log", "jamovi.log"):
+                    source = root / name
+                    if source.is_file():
+                        destination = logs.with_name(f"{logs.name}-{name}")
+                        # Keep diagnostics without recording URLs or session credentials.
+                        lines = source.read_text(errors="replace").splitlines()
+                        destination.write_text("\n".join(
+                            line for line in lines if not any(token in line.lower() for token in
+                            ("http", "ws:", "wss:", "token", "password", "secret", "auth"))
+                        ) + "\n")
 
 
 def element(selector):

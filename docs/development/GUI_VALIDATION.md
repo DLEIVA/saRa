@@ -2,18 +2,28 @@
 
 ## Validación visual y manual conjunta de 5A–5E
 
-Protocolo y materiales aprobados en la revisión independiente de `940dec6`. El JMO acumulado está instalado en jamovi Linux y verificado. El mantenedor califica y acepta la validación. La sesión usa un único candidato acumulado, `b2cc623`, con un solo arranque de jamovi y un recorrido interactivo en el idioma habitual del mantenedor. La revisión de los otros idiomas se hace sobre las capturas verificadas. Si una anotación o un estado concreto exige interacción en otro idioma, se repite sólo ese caso. El mantenedor registra el resultado de cada una de las veinte comprobaciones.
+Las cinco comprobaciones interactivas se ejecutan desde la terminal Linux sobre el candidato acumulado `b2cc623`. Se abre un perfil aislado por análisis y otro para reabrir el OMV de 5E. El idioma vivo es ES por defecto, con EN y CA disponibles. El dossier conserva las capturas verificadas EN/ES/CA para la inspección visual. La decisión de cierre corresponde al mantenedor.
+
+Desde la raíz del checkout, en una terminal de la sesión gráfica:
+
+```bash
+./ejecutar_aceptacion_5.sh --idioma es \
+  --salida "$HOME/Dropbox/saRa_GUI_Validation/aceptacion-fase-5-automatizada-es"
+```
+
+El ejecutor usa el JMO del kit y compara sus 881 archivos con el módulo instalado. Lee los fixtures, capturas y oráculos de GUI-2 y de los ZIP históricos por SHA-256. Se puede indicar otra ubicación con `--evidencias`, `--jmo` o `--modulo`. Los perfiles temporales se crean en `~/.local/share/saRa-validation` y Flatpak recibe acceso sólo al perfil correspondiente. El JMO y los OMV originales quedan protegidos por copias de sesión.
+
+Abre `Dossier.html` para revisar los estados capturados y el resultado de cada recorrido. Las imágenes se abren a tamaño completo. `RESUMEN.md` reúne los PASS/FAIL, y `resultados.json` y `identidad.json` conservan las huellas y el origen de la evidencia. Ante un fallo, consulta el `error.txt` del intento y repite el comando en la misma carpeta tras resolver la incidencia. El ejecutor retoma el primer bloque pendiente o fallido después de verificar las huellas de los PASS anteriores. Si cambia la identidad de entrada o se altera un checkpoint, conserva la evidencia y elige una salida nueva. `--preparar` verifica las entradas y genera el dossier inicial sin abrir jamovi.
 
 ### Materiales preparados
 
 El dossier de siete páginas conserva las capturas representativas de sus builds originales y presenta los cinco resultados esperados, las diferencias conocidas y la hoja de 20 comprobaciones. El CSV editable contiene las mismas 15 filas visuales y cinco interactivas. El kit incluye 15 fixtures, cinco por idioma, y el único JMO acumulado `b2cc623`. Los 57 archivos del manifiesto se verificaron en la copia sincronizada de Dropbox. [Materiales de aceptación](https://www.dropbox.com/home/saRa_GUI_Validation/aceptacion-fase-5)
 
-### Iniciar una sesión y evaluar las 15 capturas
+### Revisión visual del dossier
 
 El módulo instalado `saRa` 1.0.0 identifica `b2cc623448ab14a7256addb43ddb59c27601a5e0`. Sus 881 archivos coinciden byte a byte con el JMO del kit, de SHA-256 `44243e01ff858aec7d43f7ef9d5eb764c255d36e4f77ba0dc4ea01b0daf4f145`. Se conserva una copia local verificada de los 881 archivos de `b8f0774` fuera del directorio de módulos, con manifiesto e instrucciones de restauración locales.
 
-1. Abre `Dossier-aceptacion-5.pdf` y la hoja `Evaluacion-20.csv`, o usa la página 7 del dossier para marcar resultados. Registra fecha, jamovi, sistema, idioma interactivo, tema, build y hash. La aplicación instalada reporta jamovi 2.7.30.0 en Linux.
-2. Para cada página 5A–5E, califica sus tres filas `-V-EN`, `-V-ES`, `-V-CA` por separado. Revisa las dos capturas de la franja del idioma. Si un detalle no se lee, abre el PNG original correspondiente en `capturas/` del kit. Usa la página 6 para Pie y sus mapas en ambos temas.
+En `Dossier.html`, revisa las capturas del candidato acumulado y las franjas históricas EN/ES/CA. Abre los PNG originales si algún detalle queda pequeño. Para Pie, coteja ambos temas y sus mapas en el bloque 5E. El PDF y el CSV originales se conservan como evidencia del protocolo anterior.
 
 | Tres filas por bloque | Qué comprobar en cada idioma |
 | --- | --- |
@@ -25,24 +35,9 @@ El módulo instalado `saRa` 1.0.0 identifica `b2cc623448ab14a7256addb43ddb59c276
 
 Los cambios de suavizado en iconos de 5A/5B y de pintura de la lista ES en 5E.3 ya están registrados. El dossier conserva capturas de los builds históricos indicados en cada página.
 
-### Ejecutar las otras cinco comprobaciones
+### Recorridos automatizados
 
-Para usar ES, abre una terminal y ejecuta el siguiente bloque. Para EN o CA, sustituye `idioma=es` por `idioma=en` o `idioma=ca`. En jamovi selecciona ese idioma de resultados. El lanzador elige el fixture y comprueba el módulo instalado; la selección de idioma en jamovi sigue a cargo del mantenedor.
-
-```bash
-kit="$HOME/Dropbox/saRa_GUI_Validation/aceptacion-fase-5"
-idioma=es
-sesion=$(mktemp -d "$HOME/.local/share/saRa-validation/manual-5.XXXXXXXX")
-for bloque in 5B 5C 5D 5E; do
-  extension=omv
-  if [ "$bloque" = 5C ]; then extension=csv; fi
-  cp -- "$kit/fixtures/$bloque-$idioma.$extension" "$sesion/"
-done
-printf 'Abre los demás archivos desde %s\n' "$sesion"
-bash "$kit/lanzar.sh" "${idioma^^}" 5A "$HOME/.jamovi/modules/saRa"
-```
-
-Completa 5A en el archivo abierto por el lanzador. Para los otros bloques usa **Abrir** dentro de la misma sesión y selecciona sus copias en la ruta impresa. Mantén intactos los originales de Dropbox.
+Como respaldo para una comprobación puntual, el lanzador `scripts/5-manual/lanzar.sh` del kit usa una copia privada bajo la carpeta de datos de jamovi Flatpak. El kit publicado conserva su lanzador histórico. La ejecución automatizada utiliza el lanzador CDP del checkout.
 
 | ID | Acciones en la sesión | Resultado que acredita PASS |
 | --- | --- | --- |
@@ -52,7 +47,25 @@ Completa 5A en el archivo abierto por el lanzador. Para los otros bloques usa **
 | `5D-M` | Abre `5D-<idioma>.omv` y selecciona el análisis guardado Continuous Distributions. Mantén seleccionada t, con tablas y gráficos activos. Cambia sus grados de libertad a `-1` y luego a `1`. | Con `-1` aparece el rechazo localizado y se retiran celdas y gráficos obsoletos. Con `1` vuelven las salidas válidas. |
 | `5E-M` | Abre `5E-<idioma>.omv` y selecciona el análisis guardado Categorical Data. Con `Sèrie A`, `Segona sèrie` y `Sense dades` seleccionadas, cambia barras a frecuencias absolutas y verifica el resultado antes de cambiar Lollipop a absolutas. Retira y repón `Sèrie A`. Guarda como otro OMV en la carpeta de sesión y reábrelo. | Cinco gráficos por variable válida y ninguno para `Sense dades`. Cada cambio afecta sólo a su tipo de gráfico. Tras reabrir, se mantienen la selección, su orden, los modos guardados y los resultados correspondientes. |
 
-Registrar un resultado visual por bloque e idioma y un resultado interactivo por fila. Usar `PASS`, `FAIL` o `NA` con motivo. Informar el JMO y su hash, el runtime, los archivos, el idioma interactivo y el tema. En un fallo, anotar el paso, lo esperado y lo observado y guardar la captura u OMV en Dropbox. Pausar la aceptación ante una discrepancia funcional reproducible. Una fila con `NA` queda sin acreditar hasta que el mantenedor acepte su exclusión. Tras los resultados, registrar la decisión explícita del mantenedor. La integración tiene su propia autorización.
+El mantenedor revisa la presentación en el dossier y registra la decisión explícita de aceptación. Ante una discrepancia, registra el bloque, el estado y la captura correspondiente. La integración requiere autorización expresa.
+
+### Resultado final comunicado por el mantenedor
+
+La corrida automatizada en ES sobre `b2cc623` obtuvo **5 PASS, 0 FAIL**. La inspección visual obtuvo **11 PASS, 4 FAIL**. El detalle conserva las calificaciones originales.
+
+| Bloque | Interactiva | Visual EN | Visual ES | Visual CA |
+| --- | --- | --- | --- | --- |
+| 5A | PASS | PASS | PASS | PASS |
+| 5B | PASS | FAIL | FAIL | FAIL |
+| 5C | PASS | PASS | PASS | PASS |
+| 5D | PASS | PASS | FAIL | PASS |
+| 5E | PASS | PASS | PASS | PASS |
+
+En 5B, al retirar una variable de `bivord`, permanecen visibles tres tablas sin resultados calculados. GUI-2 registra las mismas tablas y celdas vacías en los estados `none` y `removed` de `b8f0774` y `35f5be7` en EN/ES/CA. Corresponde a F6-05, que cubre la presentación de los estados vacío y parcial, incluida la retirada de una variable.
+
+En 5D, el pie de los cinco gráficos t(1) en ES pierde el inicio de «El gráfico» por el borde izquierdo. Los PNG completos de 900 × 400 del estado `repaired` coinciden byte a byte entre la referencia `8818d5a`, el candidato `02520b6` y el estado `t-recuperada` de `b2cc623`. El PNG de densidad tiene SHA-256 `60fae2b5a1fb8964e2fe02f2493f9b2a27cea9857174ed2b05dfcdfccc69075f` en los tres. El recorte ya está en el recurso original, antes de mostrarlo en el dossier. Se incorpora F6-08 para adaptar los mensajes al ancho del gráfico.
+
+Los dos hallazgos son preexistentes en los escenarios comparados. Se propone que el mantenedor apruebe el cierre condicionado de fase 5, conservando los cuatro FAIL y trasladando las correcciones visuales a F6-05 y F6-08. La integración tiene autorización propia. [Corrida final en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation/aceptacion-fase-5-automatizada-es) · [Inventario de fase 6](PHASE_6_INVENTORY.md)
 
 ## 5E.3 — Gráficos categóricos en jamovi
 

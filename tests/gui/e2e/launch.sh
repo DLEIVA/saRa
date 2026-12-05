@@ -29,6 +29,10 @@ flatpak run --command=sh --nosocket=wayland --nofilesystem=home \
     --env=XDG_DATA_HOME="$profile/data" --env=XDG_CACHE_HOME="$profile/cache" \
     org.jamovi.jamovi -c '
         set -eu
+        if [ ! -r "$1/$2" ]; then
+            echo "Flatpak cannot see the staged fixture. Use a profile outside /tmp." >&2
+            exit 1
+        fi
         test ! -e "$HOME/.jamovi"
         ln -s "$1/home/.jamovi" "$HOME/.jamovi"
         exec /app/bin/jamovi "$1/$2" --user-data-dir="$1/chromium" \

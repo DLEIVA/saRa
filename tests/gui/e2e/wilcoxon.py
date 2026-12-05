@@ -174,7 +174,7 @@ def plot_address(gui, context, pair):
     return until(locate, f"Wilcoxon plot node for {pair}")
 
 
-def scenario(gui, tr, capture):
+def scenario(gui, tr, capture, *, acceptance=False):
     reference = json.loads(Path(__file__).with_name("wilcoxon-reference.json").read_text())
     gui.open("wilcoxT")
 
@@ -253,6 +253,13 @@ def scenario(gui, tr, capture):
     add_pair(PAIR)
     checkbox("Descriptive plots")
     base = record("one", [PAIR], plots=True)
+    if acceptance:
+        remove_all()
+        record("removed")
+        add_pair(PAIR)
+        restored = record("restored", [PAIR], plots=True)
+        require(restored == base, "Restored test rows and tie notes match the original pair")
+        return
     checkbox("Descriptive plots", False)
     add(OTHER[0])
     record("incomplete", [PAIR,(OTHER[0],"")], oracle=base)
