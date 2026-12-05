@@ -2,35 +2,55 @@
 
 ## Validación visual y manual conjunta de 5A–5E
 
-Protocolo propuesto para revisión independiente. El mantenedor califica y acepta la validación. La sesión usa un único candidato acumulado, `b2cc623`, con un solo arranque de jamovi y un recorrido interactivo en el idioma habitual del mantenedor. La revisión de los otros idiomas se hace sobre las capturas verificadas. Si una anotación o un estado concreto exige interacción en otro idioma, se repite sólo ese caso. La aceptación de esta cobertura se decide al revisar el protocolo.
+Protocolo y materiales aprobados en la revisión independiente de `940dec6`. El JMO acumulado está instalado en jamovi Linux y verificado. El mantenedor califica y acepta la validación. La sesión usa un único candidato acumulado, `b2cc623`, con un solo arranque de jamovi y un recorrido interactivo en el idioma habitual del mantenedor. La revisión de los otros idiomas se hace sobre las capturas verificadas. Si una anotación o un estado concreto exige interacción en otro idioma, se repite sólo ese caso. El mantenedor registra el resultado de cada una de las veinte comprobaciones.
 
 ### Materiales preparados
 
 El dossier de siete páginas conserva las capturas representativas de sus builds originales y presenta los cinco resultados esperados, las diferencias conocidas y la hoja de 20 comprobaciones. El CSV editable contiene las mismas 15 filas visuales y cinco interactivas. El kit incluye 15 fixtures, cinco por idioma, y el único JMO acumulado `b2cc623`. Los 57 archivos del manifiesto se verificaron en la copia sincronizada de Dropbox. [Materiales de aceptación](https://www.dropbox.com/home/saRa_GUI_Validation/aceptacion-fase-5)
 
-El lanzador comprueba el SHA-256 del JMO y del fixture elegido y compara por archivo el módulo instalado con el contenido del JMO. Sólo abre una copia privada del fixture. El argumento de idioma selecciona el archivo. Usar en jamovi el idioma correspondiente. Una vez autorizada y efectuada la instalación, ejecutar desde la carpeta del kit:
+### Iniciar una sesión y evaluar las 15 capturas
+
+El módulo instalado `saRa` 1.0.0 identifica `b2cc623448ab14a7256addb43ddb59c27601a5e0`. Sus 881 archivos coinciden byte a byte con el JMO del kit, de SHA-256 `44243e01ff858aec7d43f7ef9d5eb764c255d36e4f77ba0dc4ea01b0daf4f145`. Se conserva una copia local verificada de los 881 archivos de `b8f0774` fuera del directorio de módulos, con manifiesto e instrucciones de restauración locales.
+
+1. Abre `Dossier-aceptacion-5.pdf` y la hoja `Evaluacion-20.csv`, o usa la página 7 del dossier para marcar resultados. Registra fecha, jamovi, sistema, idioma interactivo, tema, build y hash. La aplicación instalada reporta jamovi 2.7.30.0 en Linux.
+2. Para cada página 5A–5E, califica sus tres filas `-V-EN`, `-V-ES`, `-V-CA` por separado. Revisa las dos capturas de la franja del idioma. Si un detalle no se lee, abre el PNG original correspondiente en `capturas/` del kit. Usa la página 6 para Pie y sus mapas en ambos temas.
+
+| Tres filas por bloque | Qué comprobar en cada idioma |
+| --- | --- |
+| `5A-V-EN`, `5A-V-ES`, `5A-V-CA` | Tablas nominal y ordinal legibles, títulos y notas localizados, orden de niveles y márgenes, siete pares en el fixture GUI-2. Las esperadas pertenecen a la nominal. |
+| `5B-V-EN`, `5B-V-ES`, `5B-V-CA` | Capturas de asociación ordinal. Comprobar la nota del estado constante y que ejes, leyenda y niveles del heatmap son legibles y coherentes con la orientación. |
+| `5C-V-EN`, `5C-V-ES`, `5C-V-CA` | Comprobar títulos y notas de la tabla y los rótulos del gráfico. Identificar par, medianas e intervalo coherentes con el caso archivado. |
+| `5D-V-EN`, `5D-V-ES`, `5D-V-CA` | Comprobar el mensaje localizado del rechazo de t y la salida recuperada. Revisar ejes y rótulos del gráfico recuperado. |
+| `5E-V-EN`, `5E-V-ES`, `5E-V-CA` | Comprobar títulos, leyendas y etiquetas literales en el estado guardado y en Pie. Se admiten desplazamientos conocidos de etiquetas si siguen legibles y asociados a su categoría. El mapa y los dos originales de ambos temas están en la página 6. |
+
+Los cambios de suavizado en iconos de 5A/5B y de pintura de la lista ES en 5E.3 ya están registrados. El dossier conserva capturas de los builds históricos indicados en cada página.
+
+### Ejecutar las otras cinco comprobaciones
+
+Para usar ES, abre una terminal y ejecuta el siguiente bloque. Para EN o CA, sustituye `idioma=es` por `idioma=en` o `idioma=ca`. En jamovi selecciona ese idioma de resultados. El lanzador elige el fixture y comprueba el módulo instalado; la selección de idioma en jamovi sigue a cargo del mantenedor.
 
 ```bash
-bash lanzar.sh ES 5A /ruta/al/modulo/instalado/saRa
+kit="$HOME/Dropbox/saRa_GUI_Validation/aceptacion-fase-5"
+idioma=es
+sesion=$(mktemp -d "$HOME/.local/share/saRa-validation/manual-5.XXXXXXXX")
+for bloque in 5B 5C 5D 5E; do
+  extension=omv
+  if [ "$bloque" = 5C ]; then extension=csv; fi
+  cp -- "$kit/fixtures/$bloque-$idioma.$extension" "$sesion/"
+done
+printf 'Abre los demás archivos desde %s\n' "$sesion"
+bash "$kit/lanzar.sh" "${idioma^^}" 5A "$HOME/.jamovi/modules/saRa"
 ```
 
-Repetir para los demás bloques en el mismo idioma de sesión. El CSV de 5C se abre como datos y el mantenedor crea el análisis Wilcoxon con `Before/After`. El generador `scripts/5-manual/preparar.py` puede reconstruir el kit desde las evidencias originales y el JMO existente en una carpeta nueva. Sus opciones están disponibles con `--help`. La revisión visual y las cinco acciones interactivas siguen pendientes.
+Completa 5A en el archivo abierto por el lanzador. Para los otros bloques usa **Abrir** dentro de la misma sesión y selecciona sus copias en la ruta impresa. Mantén intactos los originales de Dropbox.
 
-### Preparación y revisión visual
-
-- Reutilizar el JMO de 5E.3 de `b2cc623`. Se verificó su SHA-256 `44243e01ff858aec7d43f7ef9d5eb764c255d36e4f77ba0dc4ea01b0daf4f145` en la copia temporal del build. Verificar de nuevo el hash y la identidad instalada antes de puntuar. Si se necesita instalarlo o reconstruirlo, tramitar esa operación por separado. Registrar versión de jamovi, plataforma, idioma y tema.
-- Preparar copias de los fixtures sintéticos fuera de los originales. Usar `GUI-2/fixture-<idioma>.omv` para 5A y, si allí se dispone del par ordinal equivalente, también para 5B. En caso contrario, usar `<idioma>/fixture-<idioma>.omv` de `5B/evidencia-5B.3.zip`. Para 5C usar el CSV del idioma de `5C/evidencia-5C.3.zip`. Para 5D usar `<idioma>-candidate/saved.omv` de `evidencia-5D.3.zip`. Para 5E usar `matrix/<idioma>-default-candidate/saved.omv` de `evidencia-5E.3.zip`. Los OMV tempranos se abren con el candidato acumulado y las capturas se consultan con sus propios commits registrados.
-- Revisar en EN, ES y CA las tablas y controles representativos de cada fila de la lista siguiente. Usar los PDF emparejados de 5A–5C y los PNG completos de 5D–5E. Comprobar títulos, notas, ejes, leyendas y etiquetas de datos, con ampliación sólo si hace falta. Para Pie cotejar un par de PNG y su mapa de diferencias por tema. La colocación reproduciblemente variable es aceptable si las etiquetas siguen legibles, las asociaciones con categorías se conservan y no hay solapamientos que impidan la lectura. Conservar como incidencias registradas los cambios menores de los iconos en 5A/5B y la diferencia de pintura de la lista en ES de 5E.3. [Evidencias en Dropbox](https://www.dropbox.com/home/saRa_GUI_Validation)
-
-### Recorrido interactivo en jamovi
-
-| Comprobación | Acción | Resultado esperado |
+| ID | Acciones en la sesión | Resultado que acredita PASS |
 | --- | --- | --- |
-| 5A · Tablas bivariantes | En el OMV de GUI-2, abrir las tablas nominal y ordinal. Retirar y reponer la columna en ambas. Activar esperadas en la nominal. | Se recuperan orden de niveles, nivel no observado, márgenes y total de siete pares en el fixture de GUI-2. Las esperadas y la nota de categorías vacías corresponden a la tabla nominal. |
-| 5B · Asociación ordinal | Con la selección ordinal válida, activar barras, heatmap y alluvial. Cambiar la orientación una vez. Comparar un estado de notas con el fixture o la captura de variable constante. | Tablas de recuentos e índices conservan el estado esperado. Los ejes reflejan la orientación y las notas de índices indefinidos acompañan sólo al estado correspondiente. |
-| 5C · Wilcoxon | Abrir el CSV sintético y reproducir un par válido como en el PDF del idioma. Con las notas de empates visibles, retirar el último par y reponerlo. Ver un intervalo exacto o bootstrap del caso archivado. | Se retira y restaura la tabla con su título y nota correspondientes. El gráfico muestra el par, las medianas y el intervalo esperado. |
-| 5D · Distribuciones | Abrir la copia guardada del OMV y seleccionar t. Introducir grados de libertad inválidos y restaurar el valor válido. | El rechazo se muestra en el idioma seleccionado, las celdas y el gráfico obsoletos se retiran y la restauración recupera la salida. La condición histórica de media Normal `NaN` se conserva en el registro. |
-| 5E · Datos categóricos y OMV | Abrir la copia guardada y comprobar selección y modos. Alternar barras y Lollipop por separado. Retirar y reponer una variable válida. Guardar la copia y reabrirla una vez. | Cinco gráficos por variable válida y ninguno para la columna sin datos. Cambia sólo el tipo de gráfico del modo alternado. Al reabrir se conservan selección, orden, modos y resultados. |
+| `5A-M` | En Categorical Data bivariante, coloca `NomRows` en filas y `NomCols` en columnas. Activa recuentos observados y esperados. Retira y repón `NomCols`. En Ordinal Data bivariante, usa `OrdRows` y `OrdCols` y repite la retirada y reposición. | Se restaura el orden y nivel no observado de ambos pares, con márgenes y siete observaciones. La nominal recupera las esperadas y la nota de categorías vacías. |
+| `5B-M` | Abre `5B-<idioma>.omv`; en Ordinal Data bivariante usa `OrdRows` y `OrdCols`. Activa gamma, tau-b, barras, heatmap y alluvial. Cambia la orientación de filas a columnas. Cambia `OrdCols` por `OrdConstant` y vuelve a `OrdCols`. | Ejes y leyendas corresponden a la selección y orientación. La tabla normal se recupera y la nota del índice indefinido aparece únicamente cuando corresponde al estado constante. |
+| `5C-M` | Abre `5C-<idioma>.csv`. En Wilcoxon crea el par `Before` / `After`. Activa descriptivos, IC de medianas, método exacto y el gráfico descriptivo. Retira el único par y vuelve a añadirlo. | Sin par completo desaparece la tabla de la prueba; al reponerlo vuelve localizada y recupera la nota de empates. El gráfico muestra el mismo par, medianas e intervalo. |
+| `5D-M` | Abre `5D-<idioma>.omv` y selecciona el análisis guardado Continuous Distributions. Mantén seleccionada t, con tablas y gráficos activos. Cambia sus grados de libertad a `-1` y luego a `1`. | Con `-1` aparece el rechazo localizado y se retiran celdas y gráficos obsoletos. Con `1` vuelven las salidas válidas. |
+| `5E-M` | Abre `5E-<idioma>.omv` y selecciona el análisis guardado Categorical Data. Con `Sèrie A`, `Segona sèrie` y `Sense dades` seleccionadas, cambia barras a frecuencias absolutas y verifica el resultado antes de cambiar Lollipop a absolutas. Retira y repón `Sèrie A`. Guarda como otro OMV en la carpeta de sesión y reábrelo. | Cinco gráficos por variable válida y ninguno para `Sense dades`. Cada cambio afecta sólo a su tipo de gráfico. Tras reabrir, se mantienen la selección, su orden, los modos guardados y los resultados correspondientes. |
 
 Registrar un resultado visual por bloque e idioma y un resultado interactivo por fila. Usar `PASS`, `FAIL` o `NA` con motivo. Informar el JMO y su hash, el runtime, los archivos, el idioma interactivo y el tema. En un fallo, anotar el paso, lo esperado y lo observado y guardar la captura u OMV en Dropbox. Pausar la aceptación ante una discrepancia funcional reproducible. Una fila con `NA` queda sin acreditar hasta que el mantenedor acepte su exclusión. Tras los resultados, registrar la decisión explícita del mantenedor. La integración tiene su propia autorización.
 

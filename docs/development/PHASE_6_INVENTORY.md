@@ -1,6 +1,11 @@
-# Fase 6 · Inventario para aprobación
+# Fase 6 · Inventario aprobado
 
-Fuente verificada en `8f6ac573`, con árbol funcional `b2cc623`. Las propuestas requieren aprobación antes de implementarse. La numeración F6-01–04 organiza el alcance de la hoja de ruta, que los recogía en un solo bloque. F6-05–07 conservan sus identificadores y alcance. Los estados de partida se han inventariado mediante los valores por defecto, esquemas, guardas de R y evidencias existentes. La visibilidad exacta del cliente en los estados que carecen de captura queda por confirmar en el lote correspondiente.
+Fuente verificada en `8f6ac573`, con árbol funcional `b2cc623`. ChatGPT Módulo saRa aprobó el inventario de `940dec6` y el mantenedor confirmó estos criterios. La implementación requiere autorización posterior.
+
+- En inglés se mantienen **Somers’ d** y **Theil’s U**, con posesivo. Los calificadores de dirección y las traducciones siguen la convención del idioma.
+- La capitalización se decide por idioma y contexto: títulos de resultados y secciones, controles y columnas. Conservar nombres propios, siglas y etiquetas de usuario.
+- Las reglas numéricas quedan aprobadas. Priorizar el formato nativo de jamovi y preservar cifras pequeñas, distinción entre límites del IC y confianza efectiva, sin alterar los valores.
+- En los estados iniciales se muestran sólo resultados pertinentes. Las distribuciones conservan sus salidas iniciales cuando los parámetros son válidos. La numeración F6-01–04 organiza el alcance de la hoja de ruta, que los recogía en un solo bloque. F6-05–07 conservan sus identificadores y alcance. Los estados de partida se han inventariado mediante los valores por defecto, esquemas, guardas de R y evidencias existentes. La visibilidad exacta del cliente en los estados que carecen de captura queda por confirmar en el lote correspondiente.
 
 ## Localización y propuesta por hallazgo
 
@@ -14,15 +19,15 @@ Fuente verificada en `8f6ac573`, con árbol funcional `b2cc623`. Las propuestas 
 | F6-06 · Notas de normalidad | `R/testnorm.b.R` (`.run()`, `.initPlots()`, `normtests`, `plots`, `kstest`); `jamovi/testnorm.r.yaml`; otras notas de distribución normal en `numsummary`/ `bivmix` cuando estén activas. | La nota «Normal parameters are estimated from these data; this p-value is uncorrected. Use the Lilliefors test for corrected inference.» se añade en la ruta KS para cada fila, también después de un error. Proponer mostrarla si hay un p-valor KS calculado; conservar notas de diagnóstico cuando no hay resultado válido. Verificar retirada y recuperación de filas. |
 | F6-07 · Errores de distribuciones | `R/contvars.b.R` y `R/discvars.b.R` (`.run()`, callbacks `.contppdf()`/`.ppmf()` y demás); `.saraDistribution()` y `.saraDistributionPlot()`; `jamovi/{contvars,discvars}.r.yaml`; catálogos ES/CA. | Ejemplos «Scale, rate and degrees of freedom must be positive» y «Uniform minimum must be smaller than maximum». Proponer título y mensaje traducidos visibles sin huecos residuales ni recursos obsoletos. Conservar códigos de rechazo, límites, precisión y parámetros guardados. La condición histórica de media Normal NaN requiere decisión explícita antes de cambiar su comportamiento. |
 
-## Terminología comparada para aprobación
+## Terminología comparada aprobada
 
 Las celdas usan **actual → propuesta** donde se plantean cambios. Los términos sin flecha se conservan. Se muestran variantes representativas; la misma regla se aplicaría a direcciones, controles y resultados relacionados.
 
 | Contexto | EN | ES | CA |
 | --- | --- | --- | --- |
 | Gamma ordinal | Goodman-Kruskal's γ → Goodman–Kruskal γ | γ de Goodman-Kruskal → γ de Goodman–Kruskal | γ de Goodman-Kruskal → γ de Goodman–Kruskal |
-| Somers, filas | Somers' d (rows) → Somers d (rows) | d de Somers (filas) | d de Somers (files) |
-| Theil, simétrico | Theil's index (symmetric) / Theil's U (symmetric) → Theil U (symmetric) | Índice de Theil (simétrico) / U de Theil (simétrica) → U de Theil (simétrica) | Índex de Theil (simètric) / U de Theil (simètrica) → U de Theil (simètrica) |
+| Somers, filas | Somers’ d (rows) | d de Somers (filas) | d de Somers (files) |
+| Theil, simétrico | Theil's index (symmetric) / Theil's U (symmetric) → Theil’s U (symmetric) | Índice de Theil (simétrico) / U de Theil (simétrica) → U de Theil (simétrica) | Índex de Theil (simètric) / U de Theil (simètrica) → U de Theil (simètrica) |
 | Spearman, resultado | Spearman's r → Spearman's ρ | r de Spearman → ρ de Spearman | r de Spearman → ρ de Spearman |
 | Box plot, control | Box plot | Diagrama de caja | Diagrama de caixa |
 | Box plot, título de grupo si corresponde | Box plot → Box Plot | Diagrama de caja | Diagrama de caixa |
@@ -32,11 +37,11 @@ Las celdas usan **actual → propuesta** donde se plantean cambios. Los término
 | Siglas | SP50 / SP80 | SP50 / SP80 | SP50 / SP80 |
 | Términos ya acordados | odds / Lollipop | odds / Lollipop | odds / Lollipop |
 
-## Reglas numéricas propuestas
+## Reglas numéricas aprobadas
 
 - Aplicar el formato sólo a los textos y celdas destinados a mediana, límites del IC de mediana o nivel de confianza efectivo, según el contexto aprobado. Los estimadores, extremos, ejes, datos de gráficos, p-valores y OMV conservan su precisión. Usar el formato nativo de presentación donde exista una opción equivalente. Evitar redondear al calcular o al guardar.
 - Mostrar hasta dos decimales en el formato ordinario y retirar los ceros fraccionarios finales y el separador sobrante. Ejemplos EN: `2.00 → 2`, `2.50 → 2.5`, `2.346 → 2.35`. Probar los puntos medios con la regla de redondeo nativa aprobada. Aplicar separador coherente con el idioma del resultado, por ejemplo `2,5` en ES/CA si ésa es la convención del runtime.
-- Mostrar cero exacto como `0`, incluido cero con signo. Si un valor finito distinto de cero se mostraría como cero, usar notación científica con hasta dos decimales en la mantisa y conservar el signo, por ejemplo `0.00034 → 3.4 × 10⁻⁴`. Si dos límites distintos se vieran iguales o un nivel inferior a 100 % se mostrara como 100 %, usar el formato nativo de mayor precisión para esa cifra, verificando que se distinguen. Estas excepciones de presentación requieren aprobación junto a la regla general.
+- Mostrar cero exacto como `0`, incluido cero con signo. Si un valor finito distinto de cero se mostraría como cero, usar notación científica con hasta dos decimales en la mantisa y conservar el signo, por ejemplo `0.00034 → 3.4 × 10⁻⁴`. Si dos límites distintos se vieran iguales o un nivel inferior a 100 % se mostrara como 100 %, usar el formato nativo de mayor precisión para esa cifra, verificando que se distinguen. Usar el formateador nativo cuando permita aplicar estas reglas sin perder la distinción entre cifras.
 - Diferenciar ausencia, resultado indefinido e infinito. Proponer conservar el marcador nativo de ausente, una nota localizada para el NaN con causa conocida y `∞`/signo para valores no acotados donde el motor ya los representa como tales. Validar valores extremos, negativos, IC unilateral/no acotado y confianza no disponible. Mantener el espacio reservado por el motor para notas y el salto de línea explícito de Lorenz.
 
 ## Estados iniciales de los doce análisis
@@ -69,4 +74,4 @@ Para cada fila comprobar inicio, selección parcial donde exista, selección/par
 | `tests/testthat/test-categorical-plot-theme.R` y herramientas GUI | Mantener cobertura estática y controles negativos. Para F6-03 usar pruebas focalizadas de medianas/IC y traducción, y para F6-05–07 el selector y los escenarios de estados de resultados. Reutilizar carga OMV y capturas ya archivadas. |
 | Preparación nativa, catálogos y suites de ambos runtimes | Ejecutar desde Linux con el entorno existente. Comparar catálogo semántico por idioma y los cambios esperados; preservar las firmas históricas. Codex prepara el diff y los oráculos y diagnostica discrepancias a partir del resumen y los logs de Dropbox. |
 
-Revisión independiente requerida para aceptar criterios, prioridades, inventario de cambios y reglas numéricas antes de autorizar implementación.
+Inventario y criterios revisados y aprobados. La implementación sigue pendiente de autorización expresa.

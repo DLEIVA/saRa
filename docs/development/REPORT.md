@@ -1,5 +1,13 @@
 # Latest technical report
 
+## Instalación para la aceptación manual y aprobación de fase 6
+
+El mantenedor comunicó que ChatGPT Módulo saRa aprobó `940dec632759bb62d460148b9c9f6843a0b381f2` y ambos bloques preparatorios. HEAD, seguimiento y remoto vivo coincidían y el árbol estaba limpio. Autorizó instalar el JMO de `b2cc623` en jamovi Linux y registrar las precisiones del inventario de fase 6.
+
+Se copió el módulo anterior `b8f0774` fuera del directorio activo, se cotejó la copia con su origen y se verificó un manifiesto de 881 archivos. El primer intento con `jmvtools::install()` rechazó el JMO precompilado por no hallar un `DESCRIPTION` de proyecto y se comprobó que la instalación anterior seguía intacta. La interfaz nativa `flatpak run --unshare=network org.jamovi.jamovi --install` terminó con código 0. El registro incluye mensajes de cierre `ConnectionLostException`. La comprobación posterior verificó los 881 archivos instalados byte a byte contra el JMO, con versión 1.0.0 y build `b2cc623448ab14a7256addb43ddb59c27601a5e0`. Los 57 archivos del kit seguían coincidiendo con el manifiesto.
+
+Se prepararon las instrucciones para 15 revisiones visuales y cinco recorridos interactivos del mantenedor. La instalación verificada no acredita ninguna de esas comprobaciones. Se registraron las precisiones aprobadas de terminología, capitalización, formato numérico y estados iniciales. La implementación de fase 6 y la integración siguen pendientes de autorización. [Instrucciones](GUI_VALIDATION.md#validación-visual-y-manual-conjunta-de-5a5e) · [Inventario aprobado](PHASE_6_INVENTORY.md)
+
 ## Preparación manual de fase 5 e inventario de fase 6
 
 El mantenedor comunicó la aprobación de `8f6ac5735021d8526bfc6144bf0426a904d5e6f6`, del protocolo conjunto 5A–5E y del plan general de fase 6. El checkout inicial estaba limpio y HEAD, seguimiento y remoto vivo coincidían. La preparación reutilizó el JMO `b2cc623448ab14a7256addb43ddb59c27601a5e0` con SHA-256 `44243e01ff858aec7d43f7ef9d5eb764c255d36e4f77ba0dc4ea01b0daf4f145` y coincidencia del `build-hash` interno. El generador local verificó los ZIP de 5B–5E y los elementos usados del manifiesto GUI-2. Produjo 15 fixtures, dossier A4 de siete páginas, hoja de 20 comprobaciones sin calificar, PNG seleccionados, mapa de diferencias de Pie para ambos temas y lanzador.
