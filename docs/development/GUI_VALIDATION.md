@@ -1,5 +1,27 @@
 # GUI-0 · Viabilidad de la validación gráfica de saRa
 
+## 5E.3 — Gráficos categóricos en jamovi
+
+**Identidad y entorno.** Referencia `02520b6de0b5f7c490092a00f492523ba244c396`, funcionalmente idéntica a `6c5e44e`. Candidato `b2cc623448ab14a7256addb43ddb59c27601a5e0`. La prueba corregida en `5bd42c5` conserva el código funcional. Los JMO reconstruidos tienen SHA-256 `054149a00e710a941968e201ff602dce7640a1f44f15b5695ccd7ed91a1906ba` y `44243e01ff858aec7d43f7ef9d5eb764c255d36e4f77ba0dc4ea01b0daf4f145`, respectivamente. Se contrastaron los hashes por archivo con los módulos de los perfiles. Linux, Flatpak 2.7.27 según metadatos, ejecutable jamovi 2.7.30.0, R integrado 4.5.0 y jmvcore 2.7.12. Xephyr 1440 × 960, viewport 1280 × 800, escalas 1 y 1, familia sans-serif resuelta a Noto Sans. Matriz de doce perfiles principales en EN, ES y CA con temas nativos predeterminado y SPSS.
+
+**Escenario y oráculos.** OMV sintético de diez filas, dos variables válidas y otra sin datos útiles. El oráculo independiente verificó frecuencias, porcentajes, odds, índices, orden, nivel vacío, empate de moda, Unicode, notas y distinción entre `Missing` literal y filas ausentes. En la vista se comprobaron títulos localizados, leyendas de Pie y Doughnut mediante OCR, los cinco recursos PNG de 600 × 600 por variable válida y el relleno de barras inalterado entre builds en cada tema, con el color esperado para cada uno. Se reutilizó la comparación de 90 configuraciones de capas por runtime de 5E.2 como evidencia de geometrías. El escenario verificó imágenes actuales y decodificadas después de la pintura, ausencia de recursos activos al inicio, retirada y recuperación de variables y ausencia de recursos para la columna sin datos. Al cambiar los modos de barras y Lollipop en el tema predeterminado se verificaron los cambios del gráfico correspondiente para cada variable y la estabilidad de Doughnut, Pareto y del otro gráfico de frecuencias.
+
+| Tema por idioma | Estados estructurados idénticos | PNG completos idénticos | Viewports idénticos |
+| --- | ---: | ---: | ---: |
+| Predeterminado EN | 10/10 | 56/70 | 2/9 |
+| Predeterminado ES | 10/10 | 56/70 | 1/9 |
+| Predeterminado CA | 10/10 | 56/70 | 2/9 |
+| SPSS EN, ES y CA, cada uno | 3/3 | 12/15 | 1/3 |
+| **Total** | **39/39** | **204/255** | **8/36** |
+
+Los 51 PNG completos que difirieron eran de Pie. Los mapas muestran desplazamientos locales del render de etiquetas y diferencias de rasterización. Las cuatro repeticiones en perfiles nuevos (ambos builds y temas, EN) reprodujeron diferencias de Pie dentro de cada build, con los mismos patrones de variación por tipo de imagen. El código de render y la semilla de producción se conservaron. En 27 viewports la diferencia se limitó a la zona de Pie. En ES hubo además una diferencia de pintura en la lista de variables al quedar vacía la selección, fuera de los resultados y con idéntico estado estructurado. Se conservaron las dos capturas y el recorte de esa zona.
+
+**Persistencia.** Guardar y reabrir el OMV en un perfil nuevo con tema predeterminado pasó en los seis pares build/idioma. Coincidieron los datos sintéticos, la selección y los modos relativos guardados, las tablas y el análisis protobuf tras excluir únicamente el índice transitorio de sesión. Se capturaron de nuevo los diez recursos completos en cada reapertura.
+
+**Evidencia.** Dropbox confirmó `/saRa_GUI_Validation/evidencia-5E.3.zip`, 22 668 905 bytes, identificador `id:78abixtvlbgAAAAAAA4X4Q`, SHA-256 `c23f6654d6edc7fa32beb486b46f915b7a1bd822af72d85913b6ccd22839e671`. Contiene 984 archivos en el manifiesto verificado, con escenarios, registros, OMV, PNG originales y mapas. [Carpeta de evidencias](https://www.dropbox.com/home/saRa_GUI_Validation)
+
+**Validación manual pendiente.** En EN, ES y CA, abrir el OMV sintético con el candidato y seleccionar las dos variables válidas y la columna sin datos. Confirmar cinco gráficos por variable válida, niveles y leyendas coherentes y ausencia de gráficos para la columna vacía. Alternar barras y Lollipop por separado y comprobar que cambia sólo el tipo de gráfico elegido. Retirar y reponer una variable, comprobar que sus gráficos desaparecen y vuelven con la selección y que el OMV reabre con los modos guardados. Revisar visualmente las etiquetas de Pie en ambos temas. Registrar PASS, FAIL o NA por comprobación. Pendientes la revisión independiente y la decisión del mantenedor.
+
 **Resultado.** Piloto viable con el jamovi Flatpak de escritorio y el software ya disponible. Se automatizó la selección de una variable, la retirada y la restauración, se extrajeron tablas del cliente y se verificó el cambio EN → ES → CA → EN con reinicios aislados. El piloto cubre Numerical Data en saRa 1.0.0, build **b8f0774**. La equivalencia de 5A y la aceptación de los otros análisis quedan fuera de esta ejecución.
 
 ## Entorno y aislamiento

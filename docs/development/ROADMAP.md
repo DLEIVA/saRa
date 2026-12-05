@@ -19,7 +19,7 @@
    - 5E — Inicializar y preparar los gráficos de Categorical Data (`catSummary`). [Plan para revisión](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data).
      - 5E.1 — Refactorización en `b2cc623` con equivalencia inicial verificada en R local. Revisión independiente aprobada en `86dd04c`. Aceptación manual pendiente.
      - 5E.2 — Auditoría ejecutada en R local e integrado. Equivalencia funcional exacta y preparación nativa verificada. Aprobación condicionada satisfecha con `5bd42c5` y las suites completas de ambos entornos.
-     - 5E.3 — Validar gráficos y transiciones en jamovi EN/ES/CA.
+     - 5E.3 — Validación gráfica y de persistencia ejecutada en jamovi EN/ES/CA. Pendientes revisión independiente, inspección visual humana y aceptación manual.
      - Plan aprobado en `6c5e44e`. Tras aprobar 5E.1 en `86dd04c`, se autorizó y ejecutó 5E.2. 5E.3 quedó autorizada tras verificar la corrección de pruebas de 5E.2. 5F requiere autorización posterior.
    - 5F — Auditoría integrada y ampliación del chequeo estático a las funciones auxiliares extraídas.
 6. Terminology and presentation (F6-01 through F6-07 remain open): title case result/group headings, sentence case controls/columns, consistent Goodman–Kruskal, Somers d, Theil U, box plot, negative binomial, geometric SD; clarify f statistic, SP50/SP80, Spearman rho, typos. Effective median CI display up to two decimals without redundant zeros, retain full precision and consistent MW/Wilcoxon headers/notes/plots. Preserve newline in Lorenz unavailable reason. Fix incorrect t-test wording in Wilcoxon pairs description. Review NaN presentation without changing statistical meaning.

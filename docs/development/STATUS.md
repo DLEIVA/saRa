@@ -1,4 +1,4 @@
-# Development status — handoff, 2026-12-04
+# Development status — handoff, 2026-12-05
 
 Repository DLEIVA/saRa. Base release v1.0.0, c94720b9640e21bed63f0f031fe55c97c4a37393, accepted for the jamovi library (publication not independently checked). The approved baseline audit covered `maintenance/1.0.1` at commit `5f91c10087d5e5557f39a9a83c555442ca6213c1`. Metadata still 1.0.0 intentionally until release preparation. `feature/regression` remains at the release base; do not merge obsolete historical translations branches.
 
@@ -26,6 +26,10 @@ On 2026-12-03 the maintainer accepted `b8f0774` on Linux with 6/6 PASS and no in
 
 Phase 4 is closed at 4E.6. F4E.4-01–05, F4E.4-07 and F4E.5-01–03 are resolved. F4-08, the F4E.4-06 design decision, F6-01–07 including initial analysis states, upstream jmvcore issues and the phase 9 cross-platform audit remain open. The phase 5 read-only inventory is in [Report](REPORT.md). The independent ChatGPT Módulo saRa review of closure commit `2b1d7b7` was approved.
 
+## 5E.3 — Validación gráfica ejecutada en Linux
+
+Candidato funcional `b2cc623` frente a `02520b6`, equivalente en código a `6c5e44e`. Coincidieron 39 estados estructurados en EN, ES y CA, con temas predeterminado y SPSS. De 255 pares de PNG completos, 204 fueron idénticos y 51 correspondieron a variaciones del gráfico Pie que también aparecieron al repetir cada build. Pasó la reapertura del OMV sintético en los seis perfiles de tema predeterminado. Pendientes la revisión independiente, la inspección visual humana, la aceptación manual en jamovi y la decisión de cierre de 5E. [Validación gráfica](GUI_VALIDATION.md#5e3--gráficos-categóricos-en-jamovi)
+
 ## 5E.2 — Compatibilidad de pruebas verificada
 
 La aprobación de 5E.2 estaba condicionada a resolver dos errores de prueba en jmvcore 2.7.12. `5bd42c5` modifica únicamente la prueba. Las suites completas dieron 3621 PASS locales y 3619 PASS integrados, con solo las incidencias históricas. Se cumplió el criterio para comenzar 5E.3. [Informe](REPORT.md#5e2--cierre-de-la-incidencia-de-portabilidad-de-pruebas)
@@ -42,7 +46,7 @@ Tras la aprobación del plan `6c5e44e`, 5E.1 se implementó en `b2cc623`. Coinci
 
 El mantenedor aprobó documentalmente la revisión independiente de 5D.3 en `68a6c461f160d0020088c8365e5b66a9541113d9` y cerró 5D por equivalencia automatizada para el candidato funcional `02520b6`. La inspección visual humana y la aceptación manual en jamovi siguen pendientes. La condición genérica ante una media Normal `NaN` permanece registrada como preexistente. [Informe](REPORT.md#5d--aceptación-automatizada) · [Validación gráfica](GUI_VALIDATION.md#5d3--distribuciones-continuas-en-jamovi)
 
-Se autorizó la planificación de 5E en esta rama. El plan de `catSummary` fue aprobado en revisión independiente de `6c5e44e`, tras la cual se autorizó y ejecutó 5E.1. 5E.2 se autorizó y ejecutó tras aprobar 5E.1. 5E.3, 5F y la integración siguen pendientes de autorización. [Plan de 5E](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data)
+Se autorizó la planificación de 5E en esta rama. El plan de `catSummary` fue aprobado en revisión independiente de `6c5e44e`, tras la cual se autorizó y ejecutó 5E.1. 5E.2 se autorizó y ejecutó tras aprobar 5E.1. Se ejecutó 5E.3 tras verificar la corrección de pruebas de 5E.2. El cierre de 5E, 5F y la integración requieren autorización posterior. [Plan de 5E](NEXT_TASK_REVIEW.md#5e--inicialización-y-preparación-de-gráficos-de-categorical-data)
 
 ## 5D.3 — Validación gráfica automatizada
 

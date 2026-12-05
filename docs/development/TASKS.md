@@ -105,7 +105,7 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 | 5D.3 | Validación gráfica | Aprobada documentalmente en `68a6c46`. 33/33 estados y 165/165 pares de imágenes exactos. 5D cerrada por equivalencia automatizada para `02520b6`. Inspección visual humana y aceptación manual pendientes. |
 | 5E.1 | Refactorizar inicialización y preparación de gráficos de `catSummary` | Implementada en `b2cc623`. Equivalencia inicial verificada en R local y revisión independiente aprobada en `86dd04c`. Aceptación manual pendiente. |
 | 5E.2 | Auditar equivalencia en R local e integrado y preparación nativa | Aprobación condicionada satisfecha. Equivalencia funcional exacta en ambos runtimes. Los dos errores de portabilidad de prueba en jmvcore 2.7.12 se resolvieron en `5bd42c5`, con las suites completas verificadas. |
-| 5E.3 | Validar gráficos en jamovi EN/ES/CA | Autorizada al cumplir los criterios de compatibilidad de 5E.2 en `5bd42c5`. |
+| 5E.3 | Validar gráficos en jamovi EN/ES/CA | Ejecutada tras verificar `5bd42c5`. Matriz gráfica y reapertura de OMV completadas. Pendientes la revisión independiente y la aceptación manual. [Evidencia](GUI_VALIDATION.md#5e3--gráficos-categóricos-en-jamovi) |
 | 5F | Integrated audit | Pending. |
 
 El mantenedor autorizó integrar GUI-2 en `task/5-refactoring`, aceptar 5A por equivalencia automatizada e implementar, verificar y publicar 5B.1 en esa rama.

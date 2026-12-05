@@ -1,5 +1,13 @@
 # Latest technical report
 
+## 5E.3 — Recuperación y validación gráfica
+
+Al reanudar, HEAD, seguimiento y remoto vivo de `task/5-refactoring` coincidían en `7f319e5d8718f5deb1cd58618212cab237de13f3` y el árbol estaba limpio. Se verificaron los SHA-256 de los ZIP de 5E.2 y de compatibilidad, los 12 archivos del manifiesto de compatibilidad y la igualdad de la prueba archivada con la versión de `5bd42c5e9965522595f479a59e8ab86d1fdcb542`. Se reutilizaron los resultados de ambas suites completas. El diff entre `b2cc623` y el checkpoint sólo incluye la prueba y documentación.
+
+El historial conservaba la preparación de ambos builds, el descubrimiento de controles, la corrección del escenario inicial, las capturas parciales del piloto EN y el lanzamiento de la matriz. Los worktrees registrados en rutas temporales ya no existían. No se encontraron los JMO ni las capturas 5E.3 de aquella ejecución en temporales o en Dropbox. Se recuperaron el fixture y los scripts del historial y se reconstruyeron sólo los JMO necesarios desde los commits fijados. El primer intento CA de la reanudación agotó la espera tras reponer la selección en la referencia. La repetición CA esperó la confirmación de cada transferencia, mantuvo los mismos oráculos y completó ambos temas y builds. Se archivó también el intento inicial.
+
+Los 39 estados comparados coincidieron. Coincidieron 204 de 255 pares de PNG completos. Las 51 diferencias de Pie se localizaron en el render y se observó el mismo patrón al repetir cada build por separado, con ambos temas. Se verificaron las reaperturas del OMV sintético y pasaron 10 pruebas unitarias de la infraestructura gráfica. La revisión independiente y la aceptación manual en jamovi siguen pendientes. [Protocolo, resultados y evidencia](GUI_VALIDATION.md#5e3--gráficos-categóricos-en-jamovi)
+
 ## 5E.2 — Cierre de la incidencia de portabilidad de pruebas
 
 El mantenedor aprobó condicionalmente la equivalencia funcional documentada en `5043619` y autorizó corregir las pruebas. `5bd42c5e9965522595f479a59e8ab86d1fdcb542` modifica exclusivamente `test-5e1-categorical-plots.R`. Comprueba la disponibilidad de `Image$mode` en la instancia y en el constructor, exige `raster` donde existe y registra su ausencia verificada en jmvcore 2.7.12. Mantiene el acceso de prueba a `renderFun` y `clearWith`, además de las aserciones de opciones, dimensiones, registro y estado. Para imágenes sin estado, comprueba el retorno directo `FALSE` del callback y que el wrapper nativo no escriba un PNG, aunque su contrato de retorno sea distinto entre versiones. El código funcional sigue siendo el de `b2cc623`.
