@@ -1,12 +1,18 @@
 # Latest technical report
 
+## 5E — Aceptación automatizada
+
+El mantenedor comunicó la aprobación técnica de ChatGPT Módulo saRa de `5bd42c5` y de 5E.3 en `b5910f5`. Autorizó cerrar 5E para `b2cc623` por equivalencia automatizada con el criterio de 5A–5D y publicar la planificación de 5F. Al verificar el encargo, HEAD, seguimiento y remoto vivo coincidían en `b5910f5c5ac70380ffd91aab4826003b09fc663c`, el árbol estaba limpio y el remoto de mantenimiento apuntaba a `2b1d7b7`. El SHA-256 de la copia sincronizada de la evidencia 5E.3 coincidió con el registrado. Esta entrega es documental y reutiliza las validaciones anteriores.
+
+Se conservan los 51 pares de Pie con diferencias de renderizado, reproducidas también dentro de cada build, la diferencia del viewport ES fuera de los resultados y las incidencias históricas. La inspección visual humana y la aceptación manual en jamovi siguen pendientes. [Validación y evidencia](GUI_VALIDATION.md#5e3--gráficos-categóricos-en-jamovi) · [Plan de 5F](NEXT_TASK_REVIEW.md#5f--auditoría-integrada-de-la-fase-5)
+
 ## 5E.3 — Recuperación y validación gráfica
 
 Al reanudar, HEAD, seguimiento y remoto vivo de `task/5-refactoring` coincidían en `7f319e5d8718f5deb1cd58618212cab237de13f3` y el árbol estaba limpio. Se verificaron los SHA-256 de los ZIP de 5E.2 y de compatibilidad, los 12 archivos del manifiesto de compatibilidad y la igualdad de la prueba archivada con la versión de `5bd42c5e9965522595f479a59e8ab86d1fdcb542`. Se reutilizaron los resultados de ambas suites completas. El diff entre `b2cc623` y el checkpoint sólo incluye la prueba y documentación.
 
 El historial conservaba la preparación de ambos builds, el descubrimiento de controles, la corrección del escenario inicial, las capturas parciales del piloto EN y el lanzamiento de la matriz. Los worktrees registrados en rutas temporales ya no existían. No se encontraron los JMO ni las capturas 5E.3 de aquella ejecución en temporales o en Dropbox. Se recuperaron el fixture y los scripts del historial y se reconstruyeron sólo los JMO necesarios desde los commits fijados. El primer intento CA de la reanudación agotó la espera tras reponer la selección en la referencia. La repetición CA esperó la confirmación de cada transferencia, mantuvo los mismos oráculos y completó ambos temas y builds. Se archivó también el intento inicial.
 
-Los 39 estados comparados coincidieron. Coincidieron 204 de 255 pares de PNG completos. Las 51 diferencias de Pie se localizaron en el render y se observó el mismo patrón al repetir cada build por separado, con ambos temas. Se verificaron las reaperturas del OMV sintético y pasaron 10 pruebas unitarias de la infraestructura gráfica. La revisión independiente y la aceptación manual en jamovi siguen pendientes. [Protocolo, resultados y evidencia](GUI_VALIDATION.md#5e3--gráficos-categóricos-en-jamovi)
+Los 39 estados comparados coincidieron. Coincidieron 204 de 255 pares de PNG completos. Las 51 diferencias de Pie se localizaron en el render y se observó el mismo patrón al repetir cada build por separado, con ambos temas. Se verificaron las reaperturas del OMV sintético y pasaron 10 pruebas unitarias de la infraestructura gráfica. La revisión técnica fue aprobada posteriormente. La aceptación manual en jamovi sigue pendiente. [Protocolo, resultados y evidencia](GUI_VALIDATION.md#5e3--gráficos-categóricos-en-jamovi)
 
 ## 5E.2 — Cierre de la incidencia de portabilidad de pruebas
 
@@ -56,7 +62,7 @@ R local 4.6.2 con jmvcore 28.3, ggplot2 4.0.4.9000 y ggrepel 0.9.8. R integrado 
 
 Dropbox confirmó `/saRa_GUI_Validation/evidencia-5E.2.zip`, de 1 696 708 bytes, identificador `id:78abixtvlbgAAAAAAA3ueQ`. SHA-256 `d8317e31b39d6d55bd4904efd8ea9e77c562bd974a1f34e34d389f522fe0cdb1`. Se verificó el manifiesto de 88 archivos. El paquete contiene los scripts, registros de ambas suites integradas del candidato, RDS, entradas de traducción y comandos de reproducción. [Carpeta de evidencias](https://www.dropbox.com/home/saRa_GUI_Validation)
 
-La auditoría no detectó regresiones del producto. La suite integrada del candidato **publicado** mantiene la incidencia de portabilidad de pruebas descrita. Quedan pendientes la revisión independiente de este checkpoint, la decisión sobre la corrección versionada, la autorización de 5E.3 y la aceptación manual. El cierre de 5E y el inicio de 5F son decisiones posteriores.
+La auditoría de `5043619` no detectó regresiones del producto y dejó registrada la incidencia de portabilidad en la suite integrada de `b2cc623`. La corrección posterior `5bd42c5` resolvió la incidencia y recibió aprobación técnica. [Cierre de la incidencia](#5e2--cierre-de-la-incidencia-de-portabilidad-de-pruebas)
 
 ## 5E.1 — Equivalencia inicial de gráficos categóricos
 
