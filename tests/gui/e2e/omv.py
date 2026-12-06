@@ -52,7 +52,10 @@ def read_fixture(path):
                            "type": field["dataType"], "trim_levels": (
                                None if field["measureType"] == "Continuous"
                                else field.get("trimLevels", True)),
-                           "levels": labels[name]["labels"]})
+                           "levels": (
+                               labels.get(name, {}).get("labels", [])
+                               if field["measureType"] == "Continuous"
+                               else labels[name]["labels"])})
         values = list(struct.iter_unpack("<i", archive.read("data.bin")))
     return {"fields": fields, "rows": dataset["rowCount"], "values": [v[0] for v in values],
             "locale": metadata["document"]["resultsLanguage"]}
