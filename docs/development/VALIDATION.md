@@ -85,3 +85,17 @@ Para validar el checkpoint que corrige `indicesord`, conservar `6C-local-r2` y e
 - En Normality Tests, comprobar la nota KS con una variable válida y el diagnóstico con una constante. Tras retirar la variable válida debe quedar sólo el diagnóstico. Al recuperar la selección válida debe volver la nota KS.
 - En distribuciones continuas y discretas, comprobar las tres tablas predeterminadas, cambiar a otra familia válida y volver a la inicial. Los parámetros rechazados se validarán en F6-07.
 - En EN/ES/CA, guardar y reabrir los OMV de datos ordinales bivariantes, normalidad y Wilcoxon. Comprobar títulos, tablas, gráficos, opciones y datos. La comparación numérica de las doce salidas toma 6B como referencia. La aceptación visual corresponde al cierre acumulado de fase 6.
+
+## 6D — Rechazos y ancho de los mensajes gráficos
+
+Desde el checkout limpio del checkpoint publicado, ejecutar en la terminal gráfica de Linux:
+
+```bash
+./ejecutar_6D.sh --salida "$HOME/Dropbox/saRa_GUI_Validation/6D-local"
+```
+
+El ejecutor reutiliza la caché y el build aislado, conserva manifiestos, logs y PNG completos, y reanuda con el mismo SHA y carpeta. Compara tablas y datos de gráficos de las seis familias continuas y cinco discretas frente a `459edb6` con igualdad estricta en R local e integrado. Incluye la regresión específica con jmvcore integrado y la paridad de la media Normal `NaN`.
+
+En EN/ES/CA, revisar los rechazos de t, Uniforme y Binomial. Deben verse el encabezado y el motivo localizado sin tablas ni espacios reservados por gráficos. Cambiar de familia debe recuperar salidas válidas y conservar el valor inválido inactivo. Al volver y corregirlo, deben reaparecer los resultados. La reapertura OMV comprueba opciones, tablas, gráficos y datos de ambos tipos.
+
+Revisar el dossier y los PNG completos habituales y estrechos. Las cinco salidas de t(1), el cuantil infinito, el caso binomial de ventana finita y los avisos de Lorenz y Q-Q deben mostrar cada línea completa, sin superposición con ejes o panel. Confirmar especialmente el pie castellano de t(1) con la probabilidad omitida de 9.03 %.

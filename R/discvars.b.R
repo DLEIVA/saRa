@@ -8,10 +8,20 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
          private$.initpsurv()                  
          private$.initpinterv()
          private$.initpicdf()         
-        values <- private$.getProbValues()
+        inputs <- .saraDistributionInputs(self$results, {
+          values <- list(prob=private$.getProbValues(), quant=private$.getQuantValues())
+          .saraDiscreteUpper(self$options, self=self)
+          values
+        })
+        o <- self$options
+        .saraRestoreDistributionResults(self$results, "InfoTab", c(
+          probstab=o$pmf | o$cdf | o$surv, quantstab=o$icdf,
+          pmfplot=o$ppmf, cdfplot=o$pcdf, survplot=o$psurv,
+          intervplot=o$pinterv, icdfplot=o$picdf))
+        values <- inputs$prob
         if (length(values) > 1L)
           for (k in seq.int(2L, length(values))) self$results$probstab$addRow(rowKey=k)
-        values <- private$.getQuantValues()
+        values <- inputs$quant
         if (length(values) > 1L)
           for (k in seq.int(2L, length(values))) self$results$quantstab$addRow(rowKey=k)
       },       
@@ -21,7 +31,6 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           negbinom=.("X counts failures before the requested number of successes (0, 1, 2, ...)."),NULL)
         self$results$InfoTab$setNote("counting",convention)
 
-        .saraDiscreteUpper(self$options, self=self)
           distros <- self$options$distros
           InfoTab <- self$results$InfoTab
           probstab <- self$results$probstab

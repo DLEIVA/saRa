@@ -110,8 +110,8 @@ The maintainer authorized the localized title correction, dedicated EN/ES/CA tes
 | Aceptación manual 5A–5E | Validación acumulada de `b2cc623` | 5 PASS interactivos, 11 PASS y 4 FAIL visuales. Incidencias preexistentes confirmadas. Cierre condicionado aprobado por el mantenedor. Integrada por avance rápido desde `2b1d7b7` hasta `a4120f9`. F6-05 y F6-08 recogen las incidencias. [Resultados](GUI_VALIDATION.md#resultado-final-comunicado-por-el-mantenedor) |
 | 6A | F6-01 y F6-02 | Implementación autorizada y comprobaciones rápidas completas. Cierre técnico aprobado tras revisión independiente. Corrida local 33 PASS, 0 FAIL, 0 pendientes en 3 min 28 s. Aceptación visual acumulada pendiente. |
 | 6B | F6-03 y F6-04 | Cierre técnico confirmado en `1cfb823`. 12 PASS, 0 FAIL, 0 pendientes. Se conserva la limitación aceptada de F6-03. Aceptación visual aplazada al cierre acumulado. |
-| 6C | F6-05 y F6-06 | Corrección y publicación del checkpoint ordinal autorizadas tras el fallo en `6C-local-r2`. Candidato corregido pendiente de validación GUI/OMV y aceptación manual acumulada. |
-| 6D | F6-07 y F6-08 | Pendiente de autorización. |
+| 6C | F6-05 y F6-06 | Cierre técnico en `459edb6`. Validación independiente de `6C-local-r7` con 39 PASS y equivalencia numérica estricta. Aceptación visual aplazada al cierre acumulado. |
+| 6D | F6-07 y F6-08 | Implementación y publicación del checkpoint autorizadas. Pruebas focalizadas verificadas. Validación Linux y aceptación manual pendientes. |
 
 El mantenedor autorizó integrar GUI-2 en `task/5-refactoring`, aceptar 5A por equivalencia automatizada e implementar, verificar y publicar 5B.1 en esa rama.
 

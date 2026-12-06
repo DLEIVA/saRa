@@ -11,7 +11,8 @@ test_that("long continuous tails leave the centre readable and retain requested 
         expect_true(all(d$q(c(.25,.75)) >= bounds[1]))
         expect_true(all(d$q(c(.25,.75)) <= bounds[2]))
         plot <- saRa:::.saraDistributionPlot(o,"interval",FALSE,ggplot2::theme_minimal(),theme)
-        expect_match(plot$labels$caption,"Calculations use the full distribution",fixed=TRUE)
+        expect_match(gsub("\n", " ", plot$labels$caption),
+                     "Calculations use the full distribution",fixed=TRUE)
         expect_equal(range(plot$layers[[1]]$data$x),c(0,1))
         expect_warning(expect_error(ggplot2::ggplotGrob(plot),NA),NA)
         distant <- d$q(.9999)

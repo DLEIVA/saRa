@@ -21,12 +21,10 @@
   if (inherits(result, "error")) {
     message <- jmvcore::format(.("Lorenz curve unavailable.\n{reason}"),
       reason=conditionMessage(result))
-    lines <- strsplit(message, "\n", fixed=TRUE)[[1]]
-    wrapped <- vapply(lines, function(line)
-      paste(strwrap(line,width=52),collapse="\n"), character(1))
+    message <- .saraWrapPlotMessage(message, 4 * ggplot2::.pt, fallback=52)
     return(ggplot2::ggplot() + ggtheme +
       ggplot2::annotate("text", x=0, y=0,
-        label=paste(wrapped,collapse="\n"), size=4) +
+        label=message, size=4) +
       ggplot2::labs(title=variable) + ggplot2::theme_void())
   }
   ggplot2::ggplot(result$curve, ggplot2::aes(x=p, y=L)) + ggtheme +

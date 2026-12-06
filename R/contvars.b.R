@@ -11,14 +11,35 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         private$.initcontpsurv()                  
         private$.initcontpinterv()
         private$.initcontpicdf()         
-        values <- private$.getcontProbValues()
+        inputs <- .saraDistributionInputs(self$results, {
+          values <- list(prob=private$.getcontProbValues(), quant=private$.getcontQuantValues())
+          private$.checkParameters()
+          values
+        })
+        o <- self$options
+        .saraRestoreDistributionResults(self$results, "ContInfoTab", c(
+          Contprobstab=o$contpdf | o$contcdf | o$contsurv, Contquantstab=o$conticdf,
+          contpdfplot=o$contppdf, contcdfplot=o$contpcdf, contsurvplot=o$contpsurv,
+          contintervplot=o$contpinterv, conticdfplot=o$contpicdf))
+        values <- inputs$prob
         if (length(values) > 1L)
           for (k in seq.int(2L, length(values))) self$results$Contprobstab$addRow(rowKey=k)
-        values <- private$.getcontQuantValues()
+        values <- inputs$quant
         if (length(values) > 1L)
           for (k in seq.int(2L, length(values))) self$results$Contquantstab$addRow(rowKey=k)
       },
       .run = function() {
+        cdistros <- self$options$cdistros
+        spec <- .saraContinuousDistributionSpec(self$options,self)
+        distribution <- .saraDistributionFunctions(spec)
+        .saraSetContinuousInfo(self$results$ContInfoTab, cdistros, spec)
+
+        values <- private$.getcontProbValues()
+        .saraSetContinuousProbabilities(self$results$Contprobstab, values, distribution)
+        probabilities <- private$.getcontQuantValues()
+        .saraSetContinuousQuantiles(self, probabilities, distribution)
+      },
+      .checkParameters = function() {
         cdistros <- self$options$cdistros
         parameterNames <- switch(cdistros, norm="sigma", tdist="tnu", chisqdist="chinu",
                                  fdist=c("f1nu", "f2nu"), exp="rate", character())
@@ -32,14 +53,6 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             (!is.finite(self$options$unifmin) || !is.finite(self$options$unifmax) ||
              self$options$unifmin >= self$options$unifmax))
           jmvcore::reject(.("Uniform minimum must be smaller than maximum"), code="invalid_distribution_parameters")
-        spec <- .saraContinuousDistributionSpec(self$options,self)
-        distribution <- .saraDistributionFunctions(spec)
-        .saraSetContinuousInfo(self$results$ContInfoTab, cdistros, spec)
-
-        values <- private$.getcontProbValues()
-        .saraSetContinuousProbabilities(self$results$Contprobstab, values, distribution)
-        probabilities <- private$.getcontQuantValues()
-        .saraSetContinuousQuantiles(self, probabilities, distribution)
       },
       #### Plot functions ---- Adapted from distrACTION
       .initcontppdf = function() {

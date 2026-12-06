@@ -164,7 +164,7 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         } else {
           message <- .("No finite observations are available.")
         }
-        message <- paste(strwrap(message, width=48), collapse="\n")
+        message <- .saraWrapPlotMessage(message, 3.5 * ggplot2::.pt, fallback=48)
         return(ggplot2::ggplot() + ggtheme +
           ggplot2::annotate("text", x=0, y=0,
                             label=message, size=3.5) +
@@ -250,9 +250,9 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           
           plot <- plot + themeSpec
           if (normalOmitted)
-            plot <- plot + ggplot2::labs(caption=paste(strwrap(
+            plot <- .saraPlotCaption(plot,
               .("Normal curve omitted for samples with fewer than two observations or zero variance."),
-              width=55),collapse="\n"))
+              fallback=55)
           return(plot)      
         },
     .qq = function(image, ggtheme, theme, ...) {

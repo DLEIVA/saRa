@@ -347,7 +347,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     },
     .emptyGroupedPlot = function(ggtheme) {
       message <- .("No valid observations are available for the selected variable and grouping variable.")
-      message <- paste(strwrap(message, width=48), collapse="\n")
+      message <- .saraWrapPlotMessage(message, 3.5 * ggplot2::.pt, fallback=48)
       ggplot2::ggplot() + ggtheme +
         ggplot2::annotate("text", x=0, y=0, label=message, size=3.5) +
         ggplot2::theme_void()

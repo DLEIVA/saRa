@@ -1,5 +1,19 @@
 # Latest technical report
 
+## 6D — Rechazos de distribuciones y mensajes gráficos
+
+Base `459edb646c4dd8de8d1e3269b62684e5eb95c7a1`, con checkout limpio y HEAD, seguimiento y remoto coincidentes en `task/6-presentation`. El checkpoint valida parámetros activos y listas al inicializar las dos distribuciones. Ante rechazo se ocultan las salidas y se conserva la condición nativa localizada, incluido el código cuando existe. Las salidas activas vuelven al corregir la entrada o cambiar a una familia válida. La media Normal `NaN` conserva las rutas históricas de tablas y gráficos.
+
+El pie de distribución usa el ancho del dispositivo y las métricas de su fuente. Se conservan el contenido localizado, la precisión de las cifras y los saltos explícitos. El diseño reserva la altura del pie multilínea. Los avisos de Lorenz, Q-Q, normalidad y grupos vacíos usan también el ancho disponible. El esquema versionado, las opciones, los IDs y los catálogos permanecen intactos.
+
+R local 4.6.2 con jmvcore 28.3 dio 328 PASS en seis archivos focalizados. R integrado 4.5.0 con jmvcore 2.7.12 dio 35 PASS en la regresión 6D. Ambos recuentos tuvieron cero fallos, advertencias y omisiones. La nueva prueba verifica el rechazo y la recuperación con ID de análisis, además del texto completo de t(1) en EN/ES/CA a 900 y 340 px. La compilación, equivalencia estricta, GUI y OMV del checkpoint quedan pendientes de la corrida Linux. La aceptación manual corresponde al mantenedor. [Validación local](VALIDATION.md#6d--rechazos-y-ancho-de-los-mensajes-gráficos)
+
+## 6C — Cierre técnico
+
+ChatGPT Módulo saRa confirmó `6C-local-r7` para `459edb646c4dd8de8d1e3269b62684e5eb95c7a1` con 39 PASS, 0 FAIL, 0 pendientes y equivalencia numérica estricta. La aceptación visual se aplaza al cierre acumulado de fase 6.
+
+Incidencias instrumentales resueltas en los commits `0c78938` (título desde el YAML de análisis), `ea97b7d` y `c101e68` (campos continuos sin `trimLevels` ni metadatos de niveles, preservando los campos categóricos), `4df5cbb` (selección del análisis reabierto por ID y títulos nativos) y `459edb6` (restauración del par completo de Wilcoxon). La incidencia funcional de visibilidad ordinal se corrigió en `b7298a7`.
+
 ## 6C — Visibilidad de la tabla ordinal reconstruida
 
 Base `0c78938e56380efba2ba91dbdba2c4e8191f6a62`, con HEAD, seguimiento y referencia remota coincidentes en `task/6-presentation` y checkout limpio al inicio. En `6C-local-r2` pasaron build, contratos, equivalencia numérica y `en-numSummary`. El diagnóstico de Dropbox `en-ordSummary-t4utfge0/diagnostico-timeout.json` muestra el título correcto y la tabla `indicesord` con las etiquetas N, Median, Min y Max, sin variables.

@@ -11,10 +11,10 @@
             if (!is.finite(stats::sd(x)) || stats::sd(x)==0)
                 .("The variable is constant or its standard deviation is not finite.") else NULL
         if (is.null(reason)) return(NULL)
-        reason <- paste(strwrap(reason,width=42),collapse="\n")
         message <- if (kind=="qq")
             jmvcore::format(.("Q-Q plot unavailable.\n{reason}"),reason=reason) else
             jmvcore::format(.("Standardized ECDF unavailable.\n{reason}"),reason=reason)
+        message <- .saraWrapPlotMessage(message, 3.5 * ggplot2::.pt, .72, fallback=42)
         data.frame(group=group,x=0,y=0,label=message)
     })
     notes <- do.call(rbind,messages)
@@ -34,7 +34,8 @@
     } else {
         plot <- ggplot2::ggplot() + ggplot2::theme_void()
         if (is.null(notes)) notes <- data.frame(group=.("All"),x=0,y=0,
-            label=.("No observations with valid group membership are available."))
+            label=.saraWrapPlotMessage(.("No observations with valid group membership are available."),
+                3.5 * ggplot2::.pt))
     }
     if (!is.null(notes) && usable) {
         # Centre text in the actual shared scales, rather than at (0,0).

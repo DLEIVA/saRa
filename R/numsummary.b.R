@@ -411,6 +411,7 @@ numSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       else if (stats::sd(values) == 0)
         message <- .("Q-Q plot is unavailable because the variable is constant.")
       if (!is.null(message)) {
+        message <- .saraWrapPlotMessage(message, 4 * ggplot2::.pt)
         return(ggplot2::ggplot() +
           ggplot2::annotate("text", x=0, y=0, label=message, size=4) +
           ggplot2::labs(title=jmvcore::format(.("Q-Q: {variable}"), variable=variable)) +

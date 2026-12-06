@@ -16,7 +16,8 @@ test_that("normal overlays omit degenerate groups and recover", {
   expect_equal(nrow(normal),150L)
   expect_equal(normal$density,dnorm(normal$val,mean(d$score[6:12]),sd(d$score[6:12])))
   expect_match(plot$labels$caption,"Normal curve omitted")
-  expect_true(all(nchar(strsplit(plot$labels$caption,"\n",fixed=TRUE)[[1]]) <= 55L))
+  expect_identical(gsub("\n", " ", plot$labels$caption),
+    "Normal curve omitted for samples with fewer than two observations or zero variance.")
   expect_error(ggplot2::ggplot_build(plot),NA)
   context$self$data$score[1:5] <- c(3,5,5,8,9)
   plot <- draw()

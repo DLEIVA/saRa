@@ -200,9 +200,9 @@
     if(length(finiteCuts)) plot <- plot + ggplot2::geom_vline(xintercept=finiteCuts,linetype=2,color=theme$color[2])
   }
   plot <- plot + ggtheme + ggplot2::scale_fill_manual(values=c("FALSE"=fills[1],"TRUE"=fills[2])) +
-    ggplot2::guides(fill="none") + ggplot2::labs(title=title,x="x",y=if(discrete) "Pr(X = x)" else "f(x)",caption=caption)
+    ggplot2::guides(fill="none") + ggplot2::labs(title=title,x="x",y=if(discrete) "Pr(X = x)" else "f(x)")
   if (discrete) plot <- plot + ggplot2::scale_x_continuous(
     breaks=.saraDiscreteBreaks(x), minor_breaks=NULL,
     labels=function(values) format(values,trim=TRUE,scientific=FALSE,digits=15))
-  plot
+  .saraPlotCaption(plot, caption)
 }
