@@ -49,7 +49,9 @@ def read_fixture(path):
         for field in dataset["fields"]:
             name = field["name"]
             fields.append({"name": name, "measure": field["measureType"],
-                           "type": field["dataType"], "trim_levels": field["trimLevels"],
+                           "type": field["dataType"], "trim_levels": (
+                               None if field["measureType"] == "Continuous"
+                               else field.get("trimLevels", True)),
                            "levels": labels[name]["labels"]})
         values = list(struct.iter_unpack("<i", archive.read("data.bin")))
     return {"fields": fields, "rows": dataset["rowCount"], "values": [v[0] for v in values],
