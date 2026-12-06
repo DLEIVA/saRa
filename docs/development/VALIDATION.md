@@ -99,3 +99,59 @@ El ejecutor reutiliza la caché y el build aislado, conserva manifiestos, logs y
 En EN/ES/CA, revisar los rechazos de t, Uniforme y Binomial. Deben verse el encabezado y el motivo localizado sin tablas ni espacios reservados por gráficos. Cambiar de familia debe recuperar salidas válidas y conservar el valor inválido inactivo. Al volver y corregirlo, deben reaparecer los resultados. La reapertura OMV comprueba opciones, tablas, gráficos y datos de ambos tipos.
 
 Revisar el dossier y los PNG completos habituales y estrechos. Las cinco salidas de t(1), el cuantil infinito, el caso binomial de ventana finita y los avisos de Lorenz y Q-Q deben mostrar cada línea completa, sin superposición con ejes o panel. Confirmar especialmente el pie castellano de t(1) con la probabilidad omitida de 9.03 %.
+
+## Fase 6 — Cierre condicionado (2026-12-06)
+
+El mantenedor aprueba el cierre condicionado de fase 6
+y autoriza su integración en maintenance/1.0.1.
+
+Candidato funcional:
+207a710b428ea56c54f1474d7258860a0d3411fb.
+
+| Lote | PASS | FAIL | Evidencia |
+| --- | ---: | ---: | --- |
+| 6A | 33 | 0 | 6A-local |
+| 6B | 12 | 0 | 6B-local-r2 |
+| 6C | 39 | 0 | 6C-local-r7 |
+| 6D | 12 | 0 | 6D-local-r6 |
+| Total | 96 | 0 | Alcance automatizado revisado |
+
+La revisión independiente de ChatGPT Módulo saRa
+confirma los resultados publicados y la equivalencia
+numérica estricta de los respectivos lotes.
+
+La aceptación visual acumulada es favorable dentro
+del alcance comprobado. El mantenedor verificó
+terminología, notas, intervalos, visibilidad,
+normalidad, presentación de errores y el mensaje t(1).
+
+El pie gráfico se alinea a la izquierda desde 207a710.
+Las pruebas focalizadas verifican la alineación,
+integridad y ajuste del mensaje t(1) en EN/ES/CA,
+con anchuras de 900 y 340 píxeles.
+
+La inspección visual en castellano confirma la
+legibilidad del mensaje t(1) a distintas anchuras.
+
+### Condiciones y seguimiento
+
+- F6-03: se mantiene el formato numérico nativo
+  previamente aceptado para 1.0.1.
+- F6-08: el redimensionamiento interactivo automatizado
+  no pudo verificarse. Las comprobaciones exhaustivas
+  del redimensionamiento y de los restantes mensajes
+  estrechos en EN/ES/CA se trasladan a fase 9.
+- Los registros PENDING_MANUAL no se contabilizan
+  como comprobaciones manuales superadas.
+- Fase 7: homogeneizar desviación típica y desviación
+  estándar, además de la auditoría lingüística prevista.
+- Se conserva el comportamiento histórico de Normal
+  con media NaN.
+- Se mantienen las incidencias históricas ya documentadas.
+
+Las evidencias se conservan en saRa_GUI_Validation
+de Dropbox. No se incorporan artefactos generados
+al repositorio.
+
+La versión permanece en 1.0.0 hasta fase 10.
+Las fases 7 y 8 no se han iniciado.

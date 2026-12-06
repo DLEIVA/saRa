@@ -22,11 +22,19 @@
      - 5E.3 — Validación gráfica y de persistencia ejecutada en jamovi EN/ES/CA. Revisión técnica aprobada. Pendientes inspección visual humana y aceptación manual.
      - Plan aprobado en `6c5e44e`. Tras aprobar 5E.1 en `86dd04c`, se autorizó y ejecutó 5E.2. 5E.3 quedó autorizada tras verificar la corrección de pruebas de 5E.2.
    - 5F — Auditoría integrada y ampliación del chequeo estático a las funciones auxiliares extraídas. [Plan técnico aprobado](NEXT_TASK_REVIEW.md#5f--auditoría-integrada-de-la-fase-5). Ejecución híbrida local aprobada técnicamente: 15 unidades verificadas. [Informe](REPORT.md#5f--cierre-técnico-y-equivalencia-acumulada).
-6. Terminología y presentación. [Inventario aprobado](PHASE_6_INVENTORY.md) y [plan por lotes](NEXT_TASK_REVIEW.md#fase-6--terminología-y-presentación).
-   - 6A — F6-01 y F6-02. Capitalización por contexto, Goodman–Kruskal, Somers’ d, Theil’s U, Spearman, Mann–Whitney f, SP50/SP80 y ayuda de Wilcoxon. Cierre técnico con 33 PASS. Aceptación visual acumulada pendiente.
-   - 6B — F6-03 y F6-04. Presentación de confianza efectiva y mensajes de Lorenz implementada. Formato de celdas nativo aceptado para 1.0.1. Cierre técnico confirmado. Aceptación visual al cierre acumulado de fase 6.
-   - 6C — F6-05 y F6-06. Cierre técnico en `459edb6`; aceptación visual aplazada al cierre acumulado.
-   - 6D — F6-07 y F6-08. Implementado. Pendientes validación Linux EN/ES/CA y aceptación manual.
+6. Terminología y presentación. Cierre condicionado aprobado
+   para `207a710`. Validación automatizada acumulada: 96 PASS,
+   0 FAIL, dentro del alcance revisado.
+   - 6A — F6-01 y F6-02: 33 PASS.
+   - 6B — F6-03 y F6-04: 12 PASS.
+   - 6C — F6-05 y F6-06: 39 PASS.
+   - 6D — F6-07 y F6-08: 12 PASS.
+   - Aceptación visual favorable dentro del alcance comprobado.
+   - F6-03: formato numérico nativo aceptado.
+   - F6-08: redimensionamiento exhaustivo pendiente en fase 9.
+   - Homogeneización terminológica ES trasladada a fase 7.
+   - Véase [Report](REPORT.md) y [Validation](VALIDATION.md).
+
 7. Spanish linguistic audit.
 8. Catalan linguistic audit.
 9. Full cross-platform audit, including bundled jamovi jmvcore vs development version, OMV and all languages.
