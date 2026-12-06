@@ -221,7 +221,7 @@ class Validation(previous.Validation):
         def tr(text):
             return translate(messages, locale, text)
 
-        source = previous.ROOT / "jamovi" / f"{analysis.lower()}.r.yaml"
+        source = previous.ROOT / "jamovi" / f"{analysis.lower()}.a.yaml"
         title = tr(yaml.safe_load(source.read_text())["title"])
         saved = out / "guardado.omv"
         with session(module, locale, lambda path: fixture(path, locale), "states.omv", self.work, out) as gui:
