@@ -156,7 +156,12 @@ def selection(gui, analysis, title, tr, out):
     else:
         move(gui, names[-1], axis, remove=True)
     empty("retirada")
-    move(gui, names[-1], axis)
+    if analysis == "wilcoxT":
+        for name in names:
+            if name not in target_state(gui)[axis]["selected"]:
+                move(gui, name, axis)
+    else:
+        move(gui, names[-1], axis)
     recovered = valid("recuperado")
     for key in ("titles", "tables", "targets", "images"):
         previous.require(recovered[key] == original[key], f"Recovery: {key}")
