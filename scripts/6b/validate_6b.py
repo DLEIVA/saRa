@@ -83,7 +83,7 @@ def paired(gui, tr, out):
 
 def mann_whitney(gui, tr, out):
     gui.open("umw")
-    controls(gui, tr, ("Group median confidence intervals", "Descriptive plots"))
+    controls(gui, tr, ("Median CIs", "Descriptive plots"))
     bivariate.transfer(gui, NAMES[0], 0)
     bivariate.transfer(gui, NAMES[2], 1)
     template = tr("{ciWidth}% Confidence Interval")
