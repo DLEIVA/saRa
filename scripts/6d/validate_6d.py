@@ -139,14 +139,42 @@ def narrow(gui, context, out, plot_id, width=340):
     before, _ = capture_plot(gui, context, plot_id, None, None)
     old_width = gui.js(f"({node}).offsetWidth", context)
     previous.require(old_width > width, f"{plot_id}: expected a wider initial plot")
-    gui.js(f"""(() => {{
+    gui.js(f"""(async () => {{
         const node = {node};
-        node.scrollIntoView({{block: 'center', inline: 'nearest'}});
+        node.scrollIntoView({{
+            block: 'center', inline: 'nearest'
+        }});
         const image = node.closest('jmv-results-image');
-        for (let w = node.offsetWidth; w > {width}; w -= 10)
-            image.dispatchEvent(new KeyboardEvent('keydown', {{key: 'ArrowLeft', ctrlKey:true}}));
+
+        image.imagePointerDown();
+
+        await new Promise(resolve =>
+            requestAnimationFrame(() =>
+                requestAnimationFrame(resolve)));
+
+        image.manualResize = true;
+        image.atomicSizeChange(
+            {width}, parseInt(node.style.height));
     }})()""", context)
-    after, png = capture_plot(gui, context, plot_id, before["source"], None)
+
+    until(lambda: gui.js(f"""(() => {{
+        const node = {node};
+        const image = node?.closest('jmv-results-image');
+        return image &&
+            !image.manualResize &&
+            !image.updating &&
+            image.model.attributes.element.width <= {width} &&
+            !image.hasAttribute('data-status');
+    }})()""", context), "Native plot resize completed")
+
+    def resized():
+        asset, png = capture_plot(
+            gui, context, plot_id, None, None)
+        if asset["size"][0] < before["size"][0]:
+            return asset, png
+        return None
+
+    after, png = until(resized, "Regenerated narrow PNG")
     previous.require(after["size"][0] < before["size"][0]
                      and gui.js(f"({node}).offsetWidth <= {width}", context),
                      f"{plot_id}: expected a narrower rendered PNG")
