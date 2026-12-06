@@ -494,7 +494,7 @@ numSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="frequencies",
                 title="Frequency Distribution",
-                visible="(freq)",
+                visible="(length(vars) > 0 && (freq))",
                 items="(vars)",
                 clearWith=list(
                     "freq"),
@@ -506,7 +506,7 @@ numSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="indicesnum",
                 title="Statistics",
-                visible="(gini || n || missing || mean || median || mode || geommean || trimean || avquartile || midrange || trimmean || winsmean || variance || stddev || geomsd || meandev || cv || range || iqr || qd || mad || rcv || irange || min || max || q1 || q2 || q3 || pc || beta1 || gamma1 || h1 || h3 || beta2 || gamma2 || k2 || k3)",
+                visible="(length(vars) > 0 && (gini || n || missing || mean || median || mode || geommean || trimean || avquartile || midrange || trimmean || winsmean || variance || stddev || geomsd || meandev || cv || range || iqr || qd || mad || rcv || irange || min || max || q1 || q2 || q3 || pc || beta1 || gamma1 || h1 || h3 || beta2 || gamma2 || k2 || k3))",
                 rows=1,
                 clearWith=list(
                     "pcValues",
@@ -517,6 +517,7 @@ numSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Array$new(
                 options=options,
                 name="plots",
+                visible="(length(vars) > 0 && (hist || dens || norm || box || violin || dot || lorenz || qq))",
                 title="Plots",
                 items="(vars)",
                 clearWith=list(

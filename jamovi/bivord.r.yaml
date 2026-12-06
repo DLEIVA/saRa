@@ -9,6 +9,7 @@ refs: ["Somers1962", "Wilson1974", "solanas2005"]
 
 items:
     - name: freqs
+      visible: (length(rows) > 0 && length(cols) > 0)
       title: Contingency Tables
       type: Table
       description: a table of proportions
@@ -17,6 +18,7 @@ items:
         - rows
         - cols
     - name: desc
+      visible: (length(rows) > 0 && length(cols) > 0)
       title: Paired Comparisons Description
       type: Table
       description: a table with a summary for all possible comparisons
@@ -36,7 +38,7 @@ items:
     - name: asocind
       title: Association Indices
       description: A table of different bivariate association indicators
-      visible: ( gammaGK || tauKa || tauKb || tauKc || dSommerR || dSommerC || dSommerS || eWilson )
+      visible: (length(rows) > 0 && length(cols) > 0 && ( gammaGK || tauKa || tauKb || tauKc || dSommerR || dSommerC || dSommerS || eWilson ))
       type: Table
       columns:
         - name: t[gammaGK]
@@ -129,7 +131,7 @@ items:
       width: 450
       height: 400
       renderFun: .heatmap
-      visible: (heatmap)
+      visible: (length(rows) > 0 && length(cols) > 0 && (heatmap))
       requiresData: true
       clearWith:
         - rows
@@ -145,7 +147,7 @@ items:
       width: 450
       height: 400
       renderFun: .alluvial
-      visible: (alluvial)
+      visible: (length(rows) > 0 && length(cols) > 0 && (alluvial))
       requiresData: true
       clearWith:
         - rows
@@ -161,7 +163,7 @@ items:
       width: 450
       height: 400
       renderFun: .barPlot
-      visible: (barplot)
+      visible: (length(rows) > 0 && length(cols) > 0 && (barplot))
       requiresData: true
       clearWith:
         - rows

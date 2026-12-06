@@ -110,10 +110,16 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         for (note in oldTable$notes)
           if (!note$init) table$setNote(note$key, note$note, init=FALSE)
         self$results$add(table)
-        if (!any(vapply(pairs, .saraCompleteWilcoxonPair, logical(1))))
-          table$setVisible(FALSE)
         cisMed <- self$results$cisMedps
         cisHL <- self$results$cisHLps
+        descTable <- self$results$descps
+        plots <- self$results$plotsps
+        complete <- vapply(pairs, .saraCompleteWilcoxonPair, logical(1))
+        if (!any(complete)) {
+          for (result in list(table, cisMed, cisHL, descTable, plots))
+            result$setVisible(FALSE)
+          return()
+        }
         
         ciTitleString <- .('{ciWidth}% Confidence Interval')
         
@@ -126,9 +132,7 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         cisHL$getColumn('cilHL')$setSuperTitle(ciTitle)
         cisHL$getColumn('ciuHL')$setSuperTitle(ciTitle)
         
-        if (!length(pairs))
-          table$setNote("hyp", NULL)
-        else if (hypothesis == 'oneGreater')
+        if (hypothesis == 'oneGreater')
           table$setNote("hyp", jmvcore::format("H\u2090 \u03BE\u2009<sub>{}</sub> > 0", .("Measure 1 - Measure 2")))
         else if (hypothesis == 'twoGreater')
           table$setNote("hyp", jmvcore::format("H\u2090 \u03BE\u2009<sub>{}</sub> < 0", .("Measure 1 - Measure 2")))
@@ -138,12 +142,10 @@ wilcoxTClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         if(self$options$ciMediansps & self$options$ciMethodps=='boot')
           cisMed$setNote("numR", jmvcore::format(.("Number of bootstrap replicates: {replicates}"),replicates=reps))
         
-        descTable <- self$results$descps
-        plots <- self$results$plotsps
-        
-        for (i in seq_along(pairs)) {
-          
-          pair <- pairs[[i]]
+        for (pair in pairs[!complete])
+          plots$get(pair)$setVisible(FALSE)
+
+        for (pair in pairs[complete]) {
           
           table$addRow(rowKey=pair, values=list(
             `var1`=pair$i1,

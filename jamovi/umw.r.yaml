@@ -10,7 +10,7 @@ items:
   description: a table containing the Mann-Whitney U test results
   type: Table
   rows: (vars)
-  visible: (mwu || zstat || pSup || rankCorr || fstat)
+  visible: (length(vars) > 0 && length(group) > 0 && (mwu || zstat || pSup || rankCorr || fstat))
   clearWith:
   - group
   - hypothesis
@@ -104,7 +104,7 @@ items:
   title: Median Confidence Intervals
   type: Table
   description: a table containing confidence interval estimates for the medians
-  visible: (ciMedians)
+  visible: (length(vars) > 0 && length(group) > 0 && (ciMedians))
   rows: (vars)
   clearWith:
   - group
@@ -145,7 +145,7 @@ items:
   title: Hodges-Lehmann Confidence Intervals
   type: Table
   description: a table containing confidence interval estimates for HL estimator
-  visible: (ciHL)
+  visible: (length(vars) > 0 && length(group) > 0 && (ciHL))
   rows: (vars)
   clearWith:
   - group
@@ -171,7 +171,7 @@ items:
   title: Group Descriptives
   type: Table
   description: a table containing the group descriptives
-  visible: (desc)
+  visible: (length(vars) > 0 && length(group) > 0 && (desc))
   rows: (vars)
   clearWith:
   - group
@@ -215,6 +215,7 @@ items:
     title: Rank sum
     type: number
 - name: plots
+  visible: (length(vars) > 0 && length(group) > 0 && (plots))
   title: Plots
   type: Array
   description: an array of groups of plots

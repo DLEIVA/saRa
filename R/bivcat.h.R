@@ -516,7 +516,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=450,
                 height=400,
                 renderFun=".mosaicPlot",
-                visible="(mosaicplot)",
+                visible="(length(rows) > 0 && length(cols) > 0 && (mosaicplot))",
                 requiresData=TRUE))
             self$add(jmvcore::Image$new(
                 options=options,
@@ -525,7 +525,7 @@ bivcatResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=450,
                 height=400,
                 renderFun=".barPlot",
-                visible="(barplot)",
+                visible="(length(rows) > 0 && length(cols) > 0 && (barplot))",
                 requiresData=TRUE,
                 clearWith=list(
                     "rows",

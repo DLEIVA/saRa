@@ -168,14 +168,14 @@ catSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="indices",
                 title="Descriptives",
-                visible="(mode || VR || Blau || Teachman || IQV)",
+                visible="(length(vars) > 0 && (mode || VR || Blau || Teachman || IQV))",
                 rows=1,
                 columns=list()))
             self$add(jmvcore::Array$new(
                 options=options,
                 name="frequencies",
                 title="Frequency Distribution",
-                visible="(freq)",
+                visible="(length(vars) > 0 && (freq))",
                 items="(vars)",
                 template=jmvcore::Table$new(
                     options=options,
@@ -185,6 +185,7 @@ catSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Array$new(
                 options=options,
                 name="plots",
+                visible="(length(vars) > 0 && (pie || dough || lolli || pareto || bar))",
                 title="Plots",
                 items="(vars)",
                 template=R6::R6Class(

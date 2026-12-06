@@ -230,6 +230,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="freqs",
+                visible="(length(rows) > 0 && length(cols) > 0)",
                 title="Contingency Tables",
                 columns=list(),
                 clearWith=list(
@@ -238,6 +239,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="desc",
+                visible="(length(rows) > 0 && length(cols) > 0)",
                 title="Paired Comparisons Description",
                 columns=list(
                     list(
@@ -256,7 +258,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="asocind",
                 title="Association Indices",
-                visible="( gammaGK || tauKa || tauKb || tauKc || dSommerR || dSommerC || dSommerS || eWilson )",
+                visible="(length(rows) > 0 && length(cols) > 0 && ( gammaGK || tauKa || tauKb || tauKc || dSommerR || dSommerC || dSommerS || eWilson ))",
                 columns=list(
                     list(
                         `name`="t[gammaGK]", 
@@ -348,7 +350,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=450,
                 height=400,
                 renderFun=".heatmap",
-                visible="(heatmap)",
+                visible="(length(rows) > 0 && length(cols) > 0 && (heatmap))",
                 requiresData=TRUE,
                 clearWith=list(
                     "rows",
@@ -364,7 +366,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=450,
                 height=400,
                 renderFun=".alluvial",
-                visible="(alluvial)",
+                visible="(length(rows) > 0 && length(cols) > 0 && (alluvial))",
                 requiresData=TRUE,
                 clearWith=list(
                     "rows",
@@ -380,7 +382,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=450,
                 height=400,
                 renderFun=".barPlot",
-                visible="(barplot)",
+                visible="(length(rows) > 0 && length(cols) > 0 && (barplot))",
                 requiresData=TRUE,
                 clearWith=list(
                     "rows",

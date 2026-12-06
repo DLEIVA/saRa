@@ -10,7 +10,7 @@ items:
     - name: indices
       title: Descriptives
       description: A table of the descriptive statistics
-      visible: (mode || VR || Blau || Teachman || IQV)
+      visible: (length(vars) > 0 && (mode || VR || Blau || Teachman || IQV))
       type: Table
       rows: 1
       columns: []
@@ -18,7 +18,7 @@ items:
       title: Frequency Distribution
       type: Array
       description: Frequencies Distribution
-      visible: (freq)
+      visible: (length(vars) > 0 && (freq))
       items: (vars)
       template:
           title: Frequencies and Odds of $key
@@ -27,6 +27,7 @@ items:
           columns: []
       
     - name: plots
+      visible: (length(vars) > 0 && (pie || dough || lolli || pareto || bar))
       title: Plots
       type: Array
       description: An array of descriptive plots

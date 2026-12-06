@@ -157,7 +157,7 @@ testnormResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="normtests",
                 title="Tests",
-                visible="(chisqtest || kstest || swtest || adtest || lillietest || sftest || cvmtest)",
+                visible="(length(vars) > 0 && (chisqtest || kstest || swtest || adtest || lillietest || sftest || cvmtest))",
                 rows=0,
                 columns=list(
                     list(
@@ -291,6 +291,7 @@ testnormResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Array$new(
                 options=options,
                 name="plots",
+                visible="(length(vars) > 0 && (hist || dens || norm || qq || ecdf))",
                 title="Plots",
                 items="(vars)",
                 clearWith=list(

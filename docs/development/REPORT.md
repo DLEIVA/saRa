@@ -1,5 +1,11 @@
 # Latest technical report
 
+## 6C — Estados de selección y notas de normalidad
+
+El checkpoint que contiene este informe implementa F6-05 y F6-06 sobre `1cfb823`. Los predicados nativos de resultados condicionan tablas y gráficos a la selección y a las opciones activas. Wilcoxon aplica la comprobación de pares completos a todas sus salidas y omite filas de pares parciales. Normalidad reconstruye la tabla para evitar notas en caché y agrega la explicación de parámetros estimados sólo a celdas KS con p-valor finito. Conserva los diagnósticos de las pruebas fallidas. Las distribuciones mantienen sus salidas iniciales y el rechazo de parámetros queda en F6-07.
+
+R 4.6.2 y jmvcore 28.3. Las pruebas focalizadas dieron 46 PASS para los estados de 6C y 59 PASS para las notas de normalidad, con 0 FAIL, 0 WARN y 0 SKIP. La captura numérica del candidato se ejecutó en R local y pasaron `bash -n`, `--help` y `git diff --check`. Compilación, comparación contra 6B y recorridos GUI/OMV pendientes en Linux. El checkpoint queda pendiente de aceptación manual en jamovi. [Validación local](VALIDATION.md#6c--estados-y-reapertura-en-jamovi)
+
 ## 6B — Confianza efectiva y mensajes de Lorenz
 
 El mantenedor comunicó el dictamen independiente favorable de 6A y autorizó su cierre técnico. La corrida registró 33 PASS, 0 FAIL y 0 pendientes en 3 min 28 s, sobre `8bc8c6b` con el automatizador `19a48ca`. Se cotejaron los manifiestos de los 373 artefactos. La aceptación visual se reserva para la revisión acumulada.
@@ -10,9 +16,9 @@ El mantenedor aceptó para 1.0.1 el formato nativo de las celdas numéricas y au
 
 **Cobertura de F6-04.** La prueba focalizada de Wilcoxon distingue una mediana ausente (`NA`) y verifica la nota localizada cuando no hay observaciones completas. La prueba de celdas nativas distingue `NA`, `NaN` e infinitos con signo. La ruta de resultados de rangos conserva el valor indefinido y la nota de causa cuando se conoce. Los contrastes de Lorenz verificaron por separado valores negativos, suma cero y ausencia de observaciones, con el encabezado en una línea distinta del motivo. El recorrido GUI comprueba los límites no acotados de Mann–Whitney y captura los tres estados de error de Lorenz en EN/ES/CA.
 
-Queda pendiente comprobar en jamovi EN/ES/CA la presentación de los recursos y las notas. La cobertura de causas localizadas corresponde a las rutas de 6B. Los errores de dependencias que se propagan con su mensaje original y la presentación de errores de distribuciones quedan fuera de esa cobertura. Las distribuciones se revisarán en F6-07.
+La revisión independiente de `6B-local-r2` confirmó 12 PASS, 0 FAIL y 0 pendientes para `1cfb823699e6b7fc8c8d0be00aeaaa45625be61c`. El selector de Mann–Whitney buscaba «Group median confidence intervals» y se corrigió a «Median CIs», la etiqueta de `umw.u.yaml`. Un arranque del escritorio aislado de Wilcoxon terminó con código 134 y se recuperó al reanudar la corrida. El cierre técnico mantiene la limitación F6-03 y aplaza la aceptación visual hasta el cierre acumulado de fase 6.
 
-El automatizador valida la traducción aprobada, compara el esquema exacto y los resultados numéricos de los métodos exacto y bootstrap, y captura los estados de Mann–Whitney, Wilcoxon y Lorenz en EN/ES/CA. La compilación JMO y la GUI quedan para la terminal Linux. Las pruebas superadas se reutilizan para este checkpoint documental. [Validación local](VALIDATION.md#6b--verificación-híbrida-de-presentación)
+El automatizador valida la traducción aprobada, compara el esquema exacto y los resultados numéricos de los métodos exacto y bootstrap, y captura los estados de Mann–Whitney, Wilcoxon y Lorenz en EN/ES/CA. La compilación JMO y la GUI se verificaron en la terminal Linux. La evidencia de esa corrida se conserva para el cierre acumulado. [Validación local](VALIDATION.md#6b--verificación-híbrida-de-presentación)
 
 ## 6A — Capitalización, nomenclatura y ayuda
 

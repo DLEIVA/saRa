@@ -221,7 +221,7 @@ items:
       width: 450
       height: 400
       renderFun: .mosaicPlot
-      visible: (mosaicplot)
+      visible: (length(rows) > 0 && length(cols) > 0 && (mosaicplot))
       requiresData: true
           
     - name: barplot
@@ -230,7 +230,7 @@ items:
       width: 450
       height: 400
       renderFun: .barPlot
-      visible: (barplot)
+      visible: (length(rows) > 0 && length(cols) > 0 && (barplot))
       requiresData: true    
 
       clearWith:

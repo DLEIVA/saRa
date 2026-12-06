@@ -13,7 +13,7 @@ test_that("native normality footnotes recover after edits", {
   context <- new.env(parent=asNamespace("saRa"))
   opts$translate <- function(text,n=1) text
   context$self <- list(options=opts,results=list(normtests=table),data=d)
-  context$private <- list(.preparePlots=function() NULL)
+  context$private <- list(.tests=tests, .preparePlots=function() NULL)
   run <- getFromNamespace("testnormClass","saRa")$private_methods$.run
   environment(run) <- context
   notes <- function() as.character(table$footnotes)

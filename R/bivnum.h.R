@@ -157,7 +157,7 @@ bivnumResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="asocind",
                 title="Association Indices",
-                visible="( covar || pearsonR || spearmanR || tauK || pearsonR2 || spearmanR2 || kendallR2 )",
+                visible="(length(xvar) > 0 && length(yvar) > 0 && ( covar || pearsonR || spearmanR || tauK || pearsonR2 || spearmanR2 || kendallR2 ))",
                 columns=list(
                     list(
                         `name`="t[covar]", 
@@ -236,7 +236,7 @@ bivnumResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 width=450,
                 height=400,
                 renderFun=".scat",
-                visible="(scat)",
+                visible="(length(xvar) > 0 && length(yvar) > 0 && (scat))",
                 requiresData=TRUE,
                 clearWith=list(
                     "xvar",

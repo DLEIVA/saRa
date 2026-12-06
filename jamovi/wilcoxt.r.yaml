@@ -160,6 +160,7 @@ items:
     title: Rank sum
     type: number
 - name: plotsps
+  visible: (plotsps)
   title: Plots
   type: Array
   description: an array of groups of plots

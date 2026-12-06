@@ -193,7 +193,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 name="mwutest",
                 title="Mann-Whitney U Test and Effect Sizes",
                 rows="(vars)",
-                visible="(mwu || zstat || pSup || rankCorr || fstat)",
+                visible="(length(vars) > 0 && length(group) > 0 && (mwu || zstat || pSup || rankCorr || fstat))",
                 clearWith=list(
                     "group",
                     "hypothesis",
@@ -304,7 +304,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="cisMed",
                 title="Median Confidence Intervals",
-                visible="(ciMedians)",
+                visible="(length(vars) > 0 && length(group) > 0 && (ciMedians))",
                 rows="(vars)",
                 clearWith=list(
                     "group",
@@ -354,7 +354,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="cisHL",
                 title="Hodges-Lehmann Confidence Intervals",
-                visible="(ciHL)",
+                visible="(length(vars) > 0 && length(group) > 0 && (ciHL))",
                 rows="(vars)",
                 clearWith=list(
                     "group",
@@ -384,7 +384,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="desc",
                 title="Group Descriptives",
-                visible="(desc)",
+                visible="(length(vars) > 0 && length(group) > 0 && (desc))",
                 rows="(vars)",
                 clearWith=list(
                     "group",
@@ -441,6 +441,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Array$new(
                 options=options,
                 name="plots",
+                visible="(length(vars) > 0 && length(group) > 0 && (plots))",
                 title="Plots",
                 items="(vars)",
                 clearWith=list(

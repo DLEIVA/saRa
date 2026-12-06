@@ -1,4 +1,4 @@
-# Development status — handoff, 2026-12-05
+# Development status — handoff, 2026-12-06
 
 Repository DLEIVA/saRa. Base release v1.0.0, c94720b9640e21bed63f0f031fe55c97c4a37393, accepted for the jamovi library (publication not independently checked). The approved baseline audit covered `maintenance/1.0.1` at commit `5f91c10087d5e5557f39a9a83c555442ca6213c1`. Metadata still 1.0.0 intentionally until release preparation. `feature/regression` remains at the release base; do not merge obsolete historical translations branches.
 
@@ -32,11 +32,13 @@ El mantenedor aprobó la revisión de ChatGPT Módulo saRa sobre la auditoría l
 
 ChatGPT Módulo saRa aprobó `8f6ac573`, el protocolo conjunto y el plan general de fase 6. El kit de aceptación está preparado en Dropbox y se completó el [inventario detallado de fase 6](PHASE_6_INVENTORY.md). La revisión de `940dec6` aprobó los materiales y el inventario con las precisiones registradas. El candidato acumulado `b2cc623` está instalado y verificado en jamovi Linux, con respaldo local de `b8f0774`. La validación acumulada obtuvo 5 PASS interactivos y 11 PASS visuales. Los cuatro FAIL visuales fueron 5B en EN/ES/CA y 5D en ES. Las comparaciones archivadas confirman que ambos problemas de presentación preceden a la refactorización. El mantenedor aprobó el dictamen independiente sobre `a4120f9` y cerró condicionadamente la fase 5 por equivalencia funcional y gráfica, con seguimiento en F6-05 y F6-08. `maintenance/1.0.1` integró `task/5-refactoring` por avance rápido desde `2b1d7b7` hasta `a4120f9` con autorización expresa. El árbol funcional coincide con `b2cc623`. Se mantiene la estrategia híbrida para las fases siguientes y `feature/regression`. [Protocolo manual](GUI_VALIDATION.md#validación-visual-y-manual-conjunta-de-5a5e) · [Plan de fase 6](NEXT_TASK_REVIEW.md#fase-6--terminología-y-presentación)
 
-## Fase 6 — cierre técnico de 6A y avance de 6B
+## Fase 6 — cierre técnico de 6A y 6B, candidato 6C
 
 La revisión independiente de 6A confirmó **33 PASS, 0 FAIL, 0 pendientes** en 3 min 28 s. Se verificaron los manifiestos de los 33 checkpoints y sus 373 artefactos. La aceptación visual pasa a la revisión acumulada de fase 6. Se corrigió la traducción de desviación estándar geométrica en ES y CA con un oráculo explícito.
 
-6B implementa la presentación textual de la confianza efectiva y la separación entre el encabezado y el motivo de Lorenz. El cliente jamovi 2.7.30 conserva el formato nativo de las celdas numéricas. El mantenedor aceptó conservar el formato numérico nativo en 1.0.1 y autorizó publicar `76a8a1d`. Quedan la revisión independiente de 6B y la validación local en jamovi. La ejecución local de `ejecutar_6B.sh` deja la evidencia en Dropbox. 6C y 6D requieren autorización. [Informe](REPORT.md#6b--confianza-efectiva-y-mensajes-de-lorenz) · [Validación local](VALIDATION.md#6b--verificación-híbrida-de-presentación)
+La revisión independiente de 6B confirmó **12 PASS, 0 FAIL, 0 pendientes** en `6B-local-r2` para `1cfb823699e6b7fc8c8d0be00aeaaa45625be61c`. Se cierra técnicamente 6B. Se mantiene la limitación aceptada de F6-03 para 1.0.1. La aceptación visual se aplaza al cierre acumulado de fase 6.
+
+6C implementa F6-05 y F6-06 en `task/6-presentation`. Las pruebas focalizadas sumaron 105 PASS en R local. La compilación, equivalencia frente a 6B y validación gráfica y OMV en EN/ES/CA quedan pendientes de la corrida Linux. 6D queda pendiente de autorización. [Informe](REPORT.md#6c--estados-de-selección-y-notas-de-normalidad) · [Validación local](VALIDATION.md#6c--estados-y-reapertura-en-jamovi)
 
 ## 5E — Cierre por equivalencia automatizada
 

@@ -332,7 +332,7 @@ ordSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="frequencies",
                 title="Frequency Distribution",
-                visible="(freq)",
+                visible="(length(vars) > 0 && (freq))",
                 items="(vars)",
                 clearWith=list(
                     "freq"),
@@ -344,7 +344,7 @@ ordSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="indicesord",
                 title="Statistics",
-                visible="(n || missing || median || mode || trimean || avquartile || midrange || range || iqr || qd || mad || rcv || min || max || q1 || q2 || q3 || pc || irange || h1 || h3 || k2 || k3)",
+                visible="(length(vars) > 0 && (n || missing || median || mode || trimean || avquartile || midrange || range || iqr || qd || mad || rcv || min || max || q1 || q2 || q3 || pc || irange || h1 || h3 || k2 || k3))",
                 rows=1,
                 clearWith=list(
                     "pcValues",
@@ -353,6 +353,7 @@ ordSummaryResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Array$new(
                 options=options,
                 name="plots",
+                visible="(length(vars) > 0 && (bar || box || violin || dot))",
                 title="Plots",
                 items="(vars)",
                 clearWith=list(

@@ -5,9 +5,16 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     "testnormClass",
     inherit = testnormBase,
     private = list(
+        .tests = c("chisqtest", "kstest", "swtest", "adtest",
+                   "lillietest", "sftest", "cvmtest"),
         .init = function() {
+          # Rebuild the table so cached jmvcore footnotes cannot survive selection edits.
+          table <- testnormResults$new(self$options)$normtests
+          table$setTitle(self$translate(table$title))
+          table$setVisible(length(self$options$vars) > 0L &&
+            any(vapply(private$.tests, function(test) self$options[[test]], logical(1))))
+          self$results$add(table)
           private$.initPlots()
-
         },
         .run = function() {
           groupName <- self$options$groupBy
@@ -15,8 +22,6 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           if (!is.null(groupName) && groupName %in% variables)
             jmvcore::reject(.("Grouping variable must not also be a dependent variable"),
                             code="a_is_dependent_variable")
-          tests <- c("chisqtest","kstest","swtest","adtest",
-                     "lillietest","sftest","cvmtest")
           table <- self$results$normtests
           # Group membership depends on observations; init may receive headers only.
           # Rebuild rows from the full dataset to avoid missing/stale group keys.
@@ -29,7 +34,7 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
               key <- list(variable=variable, group=group)
               table$addRow(rowKey=key, values=list(depvar=variable, group=group))
               x <- values[!is.na(groups) & groups == group & !is.na(values)]
-              for (testName in tests) {
+              for (testName in private$.tests) {
                 if (!self$options[[testName]]) next
                 result <- tryCatch(suppressWarnings(.saraNormalityTest(x,testName,self=self)),
                                    error=function(e) e)
@@ -40,10 +45,10 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
                   table$addFootnote(rowKey=key, statColumn, conditionMessage(result))
                 } else {
                   table$setRow(rowKey=key, setNames(list(unname(result$statistic), result$p.value), c(statColumn, pColumn)))
+                  if (testName == "kstest" && is.finite(result$p.value))
+                    table$addFootnote(rowKey=key, pColumn,
+                      .("Normal parameters are estimated from these data; this p-value is uncorrected. Use the Lilliefors test for corrected inference."))
                 }
-                if (testName == "kstest")
-                  table$addFootnote(rowKey=key, pColumn,
-                    .("Normal parameters are estimated from these data; this p-value is uncorrected. Use the Lilliefors test for corrected inference."))
               }
             }
           }

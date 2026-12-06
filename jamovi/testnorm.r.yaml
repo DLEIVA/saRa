@@ -8,7 +8,7 @@ items:
 - name: normtests
   title: Tests
   description: A table for the normality tests
-  visible: (chisqtest || kstest || swtest || adtest || lillietest || sftest || cvmtest)
+  visible: (length(vars) > 0 && (chisqtest || kstest || swtest || adtest || lillietest || sftest || cvmtest))
   type: Table
   rows: 0
   columns:
@@ -118,6 +118,7 @@ items:
     format: zto,pvalue
     visible: (cvmtest)
 - name: plots
+  visible: (length(vars) > 0 && (hist || dens || norm || qq || ecdf))
   title: Plots
   type: Array
   description: An array of descriptive plots

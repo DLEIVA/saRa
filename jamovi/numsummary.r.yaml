@@ -12,7 +12,7 @@ items:
       title: Frequency Distribution
       type: Array
       description: Observed numerical values and cumulative frequencies
-      visible: (freq)
+      visible: (length(vars) > 0 && (freq))
       items: (vars)
       clearWith:
         - freq
@@ -24,7 +24,7 @@ items:
     - name: indicesnum
       title: Statistics
       description: A table of the descriptive statistics
-      visible: (gini || n || missing || mean || median || mode || geommean || trimean || avquartile || midrange || trimmean || winsmean || variance || stddev || geomsd || meandev || cv || range || iqr || qd || mad || rcv || irange || min || max || q1 || q2 || q3 || pc || beta1 || gamma1 || h1 || h3 || beta2 || gamma2 || k2 || k3)
+      visible: (length(vars) > 0 && (gini || n || missing || mean || median || mode || geommean || trimean || avquartile || midrange || trimmean || winsmean || variance || stddev || geomsd || meandev || cv || range || iqr || qd || mad || rcv || irange || min || max || q1 || q2 || q3 || pc || beta1 || gamma1 || h1 || h3 || beta2 || gamma2 || k2 || k3))
       type: Table
       rows: 1
       clearWith:
@@ -34,6 +34,7 @@ items:
         - Win
       columns: []
     - name: plots
+      visible: (length(vars) > 0 && (hist || dens || norm || box || violin || dot || lorenz || qq))
       title: Plots
       type: Array
       description: An array of descriptive plots

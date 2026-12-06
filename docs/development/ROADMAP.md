@@ -24,8 +24,8 @@
    - 5F — Auditoría integrada y ampliación del chequeo estático a las funciones auxiliares extraídas. [Plan técnico aprobado](NEXT_TASK_REVIEW.md#5f--auditoría-integrada-de-la-fase-5). Ejecución híbrida local aprobada técnicamente: 15 unidades verificadas. [Informe](REPORT.md#5f--cierre-técnico-y-equivalencia-acumulada).
 6. Terminología y presentación. [Inventario aprobado](PHASE_6_INVENTORY.md) y [plan por lotes](NEXT_TASK_REVIEW.md#fase-6--terminología-y-presentación).
    - 6A — F6-01 y F6-02. Capitalización por contexto, Goodman–Kruskal, Somers’ d, Theil’s U, Spearman, Mann–Whitney f, SP50/SP80 y ayuda de Wilcoxon. Cierre técnico con 33 PASS. Aceptación visual acumulada pendiente.
-   - 6B — F6-03 y F6-04. Presentación de confianza efectiva y mensajes de Lorenz implementada. Formato de celdas nativo aceptado para 1.0.1. Revisión independiente y validación local pendientes.
-   - 6C — F6-05 y F6-06. Estados iniciales y notas de normalidad, incluida retirada de una variable ordinal. Pendiente de autorización.
+   - 6B — F6-03 y F6-04. Presentación de confianza efectiva y mensajes de Lorenz implementada. Formato de celdas nativo aceptado para 1.0.1. Cierre técnico confirmado. Aceptación visual al cierre acumulado de fase 6.
+   - 6C — F6-05 y F6-06. Estados iniciales y notas de normalidad, incluida retirada de una variable ordinal. Implementado, pendiente de validación local.
    - 6D — F6-07 y F6-08. Presentación de errores de distribuciones y adaptación de los mensajes gráficos al ancho con saltos de línea, incluida validación EN/ES/CA del pie de t(1). Pendiente de autorización.
 7. Spanish linguistic audit.
 8. Catalan linguistic audit.
