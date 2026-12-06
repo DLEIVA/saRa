@@ -144,34 +144,43 @@ def narrow(gui, context, out, plot_id, width=340):
         node.scrollIntoView({{
             block: 'center', inline: 'nearest'
         }});
-        const image = node.closest('jmv-results-image');
 
-        image.imagePointerDown();
+        node.dispatchEvent(new PointerEvent(
+            'pointerdown', {{bubbles: true}}));
 
         await new Promise(resolve =>
-            requestAnimationFrame(() =>
-                requestAnimationFrame(resolve)));
+            setTimeout(resolve, 200));
 
-        image.manualResize = true;
-        image.atomicSizeChange(
-            {width}, parseInt(node.style.height));
+        const image = node.closest('jmv-results-image');
+        const steps = Math.ceil(
+            (parseInt(node.style.width) - {width}) / 10);
+
+        for (let i = 0; i < steps; i++) {{
+            image.dispatchEvent(new KeyboardEvent(
+                'keydown', {{
+                    key: 'ArrowLeft',
+                    ctrlKey: true,
+                    bubbles: true,
+                    cancelable: true
+                }}));
+        }}
     }})()""", context)
 
-    until(lambda: gui.js(f"""(() => {{
-        const node = {node};
-        const image = node?.closest('jmv-results-image');
-        return image &&
-            !image.manualResize &&
-            !image.updating &&
-            image.model.attributes.element.width <= {width} &&
-            !image.hasAttribute('data-status');
-    }})()""", context), "Native plot resize completed")
+    time.sleep(0.8)
 
     def resized():
-        asset, png = capture_plot(
-            gui, context, plot_id, None, None)
-        if asset["size"][0] < before["size"][0]:
-            return asset, png
+        from ordinal import ready_plot
+        import base64
+
+        asset = ready_plot(gui, context, plot_id, None)
+        if not asset:
+            return None
+
+        if (asset["size"][0] < before["size"][0]
+                and gui.js(f"({node}).offsetWidth <= {width}", context)
+                and gui.js(PAINT, context)):
+            return asset, base64.b64decode(
+                asset["png"], validate=True)
         return None
 
     after, png = until(resized, "Regenerated narrow PNG")
