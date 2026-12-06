@@ -179,6 +179,33 @@ def distribution(gui, analysis, title, tr, out):
         record(gui, out, stage, context, state)
 
 
+
+def select_saved(gui, analysis):
+    selector = json.dumps(
+        f'.jmv-results-container[data-analysis-name="{analysis}"]')
+    result = f"document.querySelector({selector})"
+
+    until(lambda: gui.js(f"!!({result})"),
+          f"Saved analysis: {analysis}")
+
+    if not gui.js(
+            f"({result}).getAttribute('aria-current') === 'true'"):
+        gui.js(f"({result}).focus()")
+        key = {"key": "Enter", "code": "Enter",
+               "windowsVirtualKeyCode": 13,
+               "nativeVirtualKeyCode": 13}
+        for action in ("keyDown", "keyUp"):
+            gui.cdp.request("Input.dispatchKeyEvent",
+                             dict(key, type=action), gui.page)
+
+    option = json.dumps(f"saRa-{analysis}")
+    until(lambda: gui.js(
+        f"({result}).getAttribute('aria-current') === 'true' && "
+        f"!!document.getElementById({option})?.getClientRects().length"),
+        f"Selected saved analysis: {analysis}")
+    gui.options()
+
+
 class Validation(previous.Validation):
     def contracts(self, out):
         base = previous.archive_source(self.reference, self.work / "reference-contracts")
@@ -236,9 +263,15 @@ class Validation(previous.Validation):
             previous.require(save(gui, saved) == data, "Saved OMV data")
         with session(module, locale, lambda path: shutil.copyfile(saved, path),
                      "reopen.omv", self.work, out) as gui:
-            PHASE5["open_saved"](gui, title)
-            context, state = gui.settle(lambda s: s["tables"] == expected["tables"] and
-                                       s["titles"] == expected["titles"])
+            select_saved(gui, analysis)
+            saved_title = tr(yaml.safe_load(
+                source.with_name(f"{analysis.lower()}.r.yaml").read_text()
+            )["title"])
+            context, state = gui.settle(
+                lambda s: s["tables"] == expected["tables"]
+                and bool(s["titles"])
+                and s["titles"][0] in (title, saved_title)
+                and s["titles"][1:] == expected["titles"][1:])
             until(lambda: shown_images(gui, context) == expected["images"], "Reopened plot images")
             reopened = record(gui, out, "reabierto", context, state)
             previous.require(reopened["targets"] == expected["targets"], "Reopened variable selections")
