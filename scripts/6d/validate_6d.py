@@ -56,8 +56,19 @@ def control(gui, name, label, kind):
         const inputs = [...document.querySelectorAll('input')].filter(node =>
             node.type === {json.dumps(kind)} && !node.disabled && node.getClientRects().length);
         return inputs.find(node => [node.id, node.name, node.dataset.name].includes(id))
-            || inputs.find(node => [node.getAttribute('aria-label'), ...[...node.labels].map(
-                label => label.innerText.trim())].includes({json.dumps(label)}));
+            || (() => {{
+                const matches = inputs.filter(node =>
+                    [node.getAttribute('aria-label'),
+                     ...[...node.labels].map(label =>
+                         label.innerText.trim())
+                    ].includes({json.dumps(label)}));
+                const plotOptions = [
+                    'contppdf', 'contpcdf', 'contpsurv',
+                    'contpinterv', 'contpicdf', 'ppmf'
+                ];
+                return plotOptions.includes(id)
+                    ? matches.at(-1) : matches[0];
+            }})();
     }})()"""
 
 
