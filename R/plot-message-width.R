@@ -38,5 +38,7 @@
   caption <- .saraWrapPlotMessage(caption, style$size, family=style$family,
     face=style$face, fallback=fallback)
   plot + ggplot2::labs(caption=caption) +
-    ggplot2::theme(plot.caption.position="plot")
+    ggplot2::theme(
+      plot.caption.position="plot",
+      plot.caption=ggplot2::element_text(hjust=0))
 }

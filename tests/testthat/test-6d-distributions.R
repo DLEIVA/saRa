@@ -56,6 +56,8 @@ test_that("t(1) window captions fit narrow devices with unchanged content", {
         grDevices::png(file, width=width, height=400, res=96)
         on.exit({grDevices::dev.off(); unlink(file)}, add=TRUE)
         plot <- saRa:::.saraDistributionPlot(o, "interval", FALSE, theme, colors, self=list(options=options))
+        expect_equal(
+            plot$theme$plot.caption$hjust, 0)
         print(plot)
         lines <- strsplit(plot$labels$caption, "\n", fixed=TRUE)[[1]]
         widths <- vapply(lines, function(line) grid::convertWidth(grid::grobWidth(
