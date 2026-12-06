@@ -27,6 +27,47 @@ test_that("selection gates hide inactive results and preserve distribution defau
   expect_true(saRa::discvars()$InfoTab$visible)
 })
 
+test_that("rebuilt ordinal statistics follow selection changes in jamovi", {
+  data <- data.frame(score=ordered(c("low", "middle", "high"),
+    levels=c("low", "middle", "high")))
+  configure <- function(options) {
+    analysis <- saRa:::ordSummaryClass$new(options=options, analysisId="1")
+    analysis$.setReadDatasetHeaderSource(function(vars)
+      data[FALSE, as.character(unlist(vars)), drop=FALSE])
+    analysis$.setReadDatasetSource(function(vars)
+      data[, as.character(unlist(vars)), drop=FALSE])
+    analysis
+  }
+
+  run <- function(analysis) {
+    analysis$run()
+    expect_false(analysis$errored)
+    analysis$results$indicesord
+  }
+  expect_hidden <- function(table) {
+    expect_false(table$visible)
+    expect_length(table$columns, 0)
+  }
+  expect_statistics <- function(table) {
+    expect_true(table$visible)
+    expect_equal(table$getCell("score[n]", rowNo=1)$value, 3)
+    expect_identical(table$getCell("score[median]", rowNo=1)$value, "middle")
+  }
+
+  expect_hidden(run(configure(saRa:::ordSummaryOptions$new())))
+
+  options <- saRa:::ordSummaryOptions$new(vars="score")
+  selection <- options$option("vars")
+  analysis <- configure(options)
+  expect_statistics(run(analysis))
+  selection$value <- list()
+  analysis$optionsChangedHandler("vars")
+  expect_hidden(run(analysis))
+  selection$value <- "score"
+  analysis$optionsChangedHandler("vars")
+  expect_statistics(run(analysis))
+})
+
 test_that("only successful KS rows carry the estimated-parameters note", {
   d <- data.frame(x=1:8, constant=rep(1, 8))
   tests <- saRa::testnorm(d, vars=names(d), swtest=FALSE)$normtests

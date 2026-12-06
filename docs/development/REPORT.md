@@ -1,5 +1,13 @@
 # Latest technical report
 
+## 6C — Visibilidad de la tabla ordinal reconstruida
+
+Base `0c78938e56380efba2ba91dbdba2c4e8191f6a62`, con HEAD, seguimiento y referencia remota coincidentes en `task/6-presentation` y checkout limpio al inicio. En `6C-local-r2` pasaron build, contratos, equivalencia numérica y `en-numSummary`. El diagnóstico de Dropbox `en-ordSummary-t4utfge0/diagnostico-timeout.json` muestra el título correcto y la tabla `indicesord` con las etiquetas N, Median, Min y Max, sin variables.
+
+`.initIndicesTableOrd()` añade la tabla nueva después de que jmvcore evalúe el predicado de visibilidad de la tabla original. La sustitución quedaba visible y creaba cuatro columnas de etiquetas. El checkpoint aplica `setVisible(FALSE)` al reemplazo y regresa antes de crear columnas si no hay variables. Conserva el esquema, las opciones, los IDs y la ruta con selección. La revisión de reemplazos de tablas de primer nivel confirmó que Normalidad y Wilcoxon ya fijan explícitamente la visibilidad cuando falta la selección requerida.
+
+La regresión con un ID de análisis reprodujo cuatro fallos en el código base en ambos runtimes (visibilidad y columnas al abrir y al retirar la selección). Tras el cambio, las pruebas de estados 6C, almacenamiento ordinal y títulos reconstruidos dieron 60, 59 y 33 PASS por runtime, sin fallos, avisos ni omisiones. R local 4.6.2 con jmvcore 28.3 y R integrado 4.5.0 con jmvcore 2.7.12. Git 2.34.1, jmvtools 28.4, metadatos Flatpak 2.7.27 y ejecutable jamovi 2.7.30.0. El candidato queda pendiente de build y recorridos GUI/OMV locales y de aceptación manual en jamovi. Se mantiene el oráculo GUI. [Validación local](VALIDATION.md#6c--estados-y-reapertura-en-jamovi)
+
 ## 6C — Estados de selección y notas de normalidad
 
 El checkpoint que contiene este informe implementa F6-05 y F6-06 sobre `1cfb823`. Los predicados nativos de resultados condicionan tablas y gráficos a la selección y a las opciones activas. Wilcoxon aplica la comprobación de pares completos a todas sus salidas y omite filas de pares parciales. Normalidad reconstruye la tabla para evitar notas en caché y agrega la explicación de parámetros estimados sólo a celdas KS con p-valor finito. Conserva los diagnósticos de las pruebas fallidas. Las distribuciones mantienen sus salidas iniciales y el rechazo de parámetros queda en F6-07.

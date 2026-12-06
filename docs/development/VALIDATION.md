@@ -79,6 +79,8 @@ Los resultados comprueban las traducciones aprobadas de desviación estándar ge
 
 Desde el checkout limpio de `task/6-presentation`, ejecutar `./ejecutar_6C.sh` en la terminal gráfica de Linux. Usa la compilación aislada, la caché, los manifiestos y la reanudación de 6A y 6B. La salida predeterminada es `~/Dropbox/saRa_GUI_Validation/6C-local`. El resumen y el dossier identifican cada combinación de análisis e idioma. Si la ejecución se interrumpe, repetir el comando con el mismo SHA y la misma carpeta.
 
+Para validar el checkpoint que corrige `indicesord`, conservar `6C-local-r2` y ejecutar `./ejecutar_6C.sh --salida "$HOME/Dropbox/saRa_GUI_Validation/6C-local-r3"`. En Datos ordinales, esperar solo el encabezado al abrir y retirar la selección. Al seleccionar y volver a añadir una variable ordinal, esperar la tabla de estadísticas con valores.
+
 - En los diez análisis con selección, comprobar sólo el encabezado al inicio y tras retirar una selección requerida, incluso con gráficos e intervalos activados. Las selecciones parciales de dos entradas deben dejar sólo el encabezado. Al completar o recuperar la selección deben aparecer los resultados y gráficos pertinentes.
 - En Normality Tests, comprobar la nota KS con una variable válida y el diagnóstico con una constante. Tras retirar la variable válida debe quedar sólo el diagnóstico. Al recuperar la selección válida debe volver la nota KS.
 - En distribuciones continuas y discretas, comprobar las tres tablas predeterminadas, cambiar a otra familia válida y volver a la inicial. Los parámetros rechazados se validarán en F6-07.

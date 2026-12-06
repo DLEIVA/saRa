@@ -91,6 +91,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     #### Init tables ----
     .initIndicesTableOrd = function(numeric) {
       inJamovi <- nzchar(self$analysisId)
+      vars <- self$options$vars
       table <- self$results$indicesord
       if (inJamovi) {
         fresh <- ordSummaryResults$new(self$options)$indicesord
@@ -100,6 +101,11 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           if (!note$init) fresh$setNote(note$key,note$note,init=FALSE)
         self$results$add(fresh)
         table <- fresh
+        # The replacement is added after jmvcore evaluates result visibility.
+        if (length(vars) == 0L) {
+          table$setVisible(FALSE)
+          return()
+        }
       }
       
       #        if (self$options$indic != "columns") {
@@ -107,7 +113,6 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       #          return()
       #        }
       
-      vars <- self$options$vars
       colArgs <- private$colArgs
       isNumeric <- vapply(numeric, is.numeric, logical(1))
       private$.numericColumns <- isNumeric
@@ -155,7 +160,7 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           )
         }
       }
-      if (inJamovi && length(table$columns) == 0L && length(vars) > 0L)
+      if (inJamovi && length(table$columns) == 0L)
         table$setVisible(FALSE)
     },
     #### Init plots ----

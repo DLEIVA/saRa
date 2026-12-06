@@ -38,7 +38,7 @@ La revisión independiente de 6A confirmó **33 PASS, 0 FAIL, 0 pendientes** en 
 
 La revisión independiente de 6B confirmó **12 PASS, 0 FAIL, 0 pendientes** en `6B-local-r2` para `1cfb823699e6b7fc8c8d0be00aeaaa45625be61c`. Se cierra técnicamente 6B. Se mantiene la limitación aceptada de F6-03 para 1.0.1. La aceptación visual se aplaza al cierre acumulado de fase 6.
 
-6C implementa F6-05 y F6-06 en `task/6-presentation`. Las pruebas focalizadas sumaron 105 PASS en R local. La compilación, equivalencia frente a 6B y validación gráfica y OMV en EN/ES/CA quedan pendientes de la corrida Linux. 6D queda pendiente de autorización. [Informe](REPORT.md#6c--estados-de-selección-y-notas-de-normalidad) · [Validación local](VALIDATION.md#6c--estados-y-reapertura-en-jamovi)
+6C implementa F6-05 y F6-06 en `task/6-presentation`. En `6C-local-r2` (`0c78938`) se verificaron build, contratos, equivalencia frente a 6B y `en-numSummary`. La corrida se detuvo en el estado inicial de `en-ordSummary` porque la tabla reconstruida mostraba filas de etiquetas sin variables. El nuevo checkpoint oculta explícitamente esa tabla y omite sus columnas en ese estado. Las pruebas focalizadas dan 152 PASS en cada runtime. La validación gráfica y OMV en EN/ES/CA y la aceptación manual siguen pendientes. 6D queda pendiente de autorización. [Informe](REPORT.md#6c--visibilidad-de-la-tabla-ordinal-reconstruida) · [Validación local](VALIDATION.md#6c--estados-y-reapertura-en-jamovi)
 
 ## 5E — Cierre por equivalencia automatizada
 
