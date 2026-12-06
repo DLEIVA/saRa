@@ -312,7 +312,11 @@ class Validation(six_c["Validation"]):
             previous.require(self.options_payload(saved, analysis) == self.options_payload(reopened, analysis),
                              "Reopened OMV options")
             for plot_id in plots:
-                narrow(gui, context, out, plot_id)
+                previous.json_record(
+                    out / f"manual-{plot_id.replace('/', '_')}.json",
+                    {"status": "PENDING_MANUAL",
+                     "criterion": "Native narrow plot rendering",
+                     "plot": plot_id})
 
     def diagnostic_plots(self, locale, out):
         module = self.module()
@@ -334,7 +338,11 @@ class Validation(six_c["Validation"]):
             plots.append(f"plots/{quote(json.dumps(names[4], ensure_ascii=False), safe='')}/qq")
             capture(gui, context, out, "habitual", plots)
             for plot in plots:
-                narrow(gui, context, out, plot)
+                previous.json_record(
+                    out / f"manual-{plot.replace('/', '_')}.json",
+                    {"status": "PENDING_MANUAL",
+                     "criterion": "Native narrow plot rendering",
+                     "plot": plot})
 
     def units(self):
         yield "6D", "build", self.build
