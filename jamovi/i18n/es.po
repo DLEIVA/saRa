@@ -153,7 +153,7 @@ msgstr "Se realiza una prueba de rangos con signo de Wilcoxon para cada par."
 #: umw/results/cisHL.description
 #: wilcoxT/results/cisHLps.description
 msgid "a table containing confidence interval estimates for HL estimator"
-msgstr "Tabla de intervalos de confianza del estimador de Hodges-Lehmann"
+msgstr "Tabla de intervalos de confianza del estimador de Hodges–Lehmann"
 
 #: umw/results/cisMed.description
 #: wilcoxT/results/cisMedps.description
@@ -167,15 +167,15 @@ msgstr "Tabla de estadísticos descriptivos por grupo"
 
 #: umw/results/mwutest.description
 msgid "a table containing the Mann-Whitney U test results"
-msgstr "Tabla de resultados del contraste U de Mann-Whitney"
+msgstr "Tabla de resultados de la prueba U de Mann–Whitney"
 
 #: wilcoxT/results/wilcoxttest.description
 msgid "a table containing the Wilcoxon T test results"
-msgstr "Tabla de resultados del contraste T de Wilcoxon"
+msgstr "Tabla de resultados de la prueba T de Wilcoxon"
 
 #: testnorm/results/normtests.description
 msgid "A table for the normality tests"
-msgstr "Tabla de contrastes de normalidad"
+msgstr "Tabla de pruebas de normalidad"
 
 #: bivcat/results/asocind.description
 #: bivnum/results/asocind.description
@@ -266,7 +266,7 @@ msgstr "Conjunto de grupos de gráficos"
 #: testnorm/options/adtest.title
 #: testnorm/results/normtests.columns.content
 msgid "Anderson-Darling test"
-msgstr "Contraste de Anderson-Darling"
+msgstr "Prueba de Anderson–Darling"
 
 #: package/datasets/Anscombe.name
 msgid "Anscombe"
@@ -316,7 +316,7 @@ msgstr "attitudes"
 #: umw/results/desc.columns.title
 #: wilcoxT/results/descps.columns.title
 msgid "Average rank"
-msgstr "Rango medio"
+msgstr "Promedio de rangos"
 
 #: bivcat/options/barplot.title
 #: bivord/options/barplot.title
@@ -479,8 +479,8 @@ msgid ""
 "Compute percentile skewness using the median and the bounds of the central "
 "50% of the data."
 msgstr ""
-"Calcula la asimetría percentílica usando la mediana y los límites del 50 % "
-"central de los datos."
+"Calcular la asimetría percentílica usando la mediana y los límites "
+"del 50 % central de los datos."
 
 #: bivmix/options/h3.description.ui
 #: numSummary/options/h3.description.ui
@@ -489,8 +489,8 @@ msgid ""
 "Compute percentile skewness using the median and the bounds of the central "
 "80% of the data."
 msgstr ""
-"Calcula la asimetría percentílica usando la mediana y los límites del 80 % "
-"central de los datos."
+"Calcular la asimetría percentílica usando la mediana y los límites "
+"del 80 % central de los datos."
 
 #: umw/options/pSup.description.ui
 msgid "compute probability of superiority index."
@@ -499,15 +499,15 @@ msgstr "Calcular el índice de probabilidad de superioridad."
 #: umw/options/rankCorr.description.ui
 #: wilcoxT/options/rankCorrps.description.ui
 msgid "compute rank biserial correlation."
-msgstr "Calcular la correlación biserial de rangos."
+msgstr "Calcular la correlación biserial por rangos."
 
 #: umw/options/fstat.description.ui
 msgid ""
 "Compute the Mann–Whitney f statistic, the larger of the two directional "
 "probabilities of superiority."
 msgstr ""
-"Calcula el estadístico f de Mann–Whitney, la mayor de las dos probabilidades "
-"de superioridad direccionales."
+"Calcular el estadístico f de Mann–Whitney, la mayor de las dos "
+"probabilidades de superioridad direccionales."
 
 #: R/bivord.b.R
 msgid "Concordant pairs"
@@ -588,7 +588,7 @@ msgstr "Covarianza"
 #: testnorm/options/cvmtest.title
 #: testnorm/results/normtests.columns.content
 msgid "Cramér–von Mises test"
-msgstr "Contraste de Cramér–von Mises"
+msgstr "Prueba de Cramér–von Mises"
 
 #: bivcat/results/asocind.columns.content
 msgid "Cramér's V"
@@ -611,12 +611,12 @@ msgstr "Frecuencias absolutas acumuladas"
 #: discvars/options/cdf.title
 #: discvars/options/pcdf.title
 msgid "Cumulative distribution function (Pr(X ≤ x))"
-msgstr "F. distribución (Pr(X≤x))"
+msgstr "Función de distribución (Pr(X ≤ x))"
 
 #: contvars/results/contcdfplot.title
 #: discvars/results/cdfplot.title
 msgid "Cumulative Distribution Function Plot"
-msgstr "Gráfico f. distribución"
+msgstr "Gráfico de la función de distribución"
 
 #: R/catsummary.b.R
 msgid "Cumulative percent (%)"
@@ -771,15 +771,15 @@ msgstr "Extracciones"
 
 #: testnorm/ui[2][1][1]/ecdf.label
 msgid "ECDF"
-msgstr "FDEA"
+msgstr "FDE"
 
 #: testnorm/options/ecdf.title
 msgid "ECDF plot"
-msgstr "Gráfico FDEA"
+msgstr "Gráfico de la FDE"
 
 #: testnorm/ui[2][1][1].label
 msgid "ECDF Plots"
-msgstr "Gráficos FDEA"
+msgstr "Gráficos de la FDE"
 
 #: bivmix/ui[1][1][0].label
 msgid "Effect Size"
@@ -813,12 +813,12 @@ msgstr "El intervalo de confianza exacto de la mediana requiere observaciones fi
 #: umw/ui[1][0][2]/miss_perAnalysis.label
 #: wilcoxT/ui[1][0][2]/miss_perAnalysis.label
 msgid "Exclude cases analysis by analysis"
-msgstr "Excluir casos según análisis"
+msgstr "Excluir casos por análisis"
 
 #: umw/ui[1][0][2]/miss_listwise.label
 #: wilcoxT/ui[1][0][2]/miss_listwise.label
 msgid "Exclude cases listwise"
-msgstr "Excluir casos según lista de variables"
+msgstr "Excluir casos por lista"
 
 #: R/contingency-tables.R
 msgid "Expected"
@@ -869,7 +869,7 @@ msgstr "γ₂ de Fisher"
 #: bivmix/options/gamma2.title
 #: numSummary/options/gamma2.title
 msgid "Fisher's γ₂ (kurtosis)"
-msgstr "γ₂ de Fisher (curtosis)"
+msgstr "γ₂ de Fisher (apuntamiento)"
 
 #: catSummary/options/f2p.bar.title
 #: catSummary/options/f2p.lolli.title
@@ -937,7 +937,7 @@ msgstr ""
 #: bivmix/options/geomsd.title
 #: numSummary/options/geomsd.title
 msgid "Geometric standard deviation"
-msgstr "Desviación estándar geométrica"
+msgstr "Desviación típica geométrica"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -1085,57 +1085,57 @@ msgstr "Histogramas"
 
 #: umw/options/ciHL.title
 msgid "Hodges-Lehmann (difference in location)"
-msgstr "Hodges-Lehmann (diferencia de localización)"
+msgstr "Hodges–Lehmann (diferencia de localización)"
 
 #: umw/ui[1][1][0]/ciHL.label
 msgid "Hodges-Lehmann (location)"
-msgstr "Hodges-Lehmann (localización)"
+msgstr "Hodges–Lehmann (localización)"
 
 #: wilcoxT/options/ciHLps.title
 msgid "Hodges-Lehmann (pseudo-median)"
-msgstr "Hodges-Lehmann (pseudomediana)"
+msgstr "Hodges–Lehmann (pseudomediana)"
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because all observations "
 "are tied."
 msgstr ""
-"El intervalo de confianza de Hodges-Lehmann no está disponible porque todas "
-"las observaciones están empatadas."
+"El intervalo de confianza de Hodges–Lehmann no está disponible "
+"porque todas las observaciones están empatadas."
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because all paired "
 "differences are zero."
 msgstr ""
-"El intervalo de confianza de Hodges-Lehmann no está disponible porque todas "
-"las diferencias entre pares son cero."
+"El intervalo de confianza de Hodges–Lehmann no está disponible "
+"porque todas las diferencias entre pares son cero."
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because only one complete "
 "pair is available."
 msgstr ""
-"El intervalo de confianza de Hodges-Lehmann no está disponible porque solo "
-"hay un par completo."
+"El intervalo de confianza de Hodges–Lehmann no está disponible "
+"porque solo hay un par completo."
 
 #: R/utils.R
 msgid ""
 "Hodges-Lehmann confidence interval is unavailable because only one "
 "observation per group is available."
 msgstr ""
-"El intervalo de confianza de Hodges-Lehmann no está disponible porque solo "
-"hay una observación por grupo."
+"El intervalo de confianza de Hodges–Lehmann no está disponible "
+"porque solo hay una observación por grupo."
 
 #: umw/results/cisHL.title
 #: wilcoxT/results/cisHLps.title
 msgid "Hodges-Lehmann Confidence Intervals"
-msgstr "Intervalos de confianza de Hodges-Lehmann"
+msgstr "Intervalos de confianza de Hodges–Lehmann"
 
 #: umw/results/cisHL.columns.title
 #: wilcoxT/results/cisHLps.columns.title
 msgid "Hodges-Lehmann estimator"
-msgstr "Estimador de Hodges-Lehmann"
+msgstr "Estimador de Hodges–Lehmann"
 
 #: R/discvars.b.R
 #: R/distribution-plots.R
@@ -1162,7 +1162,7 @@ msgstr "Estos índices solo pueden calcularse para tablas 2×2."
 
 #: R/utils.R
 msgid "Infinite paired differences are not supported"
-msgstr "No se admiten diferencias pareadas infinitas"
+msgstr "No se admiten diferencias emparejadas infinitas"
 
 #: R/distribution-plots.R
 msgid ""
@@ -1190,7 +1190,7 @@ msgstr "Límite interior"
 #: ordSummary/options/irange.title
 #: ordSummary/ui[2][2][0]/irange.label
 msgid "Inner range"
-msgstr "Rango interno"
+msgstr "Rango interpercentílico"
 
 #: R/numeric-statistics.R
 msgid "Inner-range coverage must be between 50 and 99 percent"
@@ -1215,7 +1215,7 @@ msgstr ""
 #: discvars/options/icdf.title
 #: discvars/options/picdf.title
 msgid "Inverse of cdf (quantiles)"
-msgstr "Inversa f. distribución (cuantiles)"
+msgstr "Función cuantil"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -1282,11 +1282,11 @@ msgstr "τ-c de Kendall"
 #: testnorm/options/kstest.title
 #: testnorm/results/normtests.columns.content
 msgid "Kolmogorov-Smirnov test"
-msgstr "Contraste de Kolmogorov-Smirnov"
+msgstr "Prueba de Kolmogorov–Smirnov"
 
 #: bivmix/options/kwind.title
 msgid "Kruskal-Wallis η²<sub>H</sub> (k levels)"
-msgstr "η²<sub>H</sub> de Kruskal-Wallis (k niveles)"
+msgstr "η²<sub>H</sub> de Kruskal–Wallis (k niveles)"
 
 #: contvars/options/conttail/left.title
 #: discvars/options/tail/left.title
@@ -1313,7 +1313,7 @@ msgstr "Niveles"
 #: testnorm/options/lillietest.title
 #: testnorm/results/normtests.columns.content
 msgid "Lilliefors test"
-msgstr "Contraste de Lilliefors"
+msgstr "Prueba de Lilliefors"
 
 #: bivnum/options/line/linear.title
 msgid "Linear"
@@ -1359,16 +1359,16 @@ msgstr "MAD"
 #: umw/ui.title
 #: umw/results.title
 msgid "Mann-Whitney Test"
-msgstr "Contraste de Mann-Whitney"
+msgstr "Prueba de Mann–Whitney"
 
 #: umw/options/mwu.title
 #: umw/results/mwutest.columns.content
 msgid "Mann-Whitney U"
-msgstr "U de Mann-Whitney"
+msgstr "U de Mann–Whitney"
 
 #: umw/results/mwutest.title
 msgid "Mann-Whitney U Test and Effect Sizes"
-msgstr "Contraste U de Mann-Whitney y tamaños del efecto"
+msgstr "Prueba U de Mann–Whitney y tamaños del efecto"
 
 #: umw/options/fstat.title
 #: umw/results/mwutest.columns.content
@@ -1483,7 +1483,7 @@ msgstr "Mediana (intervalos no acotados; véase la tabla)"
 #: numSummary/options/mad.title
 #: ordSummary/options/mad.title
 msgid "Median absolute deviation (MAD)"
-msgstr "Desviación absoluta mediana (MAD)"
+msgstr "Mediana de las desviaciones absolutas (MAD)"
 
 #: umw/ui[1][1][0]/ciMedians.label
 msgid "Median CIs"
@@ -1523,7 +1523,7 @@ msgstr "Rango medio"
 #: numSummary/options/avquartile.title
 #: ordSummary/options/avquartile.title
 msgid "Midhinge"
-msgstr "Promedio de cuartiles"
+msgstr "Rango cuartílico medio"
 
 #: R/bivmix.b.R
 #: R/numsummary.b.R
@@ -1691,9 +1691,9 @@ msgid ""
 "Normal parameters are estimated from these data; this p-value is "
 "uncorrected. Use the Lilliefors test for corrected inference."
 msgstr ""
-"Los parámetros de la distribución normal se estiman a partir de estos datos; "
-"este valor p no está corregido. Utilice el contraste de Lilliefors para "
-"obtener inferencia corregida."
+"Los parámetros de la distribución normal se estiman a partir de "
+"estos datos; este valor p no está corregido. Utilice la prueba de "
+"Lilliefors para obtener inferencia corregida."
 
 #: package/analyses/testnorm.title
 #: package/analyses/testnorm.menuTitle
@@ -1701,7 +1701,7 @@ msgstr ""
 #: testnorm/ui.title
 #: testnorm/results.title
 msgid "Normality Tests"
-msgstr "Contrastes de normalidad"
+msgstr "Pruebas de normalidad"
 
 #: R/numsummary.b.R
 msgid "Normalized Gini"
@@ -1838,7 +1838,7 @@ msgstr "Descripción de las comparaciones por pares"
 
 #: wilcoxT/options/pairs.title
 msgid "Paired Variables"
-msgstr "Variables por pares"
+msgstr "Variables emparejadas"
 
 #: contvars/results/ContInfoTab.columns.title
 #: discvars/results/InfoTab.columns.title
@@ -1852,7 +1852,7 @@ msgstr "Gráfico de Pareto"
 #: testnorm/options/chisqtest.title
 #: testnorm/results/normtests.columns.content
 msgid "Pearson χ² test"
-msgstr "Contraste χ² de Pearson"
+msgstr "Prueba χ² de Pearson"
 
 #: bivcat/options/contCoef.title
 msgid "Pearson's contingency index"
@@ -1982,44 +1982,44 @@ msgstr "Los percentiles deben ser números entre 0 y 100"
 
 #: testnorm/options/adtest.description.ui
 msgid "perform Anderson-Darling tests."
-msgstr "Realizar contrastes de Anderson-Darling."
+msgstr "Realizar pruebas de Anderson–Darling."
 
 #: umw/options/zstat.description.ui
 #: wilcoxT/options/zstatps.description.ui
 msgid "perform asymptotic Z tests."
-msgstr "Realizar contrastes Z asintóticos."
+msgstr "Realizar pruebas Z asintóticas."
 
 #: testnorm/options/cvmtest.description.ui
 msgid "perform Cramér–von Mises tests."
-msgstr "Realizar contrastes de Cramér–von Mises."
+msgstr "Realizar pruebas de Cramér–von Mises."
 
 #: testnorm/options/kstest.description.ui
 msgid "perform Kolmogorov-Smirnov tests."
-msgstr "Realizar contrastes de Kolmogorov-Smirnov."
+msgstr "Realizar pruebas de Kolmogorov–Smirnov."
 
 #: testnorm/options/lillietest.description.ui
 msgid "perform Lilliefors tests."
-msgstr "Realizar contrastes de Lilliefors."
+msgstr "Realizar pruebas de Lilliefors."
 
 #: umw/options/mwu.description.ui
-msgid "perform Mann-Whitney's U t-tests."
-msgstr "Realizar contrastes U de Mann-Whitney."
+msgid "perform the Mann–Whitney U test."
+msgstr "Realizar la prueba U de Mann–Whitney."
 
 #: testnorm/options/chisqtest.description.ui
 msgid "perform Pearson's χ² tests."
-msgstr "Realizar contrastes χ² de Pearson."
+msgstr "Realizar pruebas χ² de Pearson."
 
 #: testnorm/options/sftest.description.ui
 msgid "perform Shapiro-Francia tests."
-msgstr "Realizar contrastes de Shapiro-Francia."
+msgstr "Realizar pruebas de Shapiro–Francia."
 
 #: testnorm/options/swtest.description.ui
 msgid "perform Shapiro-Wilk tests."
-msgstr "Realizar contrastes de Shapiro-Wilk."
+msgstr "Realizar pruebas de Shapiro–Wilk."
 
 #: wilcoxT/options/wilcoxon.description.ui
 msgid "perform Wilcoxon signed rank tests."
-msgstr "Realizar contrastes de rangos con signo de Wilcoxon."
+msgstr "Realizar pruebas de rangos con signo de Wilcoxon."
 
 #: package/datasets/phobia.name
 msgid "phobia"
@@ -2144,11 +2144,11 @@ msgstr "Probabilidad (p)"
 #: contvars/options/contpdf.title
 #: contvars/options/contppdf.title
 msgid "Probability density function (f(x))"
-msgstr "F. densidad (f(x))"
+msgstr "Función de densidad (f(x))"
 
 #: contvars/results/contpdfplot.title
 msgid "Probability Density Function Plot"
-msgstr "Gráfico f. densidad"
+msgstr "Gráfico de la función de densidad"
 
 #: contvars/results/contintervplot.title
 #: discvars/results/intervplot.title
@@ -2158,11 +2158,11 @@ msgstr "Gráfico de probabilidad de un intervalo"
 #: discvars/options/pmf.title
 #: discvars/options/ppmf.title
 msgid "Probability mass function (Pr(X = x))"
-msgstr "F. masa probabilidad (Pr(X=x))"
+msgstr "Función de masa de probabilidad (Pr(X = x))"
 
 #: discvars/results/pmfplot.title
 msgid "Probability Mass Function Plot"
-msgstr "Gráfico f. masa probabilidad"
+msgstr "Gráfico de la función de masa de probabilidad"
 
 #: R/bivmix.b.R
 #: umw/options/pSup.title
@@ -2179,13 +2179,13 @@ msgid ""
 "Probability of superiority measures group 1 relative to group 2, counting "
 "ties as one half."
 msgstr ""
-"La probabilidad de superioridad mide la superioridad del grupo 1 respecto al "
-"grupo 2, contando los empates con un peso de un medio."
+"La probabilidad de superioridad mide la superioridad del grupo 1 "
+"respecto al grupo 2 y asigna a los empates un peso de 0,5."
 
 #: umw/options/ciHL.description.ui
 #: wilcoxT/options/ciHLps.description.ui
 msgid "provide confidence intervals for the Hodges-Lehmann estimator."
-msgstr "Mostrar intervalos de confianza del estimador de Hodges-Lehmann."
+msgstr "Mostrar intervalos de confianza del estimador de Hodges–Lehmann."
 
 #: umw/options/ciMedians.description.ui
 #: wilcoxT/options/ciMediansps.description.ui
@@ -2273,25 +2273,27 @@ msgstr "Gráfico de cuantiles"
 
 #: R/distribution-plots.R
 msgid "Quantile probabilities must be between 0 and 1"
-msgstr "Las probabilidades de los cuantiles deben estar entre 0 y 1"
+msgstr "Las probabilidades de entrada deben estar entre 0 y 1"
 
 #: contvars/options/contpqvalue.title
 #: discvars/options/pqvalue.title
 msgid "Quantile value"
-msgstr "Valor del cuantil"
+msgstr "Cuantiles"
 
 #: contvars/options/contqvalues.title
 #: discvars/options/qvalues.title
 msgid "Quantile values"
-msgstr "Valores de los cuantiles"
+msgstr "Cuantiles"
 
 #: R/contvars.b.R
 msgid "Quantile values must be between 0 and 1 ({values})."
-msgstr "Los valores de los cuantiles deben estar entre 0 y 1 ({values})."
+msgstr "Las probabilidades de entrada deben estar entre 0 y 1 ({values})."
 
 #: R/discvars.b.R
 msgid "Quantile values must be real numbers between 0 and 1 ({values})."
-msgstr "Los valores de los cuantiles deben ser números reales entre 0 y 1 ({values})."
+msgstr ""
+"Las probabilidades de entrada deben ser números reales entre 0 y 1 "
+"({values})."
 
 #: contvars/results/Contquantstab.title
 #: discvars/results/quantstab.title
@@ -2385,7 +2387,7 @@ msgstr "Suma de rangos"
 #: wilcoxT/options/rankCorrps.title
 #: wilcoxT/results/wilcoxttest.columns.content
 msgid "Rank-biserial correlation"
-msgstr "Correlación biserial de rangos"
+msgstr "Correlación biserial por rangos"
 
 #: R/umw.b.R
 msgid ""
@@ -2544,12 +2546,12 @@ msgstr "Forma"
 #: testnorm/options/sftest.title
 #: testnorm/results/normtests.columns.content
 msgid "Shapiro-Francia test"
-msgstr "Contraste de Shapiro-Francia"
+msgstr "Prueba de Shapiro–Francia"
 
 #: testnorm/options/swtest.title
 #: testnorm/results/normtests.columns.content
 msgid "Shapiro-Wilk test"
-msgstr "Contraste de Shapiro-Wilk"
+msgstr "Prueba de Shapiro–Wilk"
 
 #: bivcat/options/bartype/dodge.title
 #: bivord/options/bartype/dodge.title
@@ -2562,7 +2564,7 @@ msgstr "Datos simulados"
 
 #: R/numeric-statistics.R
 msgid "Skewness coverage must be 0.5 or 0.8"
-msgstr "La cobertura para el cálculo de la asimetría debe ser 0.5 o 0.8"
+msgstr "La cobertura para el cálculo de la asimetría debe ser 0,5 o 0,8"
 
 #: bivnum/options/line/smooth.title
 msgid "Smooth"
@@ -2643,7 +2645,7 @@ msgstr ""
 #: R/normality-plot-messages.R
 #: R/utils.R
 msgid "Standardized values"
-msgstr "Valores tipificados"
+msgstr "Valores estandarizados"
 
 #: testnorm/results/normtests.columns.title
 #: umw/results/mwutest.columns.title
@@ -2687,7 +2689,7 @@ msgstr "Estadísticos"
 #: testnorm/ui[1].label
 #: umw/ui[1][0][0].label
 msgid "Statistics and Tests"
-msgstr "Estadísticos y contrastes"
+msgstr "Estadísticos y pruebas"
 
 #: contvars/options/sigma.title
 msgid "Std. Deviation (σ)"
@@ -2707,12 +2709,12 @@ msgstr "Éxitos"
 #: discvars/options/surv.title
 #: discvars/options/psurv.title
 msgid "Survival function (Pr(X > x))"
-msgstr "F. supervivencia (Pr(X>x))"
+msgstr "Función de supervivencia (Pr(X > x))"
 
 #: contvars/results/contsurvplot.title
 #: discvars/results/survplot.title
 msgid "Survival Function Plot"
-msgstr "Gráfico f. supervivencia"
+msgstr "Gráfico de la función de supervivencia"
 
 #: contvars/options/cdistros/tdist.title
 msgid "t distribution"
@@ -2731,7 +2733,7 @@ msgstr "Índice de Teachman"
 #: testnorm/results/normtests.title
 #: wilcoxT/ui[1][0][0].label
 msgid "Tests"
-msgstr "Contrastes"
+msgstr "Pruebas"
 
 #: umw/options/hypothesis.description.ui
 #: wilcoxT/options/hypothesisps.description.ui
@@ -2756,8 +2758,8 @@ msgid ""
 "the dependent variables -- a separate MW test is performed for each "
 "dependent variable specified."
 msgstr ""
-"Variables dependientes: se realiza un contraste de Mann-Whitney para cada "
-"variable dependiente seleccionada."
+"Variables dependientes: se realiza una prueba de Mann–Whitney para "
+"cada variable dependiente seleccionada."
 
 #: R/distribution-plots.R
 msgid ""
@@ -2782,10 +2784,11 @@ msgid ""
 "values from each analysis. `Listwise` excludes a row from all analyses if "
 "one of its values is missing."
 msgstr ""
-"Método de exclusión de valores perdidos. «Excluir casos según análisis» "
-"utiliza los casos completos para las variables de cada análisis. «Excluir "
-"casos según lista de variables» excluye una fila de todos los análisis si "
-"tiene algún valor perdido en las variables seleccionadas."
+"Método de exclusión de valores perdidos. «Excluir casos por "
+"análisis» utiliza los casos completos para las variables de cada "
+"análisis. «Excluir casos por lista» excluye una fila de todos los "
+"análisis si tiene algún valor perdido en las variables "
+"seleccionadas."
 
 #: R/normality-plot-messages.R
 msgid "The variable is constant or its standard deviation is not finite."
@@ -2914,7 +2917,7 @@ msgstr "Distribución discreta desconocida"
 
 #: R/utils.R
 msgid "Unknown Mann-Whitney output"
-msgstr "Resultado de Mann-Whitney desconocido"
+msgstr "Resultado de Mann–Whitney desconocido"
 
 #: R/utils.R
 msgid "Unknown median confidence-interval method"
@@ -2922,7 +2925,7 @@ msgstr "Método desconocido para el intervalo de confianza de la mediana"
 
 #: R/utils.R
 msgid "Unknown normality test"
-msgstr "Contraste de normalidad desconocido"
+msgstr "Prueba de normalidad desconocida"
 
 #: umw/results/cisMed.columns.title
 #: umw/results/cisHL.columns.title
@@ -2998,7 +3001,7 @@ msgstr "Violín"
 
 #: wilcoxT/options/wilcoxon.title
 msgid "Wilcoxon signed rank test"
-msgstr "Contraste de rangos con signo de Wilcoxon"
+msgstr "Prueba de rangos con signo de Wilcoxon"
 
 #: wilcoxT/ui[1][0][0]/wilcoxon.label
 msgid "Wilcoxon signed-rank"
@@ -3014,11 +3017,11 @@ msgstr "T de Wilcoxon"
 #: wilcoxT/ui.title
 #: wilcoxT/results.title
 msgid "Wilcoxon T Test"
-msgstr "Contraste T de Wilcoxon"
+msgstr "Prueba T de Wilcoxon"
 
 #: wilcoxT/results/wilcoxttest.title
 msgid "Wilcoxon T Test and Effect Sizes"
-msgstr "Contraste T de Wilcoxon y tamaños del efecto"
+msgstr "Prueba T de Wilcoxon y tamaños del efecto"
 
 #: bivord/options/eWilson.title
 #: bivord/results/asocind.columns.content
@@ -3132,7 +3135,7 @@ msgstr "η² (k niveles)"
 
 #: R/bivmix.b.R
 msgid "η²<sub>H</sub> (Kruskal-Wallis)"
-msgstr "η²<sub>H</sub> (Kruskal-Wallis)"
+msgstr "η²<sub>H</sub> (Kruskal–Wallis)"
 
 #: bivcat/options/phiind.title
 msgid "φ index"

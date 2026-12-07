@@ -155,3 +155,49 @@ al repositorio.
 
 La versión permanece en 1.0.0 hasta fase 10.
 Las fases 7 y 8 no se han iniciado.
+
+## Fases 7 y 8 — Validación local
+
+En la terminal gráfica de Linux, desde el checkout limpio del candidato publicado:
+
+```bash
+./ejecutar_7_8.sh --salida "$HOME/Dropbox/saRa_GUI_Validation/7-8-local"
+```
+
+El ejecutor registra la identidad del candidato, la base `a337156`, las entradas
+de compilación y los runtimes. Usa la caché existente de 5D.3 y los archivos
+de evidencia 5D.3 y 5E.3. Admite `--cache` y `--evidencias` si están en otras
+rutas. Repite el mismo comando para reanudar con los checkpoints verificados.
+Si cambia el candidato o alguna entrada, conserva la evidencia anterior y usa
+otra carpeta de salida. Consulta `RESUMEN.md`, `Dossier.html` y `progreso.log`.
+
+Los controles comprueban alcance del código, claves, cobertura, marcadores,
+inventario y glosario. La preparación y compilación nativas verifican los R
+generados, la ayuda inglesa y la totalidad de los catálogos compilados. La
+equivalencia reutiliza las capturas numéricas de 6A y las de distribuciones de 6D
+en R local e integrado para estas últimas. Los recorridos GUI de 6A, 6C y 6D
+cubren Datos numéricos, Mann–Whitney, Normalidad, Wilcoxon y ambas distribuciones,
+con reapertura OMV de Normalidad, Wilcoxon y las dos distribuciones.
+
+### Revisión manual en ES, CA y EN
+
+Usar el build `saRa.jmo` del checkpoint de compilación y los datos sintéticos.
+El mantenedor registra PASS, FAIL o PENDING por idioma, junto al SHA del
+candidato y las capturas o el estado relevante del dossier.
+
+- En Datos numéricos, comprobar las opciones de dispersión y el nombre de la
+  desviación típica geométrica. Activar la FDE y comprobar su título y el del
+  gráfico, con ECDF como control inglés.
+- En Mann–Whitney y Wilcoxon, revisar títulos, encabezados, opciones de valores
+  perdidos y ayuda de exclusión. Comprobar que la ayuda inglesa de Mann–Whitney
+  describe la prueba U y que el término Hodges–Lehmann aparece en los resultados
+  correspondientes. En Normalidad, comprobar el título, las pruebas y la nota
+  de Lilliefors.
+- En ambas distribuciones, comprobar la notación matemática de las etiquetas y
+  el texto de las funciones. Introducir `2` en la lista Cuantiles/Quantils,
+  comprobar que el aviso menciona probabilidades de entrada y restaurar el
+  valor inicial. Revisar el mensaje gráfico de cuantil infinito y el pie de la
+  ventana finita. Confirmar legibilidad a anchura habitual.
+- Abrir los OMV que conserva el ejecutor en el idioma correspondiente y
+  comprobar los títulos traducidos, las selecciones, los datos y los resultados.
+  El resumen automatizado y la aceptación manual se registran por separado.

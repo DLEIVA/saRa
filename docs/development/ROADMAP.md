@@ -35,8 +35,8 @@
    - Homogeneización terminológica ES trasladada a fase 7.
    - Véase [Report](REPORT.md) y [Validation](VALIDATION.md).
 
-7. Spanish linguistic audit.
-8. Catalan linguistic audit.
+7. Auditoría lingüística ES, implementada junto con la fase 8. Pendientes revisión independiente y aceptación local.
+8. Auditoría lingüística CA, implementada junto con la fase 7. Pendientes revisión independiente y aceptación local. [Glosario](TERMINOLOGY.md) · [Validación](VALIDATION.md#fases-7-y-8--validación-local)
 9. Full cross-platform audit, including bundled jamovi jmvcore vs development version, OMV and all languages.
 10. Version bump/release after approval; retain v1.0.0 immutable.
 

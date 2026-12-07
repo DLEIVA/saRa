@@ -208,3 +208,10 @@ al repositorio.
 
 La versión permanece en 1.0.0 hasta fase 10.
 Las fases 7 y 8 no se han iniciado.
+
+## Fases 7 y 8 — Glosario y auditoría ES/CA
+
+El mantenedor autorizó el lote conjunto y su publicación en
+`task/7-8-linguistic-audit`, desde `a337156`. Implementación terminada.
+Revisión independiente, validación local y aceptación manual pendientes.
+La integración requiere autorización posterior. La fase 9 conserva su alcance.

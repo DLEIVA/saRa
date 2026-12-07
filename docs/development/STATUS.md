@@ -177,3 +177,12 @@ al repositorio.
 
 La versión permanece en 1.0.0 hasta fase 10.
 Las fases 7 y 8 no se han iniciado.
+
+## Fases 7 y 8 — Auditoría lingüística ES/CA
+
+Candidato en `task/7-8-linguistic-audit` sobre `a3371562165501889ebd90819773cbc31c22aea9`.
+El glosario aprobado se aplica en 82 traducciones ES y 88 CA, con 593 claves
+por catálogo. La única sustitución de clave inglesa corresponde a la ayuda de la
+prueba U de Mann–Whitney. Pendientes la revisión independiente, la validación
+local y la aceptación manual en jamovi. Véanse el [informe](REPORT.md#fases-7-y-8--auditoría-lingüística-esca)
+y la [validación local](VALIDATION.md#fases-7-y-8--validación-local).

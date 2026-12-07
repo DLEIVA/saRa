@@ -632,3 +632,31 @@ al repositorio.
 
 La versión permanece en 1.0.0 hasta fase 10.
 Las fases 7 y 8 no se han iniciado.
+
+## Fases 7 y 8 — Auditoría lingüística ES/CA
+
+Candidato funcional en el commit que incorpora este informe,
+en `task/7-8-linguistic-audit`, sobre `a3371562165501889ebd90819773cbc31c22aea9`.
+El cambio funcional se limita a `jamovi/i18n/{es,ca}.po` y a la ayuda inglesa
+de la prueba U de Mann–Whitney en `jamovi/umw.a.yaml`.
+
+| Idioma | Claves | Traducciones modificadas |
+| --- | ---: | ---: |
+| ES | 593 | 82 |
+| CA | 593 | 88 |
+
+El [inventario](PHASE_7_8_INVENTORY.json) recoge la clave inglesa, traducción
+anterior y nueva y motivo de cada cambio, además de la clave inglesa anterior
+de la ayuda corregida. El [glosario](TERMINOLOGY.md) incluye los términos
+reservados de regresión. El oráculo de fase 6 se actualiza para la desviación
+típica geométrica. Se conserva el formato numérico nativo.
+
+Comprobaciones focalizadas en Codex con Python 3.13 y R 4.6.2. Pasaron 3 pruebas
+del nuevo control, 4 de 6A, las comprobaciones de formato gettext de los dos
+catálogos, la sintaxis Bash y `git diff --check`. La extracción nativa aislada
+con jmvtools 28.4 confirmó las 593 claves y sus traducciones por idioma.
+
+La preparación completa, la compilación, la equivalencia numérica y los
+recorridos GUI/OMV quedan pendientes de la ejecución Linux de
+[`ejecutar_7_8.sh`](../../ejecutar_7_8.sh). Pendientes revisión independiente y
+aceptación manual en jamovi.

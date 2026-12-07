@@ -78,11 +78,15 @@ def schema_contract(old, new, path=()):
 
 
 def po_entries(path):
+    return parse_po(path.read_text(encoding="utf-8"), path.name)
+
+
+def parse_po(text, name):
     pattern = r'^msgid (".*"(?:\n".*")*)\nmsgstr (".*"(?:\n".*")*)'
-    text = path.read_text(encoding="utf-8")
     keys = [tuple("".join(json.loads(line) for line in value.splitlines()) for value in match)
             for match in re.findall(pattern, text, re.M)]
-    require(len(keys) == len(dict(keys)), f"Duplicate PO key: {path.name}")
+    require(len(keys) == len(re.findall(r"^msgid\b", text, re.M)), f"Unsupported PO entry: {name}")
+    require(len(keys) == len(dict(keys)), f"Duplicate PO key: {name}")
     return {key: value for key, value in keys if key}
 
 

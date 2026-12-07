@@ -1,0 +1,1028 @@
+{
+  "es": [
+    {
+      "clave": "a table containing confidence interval estimates for HL estimator",
+      "anterior": "Tabla de intervalos de confianza del estimador de Hodges-Lehmann",
+      "nueva": "Tabla de intervalos de confianza del estimador de Hodges–Lehmann",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "a table containing the Mann-Whitney U test results",
+      "anterior": "Tabla de resultados del contraste U de Mann-Whitney",
+      "nueva": "Tabla de resultados de la prueba U de Mann–Whitney",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "a table containing the Wilcoxon T test results",
+      "anterior": "Tabla de resultados del contraste T de Wilcoxon",
+      "nueva": "Tabla de resultados de la prueba T de Wilcoxon",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "A table for the normality tests",
+      "anterior": "Tabla de contrastes de normalidad",
+      "nueva": "Tabla de pruebas de normalidad",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Anderson-Darling test",
+      "anterior": "Contraste de Anderson-Darling",
+      "nueva": "Prueba de Anderson–Darling",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Average rank",
+      "anterior": "Rango medio",
+      "nueva": "Promedio de rangos",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Compute percentile skewness using the median and the bounds of the central 50% of the data.",
+      "anterior": "Calcula la asimetría percentílica usando la mediana y los límites del 50 % central de los datos.",
+      "nueva": "Calcular la asimetría percentílica usando la mediana y los límites del 50 % central de los datos.",
+      "motivo": "Infinitivo en la ayuda"
+    },
+    {
+      "clave": "Compute percentile skewness using the median and the bounds of the central 80% of the data.",
+      "anterior": "Calcula la asimetría percentílica usando la mediana y los límites del 80 % central de los datos.",
+      "nueva": "Calcular la asimetría percentílica usando la mediana y los límites del 80 % central de los datos.",
+      "motivo": "Infinitivo en la ayuda"
+    },
+    {
+      "clave": "compute rank biserial correlation.",
+      "anterior": "Calcular la correlación biserial de rangos.",
+      "nueva": "Calcular la correlación biserial por rangos.",
+      "motivo": "Terminología de correlación biserial"
+    },
+    {
+      "clave": "Compute the Mann–Whitney f statistic, the larger of the two directional probabilities of superiority.",
+      "anterior": "Calcula el estadístico f de Mann–Whitney, la mayor de las dos probabilidades de superioridad direccionales.",
+      "nueva": "Calcular el estadístico f de Mann–Whitney, la mayor de las dos probabilidades de superioridad direccionales.",
+      "motivo": "Infinitivo en la ayuda"
+    },
+    {
+      "clave": "Cramér–von Mises test",
+      "anterior": "Contraste de Cramér–von Mises",
+      "nueva": "Prueba de Cramér–von Mises",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Cumulative distribution function (Pr(X ≤ x))",
+      "anterior": "F. distribución (Pr(X≤x))",
+      "nueva": "Función de distribución (Pr(X ≤ x))",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Cumulative Distribution Function Plot",
+      "anterior": "Gráfico f. distribución",
+      "nueva": "Gráfico de la función de distribución",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "ECDF",
+      "anterior": "FDEA",
+      "nueva": "FDE",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "ECDF plot",
+      "anterior": "Gráfico FDEA",
+      "nueva": "Gráfico de la FDE",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "ECDF Plots",
+      "anterior": "Gráficos FDEA",
+      "nueva": "Gráficos de la FDE",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Exclude cases analysis by analysis",
+      "anterior": "Excluir casos según análisis",
+      "nueva": "Excluir casos por análisis",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Exclude cases listwise",
+      "anterior": "Excluir casos según lista de variables",
+      "nueva": "Excluir casos por lista",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Fisher's γ₂ (kurtosis)",
+      "anterior": "γ₂ de Fisher (curtosis)",
+      "nueva": "γ₂ de Fisher (apuntamiento)",
+      "motivo": "Terminología de apuntamiento y curtosi"
+    },
+    {
+      "clave": "Geometric standard deviation",
+      "anterior": "Desviación estándar geométrica",
+      "nueva": "Desviación típica geométrica",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Hodges-Lehmann (difference in location)",
+      "anterior": "Hodges-Lehmann (diferencia de localización)",
+      "nueva": "Hodges–Lehmann (diferencia de localización)",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann (location)",
+      "anterior": "Hodges-Lehmann (localización)",
+      "nueva": "Hodges–Lehmann (localización)",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann (pseudo-median)",
+      "anterior": "Hodges-Lehmann (pseudomediana)",
+      "nueva": "Hodges–Lehmann (pseudomediana)",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann confidence interval is unavailable because all observations are tied.",
+      "anterior": "El intervalo de confianza de Hodges-Lehmann no está disponible porque todas las observaciones están empatadas.",
+      "nueva": "El intervalo de confianza de Hodges–Lehmann no está disponible porque todas las observaciones están empatadas.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann confidence interval is unavailable because all paired differences are zero.",
+      "anterior": "El intervalo de confianza de Hodges-Lehmann no está disponible porque todas las diferencias entre pares son cero.",
+      "nueva": "El intervalo de confianza de Hodges–Lehmann no está disponible porque todas las diferencias entre pares son cero.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann confidence interval is unavailable because only one complete pair is available.",
+      "anterior": "El intervalo de confianza de Hodges-Lehmann no está disponible porque solo hay un par completo.",
+      "nueva": "El intervalo de confianza de Hodges–Lehmann no está disponible porque solo hay un par completo.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann confidence interval is unavailable because only one observation per group is available.",
+      "anterior": "El intervalo de confianza de Hodges-Lehmann no está disponible porque solo hay una observación por grupo.",
+      "nueva": "El intervalo de confianza de Hodges–Lehmann no está disponible porque solo hay una observación por grupo.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann Confidence Intervals",
+      "anterior": "Intervalos de confianza de Hodges-Lehmann",
+      "nueva": "Intervalos de confianza de Hodges–Lehmann",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann estimator",
+      "anterior": "Estimador de Hodges-Lehmann",
+      "nueva": "Estimador de Hodges–Lehmann",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Infinite paired differences are not supported",
+      "anterior": "No se admiten diferencias pareadas infinitas",
+      "nueva": "No se admiten diferencias emparejadas infinitas",
+      "motivo": "Terminología de emparejamiento"
+    },
+    {
+      "clave": "Inner range",
+      "anterior": "Rango interno",
+      "nueva": "Rango interpercentílico",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Inverse of cdf (quantiles)",
+      "anterior": "Inversa f. distribución (cuantiles)",
+      "nueva": "Función cuantil",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Kolmogorov-Smirnov test",
+      "anterior": "Contraste de Kolmogorov-Smirnov",
+      "nueva": "Prueba de Kolmogorov–Smirnov",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Kruskal-Wallis η²<sub>H</sub> (k levels)",
+      "anterior": "η²<sub>H</sub> de Kruskal-Wallis (k niveles)",
+      "nueva": "η²<sub>H</sub> de Kruskal–Wallis (k niveles)",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Lilliefors test",
+      "anterior": "Contraste de Lilliefors",
+      "nueva": "Prueba de Lilliefors",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Mann-Whitney Test",
+      "anterior": "Contraste de Mann-Whitney",
+      "nueva": "Prueba de Mann–Whitney",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Mann-Whitney U",
+      "anterior": "U de Mann-Whitney",
+      "nueva": "U de Mann–Whitney",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Mann-Whitney U Test and Effect Sizes",
+      "anterior": "Contraste U de Mann-Whitney y tamaños del efecto",
+      "nueva": "Prueba U de Mann–Whitney y tamaños del efecto",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Median absolute deviation (MAD)",
+      "anterior": "Desviación absoluta mediana (MAD)",
+      "nueva": "Mediana de las desviaciones absolutas (MAD)",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Midhinge",
+      "anterior": "Promedio de cuartiles",
+      "nueva": "Rango cuartílico medio",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Normal parameters are estimated from these data; this p-value is uncorrected. Use the Lilliefors test for corrected inference.",
+      "anterior": "Los parámetros de la distribución normal se estiman a partir de estos datos; este valor p no está corregido. Utilice el contraste de Lilliefors para obtener inferencia corregida.",
+      "nueva": "Los parámetros de la distribución normal se estiman a partir de estos datos; este valor p no está corregido. Utilice la prueba de Lilliefors para obtener inferencia corregida.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Normality Tests",
+      "anterior": "Contrastes de normalidad",
+      "nueva": "Pruebas de normalidad",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Paired Variables",
+      "anterior": "Variables por pares",
+      "nueva": "Variables emparejadas",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Pearson χ² test",
+      "anterior": "Contraste χ² de Pearson",
+      "nueva": "Prueba χ² de Pearson",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "perform Anderson-Darling tests.",
+      "anterior": "Realizar contrastes de Anderson-Darling.",
+      "nueva": "Realizar pruebas de Anderson–Darling.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "perform asymptotic Z tests.",
+      "anterior": "Realizar contrastes Z asintóticos.",
+      "nueva": "Realizar pruebas Z asintóticas.",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "perform Cramér–von Mises tests.",
+      "anterior": "Realizar contrastes de Cramér–von Mises.",
+      "nueva": "Realizar pruebas de Cramér–von Mises.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "perform Kolmogorov-Smirnov tests.",
+      "anterior": "Realizar contrastes de Kolmogorov-Smirnov.",
+      "nueva": "Realizar pruebas de Kolmogorov–Smirnov.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "perform Lilliefors tests.",
+      "anterior": "Realizar contrastes de Lilliefors.",
+      "nueva": "Realizar pruebas de Lilliefors.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "perform the Mann–Whitney U test.",
+      "anterior": "Realizar contrastes U de Mann-Whitney.",
+      "nueva": "Realizar la prueba U de Mann–Whitney.",
+      "motivo": "Glosario aprobado y contexto de uso; Corrección del original inglés: la U de Mann–Whitney es una prueba propia",
+      "clave_anterior": "perform Mann-Whitney's U t-tests."
+    },
+    {
+      "clave": "perform Pearson's χ² tests.",
+      "anterior": "Realizar contrastes χ² de Pearson.",
+      "nueva": "Realizar pruebas χ² de Pearson.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "perform Shapiro-Francia tests.",
+      "anterior": "Realizar contrastes de Shapiro-Francia.",
+      "nueva": "Realizar pruebas de Shapiro–Francia.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "perform Shapiro-Wilk tests.",
+      "anterior": "Realizar contrastes de Shapiro-Wilk.",
+      "nueva": "Realizar pruebas de Shapiro–Wilk.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "perform Wilcoxon signed rank tests.",
+      "anterior": "Realizar contrastes de rangos con signo de Wilcoxon.",
+      "nueva": "Realizar pruebas de rangos con signo de Wilcoxon.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Probability density function (f(x))",
+      "anterior": "F. densidad (f(x))",
+      "nueva": "Función de densidad (f(x))",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Probability Density Function Plot",
+      "anterior": "Gráfico f. densidad",
+      "nueva": "Gráfico de la función de densidad",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Probability mass function (Pr(X = x))",
+      "anterior": "F. masa probabilidad (Pr(X=x))",
+      "nueva": "Función de masa de probabilidad (Pr(X = x))",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Probability Mass Function Plot",
+      "anterior": "Gráfico f. masa probabilidad",
+      "nueva": "Gráfico de la función de masa de probabilidad",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Probability of superiority measures group 1 relative to group 2, counting ties as one half.",
+      "anterior": "La probabilidad de superioridad mide la superioridad del grupo 1 respecto al grupo 2, contando los empates con un peso de un medio.",
+      "nueva": "La probabilidad de superioridad mide la superioridad del grupo 1 respecto al grupo 2 y asigna a los empates un peso de 0,5.",
+      "motivo": "Redacción del peso de los empates"
+    },
+    {
+      "clave": "provide confidence intervals for the Hodges-Lehmann estimator.",
+      "anterior": "Mostrar intervalos de confianza del estimador de Hodges-Lehmann.",
+      "nueva": "Mostrar intervalos de confianza del estimador de Hodges–Lehmann.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Quantile probabilities must be between 0 and 1",
+      "anterior": "Las probabilidades de los cuantiles deben estar entre 0 y 1",
+      "nueva": "Las probabilidades de entrada deben estar entre 0 y 1",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Quantile value",
+      "anterior": "Valor del cuantil",
+      "nueva": "Cuantiles",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Quantile values",
+      "anterior": "Valores de los cuantiles",
+      "nueva": "Cuantiles",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Quantile values must be between 0 and 1 ({values}).",
+      "anterior": "Los valores de los cuantiles deben estar entre 0 y 1 ({values}).",
+      "nueva": "Las probabilidades de entrada deben estar entre 0 y 1 ({values}).",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Quantile values must be real numbers between 0 and 1 ({values}).",
+      "anterior": "Los valores de los cuantiles deben ser números reales entre 0 y 1 ({values}).",
+      "nueva": "Las probabilidades de entrada deben ser números reales entre 0 y 1 ({values}).",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Rank-biserial correlation",
+      "anterior": "Correlación biserial de rangos",
+      "nueva": "Correlación biserial por rangos",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Shapiro-Francia test",
+      "anterior": "Contraste de Shapiro-Francia",
+      "nueva": "Prueba de Shapiro–Francia",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Shapiro-Wilk test",
+      "anterior": "Contraste de Shapiro-Wilk",
+      "nueva": "Prueba de Shapiro–Wilk",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Skewness coverage must be 0.5 or 0.8",
+      "anterior": "La cobertura para el cálculo de la asimetría debe ser 0.5 o 0.8",
+      "nueva": "La cobertura para el cálculo de la asimetría debe ser 0,5 o 0,8",
+      "motivo": "Coma decimal en texto estático"
+    },
+    {
+      "clave": "Standardized values",
+      "anterior": "Valores tipificados",
+      "nueva": "Valores estandarizados",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Statistics and Tests",
+      "anterior": "Estadísticos y contrastes",
+      "nueva": "Estadísticos y pruebas",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Survival function (Pr(X > x))",
+      "anterior": "F. supervivencia (Pr(X>x))",
+      "nueva": "Función de supervivencia (Pr(X > x))",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Survival Function Plot",
+      "anterior": "Gráfico f. supervivencia",
+      "nueva": "Gráfico de la función de supervivencia",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Tests",
+      "anterior": "Contrastes",
+      "nueva": "Pruebas",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "the dependent variables -- a separate MW test is performed for each dependent variable specified.",
+      "anterior": "Variables dependientes: se realiza un contraste de Mann-Whitney para cada variable dependiente seleccionada.",
+      "nueva": "Variables dependientes: se realiza una prueba de Mann–Whitney para cada variable dependiente seleccionada.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "the missing value exclusion method. `Analysis by analysis` excludes missing values from each analysis. `Listwise` excludes a row from all analyses if one of its values is missing.",
+      "anterior": "Método de exclusión de valores perdidos. «Excluir casos según análisis» utiliza los casos completos para las variables de cada análisis. «Excluir casos según lista de variables» excluye una fila de todos los análisis si tiene algún valor perdido en las variables seleccionadas.",
+      "nueva": "Método de exclusión de valores perdidos. «Excluir casos por análisis» utiliza los casos completos para las variables de cada análisis. «Excluir casos por lista» excluye una fila de todos los análisis si tiene algún valor perdido en las variables seleccionadas.",
+      "motivo": "Etiquetas de exclusión en la ayuda"
+    },
+    {
+      "clave": "Unknown Mann-Whitney output",
+      "anterior": "Resultado de Mann-Whitney desconocido",
+      "nueva": "Resultado de Mann–Whitney desconocido",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Unknown normality test",
+      "anterior": "Contraste de normalidad desconocido",
+      "nueva": "Prueba de normalidad desconocida",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Wilcoxon signed rank test",
+      "anterior": "Contraste de rangos con signo de Wilcoxon",
+      "nueva": "Prueba de rangos con signo de Wilcoxon",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Wilcoxon T Test",
+      "anterior": "Contraste T de Wilcoxon",
+      "nueva": "Prueba T de Wilcoxon",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Wilcoxon T Test and Effect Sizes",
+      "anterior": "Contraste T de Wilcoxon y tamaños del efecto",
+      "nueva": "Prueba T de Wilcoxon y tamaños del efecto",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "η²<sub>H</sub> (Kruskal-Wallis)",
+      "anterior": "η²<sub>H</sub> (Kruskal-Wallis)",
+      "nueva": "η²<sub>H</sub> (Kruskal–Wallis)",
+      "motivo": "Raya corta en nombres compuestos"
+    }
+  ],
+  "ca": [
+    {
+      "clave": "a table containing confidence interval estimates for HL estimator",
+      "anterior": "Taula d’intervals de confiança de l’estimador de Hodges-Lehmann",
+      "nueva": "Taula d’intervals de confiança de l’estimador de Hodges–Lehmann",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "a table containing the Mann-Whitney U test results",
+      "anterior": "Taula de resultats del contrast U de Mann-Whitney",
+      "nueva": "Taula de resultats de la prova U de Mann–Whitney",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "a table containing the Wilcoxon T test results",
+      "anterior": "Taula de resultats del contrast T de Wilcoxon",
+      "nueva": "Taula de resultats de la prova T de Wilcoxon",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "A table for the normality tests",
+      "anterior": "Taula de contrasts de normalitat",
+      "nueva": "Taula de proves de normalitat",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Anderson-Darling test",
+      "anterior": "Contrast d’Anderson-Darling",
+      "nueva": "Prova d’Anderson–Darling",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Average rank",
+      "anterior": "Rang mitjà",
+      "nueva": "Mitjana dels rangs",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Compute percentile skewness using the median and the bounds of the central 50% of the data.",
+      "anterior": "Calcula l’asimetria percentílica amb la mediana i els límits del 50 % central de les dades.",
+      "nueva": "Calcular l’asimetria percentílica amb la mediana i els límits del 50 % central de les dades.",
+      "motivo": "Infinitivo en la ayuda"
+    },
+    {
+      "clave": "Compute percentile skewness using the median and the bounds of the central 80% of the data.",
+      "anterior": "Calcula l’asimetria percentílica amb la mediana i els límits del 80 % central de les dades.",
+      "nueva": "Calcular l’asimetria percentílica amb la mediana i els límits del 80 % central de les dades.",
+      "motivo": "Infinitivo en la ayuda"
+    },
+    {
+      "clave": "compute rank biserial correlation.",
+      "anterior": "Calcular la correlació biserial de rangs.",
+      "nueva": "Calcular la correlació biserial per rangs.",
+      "motivo": "Terminología de correlación biserial"
+    },
+    {
+      "clave": "Compute the Mann–Whitney f statistic, the larger of the two directional probabilities of superiority.",
+      "anterior": "Calcula l’estadístic f de Mann–Whitney, la més gran de les dues probabilitats de superioritat direccionals.",
+      "nueva": "Calcular l’estadístic f de Mann–Whitney, la més gran de les dues probabilitats de superioritat direccionals.",
+      "motivo": "Infinitivo en la ayuda"
+    },
+    {
+      "clave": "Cramér–von Mises test",
+      "anterior": "Contrast de Cramér–von Mises",
+      "nueva": "Prova de Cramér–von Mises",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Cumulative distribution function (Pr(X ≤ x))",
+      "anterior": "F. distribució (Pr(X≤x))",
+      "nueva": "Funció de distribució (Pr(X ≤ x))",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Cumulative Distribution Function Plot",
+      "anterior": "Gràfic f. distribució",
+      "nueva": "Gràfic de la funció de distribució",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "ECDF",
+      "anterior": "FDEA",
+      "nueva": "FDE",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "ECDF plot",
+      "anterior": "Gràfic FDEA",
+      "nueva": "Gràfic de la FDE",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "ECDF Plots",
+      "anterior": "Gràfics FDEA",
+      "nueva": "Gràfics de la FDE",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Exclude cases analysis by analysis",
+      "anterior": "Excloure casos segons l’anàlisi",
+      "nueva": "Excloure casos per anàlisi",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Exclude cases listwise",
+      "anterior": "Excloure casos segons la llista de variables",
+      "nueva": "Excloure casos per llista",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Fisher's γ₂ (kurtosis)",
+      "anterior": "γ₂ de Fisher (apuntament)",
+      "nueva": "γ₂ de Fisher (curtosi)",
+      "motivo": "Terminología de apuntamiento y curtosi"
+    },
+    {
+      "clave": "Geometric standard deviation",
+      "anterior": "Desviació estàndard geomètrica",
+      "nueva": "Desviació típica geomètrica",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Hodges-Lehmann (difference in location)",
+      "anterior": "Hodges-Lehmann (diferència de localització)",
+      "nueva": "Hodges–Lehmann (diferència de localització)",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann (location)",
+      "anterior": "Hodges-Lehmann (localització)",
+      "nueva": "Hodges–Lehmann (localització)",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann (pseudo-median)",
+      "anterior": "Hodges-Lehmann (pseudomediana)",
+      "nueva": "Hodges–Lehmann (pseudomediana)",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann confidence interval is unavailable because all observations are tied.",
+      "anterior": "L’interval de confiança de Hodges-Lehmann no està disponible perquè totes les observacions estan empatades.",
+      "nueva": "L’interval de confiança de Hodges–Lehmann no està disponible perquè totes les observacions estan empatades.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann confidence interval is unavailable because all paired differences are zero.",
+      "anterior": "L’interval de confiança de Hodges-Lehmann no està disponible perquè totes les diferències entre parells són zero.",
+      "nueva": "L’interval de confiança de Hodges–Lehmann no està disponible perquè totes les diferències entre parells són zero.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann confidence interval is unavailable because only one complete pair is available.",
+      "anterior": "L’interval de confiança de Hodges-Lehmann no està disponible perquè només hi ha un parell complet.",
+      "nueva": "L’interval de confiança de Hodges–Lehmann no està disponible perquè només hi ha un parell complet.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann confidence interval is unavailable because only one observation per group is available.",
+      "anterior": "L’interval de confiança de Hodges-Lehmann no està disponible perquè només hi ha una observació per grup.",
+      "nueva": "L’interval de confiança de Hodges–Lehmann no està disponible perquè només hi ha una observació per grup.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann Confidence Intervals",
+      "anterior": "Intervals de confiança de Hodges-Lehmann",
+      "nueva": "Intervals de confiança de Hodges–Lehmann",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Hodges-Lehmann estimator",
+      "anterior": "Estimador de Hodges-Lehmann",
+      "nueva": "Estimador de Hodges–Lehmann",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Inner range",
+      "anterior": "Rang intern",
+      "nueva": "Rang interpercentílic",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Inverse of cdf (quantiles)",
+      "anterior": "Inversa f. distribució (quantils)",
+      "nueva": "Funció quantil",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "K2 (kurtosis)",
+      "anterior": "K2 (apuntament)",
+      "nueva": "K2 (curtosi)",
+      "motivo": "Terminología de apuntamiento y curtosi"
+    },
+    {
+      "clave": "K3 (kurtosis)",
+      "anterior": "K3 (apuntament)",
+      "nueva": "K3 (curtosi)",
+      "motivo": "Terminología de apuntamiento y curtosi"
+    },
+    {
+      "clave": "Kolmogorov-Smirnov test",
+      "anterior": "Contrast de Kolmogorov-Smirnov",
+      "nueva": "Prova de Kolmogorov–Smirnov",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Kruskal-Wallis η²<sub>H</sub> (k levels)",
+      "anterior": "η²<sub>H</sub> de Kruskal-Wallis (k nivells)",
+      "nueva": "η²<sub>H</sub> de Kruskal–Wallis (k nivells)",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Lilliefors test",
+      "anterior": "Contrast de Lilliefors",
+      "nueva": "Prova de Lilliefors",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Mann-Whitney Test",
+      "anterior": "Contrast de Mann-Whitney",
+      "nueva": "Prova de Mann–Whitney",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Mann-Whitney U",
+      "anterior": "U de Mann-Whitney",
+      "nueva": "U de Mann–Whitney",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Mann-Whitney U Test and Effect Sizes",
+      "anterior": "Contrast U de Mann-Whitney i grandàries de l’efecte",
+      "nueva": "Prova U de Mann–Whitney i grandàries de l’efecte",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Median absolute deviation (MAD)",
+      "anterior": "Desviació absoluta mediana (MAD)",
+      "nueva": "Mediana de les desviacions absolutes (MAD)",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Midhinge",
+      "anterior": "Mitjana dels quartils",
+      "nueva": "Rang quartílic mitjà",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "No valid observations are available for the selected variable and grouping variable.",
+      "anterior": "No hi ha observacions vàlides per a la variable i la variable d'agrupació seleccionades.",
+      "nueva": "No hi ha observacions vàlides per a la variable i la variable d’agrupació seleccionades.",
+      "motivo": "Apóstrofo tipográfico catalán"
+    },
+    {
+      "clave": "Normal parameters are estimated from these data; this p-value is uncorrected. Use the Lilliefors test for corrected inference.",
+      "anterior": "Els paràmetres de la distribució normal s’estimen a partir d’aquestes dades; aquest valor p no està corregit. Utilitzeu el contrast de Lilliefors per obtenir inferència corregida.",
+      "nueva": "Els paràmetres de la distribució normal s’estimen a partir d’aquestes dades; aquest valor p no està corregit. Utilitzeu la prova de Lilliefors per obtenir inferència corregida.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Normality Tests",
+      "anterior": "Contrasts de normalitat",
+      "nueva": "Proves de normalitat",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Paired Variables",
+      "anterior": "Variables per parells",
+      "nueva": "Variables aparellades",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Pearson χ² test",
+      "anterior": "Contrast χ² de Pearson",
+      "nueva": "Prova χ² de Pearson",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Pearson's β₂ (kurtosis)",
+      "anterior": "β₂ de Pearson (apuntament)",
+      "nueva": "β₂ de Pearson (curtosi)",
+      "motivo": "Terminología de apuntamiento y curtosi"
+    },
+    {
+      "clave": "perform Anderson-Darling tests.",
+      "anterior": "Realitzar contrasts d’Anderson-Darling.",
+      "nueva": "Realitzar proves d’Anderson–Darling.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "perform asymptotic Z tests.",
+      "anterior": "Realitzar contrasts Z asimptòtics.",
+      "nueva": "Fer proves Z asimptòtiques.",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "perform Cramér–von Mises tests.",
+      "anterior": "Realitzar contrasts de Cramér–von Mises.",
+      "nueva": "Realitzar proves de Cramér–von Mises.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "perform Kolmogorov-Smirnov tests.",
+      "anterior": "Realitzar contrasts de Kolmogorov-Smirnov.",
+      "nueva": "Realitzar proves de Kolmogorov–Smirnov.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "perform Lilliefors tests.",
+      "anterior": "Realitzar contrasts de Lilliefors.",
+      "nueva": "Realitzar proves de Lilliefors.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "perform the Mann–Whitney U test.",
+      "anterior": "Realitzar contrasts U de Mann-Whitney.",
+      "nueva": "Fer la prova U de Mann–Whitney.",
+      "motivo": "Glosario aprobado y contexto de uso; Corrección del original inglés: la U de Mann–Whitney es una prueba propia",
+      "clave_anterior": "perform Mann-Whitney's U t-tests."
+    },
+    {
+      "clave": "perform Pearson's χ² tests.",
+      "anterior": "Realitzar contrasts χ² de Pearson.",
+      "nueva": "Realitzar proves χ² de Pearson.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "perform Shapiro-Francia tests.",
+      "anterior": "Realitzar contrasts de Shapiro-Francia.",
+      "nueva": "Realitzar proves de Shapiro–Francia.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "perform Shapiro-Wilk tests.",
+      "anterior": "Realitzar contrasts de Shapiro-Wilk.",
+      "nueva": "Realitzar proves de Shapiro–Wilk.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "perform Wilcoxon signed rank tests.",
+      "anterior": "Realitzar contrasts de rangs amb signe de Wilcoxon.",
+      "nueva": "Realitzar proves de rangs amb signe de Wilcoxon.",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Plot could not be drawn: {reason}",
+      "anterior": "No s'ha pogut generar el gràfic: {reason}",
+      "nueva": "No s’ha pogut generar el gràfic: {reason}",
+      "motivo": "Apóstrofo tipográfico catalán"
+    },
+    {
+      "clave": "Probability density function (f(x))",
+      "anterior": "F. densitat (f(x))",
+      "nueva": "Funció de densitat (f(x))",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Probability Density Function Plot",
+      "anterior": "Gràfic f. densitat",
+      "nueva": "Gràfic de la funció de densitat",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Probability mass function (Pr(X = x))",
+      "anterior": "F. massa probabilitat (Pr(X=x))",
+      "nueva": "Funció de massa de probabilitat (Pr(X = x))",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Probability Mass Function Plot",
+      "anterior": "Gràfic f. massa probabilitat",
+      "nueva": "Gràfic de la funció de massa de probabilitat",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Probability of superiority measures group 1 relative to group 2, counting ties as one half.",
+      "anterior": "La probabilitat de superioritat mesura la superioritat del grup 1 respecte del grup 2, comptant els empats amb un pes d’un mig.",
+      "nueva": "La probabilitat de superioritat mesura la superioritat del grup 1 respecte del grup 2 i assigna als empats un pes de 0,5.",
+      "motivo": "Redacción del peso de los empates"
+    },
+    {
+      "clave": "provide confidence intervals for the Hodges-Lehmann estimator.",
+      "anterior": "Mostrar intervals de confiança de l’estimador de Hodges-Lehmann.",
+      "nueva": "Mostrar intervals de confiança de l’estimador de Hodges–Lehmann.",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Quantile probabilities must be between 0 and 1",
+      "anterior": "Les probabilitats dels quantils han d’estar entre 0 i 1",
+      "nueva": "Les probabilitats d’entrada han d’estar entre 0 i 1",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Quantile value",
+      "anterior": "Valor del quantil",
+      "nueva": "Quantils",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Quantile values",
+      "anterior": "Valors dels quantils",
+      "nueva": "Quantils",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Quantile values must be between 0 and 1 ({values}).",
+      "anterior": "Els valors dels quantils han d'estar entre 0 i 1 ({values}).",
+      "nueva": "Les probabilitats d’entrada han d’estar entre 0 i 1 ({values}).",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Quantile values must be real numbers between 0 and 1 ({values}).",
+      "anterior": "Els valors dels quantils han de ser nombres reals entre 0 i 1 ({values}).",
+      "nueva": "Les probabilitats d’entrada han de ser nombres reals entre 0 i 1 ({values}).",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Rank-biserial correlation",
+      "anterior": "Correlació biserial de rangs",
+      "nueva": "Correlació biserial per rangs",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Requested confidence level {requested}% is not reachable, {reported}% reported instead",
+      "anterior": "No es pot assolir el nivell de confiança sol·licitat del {requested}%; s'informa del {reported}% en el seu lloc",
+      "nueva": "No es pot assolir el nivell de confiança sol·licitat del {requested}%; s’informa del {reported}% en el seu lloc",
+      "motivo": "Apóstrofo tipográfico catalán"
+    },
+    {
+      "clave": "Shapiro-Francia test",
+      "anterior": "Contrast de Shapiro-Francia",
+      "nueva": "Prova de Shapiro–Francia",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Shapiro-Wilk test",
+      "anterior": "Contrast de Shapiro-Wilk",
+      "nueva": "Prova de Shapiro–Wilk",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Skewness coverage must be 0.5 or 0.8",
+      "anterior": "La cobertura per al càlcul de l’asimetria ha de ser 0.5 o 0.8",
+      "nueva": "La cobertura per al càlcul de l’asimetria ha de ser 0,5 o 0,8",
+      "motivo": "Coma decimal en texto estático"
+    },
+    {
+      "clave": "Standardized values",
+      "anterior": "Valors tipificats",
+      "nueva": "Valors estandarditzats",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Statistics and Tests",
+      "anterior": "Estadístics i contrasts",
+      "nueva": "Estadístics i proves",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Survival function (Pr(X > x))",
+      "anterior": "F. supervivència (Pr(X>x))",
+      "nueva": "Funció de supervivència (Pr(X > x))",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Survival Function Plot",
+      "anterior": "Gràfic f. supervivència",
+      "nueva": "Gràfic de la funció de supervivència",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Tests",
+      "anterior": "Contrasts",
+      "nueva": "Proves",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "the dependent variables -- a separate MW test is performed for each dependent variable specified.",
+      "anterior": "Variables dependents: es realitza un contrast de Mann-Whitney per a cada variable dependent seleccionada.",
+      "nueva": "Variables dependents: es realitza una prova de Mann–Whitney per a cada variable dependent seleccionada.",
+      "motivo": "Denominación de una prueba estadística; Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "The graph shows a finite window; probability outside the displayed range = {percentage}%. Calculations use the full distribution.",
+      "anterior": "El gràfic mostra un interval finit; probabilitat fora de l'interval representat = {percentage}%. Els càlculs utilitzen la distribució completa.",
+      "nueva": "El gràfic mostra un interval finit; probabilitat fora de l’interval representat = {percentage}%. Els càlculs utilitzen la distribució completa.",
+      "motivo": "Apóstrofo tipográfico catalán"
+    },
+    {
+      "clave": "the missing value exclusion method. `Analysis by analysis` excludes missing values from each analysis. `Listwise` excludes a row from all analyses if one of its values is missing.",
+      "anterior": "Mètode d’exclusió de valors perduts. «Excloure casos segons l’anàlisi» utilitza els casos complets per a les variables de cada anàlisi. «Excloure casos segons la llista de variables» exclou una fila de totes les anàlisis si té algun valor perdut en les variables seleccionades.",
+      "nueva": "Mètode d’exclusió de valors perduts. «Excloure casos per anàlisi» utilitza els casos complets per a les variables de cada anàlisi. «Excloure casos per llista» exclou una fila de totes les anàlisis si té algun valor perdut en les variables seleccionades.",
+      "motivo": "Etiquetas de exclusión en la ayuda"
+    },
+    {
+      "clave": "Unknown Mann-Whitney output",
+      "anterior": "Resultat de Mann-Whitney desconegut",
+      "nueva": "Resultat de Mann–Whitney desconegut",
+      "motivo": "Raya corta en nombres compuestos"
+    },
+    {
+      "clave": "Unknown normality test",
+      "anterior": "Contrast de normalitat desconegut",
+      "nueva": "Prova de normalitat desconeguda",
+      "motivo": "Glosario aprobado y contexto de uso"
+    },
+    {
+      "clave": "Wilcoxon signed rank test",
+      "anterior": "Contrast de rangs amb signe de Wilcoxon",
+      "nueva": "Prova de rangs amb signe de Wilcoxon",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Wilcoxon T Test",
+      "anterior": "Contrast T de Wilcoxon",
+      "nueva": "Prova T de Wilcoxon",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "Wilcoxon T Test and Effect Sizes",
+      "anterior": "Contrast T de Wilcoxon i grandàries de l’efecte",
+      "nueva": "Prova T de Wilcoxon i grandàries de l’efecte",
+      "motivo": "Denominación de una prueba estadística"
+    },
+    {
+      "clave": "η²<sub>H</sub> (Kruskal-Wallis)",
+      "anterior": "η²<sub>H</sub> (Kruskal-Wallis)",
+      "nueva": "η²<sub>H</sub> (Kruskal–Wallis)",
+      "motivo": "Raya corta en nombres compuestos"
+    }
+  ]
+}

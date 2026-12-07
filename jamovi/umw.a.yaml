@@ -54,7 +54,7 @@ options:
       default: true
       description:
           ui: >
-            perform Mann-Whitney's U t-tests.
+            perform the Mann–Whitney U test.
           R: >
             `TRUE` or `FALSE` (default: `TRUE`), perform Mann Whitney's U tests
             

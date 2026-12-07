@@ -22,10 +22,10 @@ class ContractTests(unittest.TestCase):
 
     def test_approved_wording_is_independent_of_the_catalogue(self):
         key = "Geometric standard deviation"
-        validate.check_terminology("es", {key: "Desviación estándar geométrica"})
-        validate.check_terminology("ca", {key: "Desviació estàndard geomètrica"})
-        with self.assertRaisesRegex(RuntimeError, "Desviación estándar geométrica"):
-            validate.check_terminology("es", {key: "Desviación típica geométrica"})
+        validate.check_terminology("es", {key: "Desviación típica geométrica"})
+        validate.check_terminology("ca", {key: "Desviació típica geomètrica"})
+        with self.assertRaisesRegex(RuntimeError, "Desviación típica geométrica"):
+            validate.check_terminology("es", {key: "Desviación estándar geométrica"})
 
 
 class CheckpointTests(unittest.TestCase):

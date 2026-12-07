@@ -1,0 +1,310 @@
+{
+  "a table containing the Mann-Whitney U test results": {
+    "es": "Tabla de resultados de la prueba U de Mann–Whitney",
+    "ca": "Taula de resultats de la prova U de Mann–Whitney"
+  },
+  "a table containing the Wilcoxon T test results": {
+    "es": "Tabla de resultados de la prueba T de Wilcoxon",
+    "ca": "Taula de resultats de la prova T de Wilcoxon"
+  },
+  "A table for the normality tests": {
+    "es": "Tabla de pruebas de normalidad",
+    "ca": "Taula de proves de normalitat"
+  },
+  "Anderson-Darling test": {
+    "es": "Prueba de Anderson–Darling",
+    "ca": "Prova d’Anderson–Darling"
+  },
+  "Average rank": {
+    "es": "Promedio de rangos",
+    "ca": "Mitjana dels rangs"
+  },
+  "Bootstrap": {
+    "es": "Bootstrap",
+    "ca": "Bootstrap"
+  },
+  "Box plot": {
+    "es": "Diagrama de caja",
+    "ca": "Diagrama de caixa"
+  },
+  "Confidence Interval": {
+    "es": "Intervalo de confianza",
+    "ca": "Interval de confiança"
+  },
+  "Cramér–von Mises test": {
+    "es": "Prueba de Cramér–von Mises",
+    "ca": "Prova de Cramér–von Mises"
+  },
+  "Cumulative distribution function (Pr(X ≤ x))": {
+    "es": "Función de distribución (Pr(X ≤ x))",
+    "ca": "Funció de distribució (Pr(X ≤ x))"
+  },
+  "Cumulative Distribution Function Plot": {
+    "es": "Gráfico de la función de distribución",
+    "ca": "Gràfic de la funció de distribució"
+  },
+  "Draws": {
+    "es": "Extracciones",
+    "ca": "Extraccions"
+  },
+  "ECDF": {
+    "es": "FDE",
+    "ca": "FDE"
+  },
+  "ECDF plot": {
+    "es": "Gráfico de la FDE",
+    "ca": "Gràfic de la FDE"
+  },
+  "ECDF Plots": {
+    "es": "Gráficos de la FDE",
+    "ca": "Gràfics de la FDE"
+  },
+  "Effect Size": {
+    "es": "Tamaño del efecto",
+    "ca": "Grandària de l’efecte"
+  },
+  "Exclude cases analysis by analysis": {
+    "es": "Excluir casos por análisis",
+    "ca": "Excloure casos per anàlisi"
+  },
+  "Exclude cases listwise": {
+    "es": "Excluir casos por lista",
+    "ca": "Excloure casos per llista"
+  },
+  "Geometric standard deviation": {
+    "es": "Desviación típica geométrica",
+    "ca": "Desviació típica geomètrica"
+  },
+  "Heatmap": {
+    "es": "Heatmap",
+    "ca": "Heatmap"
+  },
+  "Inner range": {
+    "es": "Rango interpercentílico",
+    "ca": "Rang interpercentílic"
+  },
+  "Interquartile range (IQR)": {
+    "es": "Rango intercuartílico (IQR)",
+    "ca": "Rang interquartílic (IQR)"
+  },
+  "Inverse of cdf (quantiles)": {
+    "es": "Función cuantil",
+    "ca": "Funció quantil"
+  },
+  "Kolmogorov-Smirnov test": {
+    "es": "Prueba de Kolmogorov–Smirnov",
+    "ca": "Prova de Kolmogorov–Smirnov"
+  },
+  "Lilliefors test": {
+    "es": "Prueba de Lilliefors",
+    "ca": "Prova de Lilliefors"
+  },
+  "Lollipop": {
+    "es": "Lollipop",
+    "ca": "Lollipop"
+  },
+  "Mann-Whitney Test": {
+    "es": "Prueba de Mann–Whitney",
+    "ca": "Prova de Mann–Whitney"
+  },
+  "Mann-Whitney U Test and Effect Sizes": {
+    "es": "Prueba U de Mann–Whitney y tamaños del efecto",
+    "ca": "Prova U de Mann–Whitney i grandàries de l’efecte"
+  },
+  "Median absolute deviation (MAD)": {
+    "es": "Mediana de las desviaciones absolutas (MAD)",
+    "ca": "Mediana de les desviacions absolutes (MAD)"
+  },
+  "Mid-range": {
+    "es": "Rango medio",
+    "ca": "Rang mitjà"
+  },
+  "Midhinge": {
+    "es": "Rango cuartílico medio",
+    "ca": "Rang quartílic mitjà"
+  },
+  "Missing values": {
+    "es": "Valores perdidos",
+    "ca": "Valors perduts"
+  },
+  "Missing Values": {
+    "es": "Valores perdidos",
+    "ca": "Valors perduts"
+  },
+  "Normal parameters are estimated from these data; this p-value is uncorrected. Use the Lilliefors test for corrected inference.": {
+    "es": "Los parámetros de la distribución normal se estiman a partir de estos datos; este valor p no está corregido. Utilice la prueba de Lilliefors para obtener inferencia corregida.",
+    "ca": "Els paràmetres de la distribució normal s’estimen a partir d’aquestes dades; aquest valor p no està corregit. Utilitzeu la prova de Lilliefors per obtenir inferència corregida."
+  },
+  "Normality Tests": {
+    "es": "Pruebas de normalidad",
+    "ca": "Proves de normalitat"
+  },
+  "Odds": {
+    "es": "Odds",
+    "ca": "Odds"
+  },
+  "Paired Variables": {
+    "es": "Variables emparejadas",
+    "ca": "Variables aparellades"
+  },
+  "Pearson χ² test": {
+    "es": "Prueba χ² de Pearson",
+    "ca": "Prova χ² de Pearson"
+  },
+  "perform Anderson-Darling tests.": {
+    "es": "Realizar pruebas de Anderson–Darling.",
+    "ca": "Realitzar proves d’Anderson–Darling."
+  },
+  "perform asymptotic Z tests.": {
+    "es": "Realizar pruebas Z asintóticas.",
+    "ca": "Fer proves Z asimptòtiques."
+  },
+  "perform Cramér–von Mises tests.": {
+    "es": "Realizar pruebas de Cramér–von Mises.",
+    "ca": "Realitzar proves de Cramér–von Mises."
+  },
+  "perform Kolmogorov-Smirnov tests.": {
+    "es": "Realizar pruebas de Kolmogorov–Smirnov.",
+    "ca": "Realitzar proves de Kolmogorov–Smirnov."
+  },
+  "perform Lilliefors tests.": {
+    "es": "Realizar pruebas de Lilliefors.",
+    "ca": "Realitzar proves de Lilliefors."
+  },
+  "perform the Mann–Whitney U test.": {
+    "es": "Realizar la prueba U de Mann–Whitney.",
+    "ca": "Fer la prova U de Mann–Whitney."
+  },
+  "perform Pearson's χ² tests.": {
+    "es": "Realizar pruebas χ² de Pearson.",
+    "ca": "Realitzar proves χ² de Pearson."
+  },
+  "perform Shapiro-Francia tests.": {
+    "es": "Realizar pruebas de Shapiro–Francia.",
+    "ca": "Realitzar proves de Shapiro–Francia."
+  },
+  "perform Shapiro-Wilk tests.": {
+    "es": "Realizar pruebas de Shapiro–Wilk.",
+    "ca": "Realitzar proves de Shapiro–Wilk."
+  },
+  "perform Wilcoxon signed rank tests.": {
+    "es": "Realizar pruebas de rangos con signo de Wilcoxon.",
+    "ca": "Realitzar proves de rangs amb signe de Wilcoxon."
+  },
+  "Point-biserial correlation": {
+    "es": "Correlación biserial puntual",
+    "ca": "Correlació biserial puntual"
+  },
+  "Probability density function (f(x))": {
+    "es": "Función de densidad (f(x))",
+    "ca": "Funció de densitat (f(x))"
+  },
+  "Probability Density Function Plot": {
+    "es": "Gráfico de la función de densidad",
+    "ca": "Gràfic de la funció de densitat"
+  },
+  "Probability mass function (Pr(X = x))": {
+    "es": "Función de masa de probabilidad (Pr(X = x))",
+    "ca": "Funció de massa de probabilitat (Pr(X = x))"
+  },
+  "Probability Mass Function Plot": {
+    "es": "Gráfico de la función de masa de probabilidad",
+    "ca": "Gràfic de la funció de massa de probabilitat"
+  },
+  "Probability of superiority": {
+    "es": "Probabilidad de superioridad",
+    "ca": "Probabilitat de superioritat"
+  },
+  "Quantile probabilities must be between 0 and 1": {
+    "es": "Las probabilidades de entrada deben estar entre 0 y 1",
+    "ca": "Les probabilitats d’entrada han d’estar entre 0 i 1"
+  },
+  "Quantile value": {
+    "es": "Cuantiles",
+    "ca": "Quantils"
+  },
+  "Quantile values": {
+    "es": "Cuantiles",
+    "ca": "Quantils"
+  },
+  "Quantile values must be between 0 and 1 ({values}).": {
+    "es": "Las probabilidades de entrada deben estar entre 0 y 1 ({values}).",
+    "ca": "Les probabilitats d’entrada han d’estar entre 0 i 1 ({values})."
+  },
+  "Quantile values must be real numbers between 0 and 1 ({values}).": {
+    "es": "Las probabilidades de entrada deben ser números reales entre 0 y 1 ({values}).",
+    "ca": "Les probabilitats d’entrada han de ser nombres reals entre 0 i 1 ({values})."
+  },
+  "Rank-biserial correlation": {
+    "es": "Correlación biserial por rangos",
+    "ca": "Correlació biserial per rangs"
+  },
+  "Sample Size": {
+    "es": "Tamaño muestral",
+    "ca": "Grandària mostral"
+  },
+  "Shapiro-Francia test": {
+    "es": "Prueba de Shapiro–Francia",
+    "ca": "Prova de Shapiro–Francia"
+  },
+  "Shapiro-Wilk test": {
+    "es": "Prueba de Shapiro–Wilk",
+    "ca": "Prova de Shapiro–Wilk"
+  },
+  "Standard deviation": {
+    "es": "Desviación típica",
+    "ca": "Desviació típica"
+  },
+  "Standard error": {
+    "es": "Error estándar",
+    "ca": "Error estàndard"
+  },
+  "Standardized values": {
+    "es": "Valores estandarizados",
+    "ca": "Valors estandarditzats"
+  },
+  "Statistics and Tests": {
+    "es": "Estadísticos y pruebas",
+    "ca": "Estadístics i proves"
+  },
+  "Survival function (Pr(X > x))": {
+    "es": "Función de supervivencia (Pr(X > x))",
+    "ca": "Funció de supervivència (Pr(X > x))"
+  },
+  "Survival Function Plot": {
+    "es": "Gráfico de la función de supervivencia",
+    "ca": "Gràfic de la funció de supervivència"
+  },
+  "Tests": {
+    "es": "Pruebas",
+    "ca": "Proves"
+  },
+  "the dependent variables -- a separate MW test is performed for each dependent variable specified.": {
+    "es": "Variables dependientes: se realiza una prueba de Mann–Whitney para cada variable dependiente seleccionada.",
+    "ca": "Variables dependents: es realitza una prova de Mann–Whitney per a cada variable dependent seleccionada."
+  },
+  "Trimmed mean": {
+    "es": "Media recortada",
+    "ca": "Mitjana retallada"
+  },
+  "Unknown normality test": {
+    "es": "Prueba de normalidad desconocida",
+    "ca": "Prova de normalitat desconeguda"
+  },
+  "Wilcoxon signed rank test": {
+    "es": "Prueba de rangos con signo de Wilcoxon",
+    "ca": "Prova de rangs amb signe de Wilcoxon"
+  },
+  "Wilcoxon T Test": {
+    "es": "Prueba T de Wilcoxon",
+    "ca": "Prova T de Wilcoxon"
+  },
+  "Wilcoxon T Test and Effect Sizes": {
+    "es": "Prueba T de Wilcoxon y tamaños del efecto",
+    "ca": "Prova T de Wilcoxon i grandàries de l’efecte"
+  },
+  "Winsorized mean": {
+    "es": "Media winsorizada",
+    "ca": "Mitjana winsoritzada"
+  }
+}
