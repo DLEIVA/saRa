@@ -1,4 +1,4 @@
-# Development status — handoff, 2026-12-06
+# Development status — handoff, 2026-12-07
 
 Repository DLEIVA/saRa. Base release v1.0.0, c94720b9640e21bed63f0f031fe55c97c4a37393, accepted for the jamovi library (publication not independently checked). The approved baseline audit covered `maintenance/1.0.1` at commit `5f91c10087d5e5557f39a9a83c555442ca6213c1`. Metadata still 1.0.0 intentionally until release preparation. `feature/regression` remains at the release base; do not merge obsolete historical translations branches.
 
@@ -7,6 +7,13 @@ Completed maintenance checkpoints: f2c832f cleanup; e8394a9 palettes; cdb2db5 na
 ## Coordination handoff
 
 Phase 0C establishes the shared workflow in [AGENTS.md](../../AGENTS.md). ChatGPT Módulo saRa can consult the development documents published directly on GitHub. See [Tasks](TASKS.md) for authorization and priority, and [Report](REPORT.md) for the latest technical evidence.
+
+## Estado vigente — fase 9
+
+Las fases 7 y 8 están cerradas y aceptadas. El candidato funcional de fase 9
+es `8fd469fa75c75227f9406da2c5e6077bf6fdbcb8`. En `task/9-final-audit` queda
+preparada la infraestructura de validación. Los bloques 9A–9E están pendientes
+de ejecución y la aceptación final sigue pendiente. [Plan](PHASE_9_PLAN.md)
 
 ## 4E.2B integrated and 4E.2D accepted
 

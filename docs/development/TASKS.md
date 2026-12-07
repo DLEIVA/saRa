@@ -2,6 +2,13 @@
 
 Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](VALIDATION.md). Record the priority, state, scope, dependencies, acceptance criteria and explicit authorizations for each task.
 
+## Estado vigente — fase 9
+
+- **Fases 7 y 8** — Cerradas y aceptadas para el alcance lingüístico aprobado.
+- **Fase 9** — Preparación autorizada en `task/9-final-audit`, desde
+  `8fd469f`. El plan y el ejecutor quedan preparados. Ejecución, correcciones
+  y aceptación pendientes de autorización. [Plan](PHASE_9_PLAN.md)
+
 ## GUI-0 — Desktop GUI feasibility
 
 - **State** — Pilot documented from archived evidence. Numerical Data on `b8f0774` demonstrated Linux desktop automation and DOM extraction in EN, ES and CA. Visual stabilization, native dialogs, CI, OMV reopening and the remaining analyses are outside the completed checks.

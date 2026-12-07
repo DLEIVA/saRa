@@ -290,14 +290,18 @@ class Validation(Audit):
                 yield "6A", f"{locale}-{case}", lambda out, a=case, l=locale: self.gui(a, l, out)
 
 
-def main(*, lot="6A", reference=BASE, product=PRODUCT, validation_type=Validation):
+def main(*, lot="6A", reference=BASE, product=PRODUCT, validation_type=Validation,
+         through_choices=(), audit_archives=(), local_runtime_code=""):
     parser = argparse.ArgumentParser(description=f"Validación local de {lot} en jamovi")
     parser.add_argument("--evidencias", type=Path, default=Path.home() / "Dropbox/saRa_GUI_Validation")
     parser.add_argument("--salida", type=Path)
     parser.add_argument("--cache", type=Path, default=ROOT / "build")
+    if through_choices:
+        parser.add_argument("--hasta", choices=through_choices, required=True)
     args = parser.parse_args()
     evidence, cache = args.evidencias.resolve(), args.cache.resolve()
     output = (args.salida or evidence / f"{lot}-local").resolve()
+    archives = {**ARCHIVES, **{name: PHASE5["ARCHIVES"][name] for name in audit_archives}}
     require(not output.is_relative_to(ROOT) and not evidence.is_relative_to(output)
             and not any(output.is_relative_to(evidence / name) for name in
                         ("GUI-2", "5B", "5C", "aceptacion-fase-5", "aceptacion-fase-5-automatizada-es",
@@ -309,16 +313,17 @@ def main(*, lot="6A", reference=BASE, product=PRODUCT, validation_type=Validatio
     require(not git("diff", "--name-only", product, head, "--", "R", "jamovi", "data",
                     "DESCRIPTION", "NAMESPACE"), "Application tree differs from the validation candidate")
     require((cache / "R4.5.0-x64-linux").is_dir(), "Cannot find the existing 5D.3 build cache")
-    for name, digest in ARCHIVES.items():
+    for name, digest in archives.items():
         require(checksum(evidence / name) == digest, f"Incorrect archive SHA-256: {name}")
     deployment = Path(subprocess.check_output(["flatpak", "info", "--show-location", APP], text=True).strip())
     installed = Path.home() / ".jamovi/modules/saRa"
     require(installed.is_dir() and not output.is_relative_to(installed), "Cannot verify installed maintenance module")
-    identity = {"head": head, "functional": product, "reference": reference, "archives": ARCHIVES,
+    identity = {"head": head, "functional": product, "reference": reference, "archives": archives,
                 "runtime": deployment.name, "python": sys.version, "cache": manifest(cache),
                 "maintenance_module": manifest(installed),
                 "r": subprocess.check_output(["Rscript", "--vanilla", "-e",
-                      'cat(R.version.string, as.character(packageVersion("jmvtools")), as.character(packageVersion("jmvcore")), sep="|")'],
+                      'cat(R.version.string, as.character(packageVersion("jmvtools")), as.character(packageVersion("jmvcore")), sep="|"); '
+                      + local_runtime_code],
                       text=True).strip()}
     output.mkdir(parents=True, mode=0o700, exist_ok=True)
     profile = Path.home() / ".local/share/saRa-validation"
@@ -335,7 +340,7 @@ def main(*, lot="6A", reference=BASE, product=PRODUCT, validation_type=Validatio
             with tempfile.TemporaryDirectory(prefix=f"{lot.lower()}-", dir=profile) as work:
                 validation = validation_type(evidence, output, Path(work), cache, head, deployment,
                                              product=product, reference=reference, lot=lot)
-                validation.execute(lot)
+                validation.execute(args.hasta if through_choices else lot)
         finally:
             require(manifest(installed) == identity["maintenance_module"],
                     "Installed maintenance module changed during validation")

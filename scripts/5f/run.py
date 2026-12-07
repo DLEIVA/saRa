@@ -235,7 +235,7 @@ class Audit:
             for ref in (BASE, PRODUCT, PORTABLE, self.candidate)) + "\n")
         (out / "git-status.txt").write_text(git("status", "--short", "--branch", "--ignored") + "\n")
 
-    def equivalence(self, out, platform, group):
+    def equivalence(self, out, platform, group, *, reference=BASE, product=PRODUCT):
         d = self.extract("evidencia-5D.2.zip")
         e = self.extract("evidencia-5E.2.zip")
         categories = self.extract("evidencia-5E.2-compatibilidad.zip")
@@ -253,7 +253,7 @@ class Audit:
         shutil.copyfile(categories / "test-5e1-categorical-plots.R", e_inputs / "test-5e1-categorical-plots.R")
         bootstrap = (d / "native-bootstrap.R").read_text() + "\n" if platform == "native" else ""
         trees = {side: archive_source(ref, self.work / f"{self.current.name}-{side}")
-                 for side, ref in (("base", BASE), ("candidate", PRODUCT))}
+                 for side, ref in (("base", reference), ("candidate", product))}
         for original, inputs in harnesses:
             text = original.read_text()
             # Source the common 5A fixture externally, leaving both exports untouched.
