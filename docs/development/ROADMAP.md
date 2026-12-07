@@ -46,3 +46,44 @@ Independent Linear Regression analysis, not an add-on. Use the hybrid developmen
 ## Validación gráfica
 
 GUI-0 aprobada como prueba de viabilidad. GUI-1 superó la revisión técnica en su rama independiente. GUI-2 compara los builds estable y 5A en los dos análisis bivariantes. Véase [validación gráfica](GUI_VALIDATION.md) para resultados y revisión pendiente.
+
+## Fases 7 y 8 — Cierre aprobado (2026-12-07)
+
+Candidato funcional:
+`f91075d6e5a500287ddec66561c002509ad857d0`.
+
+Base de referencia: `a337156`.
+
+### Resultados
+
+- Fase 7 (ES): 593 claves, 82 entradas modificadas.
+- Fase 8 (CA): 593 claves, 88 entradas modificadas.
+- Glosario trilingüe aprobado por el mantenedor.
+- Inventario individualizado de las 170 correcciones.
+- Validación automatizada: 23 PASS, 0 FAIL, 0 pendientes.
+- Equivalencia numérica y compilación nativa verificadas.
+- Catálogos fuente y compilados verificados.
+- Revisión independiente de ChatGPT favorable.
+
+### Aceptación visual del mantenedor
+
+| Bloque | EN | ES | CA |
+| --- | --- | --- | --- |
+| Datos numéricos | PASS | PASS | PASS |
+| Mann–Whitney y Wilcoxon | PASS | PASS | PASS |
+| Normalidad | PASS | PASS | PASS |
+| Distribuciones continuas | PASS | PASS | PASS |
+| Distribuciones discretas | PASS | PASS | PASS |
+| Reapertura OMV | PASS | PASS | PASS |
+
+Total: 18 PASS, 0 FAIL, 0 pendientes.
+Observaciones del mantenedor: ninguna.
+
+Evidencias: Dropbox/saRa_GUI_Validation/7-8-local.
+
+Ambas fases quedan cerradas dentro del alcance lingüístico
+establecido. Se aprueba su integración en maintenance/1.0.1.
+
+Las comprobaciones exhaustivas multiplataforma y las
+incidencias históricas pendientes permanecen en fase 9.
+La versión del módulo continúa siendo 1.0.0 hasta fase 10.
