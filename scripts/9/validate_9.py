@@ -18,7 +18,7 @@ PRODUCT = "8fd469fa75c75227f9406da2c5e6077bf6fdbcb8"
 REFERENCE = linguistic["REFERENCE"]
 ARCHIVES = ("evidencia-5D.2.zip", "evidencia-5E.2.zip",
             "evidencia-5E.2-compatibilidad.zip")
-DEPENDENCIES = '''
+DEPENDENCIES = r'''
 d <- read.dcf("DESCRIPTION")
 packages <- trimws(gsub("\\s*\\(.*?\\)", "", strsplit(d[1,"Imports"], ",")[[1]],
                        perl=TRUE))
