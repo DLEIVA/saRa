@@ -9,7 +9,7 @@ Desde un checkout limpio del commit que contiene este plan, ejecutar en Linux
 los bloques autorizados en este orden. Cada comando incluye las unidades previas.
 
 ```bash
-salida="$HOME/Dropbox/saRa_GUI_Validation/9-local-r3"
+salida="$HOME/Dropbox/saRa_GUI_Validation/9-local-r4"
 ./ejecutar_9.sh --salida "$salida" --hasta 9A
 ./ejecutar_9.sh --salida "$salida" --hasta 9B
 ./ejecutar_9.sh --salida "$salida" --hasta 9C
@@ -56,16 +56,20 @@ en el expediente manual.
   diagnóstico en el intento. El criterio queda sujeto a revisión independiente
   y aprobación del mantenedor. La equivalencia funcional sigue PENDING en 9B y 9C.
 
-Conservar `9-local-r2` como evidencia original. Ejecutar el primer comando de
-este plan para completar 9A en `9-local-r3`. El ejecutor genera identidades y
-manifiestos y verifica el checkpoint de compilación antes de reutilizarlo.
+Conservar `9-local-r2` y `9-local-r3`. En este último quedaron aprobadas
+las seis unidades de 9A. Para reanudar la auditoría con el ejecutor corregido,
+usar `9-local-r4`. La nueva identidad se genera automáticamente y se vuelven
+a verificar las unidades de 9A antes de 9B.
 
 ## 9B — Suites y equivalencia estadística acumulada
 
-- Ejecutar testthat completo en R local y R integrado, sobre dos archivos de
-  código independientes de `a337156` y `8fd469f`. Se comprobará que las
-  fuentes testthat son idénticas entre ambas referencias. Exigir igualdad
-  de los recuentos recién obtenidos. Para los runtimes históricos, el perfil
+- Ejecutar testthat completo en R local y R integrado sobre exportaciones
+  aisladas de `a337156` y `8fd469f`. Sustituir en ambas copias el árbol
+  `tests/testthat` por la misma exportación del ejecutor. Verificar los
+  SHA-256 por archivo y registrar en `pruebas.json` el manifiesto, su SHA-256 y
+  las tres revisiones. Desactivar el límite de fallos en ambos runtimes y
+  conservar ambos logs completos antes de evaluar los recuentos y las firmas
+  históricas. Para los runtimes históricos, el perfil
   esperado es 0 FAIL, 0 WARN, 3 SKIP en local y 4 FAIL, 3 WARN, 0 SKIP en
   integrado. Validar las firmas históricas además de los recuentos. Una firma
   o un perfil distinto requiere revisión, incluso si una incidencia desaparece.

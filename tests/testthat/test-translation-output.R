@@ -735,7 +735,7 @@ test_that("translated normality errors reach native cell footnotes", {
     )
 
     context$private <- list(
-        .preparePlots=function() NULL
+        .tests="swtest", .preparePlots=function() NULL
     )
 
     run <- getFromNamespace(
@@ -1708,7 +1708,7 @@ test_that("native confidence notes retain formatted coverage and cell attachment
 
     expected <- c(
         "Requested confidence level: 90%; reported confidence level: 93.75%.",
-        "Requested confidence level: 90%; reported confidence level: 98.4375%."
+        "Requested confidence level: 90%; reported confidence level: 98.44%."
     )
 
     notes <- as.character(table$footnotes)
@@ -2341,7 +2341,7 @@ test_that("native Mann-Whitney confidence notes support reordered translations",
 
     expected <- c(
         "Nivel obtenido: 93.75%; solicitado: 90%.",
-        "Nivel obtenido: 98.4375%; solicitado: 90%."
+        "Nivel obtenido: 98.44%; solicitado: 90%."
     )
 
     expect_setequal(

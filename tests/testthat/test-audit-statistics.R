@@ -183,36 +183,41 @@ test_that("internal Q-Q calculations preserve 0.1.2 pointwise bands", {
 
 
 test_that("grouped normality populates rows after header-only initialization", {
-  opts <- list(vars=c("x","y"),groupBy="g",chisqtest=FALSE,kstest=FALSE,
-    swtest=TRUE,adtest=FALSE,lillietest=FALSE,sftest=FALSE,cvmtest=FALSE)
-  table <- jmvcore::Table$new(options=jmvcore::Options$new(),name="normality",
-    columns=list(list(name="depvar",type="text"),list(name="group",type="text"),
-      list(name="stat[swtest]",type="number"),list(name="p[swtest]",type="number")))
-  context <- new.env(parent=asNamespace("saRa"))
-  context$self <- list(options=opts,results=list(normtests=table),
-    data=data.frame(x=numeric(),y=numeric(),g=factor(levels=c("A","B"))))
-  context$private <- list(.initPlots=function() NULL,.preparePlots=function() NULL)
-  cls <- getFromNamespace("testnormClass","saRa")
-  init <- cls$private_methods$.init; environment(init) <- context
-  run <- cls$private_methods$.run; environment(run) <- context
-  expect_error(init(),NA)
+  opts <- saRa:::testnormOptions$new(vars=c("x","y"),groupBy="g",
+    chisqtest=FALSE,kstest=FALSE,swtest=TRUE,adtest=FALSE,lillietest=FALSE,
+    sftest=FALSE,cvmtest=FALSE)
+  analysis <- saRa:::testnormClass$new(options=opts,analysisId="1")
   d <- data.frame(x=c(1,3,2,5,8,4,6,10),y=c(2,4,8,3,6,9,5,12),
                   g=factor(rep(c("A","B"),4)))
-  context$self$data <- d
-  expect_error(run(),NA)
+  current <- d
+  analysis$.setReadDatasetHeaderSource(function(vars)
+    current[FALSE,as.character(unlist(vars)),drop=FALSE])
+  analysis$.setReadDatasetSource(function(vars)
+    current[,as.character(unlist(vars)),drop=FALSE])
+  expect_error(analysis$init(),NA)
+  expect_false(analysis$errored)
+  expect_equal(analysis$results$normtests$rowCount,0L)
+  analysis$postInit()
+
+  expect_error(analysis$run(),NA)
+  expect_false(analysis$errored)
+  table <- analysis$results$normtests
   expect_equal(table$rowCount,4L)
-  for (v in opts$vars) for (g in c("A","B")) {
+  for (v in c("x","y")) for (g in c("A","B")) {
     cell <- table$getCell(col="stat[swtest]",rowKey=list(variable=v,group=g))
     expect_equal(cell$value,unname(shapiro.test(d[[v]][d$g==g])$statistic))
   }
-  context$self$data <- d[d$g=="B",]
-  expect_error(run(),NA)
-  expect_equal(table$rowCount,2L)
-  context$self$options$groupBy <- NULL
-  expect_error(run(),NA)
+  current <- d[d$g=="B",]
+  expect_error(analysis$run(),NA)
+  expect_equal(analysis$results$normtests$rowCount,2L)
+  group <- opts$option("groupBy")
+  group$value <- NULL
+  analysis$optionsChangedHandler("groupBy")
+  expect_error(analysis$run(),NA)
+  table <- analysis$results$normtests
   expect_equal(table$rowCount,2L)
   expect_equal(table$getCell(col="stat[swtest]",rowKey=list(variable="x",group=""))$value,
-    unname(shapiro.test(context$self$data$x)$statistic))
+    unname(shapiro.test(current$x)$statistic))
 })
 
 

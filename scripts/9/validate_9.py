@@ -1,5 +1,6 @@
 """Coordinate the existing saRa audit checks against the fixed phase 9 candidate."""
 
+import hashlib
 import json
 from functools import partial
 from pathlib import Path
@@ -21,6 +22,10 @@ PRODUCT = "8fd469fa75c75227f9406da2c5e6077bf6fdbcb8"
 REFERENCE = linguistic["REFERENCE"]
 ARCHIVES = ("evidencia-5D.2.zip", "evidencia-5E.2.zip",
             "evidencia-5E.2-compatibilidad.zip")
+SUITE_PATH = Path("tests/testthat")
+SUITE_UPDATES = {str(SUITE_PATH / f"test-{name}.R") for name in (
+    "5a-contingency-tables", "audit-statistics", "translation-output",
+)}
 DEPENDENCIES = r'''
 d <- read.dcf("DESCRIPTION")
 packages <- trimws(gsub("\\s*\\(.*?\\)", "", strsplit(d[1,"Imports"], ",")[[1]],
@@ -42,12 +47,13 @@ class Validation(linguistic["Validation"]):
 
     def source_contracts(self, out):
         super().source_contracts(out)
+        changed_tests = set(previous.git("diff", "--name-only", PRODUCT, self.head, "--",
+                                         "tests").splitlines())
+        previous.require(changed_tests <= SUITE_UPDATES, "Unexpected test changes")
         previous.require(not previous.git("diff", "--name-only", PRODUCT, self.head, "--",
-                                          "tests", "docs/development/PHASE_7_8_INVENTORY.json",
+                                          "docs/development/PHASE_7_8_INVENTORY.json",
                                           "scripts/6a/terminology.json", "scripts/7-8/terminology.json"),
-                         "Tests or approved linguistic inputs differ from the fixed candidate")
-        previous.require(not previous.git("diff", "--name-only", REFERENCE, PRODUCT, "--", "tests/testthat"),
-                         "Recorded suite expectation requires identical testthat sources")
+                         "Approved linguistic inputs differ from the fixed candidate")
         (out / "source-tree.txt").write_text(previous.git("ls-tree", "-r", PRODUCT) + "\n")
 
     def runtime(self, out):
@@ -101,20 +107,44 @@ class Validation(linguistic["Validation"]):
     def suites(self, out, platform):
         evidence = self.extract(ARCHIVES[-1])
         local = platform == "local"
-        harness = self.work / "native-suite.R"
-        shutil.copyfile(evidence / "native-suite.R", harness)
+        work = self.work / f"suite-{platform}"
+        work.mkdir()
+        sources = previous.archive_source(self.head, work / "tests-source") / SUITE_PATH
+        manifest = previous.manifest(sources)
+        previous.require(manifest, "Empty test suite")
+        manifest_bytes = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        revisions = {"referencia": self.reference, "candidato": self.product}
+        previous.json_record(out / "pruebas.json", {
+            "test_source": self.head, "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+            "files": manifest, "revisions": revisions,
+        })
+        harness = work / "suite.R"
+        bootstrap = "" if local else (evidence / "native-bootstrap.R").read_text() + "\n"
+        harness.write_text(bootstrap + (HERE / "suite.R").read_text(), encoding="utf-8")
+        runner = ["Rscript", "--vanilla"] if local else self.native()
         observed = {}
         signatures = {}
-        for label, ref in (("referencia", self.reference), ("candidato", self.product)):
-            tree = previous.archive_source(ref, self.work / f"{platform}-{label}")
-            command = (["Rscript", "--vanilla", "-e", "devtools::load_all(); devtools::test()"]
-                       if local else [*self.native(), harness, tree])
-            log = self.cmd(command, out / f"{label}.log", cwd=tree, expected=0 if local else 1)
-            observed[label] = phase5["counts"](log)
-            signatures[label] = phase5["incidents"](log)
+        errors = {}
         archive_log = evidence / ("local-base.log" if local else "native-base.log")
         known = phase5["incidents"](archive_log)
+        for label, ref in revisions.items():
+            tree = previous.archive_source(ref, work / label)
+            destination = tree / SUITE_PATH
+            shutil.rmtree(destination)
+            shutil.copytree(sources, destination)
+            previous.require(previous.manifest(destination) == manifest, f"{label}: different tests")
+            try:
+                log = self.cmd([*runner, harness, tree], out / f"{label}.log", cwd=tree)
+                observed[label] = phase5["counts"](log)
+                signatures[label] = phase5["incidents"](log)
+            except RuntimeError as error:
+                errors[label] = str(error)
         previous.json_record(out / "recuentos.json", observed)
+        previous.json_record(out / "incidencias.json", {
+            "errors": errors, "historical": list(known.items()),
+            **{label: list(value.items()) for label, value in signatures.items()},
+        })
+        previous.require(not errors, f"Suite execution incomplete: {errors}")
         previous.require(all(value == known for value in signatures.values()),
                          "Suite incident signatures differ from the historical reference")
         previous.require(observed["referencia"] == observed["candidato"],

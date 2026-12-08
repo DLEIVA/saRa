@@ -724,3 +724,47 @@ Pasaron seis pruebas Python y diez comprobaciones R focales con Python
 La nueva corrida es `./ejecutar_9.sh --salida "$HOME/Dropbox/saRa_GUI_Validation/9-local-r3" --hasta 9A`.
 Quedan pendientes esa corrida, la revisión independiente, la aprobación del
 criterio y la equivalencia funcional de 9B y 9C.
+
+## 9B — Diagnóstico de la suite integral
+
+Las dos suites locales sin límite de `9B-diagnostico-r1` obtuvieron 3741 PASS,
+14 FAIL, 0 WARN y 3 SKIP. Referencia `a3371562165501889ebd90819773cbc31c22aea9`,
+candidato `8fd469fa75c75227f9406da2c5e6077bf6fdbcb8` y automatizador inicial
+`0cf126f48819a314ed708ec8406350884ce9e01c`.
+
+| Nº | Aserción original | Diagnóstico y corrección |
+| ---: | --- | --- |
+| 1 | Contingencia, línea 66, visibilidad ordinal | F6-05 usa un predicado en los resultados ordinales. El fixture creaba los resultados con selección vacía y después asignaba las opciones directamente. Se siembran ambas selecciones en el constructor para el caso visible. Los estados de selección incompleta y las comprobaciones de niveles vacíos, orden y valores permanecen. La retirada y recuperación nominal se comprueban en el fixture y la recuperación ordinal consta en `retirada.json` y `recuperado.json` de `6C-local-r7`. |
+| 2 | Auditoría, línea 198, inicialización | F6-06 reconstruye la tabla para limpiar notas en caché. El mock entregaba una lista de opciones al constructor nativo. La prueba usa ahora `testnormOptions`, `testnormClass` y callbacks de cabecera y datos. Comprueba que init termine sin error y con cero filas. |
+| 3 | Auditoría, línea 206, x/A | El mock omitía `private$.tests` y la ejecución no calculaba Shapiro–Wilk. La clase real ejecuta el test y mantiene la comparación independiente con `shapiro.test()` para x/A. |
+| 4 | Auditoría, línea 206, x/B | La misma omisión dejaba vacía la celda x/B. Se mantiene la comparación independiente para ese grupo. |
+| 5 | Auditoría, línea 206, y/A | La misma omisión dejaba vacía la celda y/A. Se mantiene la comparación independiente para ese grupo. |
+| 6 | Auditoría, línea 206, y/B | La misma omisión dejaba vacía la celda y/B. Se mantiene la comparación independiente para ese grupo. |
+| 7 | Auditoría, línea 214, x sin agrupación | Se retira la opción mediante el ciclo de análisis real, se consulta la tabla reconstruida y se compara con Shapiro–Wilk sobre los datos restantes. |
+| 8 | Traducción, línea 754, NaN | El mock omitía el test activo. Con `private$.tests` configurado, se conserva la aserción NaN para la constante. |
+| 9 | Traducción, línea 756, nota de celda | El mismo mock impedía emitir el diagnóstico. F6-06 restringe la nota metodológica KS y conserva la nota diagnóstica localizada. Se verifica su anclaje en la celda. |
+| 10 | Traducción, línea 760, texto enviado al traductor | Se conserva la comprobación de la única traducción del diagnóstico. F6-07 se refiere a rechazos de parámetros de distribuciones. |
+| 11 | Traducción, línea 1716, conjunto de notas EN | F6-03 prescribe 98.44% en texto y conserva los valores numéricos internos. Se actualiza el texto esperado. |
+| 12 | Traducción, línea 1724, nota por celda EN | Se actualiza el mismo porcentaje y se conserva la comprobación del anclaje por grupo. |
+| 13 | Traducción, línea 2347, conjunto de notas ES | Se espera 98.44% en el mensaje reordenado y se conserva la comprobación del conjunto. |
+| 14 | Traducción, línea 2360, nota por celda ES | Se conserva la comparación exacta del texto y de la celda de origen con el porcentaje mostrado. |
+
+El ejecutor registra la identidad SHA-256 del árbol de pruebas y sus archivos
+en `pruebas.json`. Ambas exportaciones reciben una copia verificada de ese
+árbol. Los recuentos y las firmas siguen sujetos a los perfiles históricos de
+cada runtime, incluso si una incidencia nueva aparece en ambos árboles.
+
+En las exportaciones aisladas se corrieron sólo los tres archivos afectados.
+Cada exportación obtuvo 581 PASS, 0 FAIL, 0 WARN y 0 SKIP con R 4.6.2,
+jmvcore 28.3 y testthat 3.3.2. Con el R integrado 4.5.0, jmvcore 2.7.12 y
+testthat 3.2.3, cada una obtuvo 581 PASS, 0 FAIL, 2 WARN y 0 SKIP. Los dos
+avisos tienen la firma archivada de `test-translation-output.R:1287:13`.
+Los cuatro logs están en `9B-focal-r2`. El manifiesto de los 45 archivos
+de `tests/testthat` tiene SHA-256
+`825d7d11282634d4eade50234e44149a0193d53d8f793a7b705b8b4388eb5743`.
+
+Se comprobó la entrada `./ejecutar_9.sh --help`. La suite integral y los
+comparadores estadísticos quedan pendientes. Desde el checkout limpio del
+ejecutor publicado, usar
+`./ejecutar_9.sh --salida "$HOME/Dropbox/saRa_GUI_Validation/9-local-r4" --hasta 9B`.
+Los expedientes anteriores se conservan.

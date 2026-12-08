@@ -1,4 +1,4 @@
-.contingencyFixture <- function(ordinal) {
+.contingencyFixture <- function(ordinal, rows=NULL, cols=NULL) {
     data <- data.frame(
         X=factor(c("B","A","B","B","A","B",NA), levels=c("B","A","Empty row"),
                  ordered=ordinal),
@@ -7,7 +7,8 @@
     optionClass <- if (ordinal) saRa:::bivordOptions else saRa:::bivcatOptions
     analysisClass <- if (ordinal) saRa:::bivordClass else saRa:::bivcatClass
     metrics <- c("obs", if (!ordinal) "exp", "pcRow", "pcCol", "pcTot")
-    options <- do.call(optionClass$new, setNames(as.list(rep(FALSE, length(metrics))), metrics))
+    options <- do.call(optionClass$new, c(list(rows=rows, cols=cols),
+        setNames(as.list(rep(FALSE, length(metrics))), metrics)))
     analysis <- analysisClass$new(options=options, analysisId="1")
     analysis$.setReadDatasetHeaderSource(function(vars)
         data[FALSE,as.character(unlist(vars)),drop=FALSE])
@@ -60,7 +61,8 @@
 
 test_that("bivariate frequency tables preserve empty levels, order, and values", {
     for (ordinal in c(FALSE,TRUE)) {
-        fixture <- .contingencyFixture(ordinal)
+        # Seed the selection before construction of the declarative ordinal results.
+        fixture <- .contingencyFixture(ordinal, rows="X", cols="Y")
         table <- .contingencyState(fixture,"X","Y",fixture$metrics)
         expect_false(fixture$analysis$errored)
         expect_true(table$visible)
@@ -92,6 +94,8 @@ test_that("bivariate frequency tables preserve empty levels, order, and values",
         if (!ordinal) {
             table <- .contingencyState(fixture,"X","Y",c("obs","exp"))
             expect_true(table$getColumn("1[expected]")$visible)
+            expect_false(.contingencyState(fixture,"X",NULL,fixture$metrics)$visible)
+            expect_true(.contingencyState(fixture,"X","Y","obs")$visible)
         }
     }
 })
