@@ -48,3 +48,14 @@ de ambos JMO y de cada archivo extraído que difiera.
 Este criterio mide el contenido de los artefactos comparados con el R local
 registrado. Los resultados estadísticos y el comportamiento en jamovi siguen
 pendientes de 9B y 9C.
+
+## F4E.4-06 — Decisión del mantenedor (2026-12-08)
+
+Se aprueba conservar el comportamiento actual de Categorical Data
+respecto a las variables transformadas de nominales a ordinales.
+
+La modificación del selector y la revisión del tratamiento de
+variables ordinales se aplazan a la versión 1.1.0.
+
+Clasificación para 1.0.1: no bloqueante.
+No se autorizan cambios funcionales derivados de esta incidencia.
