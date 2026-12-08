@@ -10,6 +10,12 @@ Phase 0C establishes the shared workflow in [AGENTS.md](../../AGENTS.md). ChatGP
 
 ## Estado vigente — fase 9
 
+El comparador de 9A se ha comprobado sobre los JMO archivados en
+`9-local-r2`. La igualdad binaria falla y las seis diferencias extraídas
+cumplen el criterio propuesto. Pendientes la revisión independiente,
+la aprobación del criterio y la corrida de 9A en `9-local-r3`.
+La equivalencia funcional sigue pendiente de 9B y 9C. [Informe](REPORT.md#9a--incidencia-de-reproducibilidad)
+
 Las fases 7 y 8 están cerradas y aceptadas. El candidato funcional de fase 9
 es `8fd469fa75c75227f9406da2c5e6077bf6fdbcb8`. En `task/9-final-audit` queda
 preparada la infraestructura de validación. Los bloques 9A–9E están pendientes

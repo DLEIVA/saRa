@@ -9,7 +9,7 @@ Desde un checkout limpio del commit que contiene este plan, ejecutar en Linux
 los bloques autorizados en este orden. Cada comando incluye las unidades previas.
 
 ```bash
-salida="$HOME/Dropbox/saRa_GUI_Validation/9-local"
+salida="$HOME/Dropbox/saRa_GUI_Validation/9-local-r3"
 ./ejecutar_9.sh --salida "$salida" --hasta 9A
 ./ejecutar_9.sh --salida "$salida" --hasta 9B
 ./ejecutar_9.sh --salida "$salida" --hasta 9C
@@ -46,9 +46,19 @@ en el expediente manual.
 - Preparar y compilar desde exportaciones aisladas. Verificar los R generados y
   cotejar el catálogo compilado completo con el PO revisado. Registrar el hash
   de compilación interno, SHA-256 del JMO y manifiesto de todos sus archivos.
-- Repetir el build con la misma identidad. La reproducibilidad exige igualdad
-  de los archivos extraídos. Registrar por separado ambas huellas ZIP y
-  examinar los metadatos de empaquetado si difieren.
+- Repetir el build con la misma identidad. Conservar ambos SHA-256 del JMO,
+  el resultado binario y las huellas originales de cada archivo extraído que
+  difiera. Si las huellas del JMO difieren, el resultado binario es FAIL.
+- Evaluar por separado la equivalencia estructural y semántica. Exigir el mismo
+  inventario de archivos y aplicar el criterio focal de
+  [Decisions](DECISIONS.md#9a--criterio-propuesto-de-equivalencia-del-jmo).
+  Si una diferencia queda sin justificar, la unidad falla y conserva el
+  diagnóstico en el intento. El criterio queda sujeto a revisión independiente
+  y aprobación del mantenedor. La equivalencia funcional sigue PENDING en 9B y 9C.
+
+Conservar `9-local-r2` como evidencia original. Ejecutar el primer comando de
+este plan para completar 9A en `9-local-r3`. El ejecutor genera identidades y
+manifiestos y verifica el checkpoint de compilación antes de reutilizarlo.
 
 ## 9B — Suites y equivalencia estadística acumulada
 

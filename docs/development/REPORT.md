@@ -701,3 +701,26 @@ establecido. Se aprueba su integración en maintenance/1.0.1.
 Las comprobaciones exhaustivas multiplataforma y las
 incidencias históricas pendientes permanecen en fase 9.
 La versión del módulo continúa siendo 1.0.0 hasta fase 10.
+
+## 9A — Incidencia de reproducibilidad
+
+Cambio de infraestructura en `task/9-final-audit` desde
+`4c57bf5f55ce89d3afff1f7692f542f4b91491b7`. El candidato funcional sigue
+en `8fd469fa75c75227f9406da2c5e6077bf6fdbcb8`. El comparador se encuentra en
+[`scripts/9`](../../scripts/9).
+
+La comprobación de solo lectura de los JMO archivados en `9-local-r2` dio FAIL
+binario. Los SHA-256 en orden de compilación fueron
+`7cb5be4e04759a438e2cb617576a2e351ae64d75e4dffef95ac5f43f362e1469` y
+`504c4cf6fe97aaca7c9d0e27551c9f710d33ca5052938a9b2f7f93327009fbaa`.
+Coincidieron 875 de 881 archivos, con seis diferentes y cero altas o bajas.
+El comparador verificó las seis diferencias bajo el criterio propuesto.
+R deserializó 175 objetos y verificó 125 comparaciones estrictas, 48
+generadores R6, los dos objetos internos del namespace y las 53 referencias a
+entornos. Las fechas de Built fueron 18:43:19 y 18:43:36 UTC del 2026-12-07.
+
+Pasaron seis pruebas Python y diez comprobaciones R focales con Python
+3.13.9 y R 4.6.2. Se comprobó la entrada `./ejecutar_9.sh --help`.
+La nueva corrida es `./ejecutar_9.sh --salida "$HOME/Dropbox/saRa_GUI_Validation/9-local-r3" --hasta 9A`.
+Quedan pendientes esa corrida, la revisión independiente, la aprobación del
+criterio y la equivalencia funcional de 9B y 9C.

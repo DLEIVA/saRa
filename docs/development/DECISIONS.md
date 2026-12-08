@@ -17,3 +17,34 @@ Statistical and methodological decisions require explicit maintainer approval be
 El mantenedor acepta la limitación técnica de jamovi 2.7.30. Las celdas numéricas conservan el formato nativo y las preferencias de presentación del cliente. La integridad de las celdas, la precisión interna, la exportación y la compatibilidad OMV tienen prioridad sobre la eliminación de ceros finales, el límite de dos decimales y la diferenciación visual de límites muy próximos dentro de la tabla. El renderer aplica el formato a la columna y el protocolo carece de un rótulo alternativo por celda numérica. Se conservan el tipo y el valor de cada celda. La personalización del formato por celda queda fuera del alcance de 1.0.1.
 
 Las reglas aprobadas de redondeo, ceros finales, valores pequeños y confianza inferior al 100 % siguen vigentes para los textos, títulos y etiquetas gráficas donde sean aplicables. Esta decisión autoriza publicar el avance local `76a8a1d` y su automatizador para revisión independiente, con la corrida en jamovi pendiente. [Evidencia y cobertura](REPORT.md#6b--confianza-efectiva-y-mensajes-de-lorenz)
+
+## 9A — Criterio propuesto de equivalencia del JMO
+
+Pendiente de revisión independiente y aprobación del mantenedor. La igualdad
+binaria exige el mismo SHA-256 del JMO. La equivalencia de 9A exige el mismo
+inventario de archivos extraídos. El informe conserva los SHA-256 originales
+de ambos JMO y de cada archivo extraído que difiera.
+
+- En `jamovi.yaml` y `jamovi-full.yaml`, comparar todos los bytes salvo el
+  valor de una única marca válida `build-time`. En el DESCRIPTION instalado,
+  aplicar el mismo criterio a la fecha de `Built`. En `Meta/package.rds`,
+  verificar que `DESCRIPTION["Built"]` coincida con el DESCRIPTION instalado y
+  que `Built.Date` coincida con esa fecha. Comparar estrictamente el resto.
+- En `saRa.rdb` y `saRa.rdx`, verificar el inventario de objetos y referencias,
+  el modo de compresión, la cobertura de los bytes indexados y la deserialización.
+  Los objetos ordinarios se comparan con igualdad estricta, incluidos los
+  números, valores ausentes, entornos, atributos y bytecode.
+- En R6, comparar los bindings del generador y de la cápsula observada de R6,
+  incluida su topología compartida. Las clausuras pueden tener distinto
+  entorno únicamente cuando cada clausura apunta a su generador o cápsula
+  ya emparejada. Se comparan argumentos, cuerpos, atributos y bytecode.
+- Comparar los bindings de `.__NAMESPACE__.` y los de sus entornos
+  `exports` y `lazydata`. Cada `path` debe coincidir con la ruta de instalación
+  aislada que registró su propio build. Verificar que ambas
+  `.__S3MethodsTable__.` estén vacías y tengan el mismo entorno padre de base,
+  atributos y estado de bloqueo. Comprobar la correspondencia de las referencias
+  a los entornos inspeccionados.
+
+Este criterio mide el contenido de los artefactos comparados con el R local
+registrado. Los resultados estadísticos y el comportamiento en jamovi siguen
+pendientes de 9B y 9C.

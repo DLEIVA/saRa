@@ -1,11 +1,14 @@
 """Coordinate the existing saRa audit checks against the fixed phase 9 candidate."""
 
 import json
+from functools import partial
 from pathlib import Path
 import runpy
 import shutil
 import signal
 import sys
+
+from reproducibility import compare
 
 HERE = Path(__file__).resolve().parent
 linguistic = runpy.run_path(str(HERE.parent / "7-8/validate_7_8.py"))
@@ -60,6 +63,15 @@ class Validation(linguistic["Validation"]):
         self.cmd([*phase5["FLATPAK"], "--command=jamovi", previous.APP, "--version"],
                  out / "jamovi.log")
 
+    def build(self, out):
+        super().build(out)
+        relative = "native/source/build/R4.5.0-x64-linux/saRa"
+        previous.json_record(out / "ruta-build.json", {"installation": str(self.work / relative)})
+
+    def compare_r(self, out, paths, first_root, second_root):
+        self.cmd(["Rscript", "--vanilla", HERE / "compare_r.R",
+                  first_root, second_root, *paths], out / "comparacion-r.log")
+
     def reproduce(self, out):
         work = self.work / "reproduction"
         work.mkdir()
@@ -68,14 +80,23 @@ class Validation(linguistic["Validation"]):
         retry.progress = self.progress
         retry.build(out)
         marker = json.loads((self.output / "build.json").read_text())
-        first = json.loads((self.output / marker["attempt"] / "build.json").read_text())
-        second = json.loads((out / "build.json").read_text())
-        previous.require(first["module_files"] == second["module_files"],
-                         "Native builds differed in extracted payload")
-        previous.json_record(out / "reproducibilidad.json", {
-            "build": self.product, "payload_identical": True,
-            "archive_hashes": [first["archive_sha256"], second["archive_sha256"]],
-        })
+        first = self.output / marker["attempt"]
+        builds = [json.loads((folder / "build.json").read_text()) for folder in (first, out)]
+        paths = [json.loads((folder / "ruta-build.json").read_text())["installation"]
+                 for folder in (first, out)]
+        record = {"build": self.product, "structural_semantic": "FAIL",
+                  "functional_equivalence": "PENDING (9B, 9C)"}
+        try:
+            compare(first / "saRa.jmo", out / "saRa.jmo", work, record,
+                    partial(self.compare_r, out, paths))
+            previous.require(record["archive_hashes"] == [b["archive_sha256"] for b in builds],
+                             "JMO hashes differ from the build records")
+            record["structural_semantic"] = "PASS"
+        except Exception as error:
+            record["error"] = str(error)
+            raise
+        finally:
+            previous.json_record(out / "reproducibilidad.json", record)
 
     def suites(self, out, platform):
         evidence = self.extract(ARCHIVES[-1])
@@ -140,7 +161,17 @@ class Validation(linguistic["Validation"]):
     def summary(self):
         super().summary()
         path = self.output / "RESUMEN.md"
-        previous.atomic(path, path.read_text() +
+        marker = self.output / "reproducibilidad.json"
+        reproduction = ""
+        if self.status.get("reproducibilidad") in ("Verificado", "Reutilizado"):
+            attempt = json.loads(marker.read_text())["attempt"]
+            record = json.loads((self.output / attempt / marker.name).read_text())
+            reproduction = (
+                f"\n- Reproducibilidad binaria del JMO: **{record['binary']}**.\n"
+                f"- Equivalencia estructural y semántica de 9A: **{record['structural_semantic']}**.\n"
+                "- Equivalencia funcional: **PENDING (9B, 9C)**.\n"
+            )
+        previous.atomic(path, path.read_text() + reproduction +
                         "\n| Validación manual | Resultado |\n| --- | --- |\n"
                         "| 9C — revisión visual Linux | PENDING |\n"
                         "| 9D — Windows y OMV entre plataformas | PENDING |\n"

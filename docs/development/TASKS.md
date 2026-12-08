@@ -4,6 +4,11 @@ Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](
 
 ## Estado vigente — fase 9
 
+Autorizada y realizada exclusivamente la corrección del comparador de 9A en
+`task/9-final-audit`. Quedan pendientes la revisión independiente,
+la aprobación del criterio y la corrida de 9A en `9-local-r3`. Las fases 9B y
+9C conservan sus pendientes. [Plan](PHASE_9_PLAN.md#9a--fuente-dependencias-e-identidad-del-jmo)
+
 - **Fases 7 y 8** — Cerradas y aceptadas para el alcance lingüístico aprobado.
 - **Fase 9** — Preparación autorizada en `task/9-final-audit`, desde
   `8fd469f`. El plan y el ejecutor quedan preparados. Ejecución, correcciones
