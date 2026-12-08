@@ -768,3 +768,51 @@ comparadores estadísticos quedan pendientes. Desde el checkout limpio del
 ejecutor publicado, usar
 `./ejecutar_9.sh --salida "$HOME/Dropbox/saRa_GUI_Validation/9-local-r4" --hasta 9B`.
 Los expedientes anteriores se conservan.
+
+## 9A–9C — Aceptación Linux (2026-12-08)
+
+Candidato funcional: 8fd469fa75c75227f9406da2c5e6077bf6fdbcb8.
+Automatizador: 91bc0837bbc312cc19f48c09b2e560662beda88f.
+Expediente: saRa_GUI_Validation/9-local-r4.
+
+Resultados:
+- 9A: 6/6 PASS.
+- 9B: 9/9 PASS.
+- 9C: 51/51 PASS.
+- Total automatizado: 66/66 PASS.
+- Aceptación visual EN/ES/CA: 24/24 PASS.
+- Filtros, pesos y persistencia: 7/7 PASS.
+- F6-08: aceptación Linux en los tres idiomas.
+
+Suite local: 3760 PASS, 0 FAIL, 0 WARN, 3 SKIP.
+Suite integrada: 3758 PASS, 4 FAIL, 3 WARN, 0 SKIP.
+Referencia y candidato coinciden en recuentos y firmas.
+Se conservan las incidencias históricas.
+
+Reproducibilidad binaria: FAIL documentado.
+Equivalencia estructural y semántica: PASS.
+Equivalencia estadística: PASS en el alcance evaluado.
+
+F4E.4-06: decisión del mantenedor publicada en 44bc34e.
+Se conserva el comportamiento actual hasta 1.1.0.
+
+Nuevas observaciones:
+- F9-01: actualización del idioma de análisis persistidos,
+  reproducida también en jamovi nativo.
+- F9-02: títulos diferentes entre .a.yaml y .r.yaml.
+  Propuesta de revisión en 1.1.0.
+Ambas pendientes de clasificación definitiva en 9E.
+
+Preparación Windows:
+- 18 OMV individuales.
+- 3 OMV integrales con doce análisis.
+- 1 OMV con filtros y ponderaciones.
+- 22/22 archivos verificados mediante SHA-256.
+- JMO Linux verificado:
+  af08210d5dadd80e9f83f42555447bc7bf4be23dbe3ca8230abb7d50c1053cd8.
+
+Protocolo y materiales archivados en 9-local-r4/Windows.
+Pendientes: compatibilidad nativa Windows, validación 9D,
+intercambio bidireccional OMV, cierre 9E y fase 10.
+
+El candidato funcional permanece congelado.

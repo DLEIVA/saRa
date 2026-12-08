@@ -239,3 +239,11 @@ establecido. Se aprueba su integración en maintenance/1.0.1.
 Las comprobaciones exhaustivas multiplataforma y las
 incidencias históricas pendientes permanecen en fase 9.
 La versión del módulo continúa siendo 1.0.0 hasta fase 10.
+
+## Checkpoint — 2026-12-08
+
+9A, 9B y 9C aceptadas en Linux dentro del alcance evaluado.
+66 unidades automatizadas y 31 comprobaciones manuales PASS.
+Expediente Windows preparado con 22 OMV verificados.
+Siguiente tarea: ejecución de 9D en Windows.
+Se mantienen pendientes 9E y fase 10.
