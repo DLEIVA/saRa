@@ -10,7 +10,7 @@ Statistical and methodological decisions require explicit maintainer approval be
 - Frequency table initialization preserves compatible existing columns; compare exact structure and row labels; update changed cells only, direct addRow on rebuild, keep identical notes. No private API, persistent cache or arbitrary cap on distinct values. F4-08 remains open. Phase 4D has no demonstrated performance gain in the jamovi GUI.
 - Use native translation context and explicit owner self in helpers; avoid duplicated registry. No user-data label translation.
 - Historical Spanish/Catalan branches are translation sources only, not for merging obsolete code.
-- Keep independent Git clones outside Dropbox as preferred future setup; migration not yet authorized. Existing repo is usable, but avoid simultaneous cross-platform edits and respect LF rules.
+- Usar [checkouts Git independientes fuera de Dropbox](CHECKOUTS.md). GitHub es la fuente del código y Dropbox conserva la evidencia. La copia Linux aislada está operativa; el flujo Windows se aplicará en la sesión de validación. Se conserva el checkout original con sus cambios locales.
 
 ## F6-03 — Formato numérico nativo en 1.0.1
 

@@ -922,3 +922,18 @@ Entrada [PowerShell](../../ejecutar_windows.ps1) y
   de CDP para 9D. La prueba Windows debe confirmar los límites y notas
   de `Integral_CA` y `Filtros_Pesos_ES`, la superioridad X/Y y las
   cinco copias de retorno. F9-03, 9D y 9E siguen abiertas.
+
+## Preparación documental de 9D, 9E y fase 10
+
+Base de auditoría `5f0cab7`, candidato `8fd469f` y versión aceptada
+`c94720b`, coincidente con el tag local `v1.0.0`. Verificadas las
+referencias GitHub de auditoría y mantenimiento, el alcance funcional
+frente al candidato y las huellas de siete originales, cinco retornos y
+dos diagnósticos. No se repitieron builds, suites ni recorridos GUI.
+
+El [expediente de cierre](CIERRE_9D_9E_Y_RELEASE_1.0.1.md) consolida
+los requisitos 1–9, el registro de incidencias, una sesión Windows,
+el inventario de versión y los pasos de publicación. Incluye
+[borrador de changelog](CHANGELOG_1.0.1_DRAFT.md) y
+[flujo permanente de checkouts](CHECKOUTS.md). F9-03, 9D y 9E siguen
+abiertas. Versionado y publicación quedan pendientes de aprobación.

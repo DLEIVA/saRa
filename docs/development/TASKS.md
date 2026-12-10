@@ -4,6 +4,8 @@ Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](
 
 ## Estado vigente — fase 9
 
+- **Preparación 9D, 9E y 10** — Auditoría documental autorizada y entregada. Pendientes la sesión Windows, la revisión de las clasificaciones y la aprobación del versionado y la publicación. [Matriz de cierre](CIERRE_9D_9E_Y_RELEASE_1.0.1.md).
+
 - **Automatizador Windows** — Autorizados la implementación, las
   pruebas focales en Linux y la publicación de infraestructura desde
   `82992c9`. Quedan pendientes en Windows la ejecución del build, la
