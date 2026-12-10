@@ -816,3 +816,35 @@ Pendientes: compatibilidad nativa Windows, validación 9D,
 intercambio bidireccional OMV, cierre 9E y fase 10.
 
 El candidato funcional permanece congelado.
+
+## 9D — Piloto del intercambio OMV
+
+Checkpoint `b7e4990b9af0b0c8cd29ec4c6f8417ce9df54d30` y candidato
+`8fd469fa75c75227f9406da2c5e6077bf6fdbcb8`. Ejecutor
+[`intercambio_omv.py`](../../scripts/9/intercambio_omv.py).
+Git 2.34.1, Python 3.13.9 y Flatpak jamovi 2.7.27 (metadatos),
+2.7.30 (despliegue). SHA-256 del JMO Linux y 7/7 OMV verificados.
+Evidencias en Dropbox, bajo `saRa_GUI_Validation/9D-intercambio-linux-dFksyC`.
+El cliente instalado no tenía un proceso activo visible desde la
+sesión. Las entradas se copiaron desde Dropbox a ese directorio nuevo.
+
+- **PASS** `Nuevo_EN_Windows.omv`. Apertura, confirmación de los dos
+  análisis tras F9, conservación de datos y opciones y equivalencia
+  numérica exacta, incluidos los valores indefinidos. Superioridad
+  X = 0.4788158822147388, Y = 0.48422591566635886, con referencia
+  independiente. Copia de retorno y SHA-256 registrados.
+- **FAIL** `Filtros_Pesos_ES_Windows.omv`. Datos binarios, niveles,
+  metadatos de filtros y pesos, y opciones idénticos. Cuatro límites de
+  intervalos de Wilcoxon son `NaN` en el original; sus notas registran
+  `DLL 'lmom' not found`. En Linux son 39.254019 y 40.680169 para la
+  primera mediana, 40.871958 y 43.956163 para la segunda. La nota local
+  indica 95 % solicitado y 95.7 % informado. El OMV de diagnóstico
+  queda conservado sin checkpoint PASS. La nota acredita un error
+  guardado y deja por confirmar el entorno en que se guardó el OMV.
+- **PENDING** Superioridad en el caso filtrado, cinco OMV restantes y
+  retorno a Windows. Revisar el caso bloqueado en Windows con el JMO
+  nativo y un recálculo explícito. Si cambian las evidencias, guardar un
+  OMV y manifiesto nuevos para una corrida nueva.
+
+Pruebas focales Python, 5 PASS (2 del ejecutor y 3 de escenarios GUI).
+`git diff --check` PASS. Aceptación manual pendiente.

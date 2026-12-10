@@ -106,7 +106,7 @@ def snapshot(gui, path, context, state, targets, stage, plot=None, images=(), ti
             "png": png.name, "tiles": tiles, "assets": assets}
 
 
-def save(gui, path):
+def save(gui, path, reader=read_fixture):
     before = gui.fixture_path.stat().st_mtime_ns
     key = {"modifiers": 2, "key": "s", "code": "KeyS", "windowsVirtualKeyCode": 83,
            "nativeVirtualKeyCode": 83}
@@ -120,7 +120,7 @@ def save(gui, path):
             with ZipFile(gui.fixture_path) as archive:
                 if not any(name.endswith("/analysis") for name in archive.namelist()):
                     return None
-            return read_fixture(gui.fixture_path)
+            return reader(gui.fixture_path)
         except (OSError, ValueError, BadZipFile):
             return None
 

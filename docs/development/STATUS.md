@@ -10,6 +10,13 @@ Phase 0C establishes the shared workflow in [AGENTS.md](../../AGENTS.md). ChatGP
 
 ## Estado vigente — fase 9
 
+**Intercambio 9D (2026-12-10).** Desde `b7e4990`, el piloto
+`Nuevo_EN_Windows.omv` pasó en jamovi Linux. La tanda se detuvo en
+`Filtros_Pesos_ES_Windows.omv`. Sus resultados guardados en Windows
+contienen la incidencia `lmom` en cuatro límites de Wilcoxon. Quedan
+cinco OMV por ejecutar y la comprobación de retorno a Windows.
+[Resultados](REPORT.md#9d--piloto-del-intercambio-omv).
+
 9A aprobada con 6/6 PASS en `9-local-r3`. La suite local de 9B registró
 14 fallos compartidos. Se corrigieron los fixtures y las expectativas
 justificadas. La siguiente corrida integral queda pendiente en `9-local-r4`.

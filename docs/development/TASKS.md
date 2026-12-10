@@ -4,6 +4,13 @@ Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](
 
 ## Estado vigente — fase 9
 
+- **9D, intercambio OMV** — Autorizados el piloto y, tras su PASS,
+  los seis casos restantes en Linux. Piloto PASS. Tanda detenida en
+  `Filtros_Pesos_ES_Windows.omv` por la discrepancia de Wilcoxon.
+  Pendiente verificar el expediente de ese OMV en jamovi Windows y
+  resolver la discrepancia antes de reanudar. Sigue pendiente la
+  aceptación del mantenedor. [Resultados](REPORT.md#9d--piloto-del-intercambio-omv).
+
 9A aprobada por el mantenedor en `9-local-r3`. La corrección focal de 9B
 está autorizada y entregada en `task/9-final-audit`. Pendiente la nueva
 auditoría integral en `9-local-r4`. [Plan](PHASE_9_PLAN.md#9b--suites-y-equivalencia-estadística-acumulada)

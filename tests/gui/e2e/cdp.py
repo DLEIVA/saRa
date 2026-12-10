@@ -20,6 +20,7 @@ class CDP:
         self.socket = websocket.create_connection(endpoint.geturl(),
                                                    suppress_origin=True, timeout=15)
         self.sequence = 0
+        self.on_event = None
 
     def request(self, method, params=None, session=None):
         self.sequence += 1
@@ -31,6 +32,8 @@ class CDP:
         while True:
             result = json.loads(self.socket.recv())
             if result.get("id") != ident:
+                if self.on_event is not None and "method" in result:
+                    self.on_event(result)
                 continue
             if "error" in result:
                 raise RuntimeError(result["error"])

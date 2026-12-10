@@ -242,3 +242,40 @@ establecido. Se aprueba su integración en maintenance/1.0.1.
 Las comprobaciones exhaustivas multiplataforma y las
 incidencias históricas pendientes permanecen en fase 9.
 La versión del módulo continúa siendo 1.0.0 hasta fase 10.
+
+### Fase 9D — Intercambio OMV Windows → Linux
+
+Usar los siete OMV definitivos de `Windows/03_OMV_Windows_Nativo` y el
+manifiesto `Windows/00_Protocolo/SHA256_OMV_WINDOWS_NATIVO.txt`. Colocar
+copias en una carpeta nueva de evidencias, con un `SHA256SUMS` que use
+los nombres base. Conservar el manifiesto original en Dropbox.
+
+En una terminal gráfica Linux, usar el Python con las dependencias GUI
+existentes y protobuf. Reutilizar el JMO Linux de 9D y el directorio
+temporal de perfiles Flatpak de las fases anteriores.
+
+```bash
+evidencias="$HOME/Dropbox/saRa_GUI_Validation"
+lote="$evidencias/9D-intercambio-linux-XXXXXX"
+jmo="$evidencias/9-local-r4/Windows/01_Modulo_Linux/saRa.jmo"
+cmd=(python3 scripts/9/intercambio_omv.py --entradas "$lote/entradas"
+     --jmo "$jmo" --salida "$lote/resultados")
+PYTHONDONTWRITEBYTECODE=1 "${cmd[@]}"
+PYTHONDONTWRITEBYTECODE=1 "${cmd[@]}" --restantes
+```
+
+Ejecutar `--restantes` después del PASS del piloto `Nuevo_EN_Windows.omv`.
+Cada intento conserva la comparación, los diagnósticos y la copia
+guardada. Un checkpoint PASS valida el entorno y la huella de la copia
+de retorno antes de reutilizarla. Usar una salida nueva si cambia la
+identidad del ejecutor, del runtime o de las entradas.
+
+El ejecutor comprueba la apertura, espera la confirmación de los
+análisis saRa tras F9 y compara las opciones guardadas, los errores,
+las celdas numéricas, los datos binarios, los niveles y los metadatos,
+incluidos filtros y ponderaciones. Comprueba la superioridad para X e Y
+en una copia de diagnóstico con un análisis adicional. La copia de
+retorno conserva las opciones y análisis originales.
+
+La reapertura y aceptación final de las copias de retorno en Windows
+siguen pendientes de validación por el mantenedor.
