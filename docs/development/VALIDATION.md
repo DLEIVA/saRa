@@ -268,7 +268,8 @@ Ejecutar `--restantes` después del PASS del piloto `Nuevo_EN_Windows.omv`.
 Cada intento conserva la comparación, los diagnósticos y la copia
 guardada. Un checkpoint PASS valida el entorno y la huella de la copia
 de retorno antes de reutilizarla. Usar una salida nueva si cambia la
-identidad del ejecutor, del runtime o de las entradas.
+identidad del ejecutor, de los auxiliares GUI, del runtime o de las
+entradas. Un commit de documentación conserva la validez del checkpoint.
 
 El ejecutor comprueba la apertura, espera la confirmación de los
 análisis saRa tras F9 y compara las opciones guardadas, los errores,

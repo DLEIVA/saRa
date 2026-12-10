@@ -246,6 +246,8 @@ def main():
     identity = {"head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT,
                                                 text=True).strip(),
                 "script": sha256(Path(__file__)), "jmo": LINUX_JMO,
+                "gui": {name: sha256(ROOT / "tests/gui/e2e" / name) for name in
+                        ("bivariate.py", "cdp.py", "desktop.py", "launch.sh", "run_bivariate.py")},
                 "flatpak": deployment.name, "inputs": sums}
     args.salida.mkdir(parents=True, exist_ok=True)
     pilot = args.salida / PILOT / "PASS.json"
@@ -254,7 +256,9 @@ def main():
     def verified(path):
         record = json.loads(path.read_text())
         returned = path.parent / record["return"]
-        check(record["identity"] == identity and sha256(returned) == record["sha256"],
+        current = {key: value for key, value in identity.items() if key != "head"}
+        previous = {key: value for key, value in record["identity"].items() if key != "head"}
+        check(previous == current and sha256(returned) == record["sha256"],
               f"Checkpoint inválido: {path.name}")
 
     if args.restantes:
