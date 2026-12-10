@@ -27,3 +27,15 @@
 | F4E.5-03 | Rebuilt Ordinal Data and Wilcoxon titles are localized. Validated in 4E.5I with 6/6 PASS. |
 
 All listed fixes are integrated in `maintenance/1.0.1`. Earlier findings F4E-01–04 were closed after 4E.2D. See [Report](REPORT.md) for evidence.
+
+## Cierre de fase 9
+
+- F9-03 resuelta para el intercambio auditado con el JMO nativo de Windows.
+  Se recuperaron los ocho límites Wilcoxon de los dos OMV recalculados.
+  Cada plataforma requiere su propio JMO.
+- F9-01, textos persistidos al cambiar de idioma, y F9-02, diferencia entre
+  títulos de análisis y resultados de Categorical Data, son no bloqueantes.
+  La revisión de F9-02 queda prevista para 1.1.0.
+- Automatizador Windows, ejecución integral diferida y no bloqueante:
+  importación de `fcntl`, dependencia Pillow sin documentar y problema
+  de acceso a objetos Git entre cuentas. [Seguimiento](WINDOWS_AUTOMATIZADOR.md)

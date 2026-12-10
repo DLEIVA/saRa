@@ -2,7 +2,17 @@
 
 Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](VALIDATION.md). Record the priority, state, scope, dependencies, acceptance criteria and explicit authorizations for each task.
 
-## Estado vigente — fase 9
+## Estado vigente — fase 10
+
+- **Fase 9, F9-03, 9D y 9E** — Cerradas y aceptadas por el mantenedor para
+  `8fd469f`. Autorizadas la publicación del cierre y su integración por avance rápido.
+- **Automatizador Windows** — Ejecución integral diferida por decisión expresa,
+  sin bloqueo para 1.0.1. Incidencias registradas sin cambios al ejecutor.
+- **Fase 10** — Preparación 1.0.1 autorizada. Pendientes la cualificación
+  de los JMO definitivos y la aceptación manual. Tag, release y envío a
+  la biblioteca reservados a una autorización posterior.
+
+## Seguimiento histórico — fase 9
 
 - **Preparación 9D, 9E y 10** — Auditoría documental autorizada y entregada. Pendientes la sesión Windows, la revisión de las clasificaciones y la aprobación del versionado y la publicación. [Matriz de cierre](CIERRE_9D_9E_Y_RELEASE_1.0.1.md).
 

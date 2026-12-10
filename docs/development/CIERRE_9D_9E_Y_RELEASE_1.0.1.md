@@ -42,6 +42,14 @@ auditoría: SHA-256 de los siete OMV definitivos, cinco copias de retorno y
 dos diagnósticos. El inventario consolidado es
 `9D-prueba-aislada-linux-j3FxiE/INVENTARIO_RETORNO.json`.
 
+## Resolución del mantenedor (2026-12-10)
+
+F9-03, 9D, 9E y fase 9 cerradas para `8fd469f`. Intercambio y retorno
+7/7 en cada dirección, superioridad Linux 7/7 y aceptación Windows 35/35.
+El automatizador se difiere sin bloqueo. Las tablas y el protocolo
+siguientes conservan la propuesta histórica y los FAIL.
+[Expediente final](REPORT.md#cierre-definitivo-de-fase-9)
+
 ## Clasificación propuesta para 9E
 
 | ID | Hallazgo y evidencia | Propuesta y condición de decisión |
@@ -118,9 +126,7 @@ decisión. «Sin reproducción» se limita al escenario ensayado.
 
 ## Fase 10 · Procedimiento y lista final
 
-- [ ] **Puerta 9D/9E.** Recibir Windows y el retorno completo. Revisar con
-  el mantenedor y ChatGPT Módulo saRa, resolver F9-03 y registrar la
-  decisión expresa sobre cada limitación y la aceptación del candidato.
+- [x] **Puerta 9D/9E.** El mantenedor acepta el retorno completo y cierra F9-03, 9D y 9E.
 - [ ] **Autorizar las operaciones.** Confirmar la rama que consumirá
   jamovi, HEAD, seguimiento, ref remota y árbol limpio. Obtener
   autorización específica para versionado, integración si procede,

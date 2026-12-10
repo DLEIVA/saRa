@@ -8,7 +8,15 @@ Completed maintenance checkpoints: f2c832f cleanup; e8394a9 palettes; cdb2db5 na
 
 Phase 0C establishes the shared workflow in [AGENTS.md](../../AGENTS.md). ChatGPT Módulo saRa can consult the development documents published directly on GitHub. See [Tasks](TASKS.md) for authorization and priority, and [Report](REPORT.md) for the latest technical evidence.
 
-## Estado vigente — fase 9
+## Estado vigente — fase 10
+
+El 2026-12-10 el mantenedor cerró F9-03, 9D, 9E y fase 9 para
+`8fd469f`, autorizó publicar el cierre e integrarlo por avance rápido en
+`maintenance/1.0.1`, y abrió fase 10. Pendientes los JMO 1.0.1 y su
+aceptación manual. La ejecución integral del automatizador Windows queda
+diferida sin bloquear la versión. [Informe](REPORT.md#cierre-definitivo-de-fase-9)
+
+## Handoff histórico — fase 9
 
 Preparada la [auditoría documental de cierre y release](CIERRE_9D_9E_Y_RELEASE_1.0.1.md) desde `5f0cab7`. Las verificaciones Windows están agrupadas en una sesión. Los [checkouts independientes](CHECKOUTS.md) usan GitHub para código y Dropbox para evidencias. Continúan pendientes 9D, 9E y fase 10.
 
@@ -267,5 +275,4 @@ La versión del módulo continúa siendo 1.0.0 hasta fase 10.
 9A, 9B y 9C aceptadas en Linux dentro del alcance evaluado.
 66 unidades automatizadas y 31 comprobaciones manuales PASS.
 Expediente Windows preparado con 22 OMV verificados.
-Siguiente tarea: ejecución de 9D en Windows.
-Se mantienen pendientes 9E y fase 10.
+Estado del checkpoint histórico: 9D, 9E y fase 10 pendientes en aquella fecha.

@@ -59,3 +59,13 @@ variables ordinales se aplazan a la versión 1.1.0.
 
 Clasificación para 1.0.1: no bloqueante.
 No se autorizan cambios funcionales derivados de esta incidencia.
+
+## 2026-12-10 — Cierre de fase 9 y apertura de fase 10
+
+El mantenedor acepta el intercambio y el retorno de los siete OMV,
+cierra F9-03, 9D y 9E para el candidato `8fd469f` y autoriza la
+integración por avance rápido y la preparación 1.0.1. En el alcance
+revisado, F9-01, F9-02, F4-08, F4E.4-06 y las incidencias de jmvcore
+se conservan como comportamientos conocidos, y F6-08 como comportamiento
+esperado. Se difiere la ejecución integral del automatizador Windows
+sin que bloquee 1.0.1. Se preservan las decisiones de diseño previas.

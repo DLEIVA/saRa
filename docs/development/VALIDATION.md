@@ -300,3 +300,12 @@ El procedimiento [de ejecución Windows](WINDOWS_AUTOMATIZADOR.md)
 cubre la compilación nativa desde SHA explícito, la auditoría con el
 R integrado y el modo de intercambio 9D. Sus estados Windows quedan
 PENDING hasta la ejecución en la cuenta de validación.
+
+### Cierre de fase 9 y paso a fase 10
+
+La revisión de fase 9 reutiliza los resultados existentes. Las siete
+comparaciones automatizadas y las siete pruebas de superioridad Linux se
+acumulan a partir de cinco casos previos y dos recalculados. El retorno
+Windows se acepta de forma manual en dos actas, con 25 y 10 comprobaciones.
+Véanse las huellas, los límites del registro y los FAIL conservados en el
+[informe](REPORT.md#cierre-definitivo-de-fase-9).

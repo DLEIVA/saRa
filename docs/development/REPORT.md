@@ -937,3 +937,43 @@ el inventario de versión y los pasos de publicación. Incluye
 [borrador de changelog](CHANGELOG_1.0.1_DRAFT.md) y
 [flujo permanente de checkouts](CHECKOUTS.md). F9-03, 9D y 9E siguen
 abiertas. Versionado y publicación quedan pendientes de aprobación.
+
+## Cierre definitivo de fase 9
+
+Fecha 2026-12-10. Candidato funcional `8fd469fa75c75227f9406da2c5e6077bf6fdbcb8`.
+Checkout de revisión `338943b3211aec68a7fdaf0ed46ab21a0c585096`.
+Fetch explícito: mantenimiento en `8fd469f`, auditoría en `338943b`,
+ancestro común `8fd469f`, 0 commits exclusivos de mantenimiento y 12 de
+auditoría antes del cierre. Se retiraron únicamente los diez archivos
+`.pyc` sin seguimiento autorizados. R 4.6.2, jmvtools 28.4, jmvcore 28.3.
+
+- **Cotejo SHA-256**. Verificados 2/2 OMV en `9D-windows-recalculados`
+  (se leyeron los finales CRLF del manifiesto sin editarlo), 7/7 en
+  `9D-entradas-corregidas-r1` y 2/2 en `9D-retorno-final-windows`.
+  En `9D-intercambio-corregidos-r1` se verificaron las huellas de
+  entradas y artefactos de ambos PASS frente a `RESUMEN.json`, la huella
+  del ejecutor y la identidad de la revisión. Los dos retornos son
+  idénticos a los entregados a Windows. Se cotejaron las cinco copias
+  previas con el inventario de `9D-prueba-aislada-linux-j3FxiE`.
+- **Automatizado Linux**. Intercambio 7/7 y superioridad X/Y 7/7 al
+  acumular los cinco PASS previos con los dos PASS corregidos. Los
+  cinco PENDING del resumen corregido corresponden a casos reutilizados.
+  Los FAIL de Integral CA y Filtros/Pesos ES en la tanda original,
+  el FAIL binario de 9A y las firmas históricas de 9B se conservan.
+- **Manual Windows**. `ACEPTACION_RETORNOS_WINDOWS.txt` registra
+  25/25 en cinco OMV y `ACEPTACION_FINAL_WINDOWS.txt` 10/10 en los
+  dos restantes. Retorno 7/7, manual 35/35 e intercambio bidireccional
+  acumulado 14/14. El mantenedor confirma la recuperación de los ocho
+  límites Wilcoxon y la conservación de datos, filtros, pesos y opciones.
+  Las actas identifican el candidato, pero carecen de SHA del JMO de
+  sesión, valores individuales de los ocho límites y huellas por retorno
+  en el acta de los primeros cinco.
+- **9E**. `ACEPTACION_9E_WINDOWS.txt` consigna seis revisiones sin
+  anomalías nuevas, F9-01, F9-02, F4-08, F4E.4-06, jmvcore y F6-08.
+  Registro agregado sin fichas individuales ni capturas adjuntas en
+  los cuatro lotes finales. El mantenedor acepta el alcance registrado
+  y cierra F9-03, 9D, 9E y fase 9. La ejecución integral del
+  automatizador Windows queda diferida y no bloquea 1.0.1.
+
+Se reutilizó evidencia archivada. No se repitieron builds, suites ni
+pruebas GUI.

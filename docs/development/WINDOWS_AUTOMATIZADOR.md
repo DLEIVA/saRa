@@ -68,3 +68,11 @@ compilación las etapas OMV quedan PENDING.
 - La aceptación manual de Windows permanece PENDING en el informe.
   Revisar las copias y sus notas en jamovi y completar el contraste
   bidireccional antes de considerar F9-03, 9D o 9E.
+
+## Incidencias de ejecución integral diferidas (2026-12-10)
+
+Se registraron una importación de `fcntl` incompatible con Windows,
+una dependencia de Pillow sin documentar y un problema de acceso a
+objetos Git al cambiar de cuenta. El mantenedor difiere la ejecución
+integral y su diagnóstico, sin bloqueo para 1.0.1. La aceptación de los
+retornos se obtuvo manualmente.
