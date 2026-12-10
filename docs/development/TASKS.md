@@ -9,7 +9,13 @@ Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](
   `Filtros_Pesos_ES_Windows.omv` por la discrepancia de Wilcoxon.
   Pendiente verificar el expediente de ese OMV en jamovi Windows y
   resolver la discrepancia antes de reanudar. Sigue pendiente la
-  aceptación del mantenedor. [Resultados](REPORT.md#9d--piloto-del-intercambio-omv).
+  aceptación del mantenedor. La continuación autoriza completar los
+  casos independientes y comprobar la superioridad del OMV filtrado
+  por separado. La ejecución independiente terminó con 5 PASS y 2 FAIL
+  de intercambio y 7 PASS de superioridad. Pendientes los límites
+  Wilcoxon del integral CA y del filtrado ES en Windows y la validación
+  de retorno. F9-03 y 9D permanecen abiertas.
+  [Resultados](REPORT.md#9d--piloto-del-intercambio-omv).
 
 9A aprobada por el mantenedor en `9-local-r3`. La corrección focal de 9B
 está autorizada y entregada en `task/9-final-audit`. Pendiente la nueva

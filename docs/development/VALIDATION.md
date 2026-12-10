@@ -264,19 +264,32 @@ PYTHONDONTWRITEBYTECODE=1 "${cmd[@]}"
 PYTHONDONTWRITEBYTECODE=1 "${cmd[@]}" --restantes
 ```
 
-Ejecutar `--restantes` después del PASS del piloto `Nuevo_EN_Windows.omv`.
-Cada intento conserva la comparación, los diagnósticos y la copia
-guardada. Un checkpoint PASS valida el entorno y la huella de la copia
-de retorno antes de reutilizarla. Usar una salida nueva si cambia la
-identidad del ejecutor, de los auxiliares GUI, del runtime o de las
-entradas. Un commit de documentación conserva la validez del checkpoint.
+También se puede usar `--lote` para ejecutar los siete casos en una
+invocación o repetir `--caso NOMBRE.omv` para seleccionar documentos.
+`RESUMEN.json` registra PASS, FAIL o PENDING por documento
+y las comprobaciones de intercambio y superioridad por separado. La
+tanda continúa tras un fallo individual y termina con código 1 si
+queda algún FAIL. Cada intento conserva la comparación, los
+diagnósticos y sus huellas. Solo las copias con ambas comprobaciones
+PASS se clasifican como retorno para Windows. Un checkpoint PASS
+verifica la identidad y las huellas antes de reutilizar el intento.
+Usar una salida nueva si cambia el ejecutor, sus auxiliares GUI, el
+runtime o las entradas.
 
 El ejecutor comprueba la apertura, espera la confirmación de los
 análisis saRa tras F9 y compara las opciones guardadas, los errores,
-las celdas numéricas, los datos binarios, los niveles y los metadatos,
-incluidos filtros y ponderaciones. Comprueba la superioridad para X e Y
-en una copia de diagnóstico con un análisis adicional. La copia de
-retorno conserva las opciones y análisis originales.
+las notas al pie y avisos, las celdas numéricas, los datos binarios,
+los niveles y los metadatos, incluidos filtros y ponderaciones.
+Los recuentos, los tipos de celda y los valores no finitos se cotejan
+exactamente. La tolerancia absoluta y relativa de `1e-14` se aplica
+solo a resultados de coma flotante finitos en columnas reales. Su
+magnitud sigue la comprobación de 5F y permite diferencias de
+redondeo de doble precisión. El informe conserva todos los valores
+exactos que difieren. La superioridad para X e Y se comprueba en un
+OMV de diagnóstico que conserva los miembros de datos del original y
+omite sus resultados guardados. Se verifica la igualdad de los datos
+al guardar el análisis añadido, aun si falla la comparación del
+intercambio.
 
 La reapertura y aceptación final de las copias de retorno en Windows
 siguen pendientes de validación por el mantenedor.

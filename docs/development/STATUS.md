@@ -17,6 +17,14 @@ contienen la incidencia `lmom` en cuatro límites de Wilcoxon. Quedan
 cinco OMV por ejecutar y la comprobación de retorno a Windows.
 [Resultados](REPORT.md#9d--piloto-del-intercambio-omv).
 
+La continuación autorizada conserva esa evidencia y ejecuta los casos
+independientemente. F9-03 queda clasificada provisionalmente como
+posible persistencia de resultados previos al recálculo nativo.
+La tanda Linux terminó con cinco PASS y dos FAIL (`Integral_CA` y
+`Filtros_Pesos_ES`). Superioridad X e Y pasó en los siete. La comprobación
+de los límites Wilcoxon de ambos documentos y el retorno siguen abiertos
+en Windows. [Resultados](REPORT.md#9d--continuación-del-intercambio-omv).
+
 9A aprobada con 6/6 PASS en `9-local-r3`. La suite local de 9B registró
 14 fallos compartidos. Se corrigieron los fixtures y las expectativas
 justificadas. La siguiente corrida integral queda pendiente en `9-local-r4`.

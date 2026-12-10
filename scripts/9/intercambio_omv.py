@@ -2,6 +2,7 @@
 
 import argparse
 import base64
+import fcntl
 import importlib.util
 import json
 import math
@@ -27,6 +28,8 @@ SUPERIORITY_LABEL = {"en": "Probability of superiority", "es": "Probabilidad de 
                      "ca": "Probabilitat de superioritat"}
 CASES = {f"{kind}_{locale}_Windows.omv" for kind in ("Nuevo", "Integral")
          for locale in ("CA", "EN", "ES")} | {"Filtros_Pesos_ES_Windows.omv"}
+# Close to double precision and consistent with the earlier phase 5F check.
+ABS_TOL = REL_TOL = 1e-14
 
 
 def schema(deployment):
@@ -37,31 +40,69 @@ def schema(deployment):
     return module
 
 
-def cells(result, path=()):
+def elements(result, path=()):
     path = (*path, result.name)
-    if result.HasField("table"):
-        for column in result.table.columns:
-            for index, cell in enumerate(column.cells):
-                kind = cell.WhichOneof("cellType")
-                if kind in ("d", "i"):
-                    value = getattr(cell, kind)
-                    yield (*path, column.name, index), (
-                        str(value) if kind == "d" and not math.isfinite(value) else value)
+    yield path, result
     for kind in ("group", "array"):
         if result.HasField(kind):
             for index, child in enumerate(getattr(result, kind).elements):
-                yield from cells(child, (*path, index))
+                yield from elements(child, (*path, index))
 
 
-def errors(result):
-    if result.HasField("error"):
-        yield result.error.message
-    if result.HasField("notice") and result.notice.type == 0:
-        yield result.notice.content
-    for kind in ("group", "array"):
-        if result.HasField(kind):
-            for child in getattr(result, kind).elements:
-                yield from errors(child)
+def cells(result):
+    for path, result in elements(result):
+        if not result.HasField("table"):
+            continue
+        for column in result.table.columns:
+            for index, cell in enumerate(column.cells):
+                kind = cell.WhichOneof("cellType")
+                if kind in ("d", "i", "o"):
+                    value = getattr(cell, kind)
+                    yield (*path, column.name, index), column.type, kind, (
+                        str(value) if kind == "d" and not math.isfinite(value) else value)
+
+
+def messages(analysis):
+    result = {}
+    if analysis.HasField("error"):
+        result[("analysis",)] = (analysis.error.message, analysis.error.cause)
+    if analysis.stacktrace:
+        result[("stacktrace",)] = analysis.stacktrace
+    for path, element in elements(analysis.results):
+        if element.HasField("error"):
+            result[(*path, "error")] = (element.error.message, element.error.cause)
+        if element.HasField("notice"):
+            result[(*path, "notice")] = (element.notice.type, element.notice.content)
+        if element.HasField("table"):
+            for index, note in enumerate(element.table.notes):
+                result[(*path, "note", index)] = (note.key, note.note)
+            for column in element.table.columns:
+                for index, cell in enumerate(column.cells):
+                    if cell.footnotes:
+                        result[(*path, "footnote", column.name, index)] = list(cell.footnotes)
+    return result
+
+
+def close_real(first, second):
+    return math.isclose(first, second, abs_tol=ABS_TOL, rel_tol=REL_TOL)
+
+
+def equivalent_cell(before, after):
+    if before == after:
+        return True
+    if before is None or after is None:
+        return False
+    return (before[:2] == after[:2] == ("number", "d")
+            and isinstance(before[2], float) and isinstance(after[2], float)
+            and close_real(before[2], after[2]))
+
+
+def differences(before, after, equivalent):
+    for path in dict.fromkeys((*before, *after)):
+        first, second = before.get(path), after.get(path)
+        if first != second:
+            yield {"ubicacion": path, "original": first, "recalculado": second,
+                   "equivalente": equivalent(first, second)}
 
 
 def snapshot(path, pb):
@@ -150,6 +191,16 @@ def superiority_reference(data):
     return reference
 
 
+def superiority_values(analysis):
+    for element in analysis.results.group.elements:
+        if element.name == "mwutest":
+            columns = {column.name: column.cells for column in element.table.columns}
+            return {name.s: value.d for name, value in
+                    zip(columns.get("var[pSup]", ()), columns.get("stat[pSup]", ()))
+                    if value.WhichOneof("cellType") == "d"}
+    return {}
+
+
 def check_superiority(gui, data, analyses, attempt, pb):
     expected = superiority_reference(data)
     gui.open("umw")
@@ -161,27 +212,26 @@ def check_superiority(gui, data, analyses, attempt, pb):
     transfer(gui, "Grupo", 1)
     locale = data["metadata"]["document"]["resultsLanguage"]
     label = SUPERIORITY_LABEL[locale]
+    existing = {a.analysisId for a in analyses}
     set_control(gui, "label", label, '.querySelector("input").checked', True)
     gui.settle(lambda state: any(
         {"X", "Y", label}.issubset({value for row in table["rows"] for value in row})
         for table in state["tables"]))
     probe = attempt / "superioridad.omv"
-    _, saved = save(gui, probe, lambda path: snapshot(path, pb))
-    existing = {a.analysisId for a in analyses}
+    saved_data, saved = save(gui, probe, lambda path: snapshot(path, pb))
     analysis, = [a for a in saved if a.name == "umw" and a.analysisId not in existing]
-    table, = [element.table for element in analysis.results.group.elements
-              if element.name == "mwutest"]
-    columns = {column.name: column.cells for column in table.columns}
-    observed = {name.s: value.d for name, value in
-                zip(columns["var[pSup]"], columns["stat[pSup]"])
-                if value.WhichOneof("cellType") == "d"}
-    write_json(attempt / "superioridad.json", {"esperado": expected, "obtenido": observed})
-    check(observed == expected, "Probabilidad de superioridad distinta para X o Y")
+    observed = superiority_values(analysis)
+    write_json(attempt / "superioridad.json", {
+        "esperado": expected, "obtenido": observed, "mensajes": list(messages(analysis).items())
+    })
+    check(saved_data == data, "La prueba de superioridad cambió el conjunto de datos")
+    check(observed.keys() == expected.keys()
+          and all(close_real(observed[name], value) for name, value in expected.items()),
+          "Probabilidad de superioridad distinta para X o Y")
 
 
-def validate(source, module, profile, attempt, pb):
-    original_data, original = snapshot(source, pb)
-    locale = original_data["metadata"]["document"]["resultsLanguage"]
+def recalculate(source, module, profile, attempt, pb, data, original):
+    locale = data["metadata"]["document"]["resultsLanguage"]
     targets = {a.analysisId for a in original if a.ns == "saRa"}
     check(targets, "El OMV no contiene análisis saRa")
     returned = attempt / source.name.replace("_Windows", "_Retorno_Linux")
@@ -190,35 +240,128 @@ def validate(source, module, profile, attempt, pb):
         until(gui.results_context, "No aparecen resultados del OMV")
         wait_recalculation(gui, pb, targets)
         output_data, output = save(gui, returned, lambda path: snapshot(path, pb))
-    compare(original_data, original, output_data, output, attempt)
-    with desktop(module, locale, lambda path: shutil.copyfile(returned, path),
-                 source.name, profile_parent=profile, logs=attempt / "superioridad") as gui:
-        until(gui.results_context, "No aparecen resultados del OMV de retorno")
-        check_superiority(gui, output_data, output, attempt, pb)
-    return returned
+    compare(data, original, output_data, output, attempt)
 
 
 def compare(original_data, original, output_data, output, attempt):
     before = [(a.analysisId, a.ns, a.name, a.options) for a in original]
     after = [(a.analysisId, a.ns, a.name, a.options) for a in output]
+    original_by_id = {a.analysisId: a for a in original}
+    output_by_id = {a.analysisId: a for a in output}
+    numeric = []
+    notes = []
+    for ident in original_by_id.keys() & output_by_id.keys():
+        a, b = original_by_id[ident], output_by_id[ident]
+        key = (ident, a.ns, a.name)
+        first, second = ({(*key, *path): (kind, encoding, value)
+                          for path, kind, encoding, value in cells(analysis.results)}
+                         for analysis in (a, b))
+        numeric.extend(differences(first, second, equivalent_cell))
+        first, second = ({(*key, *path): message for path, message in messages(analysis).items()}
+                         for analysis in (a, b))
+        notes.extend(differences(first, second, lambda first, second: first == second))
+    integrity = {key: original_data[key] == output_data[key] for key in original_data}
     write_json(attempt / "comparacion.json", {
         "original": [{"id": a.analysisId, "name": a.name,
-                      "cells": list(cells(a.results)), "errors": list(errors(a.results))}
+                      "cells": list(cells(a.results)), "mensajes": list(messages(a).items())}
                      for a in original],
         "recalculado": [{"id": a.analysisId, "name": a.name,
-                         "cells": list(cells(a.results)), "errors": list(errors(a.results))}
+                         "cells": list(cells(a.results)), "mensajes": list(messages(a).items())}
                         for a in output],
-        "integridad": {key: original_data[key] == output_data[key] for key in original_data},
+        "integridad": integrity,
         "analisis_y_opciones": before == after,
+        "tolerancia": {"absoluta": ABS_TOL, "relativa": REL_TOL},
+        "diferencias_celdas": numeric,
+        "diferencias_mensajes": notes,
     })
-    for key in original_data:
-        check(original_data[key] == output_data[key], f"Integridad OMV: {key}")
-    check(before == after, "Diferen los análisis u opciones guardados")
-    for a, b in zip(original, output):
-        check((list(errors(a.results)), a.error) == (list(errors(b.results)), b.error),
-              f"Errores distintos en {a.name}")
-        check(list(cells(a.results)) == list(cells(b.results)),
-              f"Valores numéricos distintos en {a.name}")
+    check(all(integrity.values()) and before == after, "Integridad, análisis u opciones distintos")
+    failures = sum(not difference["equivalente"] for difference in numeric)
+    check(not failures and not notes, f"Celdas no equivalentes: {failures}; mensajes distintos: {len(notes)}")
+
+
+def write_probe_input(source, destination):
+    """Keep the original data members and omit previously saved results."""
+    with ZipFile(source) as original, ZipFile(destination, "w") as probe:
+        for name in ("meta", "metadata.json", "xdata.json", "data.bin", "strings.bin"):
+            if name in original.namelist():
+                probe.writestr(original.getinfo(name), original.read(name))
+
+
+def validate(source, module, profile, attempt, pb):
+    data, original = snapshot(source, pb)
+    locale = data["metadata"]["document"]["resultsLanguage"]
+    steps = {}
+    try:
+        recalculate(source, module, profile, attempt, pb, data, original)
+        steps["intercambio"] = {"status": "PASS"}
+    except Exception as error:
+        steps["intercambio"] = {"status": "FAIL", "error": str(error)}
+    try:
+        with desktop(module, locale, lambda path: write_probe_input(source, path),
+                     source.name, profile_parent=profile, logs=attempt / "superioridad") as gui:
+            check_superiority(gui, data, (), attempt, pb)
+        steps["superioridad"] = {"status": "PASS"}
+    except Exception as error:
+        steps["superioridad"] = {"status": "FAIL", "error": str(error)}
+    return steps
+
+
+def run_cases(cases, output, identity, execute):
+    report_path = output / "RESUMEN.json"
+    summary = (json.loads(report_path.read_text()) if report_path.exists()
+               else {name: {"status": "PENDING"} for name in sorted(CASES)})
+    current = {key: value for key, value in identity.items() if key != "head"}
+    for record in summary.values():
+        if "identity" in record:
+            previous = {key: value for key, value in record["identity"].items() if key != "head"}
+            check(previous == current, "Identidad de ejecución distinta. Usar una salida nueva")
+    for name in sorted(CASES):
+        checkpoint = output / name / "PASS.json"
+        if checkpoint.is_file():
+            try:
+                record = json.loads(checkpoint.read_text())
+                recorded = {key: value for key, value in record["identity"].items() if key != "head"}
+                check(recorded == current and all(
+                    sha256(output / artifact) == digest
+                    for artifact, digest in record["artefactos"].items()), f"Checkpoint inválido: {name}")
+                summary[name] = record
+            except (OSError, ValueError, KeyError, RuntimeError) as error:
+                summary[name] = {"status": "FAIL", "error": str(error)}
+
+    def report():
+        with tempfile.NamedTemporaryFile(dir=output, prefix=".resumen-", delete=False) as file:
+            path = Path(file.name)
+        write_json(path, summary)
+        path.replace(report_path)
+
+    report()
+    for name in cases:
+        if summary[name]["status"] == "PASS" or (output / name / "PASS.json").exists():
+            continue
+        folder = output / name
+        folder.mkdir(exist_ok=True)
+        attempt = Path(tempfile.mkdtemp(prefix="intento-", dir=folder))
+        try:
+            steps = execute(name, attempt)
+        except Exception as error:
+            steps = {"intercambio": {"status": "FAIL", "error": str(error)},
+                     "superioridad": {"status": "PENDING"}}
+        status = "PASS" if all(step["status"] == "PASS" for step in steps.values()) else "FAIL"
+        returned = attempt / name.replace("_Windows", "_Retorno_Linux")
+        artifacts = {str(path.relative_to(output)): sha256(path)
+                     for path in sorted(attempt.iterdir()) if path.is_file()}
+        record = {"identity": identity, "status": status, "comprobaciones": steps,
+                  "artefactos": artifacts,
+                  "copia": str(returned.relative_to(output)) if returned.is_file() else None,
+                  "clasificacion_copia": ("retorno" if status == "PASS" else "diagnostico")
+                  if returned.is_file() else None}
+        write_json(attempt / f"{status}.json", record)
+        if status == "PASS":
+            write_json(folder / "PASS.json", record)
+        summary[name] = record
+        report()
+        print(f"{status} {name}", flush=True)
+    return int(any(record["status"] == "FAIL" for record in summary.values()))
 
 
 def main():
@@ -227,7 +370,11 @@ def main():
     parser.add_argument("--jmo", type=Path, required=True)
     parser.add_argument("--salida", type=Path, required=True)
     parser.add_argument("--perfil", type=Path, default=Path.home() / ".local/share/saRa-validation")
-    parser.add_argument("--restantes", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--restantes", action="store_true")
+    mode.add_argument("--lote", action="store_true", help="Ejecutar los siete casos")
+    mode.add_argument("--caso", action="append", choices=sorted(CASES),
+                      help="Ejecutar únicamente los OMV seleccionados")
     args = parser.parse_args()
     check(not args.salida.resolve().is_relative_to(ROOT), "Salida dentro del checkout")
     check(sha256(args.jmo) == LINUX_JMO, "SHA-256 del JMO Linux incorrecto")
@@ -250,42 +397,19 @@ def main():
                         ("bivariate.py", "cdp.py", "desktop.py", "launch.sh", "run_bivariate.py")},
                 "flatpak": deployment.name, "inputs": sums}
     args.salida.mkdir(parents=True, exist_ok=True)
-    pilot = args.salida / PILOT / "PASS.json"
-    cases = sorted(CASES - {PILOT}) if args.restantes else [PILOT]
-
-    def verified(path):
-        record = json.loads(path.read_text())
-        returned = path.parent / record["return"]
-        current = {key: value for key, value in identity.items() if key != "head"}
-        previous = {key: value for key, value in record["identity"].items() if key != "head"}
-        check(previous == current and sha256(returned) == record["sha256"],
-              f"Checkpoint inválido: {path.name}")
-
-    if args.restantes:
-        check(pilot.is_file(), "Primero debe pasar el piloto")
-        verified(pilot)
-    with tempfile.TemporaryDirectory(prefix="sara-9d-", dir=args.perfil) as work:
-        with ZipFile(args.jmo) as archive:
-            archive.extractall(work)
-        for name in cases:
-            folder = args.salida / name
-            folder.mkdir(exist_ok=True)
-            checkpoint = folder / "PASS.json"
-            if checkpoint.exists():
-                verified(checkpoint)
-                continue
-            attempt = Path(tempfile.mkdtemp(prefix="intento-", dir=folder))
-            try:
-                returned = validate(args.entradas / name, Path(work) / "saRa",
-                                    args.perfil, attempt, pb)
-                write_json(checkpoint, {"identity": identity,
-                                        "return": str(returned.relative_to(folder)),
-                                        "sha256": sha256(returned)})
-                print(f"PASS {name}", flush=True)
-            except Exception as error:
-                write_json(attempt / "FAIL.json", {"identity": identity, "error": str(error)})
-                raise
+    remaining = sorted(CASES - {PILOT})
+    cases = args.caso or (remaining if args.restantes else [PILOT])
+    if args.lote:
+        cases.extend(remaining)
+    with (args.salida / ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        with tempfile.TemporaryDirectory(prefix="sara-9d-", dir=args.perfil) as work:
+            with ZipFile(args.jmo) as archive:
+                archive.extractall(work)
+            return run_cases(cases, args.salida, identity, lambda name, attempt:
+                             validate(args.entradas / name, Path(work) / "saRa",
+                                      args.perfil, attempt, pb))
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

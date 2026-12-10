@@ -848,3 +848,54 @@ sesión. Las entradas se copiaron desde Dropbox a ese directorio nuevo.
 
 Pruebas focales Python, 5 PASS (2 del ejecutor y 3 de escenarios GUI).
 `git diff --check` PASS. Aceptación manual pendiente.
+
+## 9D — Continuación del intercambio OMV
+
+Partida en `b3275ed`, con el candidato funcional `8fd469f` y el JMO
+Linux de 9D. Se verificaron los manifiestos de originales, del primer
+FAIL y de los pilotos anteriores. La continuación usó nuevas carpetas
+`9D-continuacion-linux-BDdHNJ` y `9D-prueba-aislada-linux-j3FxiE` bajo
+`saRa_GUI_Validation` en Dropbox. Su `INVENTARIO_RETORNO.json` identifica
+las siete copias evaluadas, su clasificación y sus huellas verificadas.
+
+| OMV | Intercambio Linux | Superioridad X e Y |
+| --- | --- | --- |
+| Nuevo CA | PASS | PASS |
+| Nuevo EN | PASS | PASS |
+| Nuevo ES | PASS | PASS |
+| Integral EN | PASS | PASS |
+| Integral ES | PASS | PASS |
+| Integral CA | FAIL | PASS |
+| Filtros y pesos ES | FAIL | PASS |
+
+Los siete conservaron datos, niveles, opciones, filtros y pesos.
+Los cinco PASS tuvieron igualdad numérica exacta y conservaron los
+mensajes. La superioridad fue X = 0.4788158822147388 e
+Y = 0.48422591566635886 en los casos sin ponderar. Con filtros y pesos
+activos fue X = 0.48260748788542857 e Y = 0.5133309313637182. La prueba
+aislada confirmó el resultado de los integrales tras el agotamiento de
+la espera del renderizado de su documento completo.
+
+En `Integral_CA_Windows.omv` el original contiene cuatro límites
+Wilcoxon `NaN` y dos notas `DLL 'lmom' not found`, como en el OMV
+filtrado. En Linux se obtuvieron 39.032681–41.517215 y
+40.871958–44.952538 en el integral CA. Los límites del filtrado
+reprodujeron el diagnóstico anterior. Ambas copias se conservan como
+diagnóstico. El mantenedor informa que el JMO nativo eliminó el error,
+que la auditoría R2 registró 33/33 paquetes PASS y que hay evidencia
+visual de superioridad X = 0.479. La clasificación provisional es
+posible persistencia de resultados previos al recálculo nativo.
+Falta comprobar los intervalos específicos en Windows.
+
+El ejecutor [de intercambio](../../scripts/9/intercambio_omv.py)
+registró cada documento y devolvió código 1 con los dos FAIL. Las
+cinco pruebas focales del ejecutor y las tres de escenarios GUI
+pasaron. Git 2.34.1, Python 3.13.9, jamovi Flatpak 2.7.27
+(metadatos) y 2.7.30 (despliegue).
+
+Pendiente en Windows: recalcular el integral CA y el filtrado con el
+JMO nativo, revisar ambos pares de intervalos por OMV y sus notas y
+archivar originales actualizados con huellas nuevas si se corrigen.
+Reabrir y validar las cinco copias PASS de Linux y las copias de los dos
+casos bloqueados cuando sean aptas para retorno. F9-03 y 9D siguen
+abiertas.
