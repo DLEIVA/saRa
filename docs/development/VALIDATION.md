@@ -311,3 +311,16 @@ Véanse las huellas, los límites del registro y los FAIL conservados en el
 [informe](REPORT.md#cierre-definitivo-de-fase-9).
 
 [Cualificación de los JMO 1.0.1 en Linux y Windows](RELEASE_1.0.1_VALIDATION.md).
+
+## 2026-12-10 - saRa 1.0.1 final closure
+
+Phase 10 completed. Version 1.0.1 published on GitHub.
+Linux and Windows qualification accepted (26/26 manual checks).
+jamovi submission confirmed; external review pending.
+Audit response sent to Claudia.
+
+See [Phase 10 closure](PHASE_10_CLOSURE.md),
+[Release validation](RELEASE_VALIDATION.md) and
+[Audit response](../../audit/AUDIT_RESPONSE_1.0.1.md).
+
+The release tag and validated artifacts remain unchanged.

@@ -280,3 +280,16 @@ La versión del módulo continúa siendo 1.0.0 hasta fase 10.
 66 unidades automatizadas y 31 comprobaciones manuales PASS.
 Expediente Windows preparado con 22 OMV verificados.
 Estado del checkpoint histórico: 9D, 9E y fase 10 pendientes en aquella fecha.
+
+## 2026-12-10 - saRa 1.0.1 final closure
+
+Phase 10 completed. Version 1.0.1 published on GitHub.
+Linux and Windows qualification accepted (26/26 manual checks).
+jamovi submission confirmed; external review pending.
+Audit response sent to Claudia.
+
+See [Phase 10 closure](PHASE_10_CLOSURE.md),
+[Release validation](RELEASE_VALIDATION.md) and
+[Audit response](../../audit/AUDIT_RESPONSE_1.0.1.md).
+
+The release tag and validated artifacts remain unchanged.
