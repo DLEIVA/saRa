@@ -899,3 +899,26 @@ archivar originales actualizados con huellas nuevas si se corrigen.
 Reabrir y validar las cinco copias PASS de Linux y las copias de los dos
 casos bloqueados cuando sean aptas para retorno. F9-03 y 9D siguen
 abiertas.
+
+## Automatizador permanente Windows
+
+Entorno de desarrollo independiente de Dropbox desde
+`82992c9b253cd43af1fb089cfca3779dfac17cba` en `task/9-final-audit`.
+Candidato funcional `8fd469fa75c75227f9406da2c5e6077bf6fdbcb8`.
+Entrada [PowerShell](../../ejecutar_windows.ps1) y
+[procedimiento Windows](WINDOWS_AUTOMATIZADOR.md).
+
+- **PASS Linux**. Git 2.34.1 y Python 3.13.9. 13 pruebas unitarias
+  focales (5 Windows, 5 intercambio y 3 escenarios GUI) y `git diff --check`.
+  Sintaxis de PowerShell comprobada en 7.4.13 portátil y ambos auxiliares R
+  analizados en R 4.6.2.
+- **PASS evidencias archivadas**. Los dos pares OMV de diagnóstico
+  superaron la comprobación de reparación de Wilcoxon con los resultados
+  recalculados previamente en Linux. El lector comprobó los SHA-256 de
+  los siete originales y las cinco copias de retorno. Estas pruebas
+  reutilizaron evidencias en modo de solo lectura.
+- **PENDING Windows**. Detección efectiva, compilación ZIP nativa,
+  inventario PE x64, carga de dependencias con R integrado y ejecución
+  de CDP para 9D. La prueba Windows debe confirmar los límites y notas
+  de `Integral_CA` y `Filtros_Pesos_ES`, la superioridad X/Y y las
+  cinco copias de retorno. F9-03, 9D y 9E siguen abiertas.

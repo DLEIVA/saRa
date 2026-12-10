@@ -293,3 +293,10 @@ intercambio.
 
 La reapertura y aceptación final de las copias de retorno en Windows
 siguen pendientes de validación por el mantenedor.
+
+### Automatizador permanente Windows
+
+El procedimiento [de ejecución Windows](WINDOWS_AUTOMATIZADOR.md)
+cubre la compilación nativa desde SHA explícito, la auditoría con el
+R integrado y el modo de intercambio 9D. Sus estados Windows quedan
+PENDING hasta la ejecución en la cuenta de validación.

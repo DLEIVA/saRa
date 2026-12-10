@@ -210,13 +210,18 @@ def check_superiority(gui, data, analyses, attempt, pb):
     transfer(gui, "X", 0)
     transfer(gui, "Y", 0)
     transfer(gui, "Grupo", 1)
-    locale = data["metadata"]["document"]["resultsLanguage"]
-    label = SUPERIORITY_LABEL[locale]
+    labels = set(SUPERIORITY_LABEL.values())
+    label = until(lambda: gui.js(
+        "[...document.querySelectorAll('label')].map(e => e.innerText.trim())"
+        f".find(text => {json.dumps(sorted(labels))}.includes(text))", context),
+        "Etiqueta de superioridad")
     existing = {a.analysisId for a in analyses}
     set_control(gui, "label", label, '.querySelector("input").checked', True)
     gui.settle(lambda state: any(
-        {"X", "Y", label}.issubset({value for row in table["rows"] for value in row})
-        for table in state["tables"]))
+        {"X", "Y"}.issubset(values) and bool(labels & values)
+        for values in ({value for row in table["rows"] for value in row}
+                       for table in state["tables"])
+    ))
     probe = attempt / "superioridad.omv"
     saved_data, saved = save(gui, probe, lambda path: snapshot(path, pb))
     analysis, = [a for a in saved if a.name == "umw" and a.analysisId not in existing]
@@ -230,20 +235,22 @@ def check_superiority(gui, data, analyses, attempt, pb):
           "Probabilidad de superioridad distinta para X o Y")
 
 
-def recalculate(source, module, profile, attempt, pb, data, original):
+def recalculate(source, module, profile, attempt, pb, data, original, *,
+                launch=desktop, compare_output=None, suffix="_Retorno_Linux"):
     locale = data["metadata"]["document"]["resultsLanguage"]
     targets = {a.analysisId for a in original if a.ns == "saRa"}
     check(targets, "El OMV no contiene análisis saRa")
-    returned = attempt / source.name.replace("_Windows", "_Retorno_Linux")
-    with desktop(module, locale, lambda path: shutil.copyfile(source, path),
-                 source.name, profile_parent=profile, logs=attempt / "desktop") as gui:
+    returned = attempt / f"{source.stem.removesuffix('_Windows')}{suffix}.omv"
+    with launch(module, locale, lambda path: shutil.copyfile(source, path),
+                source.name, profile_parent=profile, logs=attempt / "desktop") as gui:
         until(gui.results_context, "No aparecen resultados del OMV")
         wait_recalculation(gui, pb, targets)
         output_data, output = save(gui, returned, lambda path: snapshot(path, pb))
-    compare(data, original, output_data, output, attempt)
+    (compare_output or compare)(data, original, output_data, output, attempt)
 
 
-def compare(original_data, original, output_data, output, attempt):
+def compare(original_data, original, output_data, output, attempt, *,
+            cell_equivalence=None, message_equivalence=None):
     before = [(a.analysisId, a.ns, a.name, a.options) for a in original]
     after = [(a.analysisId, a.ns, a.name, a.options) for a in output]
     original_by_id = {a.analysisId: a for a in original}
@@ -256,10 +263,16 @@ def compare(original_data, original, output_data, output, attempt):
         first, second = ({(*key, *path): (kind, encoding, value)
                           for path, kind, encoding, value in cells(analysis.results)}
                          for analysis in (a, b))
-        numeric.extend(differences(first, second, equivalent_cell))
+        for delta in differences(first, second, equivalent_cell):
+            if cell_equivalence is not None and not delta["equivalente"]:
+                delta["reparacion_verificada"] = cell_equivalence(delta)
+            numeric.append(delta)
         first, second = ({(*key, *path): message for path, message in messages(analysis).items()}
                          for analysis in (a, b))
-        notes.extend(differences(first, second, lambda first, second: first == second))
+        for delta in differences(first, second, lambda x, y: x == y):
+            if message_equivalence is not None:
+                delta["reparacion_verificada"] = message_equivalence(delta)
+            notes.append(delta)
     integrity = {key: original_data[key] == output_data[key] for key in original_data}
     write_json(attempt / "comparacion.json", {
         "original": [{"id": a.analysisId, "name": a.name,
@@ -275,8 +288,12 @@ def compare(original_data, original, output_data, output, attempt):
         "diferencias_mensajes": notes,
     })
     check(all(integrity.values()) and before == after, "Integridad, análisis u opciones distintos")
-    failures = sum(not difference["equivalente"] for difference in numeric)
-    check(not failures and not notes, f"Celdas no equivalentes: {failures}; mensajes distintos: {len(notes)}")
+    failures = sum(not (difference["equivalente"] or difference.get("reparacion_verificada"))
+                   for difference in numeric)
+    message_failures = sum(not (difference["equivalente"] or difference.get("reparacion_verificada"))
+                           for difference in notes)
+    check(not failures and not message_failures,
+          f"Celdas no equivalentes: {failures}; mensajes distintos: {message_failures}")
 
 
 def write_probe_input(source, destination):

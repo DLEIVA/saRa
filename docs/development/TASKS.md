@@ -4,6 +4,13 @@ Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](
 
 ## Estado vigente — fase 9
 
+- **Automatizador Windows** — Autorizados la implementación, las
+  pruebas focales en Linux y la publicación de infraestructura desde
+  `82992c9`. Quedan pendientes en Windows la ejecución del build, la
+  auditoría de DLL y dependencias, el recálculo de los dos casos
+  bloqueados y la vuelta de las cinco copias Linux.
+  [Ejecución](WINDOWS_AUTOMATIZADOR.md).
+
 - **9D, intercambio OMV** — Autorizados el piloto y, tras su PASS,
   los seis casos restantes en Linux. Piloto PASS. Tanda detenida en
   `Filtros_Pesos_ES_Windows.omv` por la discrepancia de Wilcoxon.

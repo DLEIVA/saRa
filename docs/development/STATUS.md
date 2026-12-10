@@ -10,6 +10,11 @@ Phase 0C establishes the shared workflow in [AGENTS.md](../../AGENTS.md). ChatGP
 
 ## Estado vigente — fase 9
 
+El automatizador permanente Windows está preparado desde `82992c9`.
+El candidato funcional sigue fijado en `8fd469f`. Compilación, auditoría
+nativa y UI siguen PENDING en Windows. F9-03, 9D y 9E permanecen abiertas.
+[Instrucciones](WINDOWS_AUTOMATIZADOR.md).
+
 **Intercambio 9D (2026-12-10).** Desde `b7e4990`, el piloto
 `Nuevo_EN_Windows.omv` pasó en jamovi Linux. La tanda se detuvo en
 `Filtros_Pesos_ES_Windows.omv`. Sus resultados guardados en Windows
