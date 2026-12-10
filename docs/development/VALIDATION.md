@@ -309,3 +309,5 @@ acumulan a partir de cinco casos previos y dos recalculados. El retorno
 Windows se acepta de forma manual en dos actas, con 25 y 10 comprobaciones.
 Véanse las huellas, los límites del registro y los FAIL conservados en el
 [informe](REPORT.md#cierre-definitivo-de-fase-9).
+
+[Cualificación de los JMO 1.0.1 en Linux y Windows](RELEASE_1.0.1_VALIDATION.md).

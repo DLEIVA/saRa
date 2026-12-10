@@ -8,7 +8,7 @@ Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](
   `8fd469f`. Autorizadas la publicación del cierre y su integración por avance rápido.
 - **Automatizador Windows** — Ejecución integral diferida por decisión expresa,
   sin bloqueo para 1.0.1. Incidencias registradas sin cambios al ejecutor.
-- **Fase 10** — Preparación 1.0.1 autorizada. Pendientes la cualificación
+- **Fase 10** — Preparación 1.0.1 completada en el commit local de versionado. Pendientes la cualificación
   de los JMO definitivos y la aceptación manual. Tag, release y envío a
   la biblioteca reservados a una autorización posterior.
 

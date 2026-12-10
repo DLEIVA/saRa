@@ -16,6 +16,10 @@ El 2026-12-10 el mantenedor cerró F9-03, 9D, 9E y fase 9 para
 aceptación manual. La ejecución integral del automatizador Windows queda
 diferida sin bloquear la versión. [Informe](REPORT.md#cierre-definitivo-de-fase-9)
 
+Cierre publicado en ambas ramas en `6abac21`. Metadatos de 1.0.1 preparados
+localmente, con las doce cabeceras R verificadas mediante regeneración aislada.
+[Comandos de cualificación](RELEASE_1.0.1_VALIDATION.md).
+
 ## Handoff histórico — fase 9
 
 Preparada la [auditoría documental de cierre y release](CIERRE_9D_9E_Y_RELEASE_1.0.1.md) desde `5f0cab7`. Las verificaciones Windows están agrupadas en una sesión. Los [checkouts independientes](CHECKOUTS.md) usan GitHub para código y Dropbox para evidencias. Continúan pendientes 9D, 9E y fase 10.

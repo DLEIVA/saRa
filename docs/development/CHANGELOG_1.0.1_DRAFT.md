@@ -1,7 +1,7 @@
 # saRa 1.0.1 — Draft changelog
 
 Borrador de `NEWS` entre la base aceptada `c94720b` (tag `v1.0.0`)
-y el candidato funcional `8fd469f`. Pendiente de la aprobación de fase 10.
+y el candidato funcional `8fd469f`. Incorporado a NEWS en fase 10.
 Las correcciones ya incluidas en [NEWS de 1.0.0](../../NEWS) mantienen su
 entrada histórica.
 
@@ -35,5 +35,5 @@ VERSION 1.0.1
 
 El expediente técnico registra por separado las limitaciones de
 desplazamiento, los títulos de análisis persistidos y la validación
-Windows pendiente. Incorporar el resultado final solo tras la aceptación.
+integral del automatizador Windows diferida por el mantenedor.
 [Véase la matriz de cierre](CIERRE_9D_9E_Y_RELEASE_1.0.1.md).

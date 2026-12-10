@@ -977,3 +977,16 @@ auditoría antes del cierre. Se retiraron únicamente los diez archivos
 
 Se reutilizó evidencia archivada. No se repitieron builds, suites ni
 pruebas GUI.
+
+## Fase 10 — Preparación 1.0.1
+
+Cierre 9 publicado por avance rápido en ambas ramas en `6abac21`.
+El commit de preparación sincroniza DESCRIPTION, manifiesto jamovi, doce
+definiciones de análisis y sus cabeceras R, y añade el bloque a NEWS.
+La comparación estática respecto a 8fd469f confirma que el delta de
+producto se limita a versiones, fechas y NEWS. El primer intento de
+jmvtools::prepare quedó bloqueado por el sandbox. La ejecución aislada
+autorizada devolvió 0 y produjo árboles R y jamovi idénticos al candidato.
+Se mantienen jms, minApp, dependencias, opciones, IDs y catálogos.
+Builds nativos, metadatos de los binarios y reapertura de OMV pendientes.
+[Comandos Linux y Windows](RELEASE_1.0.1_VALIDATION.md).

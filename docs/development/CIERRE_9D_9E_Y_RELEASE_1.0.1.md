@@ -133,7 +133,7 @@ decisión. «Sin reproducción» se limita al escenario ensayado.
   commit/push, tag/release y envío a la biblioteca. Preservar el
   tag `v1.0.0` y su commit. La rama de auditoría contiene infraestructura
   que no forma parte del delta funcional congelado.
-- [ ] **Preparar 1.0.1.** Aplicar el inventario, cotejar el diff con
+- [x] **Preparar 1.0.1.** Aplicar el inventario, cotejar el diff con
   `8fd469f` y revisar el delta del changelog con `c94720b`. Revisar
   títulos, ayuda, ejemplos, inglés, licencia y dependencias frente a
   los requisitos vigentes. [Guía oficial](https://dev.jamovi.org/tutorial/tuts0111-distributing-modules/)

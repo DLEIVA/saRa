@@ -542,7 +542,7 @@ numSummaryBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "saRa",
                 name = "numSummary",
-                version = c(1,0,0),
+                version = c(1,0,1),
                 options = options,
                 results = numSummaryResults$new(options=options),
                 data = data,
