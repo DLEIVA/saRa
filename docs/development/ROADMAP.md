@@ -41,6 +41,11 @@
 10. Preparación 1.0.1 completada y fase 10 abierta. Cualificación y publicación pendientes. Conservar inmutable el tag `v1.0.0`. [Lista final](CIERRE_9D_9E_Y_RELEASE_1.0.1.md#fase-10--procedimiento-y-lista-final).
 
 ## 1.1.0 feature/regression
+
+El [plan vigente de 1.1.0](1.1.0/ROADMAP_1.1.0.md) incorpora las decisiones de Fase 0.
+
+### Propuesta histórica anterior a Fase 0
+
 Independent Linear Regression analysis, not an add-on. Use the hybrid development workflow with expensive deterministic checks run from the Linux terminal. Integrate validated maintenance changes after 1.0.1. Preserve existing regression helper/tests on feature branch until reviewed. OLS model builder with main terms, interactions, raw/orthogonal polynomials, natural/B splines, blocks and formula display; model fit, coefficients/CIs, global and joint tests, block comparisons. Diagnostics: RESET, Shapiro/Lilliefors/AD, BP/Koenker/GQ/HMC (confirm specifications), multi-lag DW/bootstrap, automatic ACF, residual vs fitted, QQ, scale-location, leverage/Cook, influence table and independent influence plot (leverage vs externally studentized residual, Cook area, guides and IDs). Bootstrap defaults not finalized (earlier 5000; later proposal 999 editable). Full EN/ES/CA and native APIs. Confirm detailed statistical methods before implementation.
 
 ## Validación gráfica

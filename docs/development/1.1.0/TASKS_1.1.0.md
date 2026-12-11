@@ -1,0 +1,35 @@
+# Tareas de saRa 1.1.0
+
+F0-A a F0-C cerradas. F0-D ratificada con condiciones. F0-E entregó este expediente. F0-R identificó cuatro incidencias documentales, corregidas en [F0-RF](PHASE_0_CLOSURE_1.1.0.md#revisión-y-corrección-documental). F1–F9 están planificadas. La autorización E10 y la de F0-RF se limitan a documentación. Registrar autorización específica y estado en [Estado](STATUS_1.1.0.md) antes de ejecutar la tarea correspondiente.
+
+## F1-A. Viabilidad nativa temprana
+
+Primera tarea técnica recomendada tras el cierre documental de Fase 0, pendiente de autorización independiente. Preparar un módulo mínimo con identidad de prueba y datos sintéticos en un árbol desechable fuera del checkout, a partir de la línea base verificada. Usar un perfil jamovi aislado y un JMO de prueba por plataforma cuando proceda. No instalar en el perfil habitual ni modificar los artefactos publicados. Registrar SHA base, huellas del prototipo y fixture, versiones, perfil, JMO, OMV y resultados por acción. Cualquier instalación requiere autorización específica.
+
+**Precedentes de F0-D:** el jmv 2.7.7 incluido usa Array de Terms, TermLabel, transferencia de interacciones y selección de referencias con Variable/Level. jmvcore integrado 2.7.12 ofrece Output, set, setRowNums, setValues e isNotFilled. Estos precedentes prueban disponibilidad de piezas. La composición y el ciclo de vida de la propuesta se prueban mediante [casos F1-A](VALIDATION_1.1.0.md#prueba-nativa-f1-a).
+
+**Entregable:** prototipo aislado, matriz de resultados y recomendación de representación de términos y de casos nuevos. Aceptación técnica si los casos reproducen los resultados esperados con APIs públicas. Registrar cualquier fallo con evidencia y probar una alternativa pública autorizada. Si afecta a un requisito aprobado, elevar la decisión de alcance al mantenedor. La aceptación manual corresponde al mantenedor. El prototipo no obliga a trasladar su código al módulo.
+
+La matriz incluye obligatoriamente el [caso A6 con pesos activos](VALIDATION_1.1.0.md#pesos-activos-y-correspondencia-de-filas). Debe acreditar el comportamiento de `weightsSupport: 'none'`, la entrega sin replicación, el respeto a filtros y exclusiones, la correspondencia de resultados y Output por fila y la conservación del OLS sin ponderación. Si el entorno nativo no garantiza el contrato, documentar el bloqueo y las alternativas públicas antes de implementar una solución. F6 y F8 deben repetir A6 para aceptar el candidato.
+
+## Cola de desarrollo
+
+| Tarea y dependencia | Entregable y archivos previstos | Criterio y pruebas focalizadas |
+|---|---|---|
+| F1-B · Tras iniciar F1-A | Preparación de muestra e identidad de fila en `R/regression-design.R`. | Muestra común, filtros, perdidos, no finitos y etiquetas duplicadas contrastados con máscara independiente. |
+| F1-C · F1-B | QR, rango y estimabilidad en `R/regression-fit.R`. | Referencias lm y pruebas de espacio fila, alias, ajuste perfecto y df insuficientes. Cerrar políticas aplicables antes de programar. |
+| F2-A · F1-A y F1-C | Representación de bloques, transformaciones, jerarquía, referencias e IDs en `R/regression-design.R`; contrato de opciones. | Interacciones de orden superior, X/X²/X³ en bloques e identidades que sobreviven a ediciones. |
+| F2-B · F2-A | Matrices y parametrización reusable en `R/regression-design.R`. | Paridad de bases y diseño con R, interacciones, ausencia de intercepto, referencias modificadas y anidamiento por espacios. Cierre formal de F2 y reestimación. |
+| F3-A · F2 | Ajuste, IC clásico, contribuciones y contrastes, `R/regression-fit.R` y pruebas del núcleo. | lm, ajustes reducidos explícitos, anova, confint, AIC/BIC. Comparar únicamente sobre filas y espacios compatibles. |
+| F3-B · F3-A | HC0–HC4, contrastes robustos y [contrato de predicción C9](ARCHITECTURE_1.1.0.md#predicción-e-intervalos). | sandwich y cálculo independiente con diseños de referencia, leverage extremo y singularidad. Aproximaciones t y F identificadas. Verificar que la inferencia conserva la covarianza clásica, la varianza residual clásica y los df aplicables cuando se solicita HC. |
+| F4-A · F2 | RESET, normalidad, BP y Koenker como procedimientos generales de homoscedasticidad, GQ como opción adicional y colinealidad, `R/regression-diagnostics.R`. | Oráculos por método, orden y corte explícitos. Verificar límites de muestra, grados de libertad y ajuste degenerado. Entregar la [documentación metodológica de F4](VALIDATION_1.1.0.md#documentación-metodológica-de-f4) para los contrastes de F4-A. |
+| F4-B · F4-A | HMC histórico como opción adicional junto a GQ, evaluación de su variante, DW y ACF, `R/regression-simulation.R` y diagnósticos. | Oráculos de residuos y retardos, tamaño/potencia definidos en el protocolo, recuento bilateral, Holm y RNG. Entregar la [documentación metodológica de F4](VALIDATION_1.1.0.md#documentación-metodológica-de-f4) para los contrastes de F4-B, identificando HMC histórico y cualquier variante por separado. |
+| F5-A · F2 | Influencia, selección y gráficos diagnósticos, `R/regression-diagnostics.R` y `R/regression-plots.R`. | stats, borrado explícito, umbrales, identidad, capas gráficas y DFBETAS extenso bajo demanda. |
+| F5-B · F2 y F3-B | Predicciones C9, perfiles y gráficos, `R/regression-prediction.R` y `R/regression-plots.R`. | [Casos F5-B](VALIDATION_1.1.0.md#predicción-f5-b). Ambos intervalos clásicos frente a predict.lm e IC HC frente a cálculo independiente. Presentar juntos IC HC e intervalo individual clásico, verificar invariancia de estimaciones puntuales y límites individuales bajo HC0–HC4 e identificar los métodos en datos y rótulos para tablas, gráficos y variables guardadas. |
+| F6-A · F1-A y contratos F2–F5 | Adaptador, YAML, manifiesto, eventos y cabecera generada. | Transiciones GUI, estados vacíos, inválidos y no estimables; no interferencia con jmv::linReg. |
+| F6-B · F6-A y F5 | Output y catálogos EN/ES/CA. | Guardar predicciones y límites, residuos e influencia, invalidarlos y recalcular OMV. Verificar métodos en tablas, gráficos y etiquetas de columnas Output. Repetir A6 con el candidato como criterio obligatorio de aceptación de F6. Revisar catálogos y exportación. |
+| F7-A · F6 | Correcciones del candidato y revisión de incidencias heredadas. | Pruebas focalizadas de los defectos reproducidos y equivalencia con 1.0.1. Cualquier mantenimiento funcional adicional sigue su propia autorización. |
+| F8-A · F7 | Cualificación acumulada en runtimes local e integrado y JMO Linux/Windows, con los ejecutores existentes adaptados al candidato. | Matriz completa con A6 obligatorio en los JMO de Linux y Windows, evidencias por plataforma, intercambio OMV, exportación y aceptación manual registrada. |
+| F9-A · F8 | Expediente y artefactos de publicación identificados por SHA. | Auditoría, aprobación expresa y operaciones Git/publicación autorizadas por separado. |
+
+[Archivos y contratos](ARCHITECTURE_1.1.0.md) · [Plan y recursos](ROADMAP_1.1.0.md) · [Validación](VALIDATION_1.1.0.md)

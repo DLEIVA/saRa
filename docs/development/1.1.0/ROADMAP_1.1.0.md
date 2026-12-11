@@ -1,0 +1,25 @@
+# Plan de saRa 1.1.0
+
+| Fase | Entrega | Horas técnicas combinadas |
+|---|---|---:|
+| F1 | Viabilidad nativa temprana, muestra común, QR y estimabilidad. | 8–12 |
+| F2 | Constructor, transformaciones por bloque, matrices y parametrización. | 12–18 |
+| F3 | Ajuste, comparaciones, inferencia clásica y HC0–HC4. | 10–16 |
+| F4 | Diagnósticos y simulaciones, incluidos HMC histórico, DW y ACF. | 14–22 |
+| F5 | Influencia, gráficos, predicción C9 y efectos ajustados. | 18–30 |
+| F6 | Integración nativa, guardado y traducciones. | 10–16 |
+| F7 | Mantenimiento del candidato y comprobación de compatibilidad. | 4–8 |
+| F8 | Cualificación integral y aceptación manual Linux/Windows. | 12–20 |
+| F9 | Auditoría y publicación tras autorización. | 5–9 |
+| Total | Estimación F0-D, conservada en F0-E. | 93–151 |
+
+Ruta crítica: F1-A valida la interacción y el guardado; F1-B/C y F2 fijan muestra, diseño y estimabilidad; F3 entrega inferencia a F5; F6 integra los contratos aprobados; F7–F9 estabilizan, cualifican y publican. F4 puede avanzar tras F2 y las aprobaciones de sus métodos. El detalle de dependencias y aceptación está en [Tareas](TASKS_1.1.0.md).
+
+## Recursos y fechas
+
+- **Dedicación personal:** 56 horas, aproximadamente 14 por semana. Las 93–151 horas son una estimación técnica combinada de trabajo activo, que incluye implementación, revisión y correcciones ordinarias. Separar dedicación personal, consumo de Codex, cómputo desatendido y esperas.
+- **Fecha objetivo inicial:** 10 de enero de 2027, como hito de planificación. El alcance completo requiere más de 56 horas si estas se entienden como esfuerzo total.
+- **Candidato validable:** fecha por estimar una vez demostradas la interacción nativa y la parametrización del constructor. Exige alcance implementado y pruebas focalizadas superadas para iniciar F8.
+- **Publicación:** fecha por revisar formalmente al cerrar F2. Registrar evidencia de F1-A, progreso real, consumo de Codex, dedicación personal efectiva y previsión por fase. La publicación exige cualificación, aceptación manual y autorización expresa.
+
+Mantener C1–C9 y los criterios completos. Si la previsión excede el hito inicial, revisar calendario y recursos.

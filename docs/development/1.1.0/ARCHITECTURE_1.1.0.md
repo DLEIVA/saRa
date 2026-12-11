@@ -1,0 +1,73 @@
+# Arquitectura de saRa 1.1.0
+
+F0-D fue ratificada con **PASS condicionado**. La composición nativa y la persistencia se comprobarán en [F1-A](TASKS_1.1.0.md#f1-a-viabilidad-nativa-temprana). El núcleo recibe datos y especificaciones tipadas y devuelve resultados comprobables en R puro. El adaptador R6 integra las APIs públicas de jamovi. JavaScript gestiona la interacción y R valida todas las entradas, incluidas las restauradas de OMV.
+
+## Contratos
+
+| Componente | Entrada y salida |
+|---|---|
+| Preparación | Datos activos e IDs originales y requisito de columnas → muestra común, y, predictores tipados, índices y motivos de exclusión. Selección incompleta se distingue de datos inválidos. Un dominio inválido de transformación se trata antes de fijar la muestra, con política explícita y sin descartes por bloque. |
+| Términos y bloques | Predictores, referencias y opciones → términos con ID estable y bloques ordenados. Una transformación contiene ID propio, covariable origen, tipo, parámetros y base resultante. Una interacción referencia IDs de componentes, incluida cualquier transformación. Cambiar etiquetas o idioma deja intacta la identidad. Reordenar bloques recalcula la acumulación y valida jerarquía. |
+| Diseño | Muestra y términos → X por bloque, mapa término–columnas y parametrización. Conservar niveles, referencias, contrastes, grado, coeficientes ortogonales, nudos y fronteras. Usar símbolos mapeados y operaciones autorizadas con stats y splines. La fórmula mostrada describe el ajuste. Los textos del usuario se interpretan exclusivamente como datos. |
+| Ajuste y estimabilidad | X, y y tolerancia → QR, pivotes, rango r, alias, coeficientes, ajustados, residuos, RSS y n−r. Usar resoluciones triangulares y comprobar contrastes y filas por su pertenencia al espacio fila. Un diseño singular puede producir ajustados únicos y coeficientes individuales no estimables. |
+| Resultados y comparaciones | Ajuste → resultados clásicos, covarianza clásica, varianza residual clásica, covarianza HC solicitada y contrastes identificados por método y df. Proporcionar los grados de libertad aplicables a cada intervalo. Verificar identidad de filas y anidamiento por espacios, incluso si los términos son acumulativos. Mantener el ajuste cuando un diagnóstico o una covarianza resulte indefinido. |
+| Diagnósticos y simulación | Ajuste, orden y opciones → estadísticos, p, df, pares, retardos efectivos y metadatos de réplicas. DW y ACF usan su propio índice de orden sin alterar la identidad de fila. HMC y DW se ejecutan a demanda con restauración del RNG incluso ante error. |
+| Influencia | QR y residuos → métricas por fila y, cuando se pida, DFBETAS por coeficiente. Conservar disponibilidad individual; señalar casos cuyo borrado cambia el rango. Usar cálculo por coeficiente o lotes para salidas extensas. |
+| Predicción y efectos | Bloque ajustado, inferencia y casos → estimaciones, intervalos y métodos por fila según el [contrato de predicción](#predicción-e-intervalos). Evaluar la especificación guardada y devolver estados de nivel nuevo, dato inválido, extrapolación o fila no estimable. Los perfiles modifican covariables y factores de una rejilla, sin reajustar el modelo. |
+| Presentación, guardado e idioma | Resultados con IDs, códigos de estado y parámetros → tablas, gráficos, notas y columnas. Distinguir vacío, inválido y no estimable. Mantener celdas numéricas, notas localizadas y estados gráficos compactos. Validar limpieza y regeneración de resultados al cambiar datos u opciones. |
+
+### Predicción e intervalos
+
+Del bloque seleccionado, el componente recibe o recupera los coeficientes OLS y su representación estimable, la covarianza clásica V clásica, la covarianza V HC del método HC0–HC4 seleccionado cuando proceda, la estimación clásica de la varianza residual σ̂² y los grados de libertad aplicables a cada intervalo. La solicitud indica el nivel de confianza, el método de inferencia seleccionado y los intervalos solicitados. Todas las salidas puntuales usan los mismos coeficientes OLS sobre filas de diseño estimables.
+
+| Intervalo | Varianza para la fila de diseño x₀ |
+|---|---|
+| IC clásico de la respuesta media | x₀′ V clásica x₀ |
+| IC robusto de la respuesta media | x₀′ V HC x₀, con el método HC0–HC4 seleccionado |
+| Intervalo de predicción individual clásico | x₀′ V clásica x₀ + σ̂², con referencia y grados de libertad clásicos aunque se solicite un IC HC de la media |
+
+Cada intervalo usa su referencia y grados de libertad aprobados al nivel solicitado. El contrato permite presentar el IC HC de la media y el intervalo individual clásico en la misma salida. El intervalo individual conserva la identificación clásica y sus supuestos, incluida la homoscedasticidad.
+
+## Archivos previstos
+
+- `R/regression-design.R` para muestra, especificación y diseño. `R/regression-fit.R` para QR, estimabilidad e inferencia. Separar la inferencia cuando el tamaño lo justifique.
+- `R/regression-diagnostics.R` y `R/regression-simulation.R` para diagnósticos, influencia numérica y simulación.
+- `R/regression-prediction.R` y `R/regression-plots.R` para predicciones, efectos y gráficos.
+- `R/linregression.b.R` para el adaptador y `R/linregression.h.R` para la cabecera generada. `jamovi/linregression.a.yaml`, `jamovi/linregression.r.yaml`, `jamovi/linregression.u.yaml` y `jamovi/js/linregression.js` para opciones, resultados, interfaz y eventos.
+- Registro futuro en `jamovi/0000.yaml`, catálogos ES/CA existentes, pruebas `tests/testthat/test-regression-*.R` y extensión de `tests/gui/e2e/`.
+
+## Contrato jamovi propuesto
+
+Identidad **saRa::linRegression**, pendiente de implementación y compatibilidad. Registro propio en el manifiesto con título EN «Linear Regression». Propuesta de `jas: '1.2'`, `jrs: '1.1'`, `jus: '3.0'`, modo `tame` y `weightsSupport: 'none'`. El caso [A6](VALIDATION_1.1.0.md#pesos-activos-y-correspondencia-de-filas) debe demostrar en jamovi que los pesos activos preservan una fila por observación activa, las exclusiones de la muestra, la identidad de fila, el mapeo de Output y el estimando OLS sin ponderación. Si el entorno nativo impide garantizar el contrato, registrar el bloqueo y las alternativas públicas antes de implementar una solución.
+
+| Opciones e IDs | Tipo y comportamiento inicial |
+|---|---|
+| `data`, `dep`, `covs`, `factors`, `caseId`, `orderBy` | Data, Variable o Variables. ID y orden opcionales. |
+| `blocks`, `transforms`, `refLevels`, `intercept`, `hierarchy` | Bloques inicialmente vacíos, transformaciones con registros tipados y referencias Variable/Level. Intercepto y jerarquía activos. `Array<Terms>` es precedente para términos ordinarios. Probar representación de términos transformados con ID propio mediante opciones persistentes Array/Group y controles nativos. |
+| `confidenceLevel`, `inference`, `hcMethod` | Número inicialmente 95 %, inferencia clásica, HC3 preseleccionado para modo robusto. Controles de comparaciones, estandarización y contribuciones. |
+| `reps`, `seed`, `dwLags`, `dwHolm`, `varianceOrder`, `varianceSplit`, `gqOmit`, `gqAlternative`, `hmcReps`, `hmcSeed` | Réplicas DW 5.000, semilla 123456, cinco retardos, Holm inicialmente desactivado como propuesta. Orden de GQ/HMC por ajustados como propuesta, corte 50 %, parámetros GQ propios y simulaciones HMC inicialmente 5.000. Cada prueba y gráfico cuenta con selección independiente. |
+| `influenceMode`, umbrales C6 | Todos, destacados o por umbrales. |
+| `predictionModel`, `predictionSource`, `newCases`, `predictionGrid`, `predictionTable`, `predictionPlot`, `predictionIntervals` | Bloque seleccionado, propuesta inicial último bloque. Filas, casos nuevos o rejilla; IC medio, intervalo individual o ambos. Probar editor tabular Array/Group. Alternativas públicas si falla la tabla dinámica incluyen filas en formato largo caso–variable–valor o entrada tabular tipada y validada. |
+| `savePrediction`, `saveMeanLimits`, `saveIndividualLimits`, `saveResiduals`, `saveInfluence` | Output inicialmente desmarcadas, con claves estables para límites y métricas. |
+
+El adaptador habilita opciones de simulación, orden, HC, gráfico y salida según la selección activa y conserva preferencias al desactivar controles. Las tablas e imágenes usan visibilidad y `clearWith` coherentes con las dependencias de datos, modelo y método.
+
+| Resultados | IDs propuestos de elementos y columnas |
+|---|---|
+| Datos y resumen | `dataSummary` con `nActive, nUsed, nMissing, nNonFinite`. `modelFit` con `block, n, rank, r, r2, r2Adj, rmse, aic, bic, f, df1, df2, p`. `modelComparisons` con `fromBlock, toBlock, deltaR2, partialF, df1, df2, p`. |
+| Por bloque | `models` como Array de Group con `formula`, `coefficients` con `term, coefficient, estimate, se, t, df, p, ciLower, ciUpper, betaStd, status` y `termTests` con `term, method, statistic, df1, df2, p, partialR2, semiPartialR2, status`. |
+| Diagnóstico | `specification, normality, heteroskedasticity` con identificador de prueba, estadístico, df, p y estado. `autocorrelation` con `lag, pairs, dw, residualCorrelation, p, pHolm`. `collinearity` con `term, df, vif, gvif, gvifAdjusted, tolerance`. Imágenes `residualFitted, scaleLocation, normalQQ, residualACF`. |
+| Influencia | `influence` con `row, caseId, leverage, cook, residual, standardized, studentized, dffits, maxAbsDfbetas, status`. `dfbetas` con `row, caseId, coefficient, value, status` e imagen `influencePlot`. |
+| Predicción | `predictions` con `case, source, estimate, meanLower, meanUpper, individualLower, individualUpper, meanMethod, status`. Imágenes `predictionPlot, effectPlots`. Salidas Output con los IDs de las opciones de guardado y claves distintas para cada límite. |
+
+Usar `setRowNums` con nombres de fila originales preservados y `setValues` para las columnas. Los casos manuales y rejillas sin una fila de destino se muestran en tabla y gráfico. Identificar explícitamente la predicción puntual OLS, el IC de la media clásico o el HC concreto y el intervalo individual clásico en tablas, gráficos y etiquetas de las variables guardadas mediante Output, con claves estables. Las opciones se guardan en OMV y se reconstruye el ajuste al recalcular. Usar `ggtheme`, `addFootnote`, contexto nativo con `self`, `.` y `jmvcore::format`. Conservar texto fuente EN y PO ES/CA, sin traducir valores ni rótulos del usuario.
+
+## Recuperación histórica
+
+| Origen | Destino y adaptación | Prueba futura |
+|---|---|---|
+| `c94720b:R/regression-diagnostics.R` y `tests/testthat/test-audit-statistics.R` | ACF, patrones de residuos, influencia y restauración RNG. RESET, BP, GQ, HMC y DW sirven de referencia cuando coinciden las definiciones. | Oráculos por método, exclusiones, alias, casos degenerados y RNG. |
+| `18a1434:R/regression-diagnostics.R`, `R/linreg.b.R`, `jamovi/i18n/{catalog.pot,es.po,ca.po}` | Geometrías, textos y pautas de presentación hacia YAML, callbacks propios y catálogos vigentes. El acceso privado a recursos y el transporte del idioma desde el padre quedan descartados. | Datos y capas, escala Cook, mensajes EN/ES/CA, catálogos, dibujo y OMV. |
+| `7a19230:R/utils.R`, `R/normality-plot-messages.R`, `R/plot-message-width.R`, `tests/gui/e2e/`, `scripts/5f/`, `scripts/9/` | Normalidad compartida, mensajes, patrones de paleta y validación híbrida. | Comparación con 1.0.1, controles nativos y OMV. |
+
+Véanse [hallazgos de F0-B](PHASE_0_CLOSURE_1.1.0.md#evidencia-histórica-de-f0-b), [guía i18n](../I18N_GUIDELINES.md) y [decisiones pendientes](DECISIONS_1.1.0.md).

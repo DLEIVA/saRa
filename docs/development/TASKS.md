@@ -1,5 +1,7 @@
 # Development tasks
 
+La cola vigente de `feature/regression` figura en [Tareas de 1.1.0](1.1.0/TASKS_1.1.0.md).
+
 Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](VALIDATION.md). Record the priority, state, scope, dependencies, acceptance criteria and explicit authorizations for each task.
 
 ## Estado vigente — fase 10

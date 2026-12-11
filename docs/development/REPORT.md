@@ -1,5 +1,9 @@
 # Latest technical report
 
+El expediente de regresión independiente recoge la evidencia y el [cierre de Fase 0 de 1.1.0](1.1.0/PHASE_0_CLOSURE_1.1.0.md).
+
+F0-RF resolvió las cuatro incidencias de F0-R sobre la base `7a19230cc6533e07d1911bd227f31f29b16dbe9a`. El cierre documental queda preparado para autorización de commit y push. [Correcciones y verificación](1.1.0/PHASE_0_CLOSURE_1.1.0.md#revisión-y-corrección-documental)
+
 ## 6D — Rechazos de distribuciones y mensajes gráficos
 
 Base `459edb646c4dd8de8d1e3269b62684e5eb95c7a1`, con checkout limpio y HEAD, seguimiento y remoto coincidentes en `task/6-presentation`. El checkpoint valida parámetros activos y listas al inicializar las dos distribuciones. Ante rechazo se ocultan las salidas y se conserva la condición nativa localizada, incluido el código cuando existe. Las salidas activas vuelven al corregir la entrada o cambiar a una familia válida. La media Normal `NaN` conserva las rutas históricas de tablas y gráficos.

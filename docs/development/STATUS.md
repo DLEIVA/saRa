@@ -1,5 +1,9 @@
 # Development status — handoff, 2026-12-07
 
+El estado vigente del desarrollo de 1.1.0 en `feature/regression` se encuentra en [Estado de saRa 1.1.0](1.1.0/STATUS_1.1.0.md).
+
+## Traspaso histórico del 7 de diciembre de 2026
+
 Repository DLEIVA/saRa. Base release v1.0.0, c94720b9640e21bed63f0f031fe55c97c4a37393, accepted for the jamovi library (publication not independently checked). The approved baseline audit covered `maintenance/1.0.1` at commit `5f91c10087d5e5557f39a9a83c555442ca6213c1`. Metadata still 1.0.0 intentionally until release preparation. `feature/regression` remains at the release base; do not merge obsolete historical translations branches.
 
 Completed maintenance checkpoints: f2c832f cleanup; e8394a9 palettes; cdb2db5 native footnotes; d61fa50 LF policy; abfd8e6 native translation API; 7fe87a6 message registry removal; 24d8e65 dynamic templates; 86dcf33 catalogues; e32dc13 historical translation recovery; 53badbf i18n audit; b6c7584 UI setup; 1580ed8 multilingual layout; 5f91c10 frequency updates. Approved R baseline across 31 tracked testthat files: 2985 PASS, 0 FAIL, 0 WARN and 3 documented SKIP. The frequency-selector test passed 22 JavaScript assertions with Node 16.14.2 bundled with jmvtools. System Node 12.22.9 cannot load the test’s `node:assert/strict` import. See [Validation](VALIDATION.md) and [Known issues](KNOWN_ISSUES.md). Phase 4D verified filtering/weights (10/10) and OMV/EN/ES/CA (6/6); scroll problem remains. No demonstrated real-GUI performance gain. Experimental checks 1183/1183 in same-instance frequency helpers. Do not conflate these with GUI tests.
