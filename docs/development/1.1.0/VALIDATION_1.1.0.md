@@ -4,6 +4,12 @@ Pruebas planificadas para F1–F9. F0-E se limita a verificar documentación. Us
 
 ## Prueba nativa F1-A
 
+El prototipo Linux superó los seis casos automatizados y los seis manuales.
+El [cierre F1-A](PHASE_F1A_CLOSURE_1.1.0.md) registra el alcance e identifica
+F1A-01 y F1A-02 para seguimiento en F6/F8. En el candidato, comprobar el
+sello y las columnas al alternar W con confianza fija, y revisar el editor
+reabierto antes de F9.
+
 | Caso sintético | Acción y resultado esperado |
 |---|---|
 | A1 · Constructor | En dos o más bloques, añadir X, X² y una transformación adicional de X; incluir una interacción de un término transformado con factor y cambiar referencia. Reordenar y editar bloques. Verificar opciones, identidad de términos, fórmula y referencia tras reapertura. |

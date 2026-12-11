@@ -1,5 +1,7 @@
 # Latest technical report
 
+F1-A.5 registra PASS automatizado y manual de A1–A6 para el prototipo Linux sobre `77c3dbe445464a7a40e3aaefdccfd993659b6cc5`. Se verificaron los guardados manuales y se conservaron las incidencias para las fases del candidato. [Informe de cierre F1-A](1.1.0/PHASE_F1A_CLOSURE_1.1.0.md)
+
 El expediente de regresión independiente recoge la evidencia y el [cierre de Fase 0 de 1.1.0](1.1.0/PHASE_0_CLOSURE_1.1.0.md).
 
 F0-RF resolvió las cuatro incidencias de F0-R sobre la base `7a19230cc6533e07d1911bd227f31f29b16dbe9a`. El cierre documental queda preparado para autorización de commit y push. [Correcciones y verificación](1.1.0/PHASE_0_CLOSURE_1.1.0.md#revisión-y-corrección-documental)

@@ -15,6 +15,14 @@
 | E9 | 56 horas personales programadas y revisión de la fecha de publicación al cerrar F2. | [Plan y calendario](ROADMAP_1.1.0.md) |
 | E10 | Documentación y planificación de 1.1.0 autorizadas. | [Estado y autorizaciones](STATUS_1.1.0.md) |
 
+## Decisiones del cierre F1-A
+
+Conservar IDs explícitos y estables de términos y bloques. Usar provisionalmente
+Array/Group para perfiles de casos nuevos y generalizar el esquema a múltiples
+predictores. Conservar Output como mecanismo público de guardado y
+`weightsSupport: 'none'`. Se mantiene C1–C9. La reordenación en una acción
+queda como mejora por evaluar en F2/F6. [Cierre F1-A](PHASE_F1A_CLOSURE_1.1.0.md)
+
 ## Convenciones pendientes de aprobación metodológica
 
 | Fase | Propuesta que debe revisarse antes de implementarse |

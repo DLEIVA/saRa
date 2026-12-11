@@ -13,7 +13,9 @@
 | F9 | Auditoría y publicación tras autorización. | 5–9 |
 | Total | Estimación F0-D, conservada en F0-E. | 93–151 |
 
-Ruta crítica: F1-A valida la interacción y el guardado; F1-B/C y F2 fijan muestra, diseño y estimabilidad; F3 entrega inferencia a F5; F6 integra los contratos aprobados; F7–F9 estabilizan, cualifican y publican. F4 puede avanzar tras F2 y las aprobaciones de sus métodos. El detalle de dependencias y aceptación está en [Tareas](TASKS_1.1.0.md).
+F1-A está cerrada para el prototipo Linux. [Cierre y seguimiento](PHASE_F1A_CLOSURE_1.1.0.md). F1-B es el siguiente paso y requiere autorización.
+
+Ruta crítica: F1-A validó la interacción y el guardado; F1-B/C y F2 fijan muestra, diseño y estimabilidad; F3 entrega inferencia a F5; F6 integra los contratos aprobados; F7–F9 estabilizan, cualifican y publican. F4 puede avanzar tras F2 y las aprobaciones de sus métodos. El detalle de dependencias y aceptación está en [Tareas](TASKS_1.1.0.md).
 
 ## Recursos y fechas
 

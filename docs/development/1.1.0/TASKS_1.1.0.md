@@ -4,7 +4,7 @@ F0-A a F0-C cerradas. F0-D ratificada con condiciones. F0-E entregó este expedi
 
 ## F1-A. Viabilidad nativa temprana
 
-Primera tarea técnica recomendada tras el cierre documental de Fase 0, pendiente de autorización independiente. Preparar un módulo mínimo con identidad de prueba y datos sintéticos en un árbol desechable fuera del checkout, a partir de la línea base verificada. Usar un perfil jamovi aislado y un JMO de prueba por plataforma cuando proceda. No instalar en el perfil habitual ni modificar los artefactos publicados. Registrar SHA base, huellas del prototipo y fixture, versiones, perfil, JMO, OMV y resultados por acción. Cualquier instalación requiere autorización específica.
+**Cerrada en F1-A.5 con PASS técnico y manual en Linux.** El mantenedor autorizó el prototipo y su instalación aislada, y confirmó los seis casos. [Matriz e inventario](PHASE_F1A_CLOSURE_1.1.0.md). El alcance autorizado fue preparar un módulo mínimo con identidad de prueba y datos sintéticos en un árbol desechable fuera del checkout, a partir de la línea base verificada. Usar un perfil jamovi aislado y un JMO de prueba por plataforma cuando proceda. No instalar en el perfil habitual ni modificar los artefactos publicados. Registrar SHA base, huellas del prototipo y fixture, versiones, perfil, JMO, OMV y resultados por acción. Cualquier instalación requiere autorización específica.
 
 **Precedentes de F0-D:** el jmv 2.7.7 incluido usa Array de Terms, TermLabel, transferencia de interacciones y selección de referencias con Variable/Level. jmvcore integrado 2.7.12 ofrece Output, set, setRowNums, setValues e isNotFilled. Estos precedentes prueban disponibilidad de piezas. La composición y el ciclo de vida de la propuesta se prueban mediante [casos F1-A](VALIDATION_1.1.0.md#prueba-nativa-f1-a).
 
@@ -16,7 +16,7 @@ La matriz incluye obligatoriamente el [caso A6 con pesos activos](VALIDATION_1.1
 
 | Tarea y dependencia | Entregable y archivos previstos | Criterio y pruebas focalizadas |
 |---|---|---|
-| F1-B · Tras iniciar F1-A | Preparación de muestra e identidad de fila en `R/regression-design.R`. | Muestra común, filtros, perdidos, no finitos y etiquetas duplicadas contrastados con máscara independiente. |
+| F1-B · Tras F1-A. Pendiente de autorización | Preparación de muestra e identidad de fila en `R/regression-design.R`. | Muestra común, filtros, perdidos, no finitos y etiquetas duplicadas contrastados con máscara independiente. |
 | F1-C · F1-B | QR, rango y estimabilidad en `R/regression-fit.R`. | Referencias lm y pruebas de espacio fila, alias, ajuste perfecto y df insuficientes. Cerrar políticas aplicables antes de programar. |
 | F2-A · F1-A y F1-C | Representación de bloques, transformaciones, jerarquía, referencias e IDs en `R/regression-design.R`; contrato de opciones. | Interacciones de orden superior, X/X²/X³ en bloques e identidades que sobreviven a ediciones. |
 | F2-B · F2-A | Matrices y parametrización reusable en `R/regression-design.R`. | Paridad de bases y diseño con R, interacciones, ausencia de intercepto, referencias modificadas y anidamiento por espacios. Cierre formal de F2 y reestimación. |

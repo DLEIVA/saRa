@@ -27,6 +27,17 @@ el registro previo de 1.0.1.
 
 F0-RF verificó C1–C9 y E1–E10, la correspondencia entre arquitectura, tareas y validación, los enlaces internos, la preservación del contenido histórico, `git diff --check` y el whitespace de los archivos nuevos. El alcance se limita a documentación. HEAD, índice y referencias locales intactos. Sin incidencias documentales HIGH, MEDIUM o LOW pendientes en este alcance. F1-A, las pruebas estadísticas y las compilaciones quedan sin ejecutar.
 
+## Seguimiento de las condiciones de F0-D
+
+La prueba posterior [F1-A](PHASE_F1A_CLOSURE_1.1.0.md) acreditó en el
+prototipo Linux la edición y persistencia de términos y casos (A1–A2, A5),
+el mapeo por fila (A3), la invalidación (A4), la reapertura, recálculo y
+convivencia (A5), y el ajuste sin ponderación con pesos activos (A6).
+Siguen pendientes las correspondientes verificaciones del análisis
+productivo en F6 y F8, incluida la cualificación Windows y el seguimiento
+F1A-01 y F1A-02. El cuadro de cierre anterior refleja el estado de Fase 0
+en el momento de su ratificación.
+
 ## Evidencia histórica de F0-B
 
 - En `832e8c3`, `2a41569` y `1a03be6` aparecen RESET, ACF y la cabecera del complemento. `d56c3d0` amplía diagnósticos y pruebas. El último archivo completo de diagnósticos se conserva desde `0e09e77` en la punta catalana `18a1434`.
