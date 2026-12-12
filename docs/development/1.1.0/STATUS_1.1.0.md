@@ -8,6 +8,10 @@ El mantenedor autorizó la preparación, la instalación aislada y la validació
 del prototipo, y confirmó la aceptación manual. El cierre F1-A.5 reúne el
 inventario, las incidencias y la evidencia. [Cierre de F1-A](PHASE_F1A_CLOSURE_1.1.0.md)
 
+F1-B.0 consolida D11–D60 sobre `f29038a8715e051ec94a4cbf6c009dd254ce77a8`.
+La implementación de F1-B.1 y los lotes posteriores requieren autorización
+propia. [Traspaso](TASKS_1.1.0.md#traspaso-de-f1-b0).
+
 ## Retomar desde otra sesión
 
 1. Leer [instrucciones](../../../AGENTS.md), el [cierre F0](PHASE_0_CLOSURE_1.1.0.md)

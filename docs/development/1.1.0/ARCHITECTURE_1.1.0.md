@@ -28,6 +28,68 @@ Del bloque seleccionado, el componente recibe o recupera los coeficientes OLS y 
 
 Cada intervalo usa su referencia y grados de libertad aprobados al nivel solicitado. El contrato permite presentar el IC HC de la media y el intervalo individual clásico en la misma salida. El intervalo individual conserva la identificación clásica y sus supuestos, incluida la homoscedasticidad.
 
+## Contrato F1-B
+
+- **Entrada.** Datos y roles explícitos para respuesta, covariables y factores.
+  El llamador entrega la unión de las variables originales exigidas por los
+  bloques efectivos, incluidas las dependencias automáticas. Aporta mapa de
+  IDs originales únicos y no ausentes, máscara de actividad alineada y
+  opcionalmente universo original, etiquetas y orden auxiliar. Validar
+  tipos, roles, columnas, longitudes y alineación. Las etiquetas y
+  `row.names` quedan fuera de la definición de identidad. Mantener los datos
+  de entrada intactos y conservar una fila por observación, sin ponderar ni
+  replicar.
+- **Salida.** Estado estructurado, recuentos, máscaras, mapa, motivos múltiples,
+  datos analíticos, candidatos, niveles declarados y observados y orden
+  diagnóstico. Separar ausencia de observaciones, selección incompleta y
+  error de contrato. Si el runtime omite filas y el universo falta, conservar
+  explícitamente como desconocidos sus recuentos y posiciones inaccesibles.
+- **Muestras.** Original, activa, válida según respuesta y predictores,
+  analítica como intersección de activa y válida, y potencialmente predecible
+  como activa con predictores válidos. Numéricas finitas y factor con nivel
+  presente. Una fila con Y ausente puede ser candidata. El dominio de
+  transformaciones se valida en F2 para la muestra común y la estimabilidad
+  efectiva se resuelve en fases posteriores.
+- **Correspondencia.** Distinguir ID y posición original, posición runtime,
+  posición analítica y etiqueta. El orden auxiliar conserva empates, ausencias
+  y huecos sin modificar el ajuste. Los valores mapeados llevan sus IDs y, con
+  universo conocido, la expansión deja ausencias fuera de destino. Un
+  resumen excluyente acompaña los motivos múltiples. El expediente propone
+  filtrada > predictor inválido > respuesta inválida > incluida, pendiente
+  de confirmación como convención de presentación. La tabla de muestra de
+  Model Fit es opcional. Separar duplicidad conceptual y deficiencia de rango.
+
+## Política numérica de F1-C
+
+Entrada finita de diseño X, respuesta e IDs alineados. El motor conserva las
+filas y el intercepto recibido. Aplicar QR revelador de rango con pivoteo,
+con tolerancia provisional `1e-7` sin control de usuario. Normalizar cada
+columna por máximo absoluto seguido de norma L2 del vector escalado, con
+factores separados para evitar desbordamiento y factor uno para columnas
+nulas. Conservar el centrado del diseño original. Evitar la inversión
+directa de X′X y comprobar el rango de forma explícita.
+
+Para el diseño normalizado X D⁻¹, derivar el espacio estimable del mismo
+QR efectivo. Evaluar contrastes y filas L en coordenadas L D⁻¹ con norma
+relativa segura y caso cero explícito. Usar SVD normalizada como oráculo
+independiente. Recuperar coeficientes y covarianzas clásicas y robustas
+con D⁻¹ y comprobar representabilidad al desescalar y al transformar
+nuevos perfiles. Esta normalización interna es independiente de la
+estandarización de coeficientes ofrecida por la interfaz.
+
+Devolver rango, pivote, alias, identificabilidad individual, solución QR,
+ajustados, residuos, RSS, grados de libertad n−r, varianza residual cuando
+proceda, representación del espacio fila, diagnósticos e IDs. Conservar
+ajuste y residuos válidos en deficiencia de rango. Distinguir solución
+particular, parámetros identificables y disponibilidad de inferencia.
+Con n = 0 indicar ausencia de ajuste. Con ajuste saturado conservar el
+ajuste e indicar que la inferencia residual no está disponible. Con ajuste
+perfecto y grados de libertad positivos, distinguir varianza residual cero
+de ausencia de grados de libertad. Para bloques, comprobar respuesta,
+filas, orden y anidamiento efectivo. Usar diferencia de rangos y expresar
+explícitamente casos sin F o p por contraste o denominador degenerado.
+[F1-C y su aceptación productiva](VALIDATION_1.1.0.md#aceptación-productiva-de-f1-c).
+
 ## Archivos previstos
 
 - `R/regression-design.R` para muestra, especificación y diseño. `R/regression-fit.R` para QR, estimabilidad e inferencia. Separar la inferencia cuando el tamaño lo justifique.
@@ -60,7 +122,7 @@ El adaptador habilita opciones de simulación, orden, HC, gráfico y salida seg�
 | Influencia | `influence` con `row, caseId, leverage, cook, residual, standardized, studentized, dffits, maxAbsDfbetas, status`. `dfbetas` con `row, caseId, coefficient, value, status` e imagen `influencePlot`. |
 | Predicción | `predictions` con `case, source, estimate, meanLower, meanUpper, individualLower, individualUpper, meanMethod, status`. Imágenes `predictionPlot, effectPlots`. Salidas Output con los IDs de las opciones de guardado y claves distintas para cada límite. |
 
-Usar `setRowNums` con nombres de fila originales preservados y `setValues` para las columnas. Los casos manuales y rejillas sin una fila de destino se muestran en tabla y gráfico. Identificar explícitamente la predicción puntual OLS, el IC de la media clásico o el HC concreto y el intervalo individual clásico en tablas, gráficos y etiquetas de las variables guardadas mediante Output, con claves estables. Las opciones se guardan en OMV y se reconstruye el ajuste al recalcular. Usar `ggtheme`, `addFootnote`, contexto nativo con `self`, `.` y `jmvcore::format`. Conservar texto fuente EN y PO ES/CA, sin traducir valores ni rótulos del usuario.
+Usar `setRowNums` con posiciones originales obtenidas del mapa explícito y verificado y `setValues` para las columnas. Los casos manuales y rejillas sin una fila de destino se muestran en tabla y gráfico. Identificar explícitamente la predicción puntual OLS, el IC de la media clásico o el HC concreto y el intervalo individual clásico en tablas, gráficos y etiquetas de las variables guardadas mediante Output, con claves estables. Las opciones se guardan en OMV y se reconstruye el ajuste al recalcular. Usar `ggtheme`, `addFootnote`, contexto nativo con `self`, `.` y `jmvcore::format`. Conservar texto fuente EN y PO ES/CA, sin traducir valores ni rótulos del usuario.
 
 ## Recuperación histórica
 

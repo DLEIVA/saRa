@@ -23,11 +23,107 @@ predictores. Conservar Output como mecanismo público de guardado y
 `weightsSupport: 'none'`. Se mantiene C1–C9. La reordenación en una acción
 queda como mejora por evaluar en F2/F6. [Cierre F1-A](PHASE_F1A_CLOSURE_1.1.0.md)
 
+## Decisiones D11–D60 del 11 de diciembre de 2026
+
+Fuente: `DECISIONES_D11_D60.md` del expediente externo `saRa_expediente_20261211`
+sobre `f29038a`. Se conservan los 50 IDs ratificados. Los identificadores
+E1–E10 y F1A-01–03 conservan su propio ámbito. D51–D60 sustituyen la
+política pendiente del contrato experimental F1-C. Se preserva C1–C9.
+
+### Diseño funcional · C2/C3/C8/C9
+
+Aplicación en [Especificación](SPECIFICATION_1.1.0.md#c2-constructor-de-modelos) y F2-A0.
+
+| ID | Decisión ratificada |
+|---|---|
+| D11 | GUI fiel a la regresión lineal de jamovi. |
+| D12 | Tablas, gráficos, notas y formatos estadísticos nativos. |
+| D13 | Constructor dinámico con múltiples covariables, factores y transformaciones. |
+| D14 | Marginalidad automática por defecto. |
+| D15 | Interacciones completas entre componentes de bases polinómicas y spline. |
+| D16 | Identificar términos añadidos automáticamente. |
+| D17 | Reordenar bloques en una única acción. |
+| D18 | Comparación numérica obligatoria con jmv::linReg para funcionalidades equivalentes. |
+| D19 | Interfaz sencilla por defecto y opciones avanzadas desplegables. |
+| D20 | Añadir dependencias jerárquicas al bloque actual sin alterar silenciosamente bloques anteriores. |
+| D21 | Permitir modelos restringidos deliberados en modalidad avanzada con advertencias. |
+| D22 | Controlar eliminación de términos con dependencias. |
+| D23 | Diferenciar contrastes de coeficientes, términos, predictores y bloques. |
+| D24 | Conservar parametrización de polinomios y splines para predicción. |
+| D25 | F2-A0: diseño y aceptación previa del constructor. |
+
+### Preparación de datos · C1/C9
+
+Aplicación en [Contrato F1-B](ARCHITECTURE_1.1.0.md#contrato-f1-b) y [aceptación](VALIDATION_1.1.0.md#aceptación-productiva-de-f1-b).
+
+| ID | Decisión ratificada |
+|---|---|
+| D26 | Diferenciar muestra original, activa, válida, analítica y potencialmente predecible. |
+| D27 | Muestra común por todos los términos efectivos, incluidos automáticos. |
+| D28 | Separar identidad original, posición runtime, posición analítica y etiqueta de caso. |
+| D29 | Motivos múltiples y resumen no solapado. |
+| D30 | Tabla opcional de información de muestra en Model Fit. |
+| D31 | Ausencias de etiquetas u ordenación exclusivamente auxiliar no excluyen del OLS. |
+| D32 | Preservar información para diagnósticos que respeten huecos originales. |
+| D33 | Disponibilidad de predictores no equivale a estimabilidad efectiva. |
+| D34 | 24 escenarios F1-B con oráculos independientes. |
+| D35 | Separar duplicidad conceptual y deficiencia de rango numérica. |
+
+### Motor OLS · C3/C9
+
+Aplicación en [Política F1-C](ARCHITECTURE_1.1.0.md#política-numérica-de-f1-c) y [aceptación](VALIDATION_1.1.0.md#aceptación-productiva-de-f1-c).
+
+| ID | Decisión ratificada |
+|---|---|
+| D36 | Motor independiente de GUI y constructor. |
+| D37 | QR con pivoteo; evitar inversión directa de X'X. |
+| D38 | Validar rango y tolerancia con escalado y colinealidad. |
+| D39 | Mantener ajuste deficiente de rango cuando sea posible. |
+| D40 | Distinguir alias, coeficientes identificables y parametrización de referencia. |
+| D41 | Grados de libertad residuales N menos rango efectivo. |
+| D42 | Comprobar estimabilidad de contrastes lineales. |
+| D43 | Comprobar estimabilidad de predicciones nuevas. |
+| D44 | Conservar ajustados y residuos válidos aunque no todos los coeficientes sean identificables. |
+| D45 | 1e-7 como tolerancia inicial, sujeta a validación. |
+| D46 | No exponer inicialmente controles manuales de tolerancia. |
+| D47 | Diferenciar ajuste posible de inferencia disponible. |
+| D48 | Validar invariancia ante parametrizaciones equivalentes y permutaciones de columnas. |
+| D49 | Usar rango efectivo para grados de libertad de comparaciones de bloques. |
+| D50 | 32 escenarios con oráculos analíticos y numéricos independientes. |
+
+### Política numérica · C3/C9
+
+Aplicación en [Política F1-C](ARCHITECTURE_1.1.0.md#política-numérica-de-f1-c), F3 y F5.
+
+| ID | Decisión ratificada |
+|---|---|
+| D51 | Normalizar internamente columnas antes de QR. |
+| D52 | Factores de escala seguros, sin desbordamientos ni divisiones por cero. |
+| D53 | No centrar automáticamente columnas. |
+| D54 | Recuperar coeficientes y covarianzas clásicas y robustas en unidades originales. |
+| D55 | Evaluar estimabilidad en coordenadas normalizadas. |
+| D56 | SVD normalizada como oráculo independiente. |
+| D57 | Coherencia entre rango del ajuste y espacio estimable. |
+| D58 | Escalado transparente, distinto de coeficientes estandarizados. |
+| D59 | Incorporar experimentos de escalado y estimabilidad como pruebas de regresión numérica. |
+| D60 | Mantener 1e-7 provisional hasta validación productiva de F1-C. |
+
+## Decisión adicional del 12 de diciembre de 2026
+
+| ID | Decisión ratificada |
+|---|---|
+| D61 | Conservar todos los motivos de exclusión y utilizar una clasificación principal mutuamente excluyente. Precedencia: fila filtrada; predictor requerido no válido; transformación requerida no válida (F2); respuesta no válida; observación válida. Las etiquetas y las variables exclusivamente destinadas a ordenación no determinan la inclusión en OLS. |
+
+D61 complementa D29 y se aplica al contrato F1-B.
+La evaluación de transformaciones derivadas corresponde a F2.
+Una respuesta no válida no impide la predicción potencial
+si los predictores requeridos son válidos.
+
 ## Convenciones pendientes de aprobación metodológica
 
 | Fase | Propuesta que debe revisarse antes de implementarse |
 |---|---|
-| F1–F2 | Fijar tolerancias QR y del espacio fila, detección de alias y anidamiento. Definir qué salidas puntuales se preservan con ajuste perfecto o n−r ≤ 0. Resolver referencias eliminadas por filtros, factores de un nivel, jerarquía cuando faltan términos inferiores y dominio de transformaciones. |
+| F1–F2 | Validar la tolerancia provisional y el espacio fila conforme a D45–D60. Precisar las reglas de anidamiento y las salidas en casos degenerados dentro del contrato F1-C. Resolver referencias eliminadas por filtros, factores de un nivel, jerarquía cuando faltan términos inferiores y dominio de transformaciones. |
 | F3 | R = √R² cuando proceda. Contraste global frente al modelo con solo intercepto o frente a predicción cero según el diseño. Propuesta de RMSE residual √(RSS/(n−r)), R² ajustado con n−1 o n en la TSS, AIC/BIC gaussianos con r+1 parámetros. Fijar tratamiento de denominadores nulos. |
 | F3 | Comparar reducido y completo sobre las mismas filas. Propuesta de R² parcial ΔRSS/RSS reducido y semiparcial ΔRSS/TSS. Definir qué familia jerárquica se contrasta cuando un efecto inferior interviene en interacciones. Un incremento nulo de rango no permite el F parcial habitual. |
 | F3 | Contrastar HC0–HC4 con sandwich y cálculos directos. Propuesta de t con n−r df y Wald conjunto dividido por su dimensión, con referencia F aproximada y denominador n−r. Fijar pesos HC, singularidad de covarianza y tratamiento de leverage cercano a uno antes de implementar. |

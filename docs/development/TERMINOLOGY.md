@@ -4,6 +4,8 @@ Glosario aprobado para las fases 7 y 8, con términos reservados para regresión
 
 | EN | ES | CA |
 | --- | --- | --- |
+| Raw polynomials | Polinomios ordinarios | Polinomis ordinaris |
+| Orthogonal polynomials | Polinomios ortogonales | Polinomis ortogonals |
 | Standard deviation | Desviación típica | Desviació típica |
 | Geometric standard deviation | Desviación típica geométrica | Desviació típica geomètrica |
 | Standard error | Error estándar | Error estàndard |

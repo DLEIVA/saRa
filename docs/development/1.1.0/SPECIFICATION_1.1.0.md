@@ -10,11 +10,23 @@ Aplicar los filtros activos y eliminación listwise a la respuesta y a la unión
 
 Admitir OLS simple y múltiple con covariables cuantitativas y factores. Tratar los ordinales como categóricos por defecto. Incluir intercepto por defecto con opción de retirarlo. Usar contrastes de tratamiento y permitir elegir la categoría de referencia.
 
-Construir bloques acumulativos con efectos principales e interacciones de orden superior, y jerarquía activa por defecto. Mostrar los términos incorporados y la fórmula descriptiva de cada bloque. Admitir polinomios crudos y ortogonales, splines naturales y B-splines con grados, df, nudos interiores y fronteras configurables según la base. Cada transformación tiene identidad propia. Por ejemplo, añadir X, X² y X³ en bloques sucesivos y usar interacciones de cualquiera de esos términos con un factor. Una covariable puede tener varias transformaciones simultáneas. Verificar el anidamiento efectivo de los espacios de diseño antes del contraste entre bloques. La selección stepwise queda fuera del alcance.
+Construir bloques acumulativos con efectos principales e interacciones de orden superior, y jerarquía activa por defecto. Mostrar los términos incorporados y la fórmula descriptiva de cada bloque. Admitir polinomios ordinarios y ortogonales, splines naturales y B-splines con grados, df, nudos interiores y fronteras configurables según la base. Cada transformación tiene identidad propia. Por ejemplo, añadir X, X² y X³ en bloques sucesivos y usar interacciones de cualquiera de esos términos con un factor. Una covariable puede tener varias transformaciones simultáneas. Verificar el anidamiento efectivo de los espacios de diseño antes del contraste entre bloques. La selección stepwise queda fuera del alcance.
+
+El constructor admite varios predictores y bases con parametrización preservada
+para predicción. Por defecto añade al bloque actual las dependencias de
+marginalidad, las identifica en el resultado y refleja su contribución en las
+comparaciones de bloques. Reordenar un bloque es una sola acción. La eliminación
+controla las dependencias y el modo avanzado admite restricciones deliberadas
+con advertencias. X³ × Z incorpora X, X², X³, Z, XZ, X²Z y X³Z. Dos bases de
+grados a y b generan a×b productos además de los efectos principales. Las
+bases multidimensionales se tratan como términos completos cuando corresponda.
+F2-A0 fija la experiencia de uso y requiere aceptación previa al constructor.
 
 ## C3. Ajuste e inferencia
 
 Presentar N, R, R², R² ajustado, RMSE residual, F global, AIC y BIC. Distinguir R² centrado con intercepto y no centrado sin él. Presentar estimación, SE, t, p e IC de coeficientes, con confianza configurable del 95 % por defecto. Incluir ΔR², F parcial, R² parcial y semiparcial y contrastes conjuntos de términos. Tratar explícitamente rango efectivo, estimabilidad, alias, diseños singulares, ajuste perfecto y muestra insuficiente.
+
+Distinguir contrastes de coeficientes, términos, predictores y bloques.
 
 La estandarización inicial se limita a pendientes cuantitativas lineales de interpretación inequívoca en modelos con intercepto y sin interacciones que involucren esa covariable.
 
@@ -41,6 +53,12 @@ Priorizar stats, splines y dependencias de 1.0.1. car, lmtest y sandwich empieza
 ## C8. Funcionalidades complementarias
 
 Inferencia clásica por defecto. Ofrecer errores estándar HC0–HC4, con HC3 preseleccionado al activar el modo robusto, y contrastes conjuntos robustos. Identificar las referencias t y F robustas como aproximaciones. Producir efectos ajustados, interacciones y curvas polinómicas y spline. Guardar predicciones, residuos e indicadores compatibles mediante APIs públicas y ofrecer traducción completa EN/ES/CA.
+
+La interfaz sigue los flujos familiares de regresión lineal de jamovi,
+con presentación sencilla por defecto y opciones avanzadas desplegables.
+Tablas, gráficos, notas y formatos son nativos y se traducen con la interfaz
+en EN/ES/CA. La equivalencia funcional con `jmv::linReg` exige comparación
+numérica en configuraciones equivalentes.
 
 ## C9. Predicciones
 

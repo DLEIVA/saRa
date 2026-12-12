@@ -6,7 +6,7 @@ Pruebas planificadas para F1–F9. F0-E se limita a verificar documentación. Us
 
 El prototipo Linux superó los seis casos automatizados y los seis manuales.
 El [cierre F1-A](PHASE_F1A_CLOSURE_1.1.0.md) registra el alcance e identifica
-F1A-01 y F1A-02 para seguimiento en F6/F8. En el candidato, comprobar el
+F1A-01 y F1A-02 para seguimiento obligatorio en F6 y F8. En el candidato, comprobar el
 sello y las columnas al alternar W con confianza fija, y revisar el editor
 reabierto antes de F9.
 
@@ -30,6 +30,65 @@ En jamovi, usar datos sintéticos con identificadores de fila inequívocos, filt
 3. Cotejar los resultados por fila y las columnas Output con el oráculo de A3. Las filas filtradas o no predecibles quedan vacías. Las filas activas predecibles con respuesta ausente reciben predicción. Verificar que la alineación con las filas originales se conserva al activar y desactivar los pesos.
 
 Si el entorno nativo impide completar el caso o garantizar el contrato, registrar el bloqueo, la evidencia y las alternativas con APIs públicas. Elevar la decisión al mantenedor antes de implementar una solución. La regresión ponderada queda fuera del alcance.
+
+## Aceptación productiva de F1-B
+
+Conectar B01–B24 del expediente mediante un adaptador de prueba independiente.
+Contrastar los IDs esperados en orden, máscaras, recuentos, motivos múltiples,
+precedencia del resumen excluyente, niveles declarados y observados, mapeo
+por ID con centinelas, orden auxiliar, empates, inmutabilidad y repetibilidad.
+B23 exige mapa original explícito. Cubrir también entradas malformadas,
+universo original desconocido, posiciones de runtime filtradas, IDs ausentes
+o duplicados, longitudes erróneas y predictores requeridos ausentes. Distinguir
+ausencia de observaciones de error de contrato. B14 comprueba la preparación
+sin ponderar en R. La validación nativa del mapeo, Output y pesos se realiza en
+F6/F8. [Contrato de muestra](ARCHITECTURE_1.1.0.md#contrato-f1-b).
+
+## Aceptación productiva de F1-C
+
+Repetir C01–C32 con oráculo SVD normalizado independiente y los experimentos
+D59 como regresiones. Contrastar rango, ajuste, residuos, RSS, grados de
+libertad, estimabilidad de contrastes y perfiles, e identificabilidad.
+Incluir n = 0, p = 0, n ≤ r, columnas nulas, respuesta constante, ajuste
+perfecto, extremos, permutación, reescalado y parametrizaciones equivalentes.
+Exigir invariancia lejos del umbral y documentar discrepancias próximas al
+umbral, con casos explícitos de desacuerdo QR/SVD. Verificar covarianza clásica
+y el contrato de transformación para HC0–HC4 de F3. Verificar anidamiento,
+misma respuesta e IDs y estados degenerados al comparar bloques. Mantener
+separados el intervalo robusto de la media y el individual clásico en F5.
+[Política D51–D60](ARCHITECTURE_1.1.0.md#política-numérica-de-f1-c).
+
+## Evidencia experimental del 11 de diciembre de 2026
+
+Fuente externa `saRa_expediente_20261211/EVIDENCIAS_Y_CRITERIOS.md`, con
+contratos, fixtures, scripts y CSV. Se verificaron los 15 archivos declarados
+en `SHA256SUMS`, cuyo SHA-256 es
+`4ccf63151526d6db4f2815305a884b4ded3223cc697010f15cab923172e208ee`.
+F1-B.0 revisó archivos y resultados existentes. Las pruebas sobre componentes
+productivos quedan pendientes de sus respectivos lotes.
+
+- **F1-B.** Dos ejecuciones locales comunicadas generaron los mismos 24
+  juegos de datos. Los recuentos impresos son expectativas literales, sin
+  contraste ejecutado con una implementación productiva.
+- **F1-C.** El registro histórico conserva v1 16/32 PASS y v2 32/32 PASS.
+  v2 excluyó la función ejecutable de la comparación de serialización. El
+  patrón es compatible con cambios internos por JIT y la causa queda abierta.
+  Hubo 27 comparaciones QR/SVD obligatorias. C13 y cuatro casos de política
+  quedaron excluidos de esa comparación. C11, C12, C29 y C30 registraron
+  SKIP de rango y ajuste QR. C29 obtuvo rangos SVD/QR 1/3 y diferencia
+  máxima de ajustados 5,38245460032. Algunos checks de detalle carecen de
+  una función específica. v2 conserva SVD sin normalizar y un piso absoluto
+  en estimabilidad, que se deberán actualizar según D51–D60.
+- **Escalado.** Exponentes 0, 3, 6, 9, 12 y 15. QR con y sin normalización
+  y SVD normalizada conservaron rango 3, gl 5 y RSS 3,525. Máximos errores
+  de QR y SVD normalizada de 2,66 × 10⁻¹⁵ y 6,44 × 10⁻¹⁵. Con exponentes
+  6–15, SVD sin normalizar obtuvo rango 1, gl 7, RSS 16,25 y error 2,225.
+  Este fixture es distinto de C29.
+- **Estimabilidad.** En los mismos exponentes, 66/66 aserciones. Rango 2,
+  gl 6, RSS 13,8214285714 y predicción compatible 5,82142857143. Máximos
+  errores de ajustados y predicción de 1,78 × 10⁻¹⁵ y 3,55 × 10⁻¹⁵.
+  El contraste combinado fue estimable. Los coeficientes individuales y
+  el perfil incompatible quedaron fuera del espacio estimable.
 
 ## Matriz de pruebas focalizadas
 

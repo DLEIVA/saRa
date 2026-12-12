@@ -3,7 +3,7 @@
 | Fase | Entrega | Horas técnicas combinadas |
 |---|---|---:|
 | F1 | Viabilidad nativa temprana, muestra común, QR y estimabilidad. | 8–12 |
-| F2 | Constructor, transformaciones por bloque, matrices y parametrización. | 12–18 |
+| F2 | Diseño y aceptación previa del constructor en F2-A0, constructor, transformaciones por bloque, matrices y parametrización. | 12–18 |
 | F3 | Ajuste, comparaciones, inferencia clásica y HC0–HC4. | 10–16 |
 | F4 | Diagnósticos y simulaciones, incluidos HMC histórico, DW y ACF. | 14–22 |
 | F5 | Influencia, gráficos, predicción C9 y efectos ajustados. | 18–30 |

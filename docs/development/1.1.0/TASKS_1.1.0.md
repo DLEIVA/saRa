@@ -12,13 +12,28 @@ F0-A a F0-C cerradas. F0-D ratificada con condiciones. F0-E entregó este expedi
 
 La matriz incluye obligatoriamente el [caso A6 con pesos activos](VALIDATION_1.1.0.md#pesos-activos-y-correspondencia-de-filas). Debe acreditar el comportamiento de `weightsSupport: 'none'`, la entrega sin replicación, el respeto a filtros y exclusiones, la correspondencia de resultados y Output por fila y la conservación del OLS sin ponderación. Si el entorno nativo no garantiza el contrato, documentar el bloqueo y las alternativas públicas antes de implementar una solución. F6 y F8 deben repetir A6 para aceptar el candidato.
 
+## Traspaso de F1-B.0
+
+El primer lote de implementación F1-B.1 requiere autorización propia.
+Implementar funciones puras internas en `R/regression-design.R` para el
+[contrato de muestra](ARCHITECTURE_1.1.0.md#contrato-f1-b) y pruebas de humo
+focalizadas en `tests/testthat/test-regression-design.R`, con testthat
+edición 3 según DESCRIPTION. Usar helpers internos en archivos `R/*.R`
+como los existentes, sin añadir dependencias ni cambiar análisis activos.
+El adaptador R6 de jamovi quedará en integración. Su entrada al núcleo deberá
+suministrar el mapa original y el universo conocido de forma explícita.
+Reservar el cotejo completo de B01–B24 con un adaptador de prueba
+independiente para el lote de aceptación posterior. Quedan fuera QR,
+fórmulas, expansión jerárquica, bases, predicción efectiva, YAML y GUI.
+
 ## Cola de desarrollo
 
 | Tarea y dependencia | Entregable y archivos previstos | Criterio y pruebas focalizadas |
 |---|---|---|
 | F1-B · Tras F1-A. Pendiente de autorización | Preparación de muestra e identidad de fila en `R/regression-design.R`. | Muestra común, filtros, perdidos, no finitos y etiquetas duplicadas contrastados con máscara independiente. |
-| F1-C · F1-B | QR, rango y estimabilidad en `R/regression-fit.R`. | Referencias lm y pruebas de espacio fila, alias, ajuste perfecto y df insuficientes. Cerrar políticas aplicables antes de programar. |
-| F2-A · F1-A y F1-C | Representación de bloques, transformaciones, jerarquía, referencias e IDs en `R/regression-design.R`; contrato de opciones. | Interacciones de orden superior, X/X²/X³ en bloques e identidades que sobreviven a ediciones. |
+| F1-C · F1-B | QR, rango y estimabilidad en `R/regression-fit.R`. | Aplicar D36–D60 y cumplir la [aceptación productiva de F1-C](VALIDATION_1.1.0.md#aceptación-productiva-de-f1-c). |
+| F2-A0 · Antes de F2-A | Diseñar y someter a aceptación del mantenedor el constructor definitivo según D11–D25 y C2. | Especificación de controles, marginalidad, interacciones, edición, reordenación atómica, dependencias, modo avanzado, identidades y persistencia. Acordar equivalencia con jmv y presentación EN/ES/CA. |
+| F2-A · F2-A0 aceptada, F1-A y F1-C | Representación de bloques, transformaciones, jerarquía, referencias e IDs en `R/regression-design.R`; contrato de opciones. | Interacciones de orden superior, X/X²/X³ en bloques e identidades que sobreviven a ediciones. |
 | F2-B · F2-A | Matrices y parametrización reusable en `R/regression-design.R`. | Paridad de bases y diseño con R, interacciones, ausencia de intercepto, referencias modificadas y anidamiento por espacios. Cierre formal de F2 y reestimación. |
 | F3-A · F2 | Ajuste, IC clásico, contribuciones y contrastes, `R/regression-fit.R` y pruebas del núcleo. | lm, ajustes reducidos explícitos, anova, confint, AIC/BIC. Comparar únicamente sobre filas y espacios compatibles. |
 | F3-B · F3-A | HC0–HC4, contrastes robustos y [contrato de predicción C9](ARCHITECTURE_1.1.0.md#predicción-e-intervalos). | sandwich y cálculo independiente con diseños de referencia, leverage extremo y singularidad. Aproximaciones t y F identificadas. Verificar que la inferencia conserva la covarianza clásica, la varianza residual clásica y los df aplicables cuando se solicita HC. |
