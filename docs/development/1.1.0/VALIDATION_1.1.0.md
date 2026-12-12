@@ -246,6 +246,67 @@ misma respuesta e IDs y estados degenerados al comparar bloques. Mantener
 separados el intervalo robusto de la media y el individual clásico en F5.
 [Política D51–D60](ARCHITECTURE_1.1.0.md#política-numérica-de-f1-c).
 
+## Referencias de F2-A0
+
+El [cierre de preparación](PHASE_F2A0_CLOSURE_1.1.0.md) documenta el
+FAIL de v1 en T06 y las huellas vigentes. La
+[matriz T01–T56](../../../audit/f2-a0/MATRIZ_T01_T56.tsv) separa
+referencia predeclarada y cotejo productivo obligatorio. Los oráculos
+originales v2 y de la adenda verifican 27/27 y 15/15 referencias
+parciales, 42/42 en conjunto. Cobertura preliminar del 75 % (42/56).
+Faltan referencias específicas para T14, T21–T29, T38–T40 y T45.
+
+Desde la raíz del checkout, en Bash con R 4.6.2, reproducir solo las
+referencias en una carpeta temporal nueva. Cada ejecución deja su registro
+y RDS fuera del repositorio. Comprobar las huellas contra el cierre.
+
+```bash
+(
+  set -eu
+  base="$PWD/audit/f2-a0"
+  TMPDIR="$(mktemp -d)"
+  export TMPDIR
+  cd "$TMPDIR"
+  pwd
+  for i in 1 2; do
+    Rscript --vanilla "$base/oraculos_F2_v2.R" "v2_$i.rds" > "v2_$i.log" 2>&1
+    Rscript --vanilla "$base/oraculos_adenda.R" "adenda_$i.rds" > "adenda_$i.log" 2>&1
+    test "$(grep -c '^T[0-9][0-9]: PASS' "v2_$i.log")" -eq 27
+    test "$(grep -c '^T[0-9][0-9]: PASS' "adenda_$i.log")" -eq 15
+  done
+  cmp v2_1.rds v2_2.rds
+  cmp adenda_1.rds adenda_2.rds
+  sha256sum *.rds
+)
+```
+
+El generador de T47 suprime el aviso esperado de `bs` fuera de fronteras
+para obtener valores. El cotejo productivo debe verificar las advertencias
+por rango y frontera. T56 solo calcula tamaños en la referencia. Queda
+por probar el bloqueo previo a la expansión con presupuesto inyectado
+y el desbordamiento de conteos. La repetición de oráculos no cubre T40.
+
+### Aceptación futura de F2
+
+Completar las referencias pendientes antes de implementar cada comportamiento.
+Congelar entorno, entradas y expectativas. Documentar la adjudicación de
+cualquier cambio. Usar un adaptador independiente, contrastar las cuatro
+columnas de la matriz por ID y registrar estados y motivos. Aplicar D18 a
+funcionalidades equivalentes. T45 exige cualificar simple coding con
+`jmv::linReg` antes de habilitarlo. Conservar dos ejecuciones deterministas,
+huellas y controles de no regresión F1-B/F1-C.
+
+F2-A1 sigue sin ejecutar. Para la cualificación integrada posterior en
+F6/F8, el mantenedor comprobará en jamovi, entre otros, estos recorridos.
+
+- Editar y reordenar bloques y reabrir el OMV. Verificar la expansión
+  previsualizada, los IDs, las referencias y las transformaciones (T25, T38).
+- Cambiar datos, filtros, grado y referencia. Comprobar reconstrucción,
+  avisos EN/ES/CA e invalidación de Output sin columnas obsoletas (T39).
+- Seleccionar modelos con predictores distintos y repetir A6 con pesos.
+  Verificar muestra común, candidatos específicos, orden y exclusión de
+  filtradas, sin ponderación ni replicación (T53–T54).
+
 ## Evidencia experimental del 11 de diciembre de 2026
 
 Fuente externa `saRa_expediente_20261211/EVIDENCIAS_Y_CRITERIOS.md`, con

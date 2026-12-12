@@ -2,18 +2,27 @@
 
 ## Estado vigente · 12 de diciembre de 2026
 
-**F1-C cerrada técnicamente con PASS definitivo en R puro. Consolidación
-Git pendiente de autorización expresa.** El mantenedor ratificó 5h,
-5h-RV y 5i, aceptó INFO-01 de 5i y autorizó el cierre documental F1-C.6.
-La aceptación abarca el candidato local sobre
-`4f1983c2f2de03b21ddff4625f1d8cf82cfb943b` en `feature/regression`.
-El código y las pruebas conservan la identidad de las 354 entradas
-verificadas antes de actualizar la documentación. No se ha incorporado
-el expediente F2-A0 ni iniciado F2-A1.
+**F2-A0 · PASS de preparación funcional y metodológica.** El mantenedor
+ratificó D76–D125. GIT-F2A0 incorpora localmente el contrato, la matriz
+T01–T56 y las referencias reproducibles. Pendientes de revisión y
+autorización para consolidar y publicar estos cambios.
 
-[Acta y seguimiento](PHASE_F1C_CLOSURE_1.1.0.md) ·
-[Aceptación](F1C_ACCEPTANCE_1.1.0.md#aceptación-final-de-f1-c6) ·
-[Informe](../REPORT.md#f1-c6--cierre-técnico-del-motor-ols)
+F1-C está definitivamente cerrada en R puro, consolidada y publicada en
+`feature/regression`. HEAD, seguimiento y remoto coinciden en
+`b4fb46ed95996f8f6bbd42851b57d78360a58c07`. El [acta anterior](PHASE_F1C_CLOSURE_1.1.0.md)
+documenta el candidato sobre `4f1983c` y la aceptación de INFO-01 de 5i.
+Se conservan el código y las diez suites del commit publicado.
+
+Hay 42/42 referencias parciales verificadas para 56 escenarios (75 %).
+Siguen pendientes la viabilidad tecnológica, la implementación de F2,
+la aceptación T01–T56 y la validación integrada en jamovi. F2-A1 dispone
+de inventario preliminar. El piloto no se ha ejecutado ni autorizado.
+P01–P18 y la representación persistente propuesta requieren ratificación
+específica.
+
+[Cierre F2-A0](PHASE_F2A0_CLOSURE_1.1.0.md) ·
+[Contrato](F2_BUILDER_CONTRACT_1.1.0.md) ·
+[Informe](../REPORT.md#git-f2a0--preparación-del-constructor)
 
 ## Historial hasta F1-C.5h
 
@@ -174,11 +183,12 @@ huellas y la documentación sin repetir la estadística.
    HEAD y árbol frente al traspaso.
 2. Consultar [especificación](SPECIFICATION_1.1.0.md), [decisiones](DECISIONS_1.1.0.md),
    [arquitectura](ARCHITECTURE_1.1.0.md) y [plan](ROADMAP_1.1.0.md).
-3. Consultar el [acta de F1-C](PHASE_F1C_CLOSURE_1.1.0.md) y el inventario
-   externo de F1-C.6. Verificar el código y las pruebas contra la identidad
-   aceptada, y la documentación contra el inventario posterior.
-4. Consultar [Tareas](TASKS_1.1.0.md). La consolidación Git, la publicación
-   y cualquier lote posterior necesitan autorización expresa. La revisión
-   de fecha se mantiene al cerrar F2.
+3. Consultar el [acta de F1-C](PHASE_F1C_CLOSURE_1.1.0.md) y el
+   [cierre F2-A0](PHASE_F2A0_CLOSURE_1.1.0.md). Comparar el árbol
+   con el inventario externo `GIT-F2A0-20261212-b4fb46e` y el código
+   y las pruebas con `b4fb46e`.
+4. Consultar [Tareas](TASKS_1.1.0.md#traspaso-de-f2-a0). La consolidación
+   Git de F2-A0, su publicación y cualquier lote posterior necesitan
+   autorización expresa por operación. Revisar la fecha al cerrar F2.
 
 [Expediente cerrado de 1.0.1](../PHASE_10_CLOSURE.md)

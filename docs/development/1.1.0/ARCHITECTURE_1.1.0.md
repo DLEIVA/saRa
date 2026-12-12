@@ -1,13 +1,13 @@
 # Arquitectura de saRa 1.1.0
 
-F0-D fue ratificada con **PASS condicionado**. La composición nativa y la persistencia se comprobarán en [F1-A](TASKS_1.1.0.md#f1-a-viabilidad-nativa-temprana). El núcleo recibe datos y especificaciones tipadas y devuelve resultados comprobables en R puro. El adaptador R6 integra las APIs públicas de jamovi. JavaScript gestiona la interacción y R valida todas las entradas, incluidas las restauradas de OMV.
+F0-D fue ratificada con **PASS condicionado**. El prototipo de [F1-A](PHASE_F1A_CLOSURE_1.1.0.md) acreditó la composición nativa y la persistencia en su alcance Linux. La viabilidad del constructor definitivo sigue pendiente de F2-A1. El núcleo recibe datos y especificaciones tipadas y devuelve resultados comprobables en R puro. El adaptador R6 integra las APIs públicas de jamovi. JavaScript gestiona la interacción y R valida todas las entradas, incluidas las restauradas de OMV.
 
 ## Contratos
 
 | Componente | Entrada y salida |
 |---|---|
 | Preparación | Datos activos e IDs originales y requisito de columnas → muestra común, y, predictores tipados, índices y motivos de exclusión. Selección incompleta se distingue de datos inválidos. Un dominio inválido de transformación se trata antes de fijar la muestra, con política explícita y sin descartes por bloque. |
-| Términos y bloques | Predictores, referencias y opciones → términos con ID estable y bloques ordenados. Una transformación contiene ID propio, covariable origen, tipo, parámetros y base resultante. Una interacción referencia IDs de componentes, incluida cualquier transformación. Cambiar etiquetas o idioma deja intacta la identidad. Reordenar bloques recalcula la acumulación y valida jerarquía. |
+| Términos y bloques | Predictores, referencias y opciones → términos con ID estable y bloques ordenados. La especificación conserva el ID propio de la transformación, la covariable, el tipo y los parámetros solicitados. La base ajustada pertenece al estado derivado. Una interacción referencia IDs de componentes, incluida cualquier transformación. Cambiar etiquetas o idioma deja intacta la identidad. Reordenar bloques recalcula la acumulación y valida jerarquía. |
 | Diseño | Muestra y términos → X por bloque, mapa término–columnas y parametrización. Conservar niveles, referencias, contrastes, grado, coeficientes ortogonales, nudos y fronteras. Usar símbolos mapeados y operaciones autorizadas con stats y splines. La fórmula mostrada describe el ajuste. Los textos del usuario se interpretan exclusivamente como datos. |
 | Ajuste y estimabilidad | X, y y tolerancia → QR, pivotes, rango r, alias, coeficientes, ajustados, residuos, RSS y n−r. Usar resoluciones triangulares y comprobar contrastes y filas por su pertenencia al espacio fila. Un diseño singular puede producir ajustados únicos y coeficientes individuales no estimables. |
 | Resultados y comparaciones | Ajuste → resultados clásicos, covarianza clásica, varianza residual clásica, covarianza HC solicitada y contrastes identificados por método y df. Proporcionar los grados de libertad aplicables a cada intervalo. Verificar identidad de filas y anidamiento por espacios, incluso si los términos son acumulativos. Mantener el ajuste cuando un diagnóstico o una covarianza resulte indefinido. |
@@ -141,6 +141,25 @@ del valor y permisos técnicos. No sustituir ausencias por cero ni habilitar
 jerarquía en anidamientos aproximados. F3 fija su precisión por procedimiento.
 [Acta y transferencia](PHASE_F1C_CLOSURE_1.1.0.md#transferencia-a-f2f8)
 
+## Contrato de diseño de F2
+
+El [constructor](F2_BUILDER_CONTRACT_1.1.0.md) reconstruye los prefijos
+desde las solicitudes. Conserva IDs, dependencias, procedencias y el mapa
+posicional predictor–concepto–componente–columna. D125 exige comprobar el
+coste antes de expandir o reservar. D118–D122 separan identidad algebraica,
+dominio de las bases y nivel de referencia de la evaluación del rango.
+
+F1-B aporta las filas provisionales y los motivos D61. F2 estabiliza una
+única muestra para los ajustes (D123), reutiliza la parametrización y evalúa
+candidatos por bloque (D124). F1-C recibe X finita, y e IDs alineados
+y evalúa las filas de diseño en las mismas coordenadas. El adaptador
+invalida el estado derivado al cambiar datos, filtro, orden, especificación
+o referencia. Se conservan las [obligaciones de transferencia](PHASE_F1C_CLOSURE_1.1.0.md#transferencia-a-f2f8).
+
+D114 exige separar especificación persistente y estado calculado.
+La representación concreta y P01–P18 requieren ratificación propia.
+Las opciones técnicas siguientes son propuestas para cualificación.
+
 ## Archivos previstos
 
 - `R/regression-design.R` para muestra, especificación y diseño. `R/regression-ols.R` contiene el ajuste QR, las escalas y la geometría efectiva. `R/regression-estimability.R` evalúa funciones lineales y `R/regression-compare.R` verifica la inclusión de espacios y el incremento de ajuste. F3 entrega la inferencia.
@@ -156,7 +175,7 @@ Identidad **saRa::linRegression**, pendiente de implementación y compatibilidad
 | Opciones e IDs | Tipo y comportamiento inicial |
 |---|---|
 | `data`, `dep`, `covs`, `factors`, `caseId`, `orderBy` | Data, Variable o Variables. ID y orden opcionales. |
-| `blocks`, `transforms`, `refLevels`, `intercept`, `hierarchy` | Bloques inicialmente vacíos, transformaciones con registros tipados y referencias Variable/Level. Intercepto y jerarquía activos. `Array<Terms>` es precedente para términos ordinarios. Probar representación de términos transformados con ID propio mediante opciones persistentes Array/Group y controles nativos. |
+| `blocks`, `transforms`, `refLevels`, `intercept`, `hierarchy` | Efectos principales iniciales en el primer bloque según D95, respetando bloques personalizados. Transformaciones tipadas y referencias Variable/Level como propuesta. Intercepto y jerarquía activos. `Array<Terms>` es precedente para términos ordinarios. Probar representación de términos transformados con ID propio mediante opciones persistentes Array/Group y controles nativos. |
 | `confidenceLevel`, `inference`, `hcMethod` | Número inicialmente 95 %, inferencia clásica, HC3 preseleccionado para modo robusto. Controles de comparaciones, estandarización y contribuciones. |
 | `reps`, `seed`, `dwLags`, `dwHolm`, `varianceOrder`, `varianceSplit`, `gqOmit`, `gqAlternative`, `hmcReps`, `hmcSeed` | Réplicas DW 5.000, semilla 123456, cinco retardos, Holm inicialmente desactivado como propuesta. Orden de GQ/HMC por ajustados como propuesta, corte 50 %, parámetros GQ propios y simulaciones HMC inicialmente 5.000. Cada prueba y gráfico cuenta con selección independiente. |
 | `influenceMode`, umbrales C6 | Todos, destacados o por umbrales. |

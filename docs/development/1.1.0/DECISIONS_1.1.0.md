@@ -174,11 +174,92 @@ Los márgenes técnicos 1/16 y 1/32 no determinan precisión inferencial.
 D54 transfiere covarianzas a F3 y D61 transfiere transformaciones a F2.
 [Matriz final de aplicación](PHASE_F1C_CLOSURE_1.1.0.md#matriz-de-cumplimiento-d36d75)
 
+## Ratificación de F2-A0
+
+El 12 de diciembre de 2026 el mantenedor ratificó las 50 decisiones
+D76–D125. D11–D125 suman **115 decisiones adicionales acumuladas**.
+E1–E10 y C1–C9 conservan su ámbito. Se transcriben los textos de
+`DECISIONES_D76_D117.md` y `F2_A0_adenda/DECISIONES_D118_D125.md`
+del expediente `F2-A0-preparation-20261212`.
+
+[Contrato consolidado](F2_BUILDER_CONTRACT_1.1.0.md) ·
+[Cierre de preparación](PHASE_F2A0_CLOSURE_1.1.0.md)
+
+### Diseño general · D76–D93
+
+| ID | Decisión ratificada |
+|---|---|
+| D76 | Mantener la organización visual y el orden relativo de los paneles nativos de jamovi. |
+| D77 | No incorporar un selector de pesos; conservar la advertencia de OLS sin ponderar cuando existan pesos activos. |
+| D78 | Integrar las transformaciones y opciones avanzadas dentro de Model Builder. |
+| D79 | Mostrar los componentes de las bases y distinguir los términos añadidos automáticamente. |
+| D80 | Mostrar una previsualización de los términos que se incorporarán al modelo. |
+| D81 | Permitir eliminar términos dependientes o conservar un término requerido como automático. |
+| D82 | Mantener Reference Levels con codificación dummy predeterminada y evaluar la equivalencia de simple coding. |
+| D83 | Agrupar Assumption Checks según el supuesto estadístico examinado. |
+| D84 | Incorporar un selector de orden de observaciones para los diagnósticos de dependencia. |
+| D85 | Mantener R y R² como medidas de ajuste predeterminadas. |
+| D86 | Incorporar las comparaciones de modelos y la información muestral opcional dentro de Model Fit. |
+| D87 | Seleccionar la covarianza clásica o robusta HC0–HC4 en Model Coefficients. |
+| D88 | Crear un panel independiente de observaciones influyentes. |
+| D89 | Ampliar Estimated Marginal Means para representar efectos lineales y no lineales; valorar las pendientes locales. |
+| D90 | Crear un panel independiente de predicciones para observaciones existentes y perfiles nuevos. |
+| D91 | Permitir seleccionar el modelo acumulado al que corresponden las predicciones y las columnas guardadas. |
+| D92 | Conservar los formatos de tablas, gráficos, notas y referencias nativos, sin señalización automática por colores. |
+| D93 | Mantener las opciones avanzadas plegadas por defecto y activar los resultados adicionales bajo demanda. |
+
+### Constructor · D94–D117
+
+| ID | Decisión ratificada |
+|---|---|
+| D94 | Separar variables originales, transformaciones, términos conceptuales, términos efectivos y columnas de diseño. |
+| D95 | Incorporar inicialmente los predictores como efectos principales del primer bloque; no modificar silenciosamente una estructura de bloques personalizada. |
+| D96 | Crear una biblioteca interna de transformaciones reutilizables sin generar columnas físicas en los datos. |
+| D97 | Ofrecer polinomios ordinarios y ortogonales, con ordinarios como opción predeterminada. |
+| D98 | Permitir centrado explícito opcional en la construcción de polinomios ordinarios, sin centrar automáticamente el motor OLS. |
+| D99 | Ofrecer B-splines y splines cúbicos naturales, excluyendo splines penalizados de esta versión. |
+| D100 | Permitir especificar grados de libertad y, en opciones avanzadas, nudos y fronteras de las bases spline. |
+| D101 | Aplicar marginalidad fuerte por defecto a interacciones convencionales de cualquier orden admitido. |
+| D102 | Aplicar jerarquía entre potencias de polinomios ordinarios e incluir todos los productos requeridos entre bases. |
+| D103 | Tratar las bases ortogonales y spline como unidades funcionales, sin atribuir una jerarquía artificial a los componentes spline. |
+| D104 | Expandir automáticamente las interacciones con factores mediante todos los componentes necesarios de su codificación. |
+| D105 | Distinguir duplicidades exactas, redundancias funcionales y deficiencias de rango numéricas. |
+| D106 | Permitir múltiples transformaciones de una misma variable, informando sobre redundancias sin eliminar términos silenciosamente. |
+| D107 | Conservar identificadores estables y un registro explícito de dependencias y procedencia. |
+| D108 | Previsualizar las consecuencias jerárquicas de la reordenación de bloques antes de aplicar cambios que afecten a términos. |
+| D109 | No eliminar silenciosamente bloques vacíos ni generar contrastes incrementales ficticios. |
+| D110 | Diferenciar la eliminación de una solicitud explícita de la eliminación efectiva de un término requerido. |
+| D111 | Construir las bases dependientes de la muestra sobre la muestra analítica común a todos los bloques. |
+| D112 | Resolver de forma determinista y acotada las exclusiones adicionales derivadas de transformaciones. |
+| D113 | Compartir las parametrizaciones de las transformaciones entre modelos acumulados cuando su especificación sea idéntica. |
+| D114 | Separar la especificación persistente del modelo y el estado calculado derivado del ajuste. |
+| D115 | Conservar los metadatos de términos y columnas necesarios para los contrastes posteriores de F3. |
+| D116 | Preparar una matriz inicial de 40 escenarios de aceptación con oráculos independientes. |
+| D117 | Verificar la viabilidad nativa del constructor y su persistencia mediante API públicas de jamovi antes de consolidar la implementación. |
+
+### Adenda metodológica · D118–D125
+
+| ID | Decisión ratificada |
+|---|---|
+| D118 | Permitir transformaciones matemáticamente construibles, aunque produzcan deficiencia de rango. Rechazar de forma estructurada las bases que no puedan construirse y delegar la evaluación del rango en F1-C. |
+| D119 | Conservar los niveles de referencia seleccionados aunque no estén observados en la muestra analítica. Advertir de su ausencia y evaluar la identificabilidad y estimabilidad sin cambiar silenciosamente la referencia. |
+| D120 | Mantener dummy coding como opción predeterminada e incorporar simple coding únicamente después de verificar su equivalencia con jmv::linReg. |
+| D121 | Separar la especificación automática y manual de nudos spline. Conservar la parametrización y permitir extrapolaciones válidas y estimables con advertencias explícitas. |
+| D122 | Permitir interacciones entre transformaciones de una misma variable. Canonicalizar identidades algebraicas exactas entre potencias compatibles, preservando su procedencia. Advertir de redundancias en otras bases. |
+| D123 | Estabilizar la muestra común mediante exclusión monotónica y determinista. Diferenciar errores individuales de transformación y errores globales de construcción. |
+| D124 | Mantener una muestra común para el ajuste de todos los modelos, pero determinar los candidatos a predicción específicamente para cada bloque acumulado. Excluir las filas filtradas. |
+| D125 | Estimar anticipadamente el tamaño y coste del modelo, incorporar protecciones de recursos y advertencias, y evitar restricciones estadísticas arbitrarias o modificaciones silenciosas de la especificación. |
+
+D116 identifica la matriz inicial. La adenda amplía la aceptación a
+[56 escenarios](../../../audit/f2-a0/MATRIZ_T01_T56.tsv). D114 exige
+separar especificación y cálculo. La representación persistente propuesta
+y P01–P18 siguen pendientes de ratificación específica para F2-A1.
+
 ## Convenciones pendientes de aprobación metodológica
 
 | Fase | Propuesta que debe revisarse antes de implementarse |
 |---|---|
-| F2 | Resolver referencias eliminadas por filtros, factores de un nivel, jerarquía cuando faltan términos inferiores y dominio de transformaciones. La validación productiva de las tolerancias ratificadas de F1-C sigue D60. |
+| F2 | Precisar y probar las entradas spline inválidas (D121), cualificar simple coding (D120) y medir los límites técnicos (D125). Véanse las [cuestiones pendientes](F2_BUILDER_CONTRACT_1.1.0.md#cuestiones-pendientes). |
 | F3 | R = √R² cuando proceda. Contraste global frente al modelo con solo intercepto o frente a predicción cero según el diseño. Propuesta de RMSE residual √(RSS/(n−r)), R² ajustado con n−1 o n en la TSS, AIC/BIC gaussianos con r+1 parámetros. Fijar tratamiento de denominadores nulos. |
 | F3 | Comparar reducido y completo sobre las mismas filas. Propuesta de R² parcial ΔRSS/RSS reducido y semiparcial ΔRSS/TSS. Definir qué familia jerárquica se contrasta cuando un efecto inferior interviene en interacciones. Un incremento nulo de rango no permite el F parcial habitual. |
 | F3 | Contrastar HC0–HC4 con sandwich y cálculos directos. Propuesta de t con n−r df y Wald conjunto dividido por su dimensión, con referencia F aproximada y denominador n−r. Fijar pesos HC, singularidad de covarianza y tratamiento de leverage cercano a uno antes de implementar. |

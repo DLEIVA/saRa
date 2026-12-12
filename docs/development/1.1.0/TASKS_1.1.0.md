@@ -1,8 +1,10 @@
 # Tareas de saRa 1.1.0
 
-**Estado vigente del 12 de diciembre de 2026.** F1-C.6 cerrada con PASS
-técnico. Pendiente de autorización expresa para consolidar en Git. No se
-ha iniciado F2. Los traspasos anteriores registran el alcance de cada lote.
+**Estado vigente del 12 de diciembre de 2026.** F1-C cerrada y publicada
+en `feature/regression` (`b4fb46e`). F2-A0 ratificada. GIT-F2A0 se limita
+a incorporación documental local, referencias reproducibles y expediente
+de revisión. Sin autorización para preparar el índice, confirmar, publicar,
+integrar ni iniciar F2-A1.
 
 F0-A a F0-C cerradas. F0-D ratificada con condiciones. F0-E entregó este expediente. F0-R identificó cuatro incidencias documentales, corregidas en [F0-RF](PHASE_0_CLOSURE_1.1.0.md#revisión-y-corrección-documental). F1–F9 están planificadas. La autorización E10 y la de F0-RF se limitan a documentación. Registrar autorización específica y estado en [Estado](STATUS_1.1.0.md) antes de ejecutar la tarea correspondiente.
 
@@ -86,17 +88,33 @@ F1C4-02, crítico para la disponibilidad de magnitudes por componente.
 | F1-C.5h | Solo F1C5G-01 y pruebas permanentes. | PASS focalizado ratificado. |
 | F1-C.5h-RV | Revalidación exhaustiva del candidato final. | PASS ratificado. Dos corridas y 43 checkpoints completos. |
 | F1-C.5i | Confirmación independiente focalizada. | PASS ratificado. INFO-01 aceptada y trasladada a seguimiento. |
-| F1-C.6 | Cierre formal y documental autorizado. | PASS técnico definitivo. [Acta](PHASE_F1C_CLOSURE_1.1.0.md). Consolidación Git pendiente de autorización posterior. |
+| F1-C.6 | Cierre formal y documental autorizado. | PASS técnico definitivo. [Acta](PHASE_F1C_CLOSURE_1.1.0.md). Consolidada y publicada en `b4fb46e`. |
+
+## Traspaso de F2-A0
+
+El mantenedor ratificó el diseño y autorizó GIT-F2A0. Se entregan
+[contrato](F2_BUILDER_CONTRACT_1.1.0.md), [cierre](PHASE_F2A0_CLOSURE_1.1.0.md),
+[matriz y referencias](VALIDATION_1.1.0.md#referencias-de-f2-a0).
+Revisar el expediente de incorporación local antes de autorizar operaciones Git.
+
+La planificación previa denominaba F2-A a la representación y F2-B a
+las matrices. `PLAN_TRASPASO.md` propone desglosarlas tras el piloto
+en F2-B (representación, expansión y edición), F2-C (bases, muestra,
+matrices y recursos) y F2-D (perfiles, máscaras y metadatos), seguidas
+de F2-E (aceptación y no regresión), F2-F (auditoría y correcciones)
+y F2-G (cierre). La numeración de esos lotes es una propuesta.
+Cada ejecución requiere revisión y autorización propias.
 
 ## Cola de desarrollo
 
 | Tarea y dependencia | Entregable y archivos previstos | Criterio y pruebas focalizadas |
 |---|---|---|
 | F1-B · Tras F1-A. Cerrada en F1-B.5 | Preparación de muestra e identidad de fila en `R/regression-design.R`. | 627/627 aserciones y 36/36 grupos en R, aceptados por el mantenedor. |
-| F1-C · Cerrada técnicamente en F1-C.6 | Motor OLS, estimabilidad y comparación en R puro. | [Aceptación técnica](F1C_ACCEPTANCE_1.1.0.md#aceptación-final-de-f1-c6). Sin autorización de commit, push ni integración. |
-| F2-A0 · Antes de F2-A | Diseñar y someter a aceptación del mantenedor el constructor definitivo según D11–D25 y C2. | Especificación de controles, marginalidad, interacciones, edición, reordenación atómica, dependencias, modo avanzado, identidades y persistencia. Acordar equivalencia con jmv y presentación EN/ES/CA. |
-| F2-A · F2-A0 aceptada, F1-A y F1-C | Representación de bloques, transformaciones, jerarquía, referencias e IDs en `R/regression-design.R`; contrato de opciones. | Interacciones de orden superior, X/X²/X³ en bloques e identidades que sobreviven a ediciones. |
-| F2-B · F2-A | Matrices y parametrización reusable en `R/regression-design.R`. | Paridad de bases y diseño con R, interacciones, ausencia de intercepto, referencias modificadas y anidamiento por espacios. Cierre formal de F2 y reestimación. |
+| F1-C · Cerrada técnicamente en F1-C.6 | Motor OLS, estimabilidad y comparación en R puro. | [Aceptación técnica](F1C_ACCEPTANCE_1.1.0.md#aceptación-final-de-f1-c6). Publicada en `b4fb46e`. |
+| F2-A0 · Cerrada | Diseño de C2, D11–D25 y D76–D125. | PASS de preparación funcional y metodológica. 42 referencias parciales para 56 escenarios. |
+| F2-A1 · Tras F2-A0 y autorización específica | Inventario preliminar preparado. Piloto nativo aislado pendiente. P01–P18 y la representación persistente propuesta requieren ratificación específica. | Cualificar controles, edición atómica, IDs, previsualización, OMV y traducciones por API públicas. Documentar límites y alternativas para revisión del mantenedor. |
+| Constructor · Tras F1-A/B/C, cualificación de F2-A1 y autorización | Representación, opciones, referencias, jerarquía, bases, matrices y perfiles en el núcleo de diseño. | Completar referencias pendientes antes del comportamiento correspondiente. Verificar edición, interacciones, intercepto opcional, parametrización, muestra y anidamiento por espacios. |
+| Aceptación y cierre de F2 · Tras implementación | Matriz completa, comparación D18, no regresión F1-B/F1-C, auditoría y revisión de calendario. | T01–T56 con adaptador independiente. Distinguir resultados de R y validación nativa F6/F8. |
 | F3-A · F2 | Ajuste, IC clásico, contribuciones y contrastes, `R/regression-fit.R` y pruebas del núcleo. | lm, ajustes reducidos explícitos, anova, confint, AIC/BIC. Comparar únicamente sobre filas y espacios compatibles. |
 | F3-B · F3-A | HC0–HC4, contrastes robustos y [contrato de predicción C9](ARCHITECTURE_1.1.0.md#predicción-e-intervalos). | sandwich y cálculo independiente con diseños de referencia, leverage extremo y singularidad. Aproximaciones t y F identificadas. Verificar que la inferencia conserva la covarianza clásica, la varianza residual clásica y los df aplicables cuando se solicita HC. |
 | F4-A · F2 | RESET, normalidad, BP y Koenker como procedimientos generales de homoscedasticidad, GQ como opción adicional y colinealidad, `R/regression-diagnostics.R`. | Oráculos por método, orden y corte explícitos. Verificar límites de muestra, grados de libertad y ajuste degenerado. Entregar la [documentación metodológica de F4](VALIDATION_1.1.0.md#documentación-metodológica-de-f4) para los contrastes de F4-A. |

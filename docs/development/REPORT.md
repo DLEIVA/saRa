@@ -1,5 +1,41 @@
 # Latest technical report
 
+## GIT-F2A0 — Preparación del constructor
+
+**12 de diciembre de 2026 · PASS de incorporación documental local.**
+En `feature/regression`, HEAD, `origin/feature/regression` y remoto
+coinciden en `b4fb46ed95996f8f6bbd42851b57d78360a58c07`. F1-C quedó
+definitivamente cerrada, consolidada y publicada en ese commit. El árbol
+inicial estaba limpio salvo el ignorado preexistente `R/.Rhistory`.
+Se verificó la identidad de los 38 archivos de R y los 75 archivos de
+pruebas, incluidas las diez suites F1-B/F1-C. No se repitieron sus campañas.
+
+El expediente `F2-A0-preparation-20261212` y la copia local coinciden.
+Pasaron 24/24 huellas finales. Se incorporaron literalmente D76–D125
+(50 decisiones, 115 acumuladas D11–D125), el contrato con su adenda,
+la matriz T01–T56 y los dos scripts vigentes. Git 2.34.1, Python 3.13.9,
+GNU coreutils 8.32 y R 4.6.2.
+
+Se reprodujo el FAIL histórico de v1 en T06. Con el comparador v2
+a `1e-9` pasaron 27/27 referencias originales y con la adenda 15/15.
+Dos ejecuciones por batería produjeron RDS idénticos entre sí y a los
+archivados. Las 42/42 referencias parciales cubren preliminarmente el
+75 % de los 56 escenarios. Faltan T14, T21–T29, T38–T40 y T45.
+
+F2-A0 obtiene PASS de preparación funcional y metodológica. Siguen
+pendientes la cualificación F2-A1, la implementación, los 56 cotejos
+productivos y la aceptación integrada en jamovi. El inventario tecnológico
+preliminar está preparado. El piloto sigue sin ejecutar y P01–P18 y
+la representación propuesta requieren ratificación específica.
+
+`GIT-F2A0-20261212-b4fb46e` conserva la evidencia externa para revisión
+antes de cualquier operación de consolidación o publicación.
+[Contrato](1.1.0/F2_BUILDER_CONTRACT_1.1.0.md) ·
+[Cierre y huellas](1.1.0/PHASE_F2A0_CLOSURE_1.1.0.md) ·
+[Reproducción](1.1.0/VALIDATION_1.1.0.md#referencias-de-f2-a0)
+
+Los estados de Git y autorizaciones que siguen corresponden a cada entrega.
+
 ## F1-C.6 — Cierre técnico del motor OLS
 
 **PASS definitivo en R puro, 12 de diciembre de 2026.** El mantenedor

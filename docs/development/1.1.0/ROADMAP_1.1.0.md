@@ -3,7 +3,7 @@
 | Fase | Entrega | Horas técnicas combinadas |
 |---|---|---:|
 | F1 | Viabilidad nativa temprana, muestra común, QR y estimabilidad. | 8–12 |
-| F2 | Diseño y aceptación previa del constructor en F2-A0, constructor, transformaciones por bloque, matrices y parametrización. | 12–18 |
+| F2 | Preparación F2-A0, viabilidad F2-A1, constructor, transformaciones por bloque, matrices, parametrización y aceptación T01–T56. | 12–18 |
 | F3 | Ajuste, comparaciones, inferencia clásica y HC0–HC4. | 10–16 |
 | F4 | Diagnósticos y simulaciones, incluidos HMC histórico, DW y ACF. | 14–22 |
 | F5 | Influencia, gráficos, predicción C9 y efectos ajustados. | 18–30 |
@@ -18,8 +18,14 @@ F1-A está cerrada para el prototipo Linux y F1-B está cerrada en R puro.
 F1-C está cerrada técnicamente en R puro. El mantenedor ratificó 5h,
 5h-RV y 5i y aceptó INFO-01. El [acta F1-C.6](PHASE_F1C_CLOSURE_1.1.0.md)
 conserva los FAIL de 3, 4, 5d, 5e y 5g y sus resoluciones posteriores.
-La consolidación Git está pendiente de autorización. F2 mantiene sus
-dependencias y requiere autorización propia. [Tareas](TASKS_1.1.0.md#cola-de-desarrollo)
+F1-C quedó consolidada y publicada en `feature/regression` (`b4fb46e`).
+
+[F2-A0](PHASE_F2A0_CLOSURE_1.1.0.md) tiene PASS de preparación funcional
+y metodológica. La incorporación documental es local. Antes de implementar
+el constructor se requiere revisar, autorizar y cualificar el piloto
+nativo F2-A1 (D117). Solo está preparado el inventario preliminar.
+La aceptación de los 56 escenarios y la integración nativa siguen
+pendientes. [Dependencias y propuestas](TASKS_1.1.0.md#traspaso-de-f2-a0)
 
 Ruta crítica: F1-A validó la interacción y el guardado; F1-B/C y F2 fijan muestra, diseño y estimabilidad; F3 entrega inferencia a F5; F6 integra los contratos aprobados; F7–F9 estabilizan, cualifican y publican. F4 puede avanzar tras F2 y las aprobaciones de sus métodos. El detalle de dependencias y aceptación está en [Tareas](TASKS_1.1.0.md).
 
