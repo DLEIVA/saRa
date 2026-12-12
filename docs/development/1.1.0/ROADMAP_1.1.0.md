@@ -13,7 +13,13 @@
 | F9 | Auditoría y publicación tras autorización. | 5–9 |
 | Total | Estimación F0-D, conservada en F0-E. | 93–151 |
 
-F1-A está cerrada para el prototipo Linux. [Cierre y seguimiento](PHASE_F1A_CLOSURE_1.1.0.md). F1-B es el siguiente paso y requiere autorización.
+F1-A está cerrada para el prototipo Linux y F1-B está cerrada en R puro.
+[Cierre F1-A](PHASE_F1A_CLOSURE_1.1.0.md) · [Cierre F1-B](PHASE_F1B_CLOSURE_1.1.0.md)
+F1-C está cerrada técnicamente en R puro. El mantenedor ratificó 5h,
+5h-RV y 5i y aceptó INFO-01. El [acta F1-C.6](PHASE_F1C_CLOSURE_1.1.0.md)
+conserva los FAIL de 3, 4, 5d, 5e y 5g y sus resoluciones posteriores.
+La consolidación Git está pendiente de autorización. F2 mantiene sus
+dependencias y requiere autorización propia. [Tareas](TASKS_1.1.0.md#cola-de-desarrollo)
 
 Ruta crítica: F1-A validó la interacción y el guardado; F1-B/C y F2 fijan muestra, diseño y estimabilidad; F3 entrega inferencia a F5; F6 integra los contratos aprobados; F7–F9 estabilizan, cualifican y publican. F4 puede avanzar tras F2 y las aprobaciones de sus métodos. El detalle de dependencias y aceptación está en [Tareas](TASKS_1.1.0.md).
 

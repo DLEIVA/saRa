@@ -127,6 +127,113 @@ lo que se reutilizó su evidencia. F1-B.5 consolidó el cierre en
 
 ## Aceptación productiva de F1-C
 
+La [matriz F1-C.0](F1C_ACCEPTANCE_1.1.0.md) especifica las aserciones
+de C01–C32 y D59, la construcción del oráculo SVD independiente y
+la adjudicación de discrepancias. Su sondeo focalizado es evidencia
+de diseño. F1-C.1 verifica el ajuste, los degenerados y la geometría
+básica. F1-C.2 aporta pruebas focalizadas de evaluación, espacios efectivos,
+comparación geométrica y pérdidas representacionales. La aceptación
+amplia se ejecutó en F1-C.3 por duplicado con arnés externo y oráculo
+SVD normalizado independiente. Los resultados deterministas coinciden
+byte a byte. F1-C.3 obtuvo FAIL y dejó la aceptación abierta en ese lote.
+[Resultados y discrepancias](../REPORT.md#f1-c3--aceptación-estadística-del-motor-ols)
+
+F1-C.5a valida de forma focalizada D72 y D74 sobre el ajuste. Los oráculos
+analíticos se fijan en `PRESUPUESTOS.md` del expediente F1-C.5a. La
+deficiencia de rango se comprueba manteniendo los pivotes D62. Distinguir
+una recuperación analítica de la protección por `precision_insufficient`.
+Las tres suites históricas se ejecutan sin modificaciones. La nueva
+adjudicación QR–SVD, C01–C32 y D59 se reservan para F1-C.5d.
+[Protocolo focalizado y resultados](../REPORT.md#f1-c5a--resolución-numérica-por-componente)
+
+F1-C.5b contrasta productos compensados, propagación por componente y
+esquema de ajustes mediante referencias predeclaradas. Repite las 2275
+aserciones previas y añade 252 focalizadas. F1-C.5e auditará si los
+márgenes de resolución local bastan para usos específicos de F3–F5.
+[Resultados de F1-C.5b](../REPORT.md#f1-c5b--productos-y-estados-numéricos)
+
+F1-C.5c reproduce 128 casos E2 de F1-C.3 y 11 de F1-C.4, los ceros
+espurios y las rectas inclinadas sobre F1-C.4, F1-C.5b y F1-C.5c.
+El expediente preserva los presupuestos previos y referencias
+racionales, documenta las expectativas actualizadas y registra las
+2527 aserciones históricas, las 1457 nuevas y el sondeo ordinario.
+[Resultados de F1-C.5c](../REPORT.md#f1-c5c--resolución-de-comparaciones-entre-modelos)
+
+F1-C.5d conserva el FAIL de F1-C.3 y repite sus 2142 aserciones,
+incluida la adenda. La aceptación actual obtiene 2108/2142 tras
+adjudicar D71 y los dos estados antiguos de E1. D59 pasa 96/96 y 66/66.
+Las 3984 aserciones focalizadas y 226 controles independientes de
+recintos pasan. Los fallos de disponibilidad de C17, C18, C28 y
+consultas nulas del nuevo barrido impiden la aceptación estadística.
+Las dos corridas y la copia exacta se conservan en el expediente de
+Dropbox. [Informe](../REPORT.md#f1-c5d--revalidación-estadística-exhaustiva)
+
+F1-C.5d-R repite C17, C18, C28, el complemento con residuo positivo,
+las seis consultas D71 y los controles focalizados de hallazgos y
+recintos. Pasan 420/420 del subconjunto y 226/226 recintos, junto con
+3984/3984 aserciones históricas y 331/331 nuevas. La siguiente
+cualificación exhaustiva se tramita como F1-C.5d-RV.
+[Informe](../REPORT.md#f1-c5d-r--certificación-de-ceros-en-diseños-ordinarios)
+
+En F1-C.5d-RV las dos ejecuciones completas dan 1702/1702 en C01–C32,
+96/96 y 66/66 en D59, y 275/278 en los controles restantes bajo el
+criterio histórico. Las tres adjudicaciones predeclaradas elevan este
+último resultado a 278/278. D71 verifica 1164/1164 controles de rectas
+y 198/198 de C11. Pasan 226/226 controles de recintos y 4315/4315
+aserciones permanentes en 57 grupos, con cero fallos, errores, avisos
+y omisiones. Los 55 archivos de cada corrida coinciden byte a byte.
+[Informe](../REPORT.md#f1-c5d-rv--aceptación-exhaustiva-del-candidato-corregido)
+
+En F1-C.5f-A se conserva el oráculo de F1-C.5e y se cotejan por clave
+los 991 predicados originales. Las ocho cotas QR que el oráculo deja
+de emitir tras recuperar el ajuste se verifican antes de la reconstrucción.
+Las dos nuevas cotas de gamma se registran aparte. La confirmación
+dirigida comprueba por separado la referencia racional para el diseño
+original y para B. `test-regression-projection-certificates.R` añade
+1143 aserciones. La selección de RV incluye C17, C18, C28, los 40
+resultados recuperados, D71, hallazgos y recintos. El candidato B se revalidó posteriormente en F1-C.5f-RV.
+[Informe](../REPORT.md#f1-c5f-a--certificación-de-proyecciones-y-ceros-ordinarios)
+
+En F1-C.5f-B se repiten los controles de A. La suite
+`test-regression-representation.R` añade 631 aserciones de energía,
+normalización subnormal y estructura QR. El oráculo externo comprueba
+149 casos adicionales con fracciones sobre entradas binarias. Los
+empates se resuelven al par y se exigen clasificaciones independientes
+de RSS y de su cociente por df. El radio de amplitud se comprueba antes
+de materializar la energía. Los nueve fallos de A deben pasar sin perder
+ninguna clave ni habilitar inferencia con cantidades ausentes.
+[Informe](../REPORT.md#f1-c5f-b--representación-residual-respuestas-subnormales-y-qr)
+
+### Pruebas permanentes de F1-C
+
+El mantenedor ratificó los PASS de 5h, 5h-RV y 5i y aceptó INFO-01.
+La tabla registra una corrida de 5h-RV. La segunda coincide por grupo
+y archivo. Las diez suites de `tests/testthat/` se ejecutaron sin fallos,
+errores, advertencias ni omisiones. La de diseño procede de F1-B.
+
+| Archivo | Grupos | Aciertos |
+|---|---:|---:|
+| `test-regression-design.R` | 9 | 157 |
+| `test-regression-ols.R` | 8 | 373 |
+| `test-regression-estimability.R` | 10 | 132 |
+| `test-regression-resolution.R` | 9 | 1613 |
+| `test-regression-product-resolution.R` | 8 | 252 |
+| `test-regression-comparison-resolution.R` | 7 | 1457 |
+| `test-regression-zero-certification.R` | 6 | 331 |
+| `test-regression-projection-certificates.R` | 5 | 1143 |
+| `test-regression-representation.R` | 4 | 631 |
+| `test-regression-comparison-cells.R` | 5 | 338 |
+| **Total por corrida** | **71** | **6427** |
+
+La [aceptación final](F1C_ACCEPTANCE_1.1.0.md#aceptación-final-de-f1-c6)
+distingue las 2142 posiciones de las expectativas permanentes. El control
+independiente 5i verificó 73 comparaciones, 219 recintos, 120 fracciones,
+95 evaluaciones de 59 sondas, el bloqueo de 34 aproximadas y 23 rechazos
+deliberados. F1-C.6 verificó identidad y consistencia documental. Los
+expedientes externos conservan logs, referencias, capturas y manifiestos.
+
+### Regresión y cualificación posteriores
+
 Repetir C01–C32 con oráculo SVD normalizado independiente y los experimentos
 D59 como regresiones. Contrastar rango, ajuste, residuos, RSS, grados de
 libertad, estimabilidad de contrastes y perfiles, e identificabilidad.

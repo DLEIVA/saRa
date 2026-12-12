@@ -74,7 +74,7 @@ Cada intervalo usa su referencia y grados de libertad aprobados al nivel solicit
 
 Entrada finita de diseño X, respuesta e IDs alineados. El motor conserva las
 filas y el intercepto recibido. Aplicar QR revelador de rango con pivoteo,
-con tolerancia provisional `1e-7` sin control de usuario. Normalizar cada
+con tolerancia interna `1e-7` ensayada en F1-C sin control de usuario. Normalizar cada
 columna por máximo absoluto seguido de norma L2 del vector escalado, con
 factores separados para evitar desbordamiento y factor uno para columnas
 nulas. Conservar el centrado del diseño original. Evitar la inversión
@@ -100,10 +100,50 @@ de ausencia de grados de libertad. Para bloques, comprobar respuesta,
 filas, orden y anidamiento efectivo. Usar diferencia de rangos y expresar
 explícitamente casos sin F o p por contraste o denominador degenerado.
 [F1-C y su aceptación productiva](VALIDATION_1.1.0.md#aceptación-productiva-de-f1-c).
+El [contrato F1-C](F1C_OLS_CONTRACT_1.1.0.md) documenta la interfaz
+implementada de ajuste, la representación efectiva y el traspaso a F2–F5.
+D62–D65 completan la política. F1-C.1 implementa D62 y D64. F1-C.2
+entrega la evaluación D63 y las comparaciones efectivas de D65.
+[Ratificación](F1C_RATIFICATION_1.1.0.md)
+
+F1-C.5a añade certificación local tras el QR. Se comprueba la factorización
+de las columnas retenidas y la resolución de efectos, coeficientes,
+ajustados, residuos y energía residual. Cuando los soportes retenidos son
+disjuntos, una proyección directa sobre esas mismas columnas recupera
+cantidades afectadas mediante expansiones. D66–D75 delimitan la resolución, la comparación y el consumo. [Contrato de resolución](F1C_OLS_CONTRACT_1.1.0.md#11-resolución-por-componente-d72-y-d74)
+
+F1-C.5b extiende las expansiones a los productos de proyección y
+evaluación puntual. El diseño original determina los bloques que
+pueden verse afectados por una pérdida. Las interfaces validan el
+esquema por llamada antes de procesar un lote. F3–F5 conservan la
+distinción entre estimabilidad, disponibilidad y representabilidad.
+[Productos y estados](F1C_OLS_CONTRACT_1.1.0.md#12-productos-y-propagación-d72d75)
+
+F1-C.5c conserva el diseño original retenido y la cota del proyector
+en la base interna de comparación. Verifica la amplitud incremental y
+expone la ganancia proyectada, la corrección geométrica y la diferencia
+efectiva con recintos separados. F3 consulta por separado la
+elegibilidad del numerador y la disponibilidad de varianza residual.
+[Contrato de comparación](F1C_OLS_CONTRACT_1.1.0.md#9-comparación-efectiva-d65d70)
+
+### Motor aceptado en F1-C.6
+
+El ajuste conserva J y las filas efectivas del QR, los factores de escala
+y las partes corregidas. La consulta proyecta en ese mismo espacio fila.
+D75 valida la estructura al entrar en la consulta o comparación. Los
+certificados diádicos y racionales son acotados. El motor puede acreditar
+una ganancia aun cuando la pendiente o una RSS no estén disponibles.
+
+La comparación conserva numeradores y divisores hasta resolver la celda
+subnormal. Calcula la diferencia efectiva antes del redondeo de sus
+sumandos. El adaptador debe distinguir resolución interna, disponibilidad
+del valor y permisos técnicos. No sustituir ausencias por cero ni habilitar
+jerarquía en anidamientos aproximados. F3 fija su precisión por procedimiento.
+[Acta y transferencia](PHASE_F1C_CLOSURE_1.1.0.md#transferencia-a-f2f8)
 
 ## Archivos previstos
 
-- `R/regression-design.R` para muestra, especificación y diseño. `R/regression-fit.R` para QR, estimabilidad e inferencia. Separar la inferencia cuando el tamaño lo justifique.
+- `R/regression-design.R` para muestra, especificación y diseño. `R/regression-ols.R` contiene el ajuste QR, las escalas y la geometría efectiva. `R/regression-estimability.R` evalúa funciones lineales y `R/regression-compare.R` verifica la inclusión de espacios y el incremento de ajuste. F3 entrega la inferencia.
 - `R/regression-diagnostics.R` y `R/regression-simulation.R` para diagnósticos, influencia numérica y simulación.
 - `R/regression-prediction.R` y `R/regression-plots.R` para predicciones, efectos y gráficos.
 - `R/linregression.b.R` para el adaptador y `R/linregression.h.R` para la cabecera generada. `jamovi/linregression.a.yaml`, `jamovi/linregression.r.yaml`, `jamovi/linregression.u.yaml` y `jamovi/js/linregression.js` para opciones, resultados, interfaz y eventos.

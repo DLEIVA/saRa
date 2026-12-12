@@ -1,5 +1,24 @@
 # Estado de saRa 1.1.0
 
+## Estado vigente · 12 de diciembre de 2026
+
+**F1-C cerrada técnicamente con PASS definitivo en R puro. Consolidación
+Git pendiente de autorización expresa.** El mantenedor ratificó 5h,
+5h-RV y 5i, aceptó INFO-01 de 5i y autorizó el cierre documental F1-C.6.
+La aceptación abarca el candidato local sobre
+`4f1983c2f2de03b21ddff4625f1d8cf82cfb943b` en `feature/regression`.
+El código y las pruebas conservan la identidad de las 354 entradas
+verificadas antes de actualizar la documentación. No se ha incorporado
+el expediente F2-A0 ni iniciado F2-A1.
+
+[Acta y seguimiento](PHASE_F1C_CLOSURE_1.1.0.md) ·
+[Aceptación](F1C_ACCEPTANCE_1.1.0.md#aceptación-final-de-f1-c6) ·
+[Informe](../REPORT.md#f1-c6--cierre-técnico-del-motor-ols)
+
+## Historial hasta F1-C.5h
+
+Los estados y autorizaciones siguientes corresponden a cada entrega en su fecha.
+
 **11 de diciembre de 2026.** Rama `feature/regression`, línea base funcional
 `7a19230cc6533e07d1911bd227f31f29b16dbe9a` y base de F1-A
 `77c3dbe445464a7a40e3aaefdccfd993659b6cc5`. Fase 0 cerrada documentalmente.
@@ -26,6 +45,128 @@ consolidación en `feature/regression`. INFO-01, F1A-01 y F1A-02
 quedan en F6/F8. F1A-03 y D17 quedan en el diseño posterior.
 [Cierre F1-B](PHASE_F1B_CLOSURE_1.1.0.md)
 
+**12 de diciembre de 2026 · F1-C.0 entregada.** El mantenedor autorizó
+especificación y diseño sobre `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`.
+El contrato, la matriz C01–C32 y el sondeo focalizado quedan para revisión.
+[Contrato](F1C_OLS_CONTRACT_1.1.0.md)
+
+**12 de diciembre de 2026 · F1-C.1 implementada y verificada.** El
+mantenedor ratificó las propuestas de F1-C.0 como D62–D65 y autorizó el
+ajuste OLS en R puro sobre la misma base, con las modificaciones
+documentales de F1-C.0 en el árbol. El motor y la comprobación de F1-B
+pasaron 373/373 y 157/157 aserciones focalizadas, respectivamente.
+[Ratificación](F1C_RATIFICATION_1.1.0.md) · [Informe](../REPORT.md#f1-c1--motor-ols-con-qr)
+
+**12 de diciembre de 2026 · F1-C.2 implementada y verificada.** El
+mantenedor aceptó F1-C.0 y F1-C.1 y autorizó F1-C.2 sobre el mismo HEAD.
+La evaluación D63 y la comparación D65 pasan 132/132 aserciones
+focalizadas. Los filtros de no regresión pasan 373/373 para el motor
+OLS y 157/157 para F1-B.
+[Informe](../REPORT.md#f1-c2--estimabilidad-y-comparación-efectiva)
+
+**12 de diciembre de 2026 · F1-C.3 ejecutada, veredicto FAIL.**
+F1-C.0–F1-C.2 fueron revisadas por el mantenedor, que autorizó F1-C.3
+sobre el candidato local identificado. C01–C32, D59 y los tres filtros
+de no regresión pasan. Se conservan un incumplimiento del presupuesto
+QR/SVD en el barrido limítrofe y la pérdida de una mejora geométrica
+positiva en D65. El motor y las pruebas aceptadas se conservan con sus
+huellas. F1-C sigue abierta.
+[Informe](../REPORT.md#f1-c3--aceptación-estadística-del-motor-ols)
+
+**12 de diciembre de 2026 · F1-C.4 auditada y F1-C.5a entregada.** La
+auditoría independiente mantuvo el FAIL y clasificó F1C4-02 como
+crítico. El mantenedor ratificó D66–D75 y autorizó F1-C.5a. La
+corrección recupera A1 y A2, y bloquea selectivamente magnitudes
+sin resolución acreditada. Pasaron 1613 aserciones nuevas y 662
+históricas, sin cambios de expectativas. El mantenedor aceptó el PASS
+focalizado de F1-C.5a. [Informe
+F1-C.5a](../REPORT.md#f1-c5a--resolución-numérica-por-componente)
+
+**12 de diciembre de 2026 · F1-C.5b entregada para revisión.** Se
+compensaron los residuos de producto en la evaluación, se propagaron
+pérdidas del diseño original y se validaron las estructuras internas.
+Pasaron 2275 aserciones previas y 252 nuevas. Los cambios siguen
+locales en `feature/regression`. F1-C.5c requiere autorización
+específica. [Informe F1-C.5b](../REPORT.md#f1-c5b--productos-y-estados-numéricos)
+
+**12 de diciembre de 2026 · F1-C.5c entregada con PASS focalizado.**
+El mantenedor aceptó F1-C.5b y autorizó este lote. En el árbol local
+basado en `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b` se recuperaron las
+139 ganancias de 0,5 de ambos barridos, se certificaron los ceros
+espurios de la auditoría y se separaron la ganancia y la diferencia
+efectiva de RSS en el anidamiento aproximado. Pasaron 2527 aserciones
+históricas y 1457 nuevas. F1-C sigue abierta y F1-C.5d requiere
+autorización expresa.
+[Informe](../REPORT.md#f1-c5c--resolución-de-comparaciones-entre-modelos)
+
+**12 de diciembre de 2026 · F1-C.5d ejecutada, veredicto FAIL.**
+El mantenedor aceptó F1-C.5c y autorizó la revalidación exhaustiva del
+mismo candidato. D71 valida la geometría propia de F1C3-02 y D59 pasa
+96/96 y 66/66. C01–C32 dan 29/32 escenarios aprobados. C17, C18 y C28
+concentran 34 incumplimientos por pérdida de disponibilidad. Seis
+consultas estimables de valor cero del barrido de corte quedan además
+sin resultado puntual. Las dos corridas deterministas coinciden byte a
+byte y las seis suites focalizadas pasan 3984/3984. El candidato conserva
+sus huellas y F1-C sigue abierta. Se recomienda resolver la disponibilidad
+ordinaria y repetir la aceptación antes de autorizar F1-C.5e.
+[Informe](../REPORT.md#f1-c5d--revalidación-estadística-exhaustiva)
+
+**12 de diciembre de 2026 · F1-C.5d-R entregada con PASS focalizado.**
+Se recuperaron los 34 incumplimientos de C17, C18 y C28 y las seis
+consultas estimables nulas de D71. C28 conserva disponibilidad del cero
+incremental con varianza residual 16,8. Pasaron 3984/3984 aserciones
+históricas, 331/331 nuevas, 420/420 del subconjunto de aceptación y
+226/226 controles de recintos. F1-C.5d conserva su veredicto histórico,
+F1-C sigue abierta y F1-C.5d-RV requiere autorización expresa.
+[Informe](../REPORT.md#f1-c5d-r--certificación-de-ceros-en-diseños-ordinarios)
+
+**12 de diciembre de 2026 · F1-C.5d-RV ejecutada con PASS estadístico.**
+Tras aceptar el PASS focalizado de F1-C.5d-R, el mantenedor autorizó
+la revalidación exhaustiva. Las dos corridas del candidato sobre
+`4f1983c` coinciden en los 55 archivos. Pasan 32/32 escenarios y
+2142/2142 aserciones ratificadas, con 2139/2142 bajo el criterio
+histórico. Se confirman las 40 recuperaciones, 226/226 controles de
+recintos y 4315/4315 aserciones permanentes. F1-C sigue abierta.
+Quedan pendientes la revisión del mantenedor y la autorización
+específica de F1-C.5e.
+[Informe](../REPORT.md#f1-c5d-rv--aceptación-exhaustiva-del-candidato-corregido)
+
+**12 de diciembre de 2026 · PASS exclusivo de F1-C.5f-A.** La auditoría
+independiente F1-C.5e obtuvo FAIL sobre el candidato local de F1-C.5d-RV.
+El mantenedor autorizó únicamente F1C5E-01 y 02. La corrección sobre
+`4f1983c` resuelve los 25 predicados HIGH y conserva las 40 recuperaciones
+de RV. Pasan 4315 aserciones históricas y 1143 nuevas. Persisten los nueve
+incumplimientos de F1C5E-03 a 05. F1-C sigue abierta y el candidato
+permanece sin consolidar. Pendiente de revisión expresa antes de otro lote.
+[Informe](../REPORT.md#f1-c5f-a--certificación-de-proyecciones-y-ceros-ordinarios)
+
+**12 de diciembre de 2026 · PASS exclusivo de F1-C.5f-B.** El mantenedor
+aceptó A para los dos HIGH y autorizó solo F1C5E-03 a 05. Se verificaron
+las 352 huellas de A sobre `4f1983c` y se reprodujeron los nueve fallos.
+El candidato local resuelve los nueve y conserva los 982 aciertos previos.
+Pasan 5458 aserciones históricas y 631 nuevas. F1-C sigue abierta.
+Pendiente de revisión expresa del mantenedor. Sin consolidar ni iniciar
+F1-C.5f-RV, F1-C.5g, F1-C.6 o F2.
+[Informe](../REPORT.md#f1-c5f-b--representación-residual-respuestas-subnormales-y-qr)
+
+**12 de diciembre de 2026 · PASS exclusivo de F1-C.5h.** El mantenedor
+ratificó F1-C.5f-RV y el hallazgo HIGH de F1-C.5g. Autorizó solo
+F1C5G-01 y sus pruebas. Los siete casos se reprodujeron sobre B.
+Seis publican ahora la celda correcta y uno queda protegido en QR.
+Se conservan los recintos y la resolución geométrica. El candidato local
+sigue sin consolidar sobre `4f1983c`. F1-C sigue abierta y pendiente de
+revisión. Sin iniciar F1-C.5h-RV, F1-C.5i, F1-C.6 ni F2.
+[Informe](../REPORT.md#f1-c5h--representación-subnormal-en-comparaciones)
+
+## Revalidación y cierre
+
+El PASS de 5h-RV conserva 2139/2142 literales y 2142/2142 ratificadas,
+6427/6427 aserciones permanentes y 991/991 predicados de 5e. Las dos
+corridas coinciden en los 162 archivos. El PASS de 5i confirma los siete
+testigos y las dos protecciones QR adicionales. La revisión final registra
+una INFO aceptada y ningún otro hallazgo pendiente. F1-C.6 verificó las
+huellas y la documentación sin repetir la estadística.
+
 ## Retomar desde otra sesión
 
 1. Leer [instrucciones](../../../AGENTS.md), el [cierre F0](PHASE_0_CLOSURE_1.1.0.md)
@@ -33,10 +174,11 @@ quedan en F6/F8. F1A-03 y D17 quedan en el diseño posterior.
    HEAD y árbol frente al traspaso.
 2. Consultar [especificación](SPECIFICATION_1.1.0.md), [decisiones](DECISIONS_1.1.0.md),
    [arquitectura](ARCHITECTURE_1.1.0.md) y [plan](ROADMAP_1.1.0.md).
-3. Consultar el cierre de F1-B y esperar autorización independiente
-   antes de iniciar F1-C.
-
-F1-C, las operaciones de publicación y los cambios de dependencias requieren
-autorización propia. La revisión de fecha se realiza al cerrar F2.
+3. Consultar el [acta de F1-C](PHASE_F1C_CLOSURE_1.1.0.md) y el inventario
+   externo de F1-C.6. Verificar el código y las pruebas contra la identidad
+   aceptada, y la documentación contra el inventario posterior.
+4. Consultar [Tareas](TASKS_1.1.0.md). La consolidación Git, la publicación
+   y cualquier lote posterior necesitan autorización expresa. La revisión
+   de fecha se mantiene al cerrar F2.
 
 [Expediente cerrado de 1.0.1](../PHASE_10_CLOSURE.md)

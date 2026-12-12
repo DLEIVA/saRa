@@ -1,5 +1,9 @@
 # Tareas de saRa 1.1.0
 
+**Estado vigente del 12 de diciembre de 2026.** F1-C.6 cerrada con PASS
+técnico. Pendiente de autorización expresa para consolidar en Git. No se
+ha iniciado F2. Los traspasos anteriores registran el alcance de cada lote.
+
 F0-A a F0-C cerradas. F0-D ratificada con condiciones. F0-E entregó este expediente. F0-R identificó cuatro incidencias documentales, corregidas en [F0-RF](PHASE_0_CLOSURE_1.1.0.md#revisión-y-corrección-documental). F1–F9 están planificadas. La autorización E10 y la de F0-RF se limitan a documentación. Registrar autorización específica y estado en [Estado](STATUS_1.1.0.md) antes de ejecutar la tarea correspondiente.
 
 ## F1-A. Viabilidad nativa temprana
@@ -41,12 +45,55 @@ INFO-01, F1A-01 y F1A-02, y la cualificación nativa de mapeo, Output y
 pesos quedan en F6/F8. F1A-03 y D17 siguen en el diseño posterior.
 [Cierre](PHASE_F1B_CLOSURE_1.1.0.md)
 
+## Traspaso de F1-C
+
+F1-C.0 fue autorizada el 12 de diciembre de 2026 para especificación y diseño.
+La entrega incluye [contrato productivo e interfaces](F1C_OLS_CONTRACT_1.1.0.md),
+[matriz C01–C32](F1C_ACCEPTANCE_1.1.0.md) y
+[ratificación D62–D65](F1C_RATIFICATION_1.1.0.md).
+
+F1-C.1 fue autorizada el 12 de diciembre de 2026 tras ratificar D62–D65.
+Motor en `R/regression-ols.R` y pruebas en `test-regression-ols.R`
+entregados para revisión. R puro, 373/373 nuevas y 157/157 de F1-B.
+[Evidencia](../REPORT.md#f1-c1--motor-ols-con-qr)
+
+F1-C.2 fue autorizada el 12 de diciembre de 2026 sobre el candidato aceptado
+de F1-C.1. Entrega identificabilidad, estimabilidad, evaluación de perfiles
+y comparaciones geométricas D63/D65. Validación focalizada 132/132,
+373/373 de F1-C.1 y 157/157 de F1-B. [Evidencia](../REPORT.md#f1-c2--estimabilidad-y-comparación-efectiva)
+F1-C.3 fue autorizada el 12 de diciembre de 2026 para validar C01–C32,
+D59, complementos y revisiones adicionales. Veredicto FAIL por pérdida
+de mejora resoluble en D65 y discrepancia de ajuste QR/SVD por encima
+del presupuesto en un caso limítrofe. F1-C.4 confirmó ambos FAIL y detectó
+F1C4-02, crítico para la disponibilidad de magnitudes por componente.
+[Resultados](../REPORT.md#f1-c3--aceptación-estadística-del-motor-ols)
+
+## Plan de F1-C.5 y F1-C.6
+
+| Lote | Alcance | Estado y requisito |
+|---|---|---|
+| F1-C.5a | D72 y D74 aplicables a OLS. Recuperar A1/A2 y proteger magnitudes no resueltas. | PASS focalizado aceptado por el mantenedor. |
+| F1-C.5b | F1C4-03, propagación de F1C4-04 y validación estructural de F1C3-04 conforme a D72–D75. | PASS focalizado aceptado por el mantenedor. |
+| F1-C.5c | F1C3-01, F1C4-01 y F1C4-05. Mejora geométrica resuelta en amplitud y anidamiento aproximado D66–D70. | PASS focalizado de 3984 aserciones en 51 grupos aceptado por el mantenedor. |
+| F1-C.5d | D71, C01–C32, D59 y aceptación híbrida completa. | Autorizada y ejecutada. FAIL por disponibilidad en C17/C18/C28 y consultas nulas cerca del corte. D71 explica F1C3-02 y D59 pasa. Toda corrección productiva requiere autorización. |
+| F1-C.5d-R | Recuperar disponibilidad ordinaria en C17, C18 y C28, y consultas nulas D71 con prueba exacta. | Autorizada y ejecutada. PASS focalizado. Se recuperaron los 40 incumplimientos objetivo y el complemento de C28. |
+| F1-C.5d-RV | Revalidación exhaustiva del candidato corregido con C01–C32, D59, D71, complementos y adendas. | Autorizada y ejecutada tras la aceptación focal de F1-C.5d-R. PASS estadístico en dos corridas, 2142/2142 y 32/32. Revisada en 5e. |
+| F1-C.5e | Auditar los márgenes locales, su propagación y su aptitud para los consumidores F3–F5. | Ejecutada con FAIL independiente sobre F1-C.5d-RV. Dos HIGH y tres MEDIUM. |
+| F1-C.5f-A | Resolver solo F1C5E-01 y 02. | PASS focalizado aceptado por el mantenedor para los dos HIGH. |
+| F1-C.5f-B | Solo F1C5E-03 a 05. | Candidato de la revalidación ratificada. |
+| F1-C.5f-RV | Aceptación exhaustiva de B. | PASS ratificado por el mantenedor. |
+| F1-C.5g | Auditoría independiente de B. | FAIL ratificado. F1C5G-01 fue el único bloqueo. |
+| F1-C.5h | Solo F1C5G-01 y pruebas permanentes. | PASS focalizado ratificado. |
+| F1-C.5h-RV | Revalidación exhaustiva del candidato final. | PASS ratificado. Dos corridas y 43 checkpoints completos. |
+| F1-C.5i | Confirmación independiente focalizada. | PASS ratificado. INFO-01 aceptada y trasladada a seguimiento. |
+| F1-C.6 | Cierre formal y documental autorizado. | PASS técnico definitivo. [Acta](PHASE_F1C_CLOSURE_1.1.0.md). Consolidación Git pendiente de autorización posterior. |
+
 ## Cola de desarrollo
 
 | Tarea y dependencia | Entregable y archivos previstos | Criterio y pruebas focalizadas |
 |---|---|---|
 | F1-B · Tras F1-A. Cerrada en F1-B.5 | Preparación de muestra e identidad de fila en `R/regression-design.R`. | 627/627 aserciones y 36/36 grupos en R, aceptados por el mantenedor. |
-| F1-C · F1-B. Pendiente de autorización independiente | QR, rango y estimabilidad en `R/regression-fit.R`. | Aplicar D36–D60 y cumplir la [aceptación productiva de F1-C](VALIDATION_1.1.0.md#aceptación-productiva-de-f1-c). |
+| F1-C · Cerrada técnicamente en F1-C.6 | Motor OLS, estimabilidad y comparación en R puro. | [Aceptación técnica](F1C_ACCEPTANCE_1.1.0.md#aceptación-final-de-f1-c6). Sin autorización de commit, push ni integración. |
 | F2-A0 · Antes de F2-A | Diseñar y someter a aceptación del mantenedor el constructor definitivo según D11–D25 y C2. | Especificación de controles, marginalidad, interacciones, edición, reordenación atómica, dependencias, modo avanzado, identidades y persistencia. Acordar equivalencia con jmv y presentación EN/ES/CA. |
 | F2-A · F2-A0 aceptada, F1-A y F1-C | Representación de bloques, transformaciones, jerarquía, referencias e IDs en `R/regression-design.R`; contrato de opciones. | Interacciones de orden superior, X/X²/X³ en bloques e identidades que sobreviven a ediciones. |
 | F2-B · F2-A | Matrices y parametrización reusable en `R/regression-design.R`. | Paridad de bases y diseño con R, interacciones, ausencia de intercepto, referencias modificadas y anidamiento por espacios. Cierre formal de F2 y reestimación. |

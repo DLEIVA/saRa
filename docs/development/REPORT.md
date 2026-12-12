@@ -1,5 +1,300 @@
 # Latest technical report
 
+## F1-C.6 — Cierre técnico del motor OLS
+
+**PASS definitivo en R puro, 12 de diciembre de 2026.** El mantenedor
+ratificó 5h, 5h-RV y 5i, aceptó INFO-01 de 5i como no bloqueante y
+autorizó el cierre documental. F1-C queda cerrada técnicamente.
+La consolidación Git sigue pendiente de autorización expresa en
+`feature/regression` sobre `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`.
+No se inició F2.
+
+Se verificaron los 20 manifiestos externos y las 354 huellas del
+candidato antes del cierre. El SHA-256 de `FINAL.sha256` es
+`79cab5640998863d9e54d056f25e000c38c4789ac0ae54c32bfb8202eca42f78`.
+El código y las pruebas conservan la identidad aceptada. El expediente
+externo `F1-C.6-20261212-4f1983c` separa las actualizaciones documentales,
+el diff desde HEAD y la propuesta de consolidación.
+
+| Evidencia reutilizada | Resultado ratificado |
+|---|---|
+| 5h-RV | 2139/2142 literales y 2142/2142 con tres adjudicaciones previas. Las nueve expectativas de 5c pertenecen a las suites. |
+| No regresión | 6427/6427 en diez suites y 71 grupos, 991/991 de 5e, 40/40 recuperaciones, 1362/1362 D71, 226/226 recintos, 149/149 referencias de B. Los 787/787 predicados locales conservan su alcance literal. |
+| Reproducibilidad | 162 archivos idénticos entre las dos corridas, 43 checkpoints y 114 archivos comparables idénticos a 5f-RV. |
+| 5i | Siete testigos resueltos mediante seis recuperaciones y una protección, más dos protecciones QR. 73/73 comparaciones, 219 recintos, 120 fracciones, 95 evaluaciones de 59 sondas, 34 aproximadas bloqueadas y 23 rechazos deliberados. |
+
+Las familias se solapan. F1-C.6 verificó las matrices archivadas sin
+repetir las campañas. El dictamen final registra 0 CRITICAL, 0 HIGH,
+0 MEDIUM, 0 LOW y 1 INFO. Las funciones privadas presuponen términos
+completos y divisores positivos. No se halló una vía desde ajustes válidos.
+Los futuros productores deben distinguir certificado ausente de expansión
+vacía y validar los divisores. Los márgenes de 1/16 y 1/32 son técnicos.
+F3 conserva la decisión inferencial y el bloqueo de anidamientos aproximados.
+
+[Acta y matriz D36–D75](1.1.0/PHASE_F1C_CLOSURE_1.1.0.md) ·
+[Aceptación](1.1.0/F1C_ACCEPTANCE_1.1.0.md#aceptación-final-de-f1-c6) ·
+[Contrato](1.1.0/F1C_OLS_CONTRACT_1.1.0.md)
+
+Los apartados siguientes son informes históricos de cada lote.
+
+## F1-C.5h — Representación subnormal en comparaciones
+
+**PASS exclusivo de F1-C.5h, 12 de diciembre de 2026.** Rama
+`feature/regression`, base `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`.
+Se verificaron las 353 huellas de B y las 433 de F1-C.5g. La reproducción
+previa confirmó tres ganancias incorrectas y cuatro correcciones con signo.
+Los avisos de rango de P_row4 y P_cancel4 pertenecían al arnés.
+Expediente `F1-C.5h-20261212-4f1983c` en Dropbox. Prefijos SHA-256 de
+`R/regression-compare.R` y `test-regression-comparison-cells.R`
+`8f434e3ec889` y `fa4ceb7a3804`, respectivamente.
+
+Con extremos subnormales distintos, las expansiones disponibles permiten
+decidir la celda mediante productos cruzados contra el punto medio.
+Se conserva el signo y se redondea la suma efectiva por separado. En
+dos ganancias y cuatro correcciones el módulo pasa de 2 a 1 mínimo
+subnormal. En QR sin certificado, el caso negativo, el empate y el
+vecino superior conservan amplitud resuelta y recintos. La ganancia,
+delta y diferencia quedan ausentes con `representation_uncertain`.
+Se bloquean el numerador y la jerarquía. Las aproximadas siguen bloqueadas.
+
+| Comprobación focalizada | Resultado |
+|---|---|
+| Campaña de F1-C.5g | 20 comparaciones y 6 signos repetidos. 61 filas ajenas reutilizadas. Los 787 predicados locales conservan su alcance original. |
+| Pruebas nuevas | 338/338 en 5 grupos frente a 62 fallos sobre B. Fraction confirma 23 comparaciones y 24 fronteras. El arnés rechaza cinco alteraciones. |
+| Nueve suites históricas | 6089/6089 en 66 grupos. Se repitieron 5559 de siete suites y se verificaron 530 de diseño y OLS sin cambios. Sin errores, avisos ni omisiones. |
+| F1-C.5e y B | 991/991 por clave, incluidas 8 cotas QR condicionales. Dos gamma aparte. Confirmación 8+8 y referencias 149/149. Pendiente y consulta de tiny46 protegidas, ganancia exacta 10 × 2⁻⁹². |
+| RV | 40/40 recuperaciones idénticas, D71 1362/1362 y recintos 226/226. |
+
+En Linux con R 4.6.2 y testthat 3.3.2, la mediana de la comparación
+ortogonal en el empate pasó de 1,6 a 2,2 ms y la ordinaria se mantuvo
+en 1,4 ms. Son mediciones acotadas con ajustes preparados. El candidato
+local queda pendiente de revisión, sin consolidar ni iniciar otros lotes.
+
+## F1-C.5f-B — Representación residual, respuestas subnormales y QR
+
+**PASS exclusivo de F1-C.5f-B, 12 de diciembre de 2026.** Rama
+`feature/regression`, base `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`.
+El mantenedor aceptó A para los dos HIGH. Se comprobaron sus 352 huellas
+y se reprodujeron los nueve fallos en los tres MEDIUM autorizados.
+Expediente `F1-C.5f-B-20261212-4f1983c` en Dropbox. Prefijos SHA-256
+de `R/regression-ols.R`, `R/regression-compare.R`,
+`R/regression-estimability.R` y `test-regression-representation.R`
+respectivamente `f43a36561634`, `777b985b3930`, `14752f679437` y
+`3ef0edd97ad7`. Diseño y ocho suites anteriores intactos.
+
+F1C5E-03 separa la incertidumbre de proyección del redondeo de energía,
+norma y salida. En ms1 sigma² y en mr1 RSS valen 2⁻¹⁰⁷⁴. Sin cola se
+mantiene el subdesbordamiento en los empates respectivos. F1C5E-04 evita
+escalar ceros por una potencia infinita. En micro la mejora es cero
+certificado y en microplus es positiva fuera de rango. Ninguna comparación
+habilita inferencia. F1C5E-05 rechaza con `invalid_fit` los QR incompletos
+o no finitos y separa el rango estructural LAPACK del efectivo D62.
+
+| Comprobación | Resultado |
+|---|---|
+| F1-C.5e por clave | 991/991, incluidos los 25 HIGH y 9 MEDIUM. Pasan 985 filas literales, de las que 2 son adicionales. Se comprueban las 8 cotas QR condicionales originales. |
+| Confirmación | 8/8 ajustes y 8/8 puntos. Pendiente 2⁻⁴⁶ protegida, mejora exacta 10 × 2⁻⁹². |
+| R 4.6.2, testthat 3.3.2, pkgload 1.5.3 | 5458 + 631 en 66 grupos, sin fallos, errores, avisos ni omisiones. |
+| Selección RV y resolución | 40/40 recuperaciones idénticas. C17/C18/C28 152/152, D71 1362/1362, D59 48/48, ajustes perfectos y variantes 33/33, hallazgos 39/39, adjudicaciones 8/8 y recintos 226/226. |
+| Ampliación independiente | 149/149 con fracciones, incluidos 37 controles que rechazan radio nulo. |
+
+El piloto detectó reciclaje de vectores y una entrada que repetía un
+empate. Se corrigieron sin cambiar expectativas. Las medianas de tiempo
+dependen del orden de carga. El control de ms1 pasó de 0,70 a 1,70 ms.
+El alcance es focalizado. El candidato queda local, sin consolidar y
+pendiente de revisión. F1-C.5f-RV, F1-C.5g, F1-C.6 y F2 siguen sin iniciar.
+
+## F1-C.5f-A — Certificación de proyecciones y ceros ordinarios
+
+**PASS exclusivo de F1-C.5f-A, 12 de diciembre de 2026.** Rama
+`feature/regression`, base `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`.
+El árbol inicial coincidía con las 351 huellas de F1-C.5e. Se reprodujo
+su FAIL byte a byte. Expediente `F1-C.5f-A-20261212-4f1983c` en Dropbox.
+El código local de `R/regression-ols.R`, `R/regression-estimability.R`
+y la suite `test-regression-projection-certificates.R` tiene huellas
+SHA-256 que empiezan por `232c9c36649a`, `bfce70d56673` y `6e98ae9eaeb2`.
+Se mantienen el diseño, la comparación y las siete suites históricas.
+
+F1C5E-01 aplica la cota de proyección a toda la solución pertinente.
+Los bloques separados conservan su prueba estructural. Para una
+dirección nula y rango hasta cuatro se comprueba por expansión el
+punto frente a X y B cuando el cálculo ordinario queda sin resolver.
+El testigo devuelve −2⁻⁵² y −1. La confirmación pasa 8/8 ajustes y
+8/8 puntos. El barrido da 48 puntos resueltos, 24 ceros certificados
+y 48 protecciones por precisión. F1C5E-02 verifica un denominador
+común por ortogonalidad exacta. La búsqueda acotada preserva el
+bloqueo de la pendiente 2⁻⁴⁶ y la mejora exacta 10 × 2⁻⁹².
+
+| Comprobación | Resultado |
+|---|---|
+| 991 claves de F1-C.5e | 957 → 982 PASS. Se recuperan 9 y 16 de los HIGH. |
+| Oráculo literal del candidato | 976/985, incluidas dos cotas nuevas de gamma. Se comprueban aparte las ocho cotas QR originales que salen del filtro por cambio de método. |
+| Pendientes | 5 incumplimientos de F1C5E-03, 2 de 04 y 2 de 05. |
+| R 4.6.2, testthat 3.3.2, pkgload 1.5.3 | 4315 + 1143 PASS, 62 grupos, sin fallos, errores, avisos ni omisiones. |
+| Selección de RV | 152/152 en C17, C18 y C28. Las 40 recuperaciones coinciden con RV. D71 1164 + 198, recintos 226/226, hallazgos 39/39. |
+| Ampliación | 20 rotaciones con rangos 2–6 y 36 ajustes con escalas combinadas, ganancia nula y vecinos positivos. |
+
+En el sondeo acotado, medianas en ms por operación, el ajuste
+ordinario pasa de 0,63 a 0,73. En el perfecto con unidades 12 pasa
+de 5,50 a 29,50 y en los grupos de 5,25 a 42,75. La consulta
+amplificada pasa de 1,20 a 5,90. Coste adicional al verificar
+resultados antes ausentes o erróneos. F1-C sigue abierta. Sin
+aceptación exhaustiva, cambios de inferencia ni publicación.
+
+## F1-C.5b — Productos y estados numéricos
+
+**PASS focalizado para F1C4-03, F1C4-04 y F1C3-04.** El mantenedor
+aceptó F1-C.5a y autorizó F1-C.5b. La rama sigue en
+`4f1983c2f2de03b21ddff4625f1d8cf82cfb943b` con cambios locales.
+Expediente `F1-C.5b-20261212-4f1983c` en Dropbox. Incluye la copia
+exacta del candidato y el diff respecto a F1-C.5a.
+
+F1C4-03 pasa de 0 disponible a −2^996. F1-C.5a ya recuperaba el
+ejemplo aislado F1C4-04 en 2^-700. F1-C.5b protege también los
+soportes acoplados con pérdida y conserva valores independientes.
+Las consultas sobre objetos incompletos o sobre una solución
+materializada incompatible con las partes internas devuelven
+`invalid_fit`. F1C4-02 conserva la recuperación de A1 y A2.
+
+R 4.6.2, BLAS y LAPACK 3.10.0, testthat 3.3.2 y pkgload 1.5.3.
+Pasaron 157/157 F1-B, 373/373 OLS, 132/132 estimabilidad y
+comparación, 1613/1613 F1-C.5a y 252/252 nuevas. Las 2275 aserciones
+previas permanecen idénticas. Cero fallos, errores, advertencias y
+omisiones. El sondeo de latencia por lote y las limitaciones de
+resolución se registran en el expediente. F1-C.5c queda pendiente
+de autorización y F1-C sigue abierta.
+[Contrato](1.1.0/F1C_OLS_CONTRACT_1.1.0.md#12-productos-y-propagación-d72d75)
+
+## F1-C.5a — Resolución numérica por componente
+
+**PASS focalizado de F1C4-02, pendiente de revisión del mantenedor.**
+Rama `feature/regression` en `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`
+con cambios locales. F1-C.4 obtuvo FAIL y los hallazgos que exceden
+F1C4-02 se mantienen abiertos. Expediente
+`F1-C.5a-20261212-4f1983c` en Dropbox, con huellas exactas, diff y
+reproducción del candidato congelado.
+
+Las transformaciones QR podían perder efectos o producir residuos
+espurios finitos pese a un error global compatible con redondeo.
+El ajuste ahora verifica la resolución de cada magnitud frente a las
+columnas retenidas y recupera casos de soportes disjuntos con
+expansiones. A1 pasó de RSS 16 385 y sigma² 5 461,67 a RSS 1 y sigma²
+1/3, con los residuos analíticos. A2 pasó de coeficiente −73,90 a
+1/3. Un diseño solapado con varianza no resuelta conserva disponible
+su coeficiente resuelto y residuos estructurales. La estimabilidad
+geométrica y la disponibilidad puntual son estados separados.
+
+R 4.6.2, BLAS y LAPACK 3.10.0, testthat 3.3.2 y pkgload 1.5.3.
+Pasaron 373/373 OLS, 132/132 estimabilidad/comparación, 157/157 F1-B
+y 1613/1613 aserciones nuevas, con cero errores, fallos, advertencias
+u omisiones en las suites. Las tres suites anteriores permanecen
+idénticas. La comprobación de rendimiento es descriptiva y focalizada.
+El plan posterior distingue F1-C.5b, F1-C.5c, F1-C.5d y F1-C.6.
+[Contrato](1.1.0/F1C_OLS_CONTRACT_1.1.0.md#11-resolución-por-componente-d72-y-d74)
+· [Decisiones D66–D75](1.1.0/DECISIONS_1.1.0.md#ratificación-de-la-auditoría-f1-c4)
+
+## F1-C.3 — Aceptación estadística del motor OLS
+
+El 12 de diciembre de 2026 se ejecutó F1-C.3 sobre
+`4f1983c2f2de03b21ddff4625f1d8cf82cfb943b` tras verificar rama,
+seguimiento, referencia viva, 15 archivos del candidato F1-C.2 y 15
+huellas del expediente histórico. Solo se actualizó documentación.
+Las dos corridas del arnés de R puro produjeron matrices y logs
+deterministas idénticos. R 4.6.2, testthat 3.3.2, pkgload 1.5.3 y
+BLAS/LAPACK 3.10.0.
+
+| Bloque | Grupos | Aserciones PASS / total |
+|---|---:|---:|
+| C01–C32 | 32 | 1702/1702 |
+| Escalado D59 | 6 | 96/96 |
+| Controles históricos D59 | 6 | 66/66 |
+| Complementos | 21 | 234/235 |
+| Revisiones adicionales E1–E3 | 3 | 24/25 |
+| Adenda analítica | 2 | 18/18 |
+| No regresión focalizada F1-C.2, OLS y F1-B | 27 | 662/662 |
+
+**Veredicto global FAIL.** En 36 comparaciones con ganancia analítica 0,5
+y diferencia cruda de RSS negativa, D65 calculó una mejora geométrica
+compatible con 0,5 y devolvió cero en todos los casos. Con δ = 0,9e-7
+QR y SVD eligieron rango 1, con diferencia máxima de ajuste 4,50e-8
+frente a presupuesto 1e-8. La adenda reprodujo el ángulo entre una
+columna QR y la bisectriz SVD sin cambiar el dictamen de la aserción.
+
+El expediente `F1-C.3-20261212-4f1983c` conserva el arnés, las
+matrices, los presupuestos, la comparación de rendimiento acotada,
+los logs y los diffs documentales. No se modificaron las tolerancias.
+Se propone mantenerlas provisionales, revisar la adjudicación de
+igual rango con espacios distintos y auditar la regla de D65 ante
+una ganancia geométrica resoluble. F1-C.4 requiere autorización.
+
+## F1-C.2 — Estimabilidad y comparación efectiva
+
+El 12 de diciembre de 2026 se ejecutó F1-C.2 autorizada sobre
+`4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`. La referencia viva y la de
+seguimiento coincidieron. Se verificaron byte a byte las doce rutas
+del candidato F1-C.1 antes de modificarlo.
+
+Con R 4.6.2, testthat 3.3.2, pkgload 1.5.3 y BLAS/LAPACK 3.10.0,
+`testthat::test_local` dio 132/132 para D63 y D65 en 10 grupos,
+373/373 para el motor en 8 grupos y 157/157 para F1-B en 9 grupos.
+Las corridas tuvieron cero fallos, errores, advertencias y omisiones.
+Las tres aserciones de identificación provisional de F1-C.1 se
+actualizaron para exigir las máscaras evaluadas.
+
+Se reprodujeron ceros aparentes en F1-C.1 por pérdida de una
+coordenada de respuesta durante la transformación QR o el escalado
+triangular. El motor señala los resultados afectados. La forma dual
+recuperó una función subnormal con los efectos retenidos intactos.
+Una comparación conservó mejora de RSS igual a 1 con ambos RSS fuera
+del rango de double. La prueba cercana al corte confirmó que el
+rango QR 2 admite una función que la solución SVD de rango 1 descarta.
+Aprobación exhaustiva y revisión de tolerancias se reservan a F1-C.3.
+[Contrato](1.1.0/F1C_OLS_CONTRACT_1.1.0.md#8-consultas-de-estimabilidad-y-evaluación-d63)
+
+## F1-C.1 — Motor OLS con QR
+
+El 12 de diciembre de 2026 el mantenedor ratificó D62–D65 y autorizó
+F1-C.1 sobre `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`.
+HEAD, seguimiento y referencia viva coincidieron. El árbol de entrada
+reproducía la entrega F1-C.0. Se implementó el motor puro en
+`R/regression-ols.R`, con QR efectivo, base fila derivada de R y
+estados de ajuste, representabilidad y precisión residual.
+
+Con R 4.6.2, testthat 3.3.2, pkgload 1.5.3 y BLAS/LAPACK 3.10.0,
+`testthat::test_local` dio 373/373 aserciones OLS en 8 grupos y
+157/157 para F1-B en 9 grupos. Ambas corridas tuvieron cero fallos,
+errores, advertencias y omisiones. Se mantuvieron las huellas de
+F1-B y del expediente experimental. En el caso predefinido de
+discordancia, el rango fue 2 con QR y 1 con SVD normalizada, de
+acuerdo con los cortes distintos de D62 y D56.
+
+La identificabilidad se devuelve como pendiente. Consultas, anidamiento
+y comparaciones efectivas quedan para F1-C.2. La matriz productiva
+C01–C32 y los 66 controles se reservan para F1-C.3. El expediente
+`F1-C.1-20261212-4f1983c` conserva logs, código, diff y huellas.
+[Contrato de salida](1.1.0/F1C_OLS_CONTRACT_1.1.0.md#7-salida-del-ajuste) ·
+[D62–D65](1.1.0/F1C_RATIFICATION_1.1.0.md)
+
+## F1-C.0 — Especificación del motor OLS
+
+El 12 de diciembre de 2026 se verificaron HEAD, seguimiento local y rama
+viva de GitHub en `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`, con árbol
+inicial limpio. Se cotejó el contrato de identidad de
+`R/regression-design.R` y se verificaron las 15 huellas del expediente
+experimental. El PASS de F1-B se conserva como evidencia previa.
+
+El sondeo focalizado en R 4.6.2 (BLAS/LAPACK 3.10.0) dio rangos
+QR/SVD normalizados de 2/2, 3/3, 3/3 y 8/8 para C11, C12, C29 y C30,
+respectivamente. Un barrido mostró desacuerdo 2/1 para una dirección
+débil cerca del umbral. El diseño se examinó con dos sondeos focalizados,
+sin ejecutar aserciones productivas. `git diff --check` pasó y se
+comprobó el espacio en blanco de los tres documentos nuevos. La
+aceptación de C01–C32 y D59 queda para F1-C.3 según la planificación
+ratificada en F1-C.1.
+[Contrato](1.1.0/F1C_OLS_CONTRACT_1.1.0.md) ·
+[Matriz y sondeo](1.1.0/F1C_ACCEPTANCE_1.1.0.md) ·
+[Ratificación posterior](1.1.0/F1C_RATIFICATION_1.1.0.md)
+
 ## F1-B.5 — Cierre formal
 
 El 12 de diciembre de 2026 el mantenedor aceptó el PASS de F1-B en R
@@ -1184,3 +1479,156 @@ See [Phase 10 closure](PHASE_10_CLOSURE.md),
 [Audit response](../../audit/AUDIT_RESPONSE_1.0.1.md).
 
 The release tag and validated artifacts remain unchanged.
+
+## F1-C.5c — Resolución de comparaciones entre modelos
+
+El 12 de diciembre de 2026 el mantenedor aceptó el PASS focalizado de
+F1-C.5b y autorizó F1-C.5c en `feature/regression` sobre
+`4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`. La referencia local,
+seguimiento y GitHub coincidieron. Se verificaron el manifiesto de
+F1-C.5b y las 349 huellas del checkout. El candidato queda local,
+identificado por el manifiesto `SHA256SUMS` del expediente
+`F1-C.5c-20261212-4f1983c` de Dropbox.
+
+- **F1C3-01.** Se recuperaron exactamente las 139 mejoras de 0,5 de
+  los barridos F1-C.3 y F1-C.4. Frente a F1-C.5b, 45 ajustes con
+  diferencia negativa dejan de perder toda la ganancia.
+- **F1C4-01.** F1-C.4 publicaba 5,42157287525381 donde la referencia
+  era cero a escala `2^52`. F1-C.5b ya bloqueaba ese grupo por
+  efectos QR sin certificado. F1-C.5c recupera los cuatro ceros
+  analíticos del sondeo independiente con certificado de expansión.
+- **F1C4-05.** Para la recta contaminada, se recuperaron
+  `g≈2,025e-15`, `b≈−8,1e-15` y `ΔRSS≈−6,075e-15`.
+  La corrección relevante de la segunda respuesta da
+  `g=1` y `ΔRSS≈0,99999982`. La corrección pequeña del caso
+  alineado se comunica dentro de la incertidumbre de g. Las tres
+  comparaciones aproximadas quedan fuera de la elegibilidad jerárquica.
+
+Las cinco suites focalizadas dieron 2527/2527 aserciones históricas
+en 44 grupos en ambos candidatos. F1-C.5c añade 1457/1457 en 7 grupos,
+sin fallos, errores, advertencias ni omisiones. Se actualizaron cinco
+expectativas de F1-C.2 y cuatro de F1-C.5a que dependían del tratamiento
+antiguo de pérdidas, redondeo o aproximación. El expediente conserva
+las versiones y salidas originales y detalla cada cambio. F1-B
+conserva código y pruebas.
+
+En R 4.6.2 y BLAS/LAPACK 3.10.0, el sondeo acotado registró mayor
+coste de comparación ordinaria con la verificación. Quedan en
+seguimiento el rendimiento y la adecuación inferencial de los
+márgenes. La cualificación D71, C01–C32, D59 y todos los complementos
+pertenece a F1-C.5d. F1-C sigue abierta.
+[Contrato](1.1.0/F1C_OLS_CONTRACT_1.1.0.md#9-comparación-efectiva-d65d70)
+
+## F1-C.5d — Revalidación estadística exhaustiva
+
+El mantenedor aceptó F1-C.5c y autorizó F1-C.5d en
+`feature/regression` sobre `4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`.
+Se cotejaron 350 huellas del candidato y seis manifiestos de entrada.
+El expediente `F1-C.5d-20261212-4f1983c` conserva la copia exacta, el
+arnés y las matrices originales y nuevas. Solo se actualiza documentación.
+
+**Veredicto FAIL.** Bajo el arnés histórico F1-C.3 se reproducen
+2105/2142 PASS. D71 explica el antiguo desacuerdo en `corte-3`.
+La bisectriz y las rectas QR verifican sus referencias independientes
+con 186/186 controles. Las dos comparaciones E1 del ajuste consigo
+mismo pasan por identidad con sus diagnósticos de pérdida conservados.
+Tras estas tres adjudicaciones, quedan 2108/2142 PASS. F1-C.3 conserva
+su veredicto y 2140/2142 PASS originales.
+
+C01–C32 dan 29/32 escenarios aprobados y 1668/1702 aserciones.
+En C17, C18 y C28 los residuos, RSS y sigma² de ajustes perfectos
+ordinarios quedan ausentes pese a sus referencias exactas. En C28
+también falta el cero incremental, incluso en el complemento con
+varianza positiva. Seis consultas estimables de valor cero cerca del
+corte quedan sin evaluación puntual. La traza de candidatos sitúa
+estas pérdidas de disponibilidad a partir de F1-C.5a.
+
+D59 pasa 96/96 y 66/66. Los complementos y adiciones pasan 260/260
+tras adjudicación y la adenda 18/18. Las correcciones de la auditoría
+conservan sus resultados en los controles de los hallazgos. Pasan
+226/226 comparaciones de recintos y disponibilidad sobre referencias
+independientes. Las seis suites focalizadas pasan 3984/3984 en 51
+grupos, sin fallos, errores, advertencias ni omisiones. Las dos
+corridas completas coinciden byte a byte en 50 archivos deterministas.
+
+Los tiempos ordinarios quedan en el expediente como medición
+descriptiva. Sigue pendiente la calificación inferencial de los
+márgenes y la cualificación nativa en jamovi. Se recomienda adjudicar
+las pérdidas ordinarias y repetir F1-C.5d antes de autorizar F1-C.5e.
+F1-C sigue abierta.
+
+## F1-C.5d-R — Certificación de ceros en diseños ordinarios
+
+El 12 de diciembre de 2026 el mantenedor autorizó la recuperación
+focalizada sobre `feature/regression` en
+`4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`. La partida coincide con
+las huellas de F1-C.5d y sus cinco actualizaciones documentales.
+
+La ruta alternativa verifica una proyección sobre las columnas
+originales retenidas por QR. Acepta coeficientes propuestos solo si
+el residuo reconstruido exactamente en expansión es ortogonal a
+todas las columnas retenidas. Las cantidades nulas reciben su
+certificado individual. En rango completo el certificado permite
+evaluar funciones en expansión. Con inclusión exacta, la comparación
+certifica incremento cero cuando el ajuste completo usa únicamente
+columnas compartidas con el reducido. Se conservan las tolerancias,
+los estados de pérdidas y la inelegibilidad aproximada.
+
+**PASS focalizado.** C17, C18 y C28 recuperan 34/34 aserciones con
+los criterios anteriores. Las seis consultas nulas D71 vuelven a
+estar disponibles. El complemento C28 acredita RSS 84, sigma² 16,8
+e incremento nulo con residuo positivo. Pasaron 3984/3984 aserciones
+históricas en 51 grupos, 331/331 nuevas en seis grupos, 420/420 del
+subconjunto de aceptación y 226/226 controles de recintos, con sus
+oráculos anteriores. Los 139 incrementos de 0,5, los cuatro ceros de
+la auditoría y los controles de pérdidas y representabilidad se
+mantuvieron. F1-B conserva código y pruebas.
+
+El expediente `F1-C.5d-R-20261212-4f1983c` contiene las
+predeclaraciones, el candidato, las huellas, la matriz antes/después,
+los registros focalizados y el sondeo descriptivo de coste por ruta.
+Quedan en seguimiento el coste de la ruta alternativa y la adecuación
+para usos inferenciales. Se recomienda autorizar F1-C.5d-RV para la
+revalidación exhaustiva separada. F1-C sigue abierta.
+
+## F1-C.5d-RV — Aceptación exhaustiva del candidato corregido
+
+**12 de diciembre de 2026 · PASS estadístico.** El mantenedor aceptó
+F1-C.5d-R y autorizó exclusivamente la revalidación. En
+`feature/regression`, HEAD, seguimiento y remoto coincidieron en
+`4f1983c2f2de03b21ddff4625f1d8cf82cfb943b`. El manifiesto de los 351
+archivos de entrada tiene SHA-256
+`fd7aac665822f8e743ca4eb1c8cd80102ac941c3bfbb9834d4dc47f705f90074`.
+La copia incorpora el traspaso documental de F1-C.5d-R. Se verificaron
+los cuatro expedientes y la identidad de las entradas antes y después
+de las corridas. F1-C.3, F1-C.4 y F1-C.5d conservan su FAIL.
+
+| Bloque | Criterio histórico repetido | Contrato ratificado |
+|---|---:|---:|
+| C01–C32, 32/32 escenarios | 1702/1702 | 1702/1702 |
+| D59 escalado y estimabilidad | 96/96 y 66/66 | 96/96 y 66/66 |
+| Complementos, revisiones y adenda | 275/278 | 278/278 |
+| Total | 2139/2142 | 2142/2142 |
+
+Las tres adjudicaciones siguen la predeclaración de F1-C.5d. D71
+verifica la bisectriz y los proyectores propios con 1164/1164 controles
+de rectas y 198/198 de C11. En E1 las dos comparaciones por identidad
+certifican cero y conservan la pérdida en la posición 3. Se recuperan
+12/12 resultados en C17, 8/8 en C18, 14/14 en C28 y 6/6 consultas D71.
+Los 33 controles de ajustes perfectos y su variante positiva pasan.
+
+Los 39 controles de hallazgos, los 226 controles independientes de
+recintos, las 139 ganancias exactas de 0,5 y los cuatro ceros pasan.
+Se recuperan A1, A2 y el contraste −2^996. Las tres aproximadas
+admitidas siguen sin elegibilidad jerárquica y tres exceden D65.
+La pendiente 2⁻⁴⁶ del test de resolución permanece sin valor puntual
+por precisión insuficiente. La ganancia 10 × 2⁻⁹² sí se recupera.
+
+En R 4.6.2, testthat 3.3.2 y pkgload 1.5.3, cada corrida pasó
+157 + 373 + 132 + 1613 + 252 + 1457 + 331 = 4315 aserciones
+en 57 grupos, sin fallos, errores, advertencias ni omisiones. Los
+55 archivos deterministas coincidieron byte a byte. El expediente
+`F1-C.5d-RV-20261212-4f1983c` de Dropbox conserva las matrices,
+los registros y la reproducción. Se recomienda autorizar F1-C.5e
+tras revisar RV para auditar los márgenes y la transferencia a F3–F5.
+F1-C sigue abierta.

@@ -108,7 +108,7 @@ Aplicación en [Política F1-C](ARCHITECTURE_1.1.0.md#política-numérica-de-f1-
 | D59 | Incorporar experimentos de escalado y estimabilidad como pruebas de regresión numérica. |
 | D60 | Mantener 1e-7 provisional hasta validación productiva de F1-C. |
 
-## Decisión adicional del 12 de diciembre de 2026
+## Decisiones adicionales del 12 de diciembre de 2026
 
 | ID | Decisión ratificada |
 |---|---|
@@ -119,11 +119,66 @@ La evaluación de transformaciones derivadas corresponde a F2.
 Una respuesta no válida no impide la predicción potencial
 si los predictores requeridos son válidos.
 
+El mantenedor ratificó íntegramente P1–P4 de F1-C.0, sin observaciones.
+Las tolerancias se mantienen provisionales conforme a D60.
+[Correspondencia con las propuestas de F1-C.0](F1C_RATIFICATION_1.1.0.md)
+
+| ID | Decisión ratificada |
+|---|---|
+| D62 | QR DGEQP3 con pivoteo sobre el diseño normalizado. Retener el prefijo consecutivo con `abs(Rjj)/abs(R11) > 1e-7` y descartar la igualdad. Auditar márgenes, condicionamiento y espacios. Usar SVD normalizada con umbral relativo al primer singular como oráculo independiente. |
+| D63 | Evaluar estimabilidad mediante la distancia relativa al espacio fila efectivo en coordenadas normalizadas, con caso cero explícito y límite inclusivo `1e-7`. Evaluar las filas admitidas sobre su proyección ortogonal. Conservar la distancia y las coordenadas proyectadas para inferencia. Aplicar el mismo criterio a la identificación individual. |
+| D64 | Separar residuo calculado cero de proximidad a ajuste perfecto. Usar `||e||₂/(||y||₂ + ||ŷ||₂)` con caso cero explícito y umbral diagnóstico provisional `32 * eps * max(1,n,r)`. Conservar residuos, RSS y sigma2 calculados. Distinguir saturación y ausencia de df. |
+| D65 | Comprobar anidamiento efectivo con `||(I − Q_c Q_c′) Q_r||₂ ≤ 1e-7` y rango reducido ≤ rango completo bajo mismas filas e y. El espacio reducido vacío está contenido. Calcular mejora de RSS por geometría estable cuando proceda y contrastarla con las RSS. Tratar diferencias negativas compatibles con redondeo como mejora cero, conservando el valor crudo y el diagnóstico. Predeclarar el presupuesto relativo y registrar márgenes próximos al corte. |
+
+[Contrato del motor](F1C_OLS_CONTRACT_1.1.0.md) · [Validación](F1C_ACCEPTANCE_1.1.0.md)
+
+## Ratificación de la auditoría F1-C.4
+
+El 12 de diciembre de 2026 el mantenedor ratificó íntegramente D66–D75,
+sin observaciones. Sus antecedentes son P1–P4 de `PROPUESTAS_F1C5.md`
+en el expediente `F1-C.4-20261212-4f1983c` de Dropbox. La [ratificación
+de F1-C.0](F1C_RATIFICATION_1.1.0.md) conserva su propia numeración P1–P4.
+Se mantienen D60 y las tolerancias y reglas de D62–D65.
+
+| ID | Decisión ratificada | Propuesta de F1-C.4 | Aplicación |
+|---|---|---|---|
+| D66 | Conservar mejoras geométricas positivas verificadas. | P1 | F1-C.5c |
+| D67 | Verificar la resolución de la mejora en amplitud. | P1 | F1-C.5c |
+| D68 | Diferenciar cero certificado, precisión insuficiente y límites de representación. | P1 y P4 | F1-C.5a para ajuste y F1-C.5c para mejora. |
+| D69 | Separar mejora geométrica y diferencia de RSS de los modelos ajustados. | P2 | F1-C.5c |
+| D70 | Bloquear inferencia jerárquica cuando la desviación geométrica sea relevante. | P2 | F1-C.5c |
+| D71 | Aplicar un criterio geométrico independiente de aceptación QR–SVD. | P3 | F1-C.5d |
+| D72 | Certificar la resolución numérica por componente. | P4 | F1-C.5a para el ajuste OLS. |
+| D73 | Compensar errores de producto además de errores de suma. | P4 | F1-C.5a en la recuperación de OLS y F1-C.5b en estimabilidad. |
+| D74 | Garantizar la validez respecto al diseño original bajo la política de rango ratificada. | P4 | F1-C.5a para el ajuste y F1-C.5b para propagación completa. |
+| D75 | Validar la estructura mínima de los objetos internos de ajuste. | P4 | F1-C.5b |
+
+D66–D70 precisan la política histórica de resta negativa de D65. Un
+cero requiere certificado propio. El signo crudo se conserva como
+diagnóstico y el umbral geométrico de D65 se mantiene. F1-C.5c
+comunica la corrección por desviación y deja la elegibilidad de
+anidamientos aproximados sujeta a un criterio inferencial ratificado
+en F3. Véase la [comparación efectiva](F1C_OLS_CONTRACT_1.1.0.md#9-comparación-efectiva-d65d70).
+
+[Contrato de resolución](F1C_OLS_CONTRACT_1.1.0.md#11-resolución-por-componente-d72-y-d74)
+· [Plan de ejecución](TASKS_1.1.0.md#plan-de-f1-c5-y-f1-c6)
+
+## Aplicación al cierre F1-C.6
+
+El mantenedor aceptó el motor con el umbral interno `1e-7` ensayado en
+D59 y D71. D60 conserva su formulación histórica. La aceptación no
+modifica tolerancias ni introduce una política metodológica adicional.
+La regla de D65 sobre restas negativas se lee con D66–D70. El cero se
+certifica por separado y la inferencia aproximada sigue bloqueada.
+Los márgenes técnicos 1/16 y 1/32 no determinan precisión inferencial.
+D54 transfiere covarianzas a F3 y D61 transfiere transformaciones a F2.
+[Matriz final de aplicación](PHASE_F1C_CLOSURE_1.1.0.md#matriz-de-cumplimiento-d36d75)
+
 ## Convenciones pendientes de aprobación metodológica
 
 | Fase | Propuesta que debe revisarse antes de implementarse |
 |---|---|
-| F1–F2 | Validar la tolerancia provisional y el espacio fila conforme a D45–D60. Precisar las reglas de anidamiento y las salidas en casos degenerados dentro del contrato F1-C. Resolver referencias eliminadas por filtros, factores de un nivel, jerarquía cuando faltan términos inferiores y dominio de transformaciones. |
+| F2 | Resolver referencias eliminadas por filtros, factores de un nivel, jerarquía cuando faltan términos inferiores y dominio de transformaciones. La validación productiva de las tolerancias ratificadas de F1-C sigue D60. |
 | F3 | R = √R² cuando proceda. Contraste global frente al modelo con solo intercepto o frente a predicción cero según el diseño. Propuesta de RMSE residual √(RSS/(n−r)), R² ajustado con n−1 o n en la TSS, AIC/BIC gaussianos con r+1 parámetros. Fijar tratamiento de denominadores nulos. |
 | F3 | Comparar reducido y completo sobre las mismas filas. Propuesta de R² parcial ΔRSS/RSS reducido y semiparcial ΔRSS/TSS. Definir qué familia jerárquica se contrasta cuando un efecto inferior interviene en interacciones. Un incremento nulo de rango no permite el F parcial habitual. |
 | F3 | Contrastar HC0–HC4 con sandwich y cálculos directos. Propuesta de t con n−r df y Wald conjunto dividido por su dimensión, con referencia F aproximada y denominador n−r. Fijar pesos HC, singularidad de covarianza y tratamiento de leverage cercano a uno antes de implementar. |
@@ -132,7 +187,7 @@ si los predictores requeridos son válidos.
 | F4 | Harrison–McCabe histórico usa la fracción de RSS de la primera parte y normales centradas y escaladas según lmtest. Verificar la llamada histórica e identificar su calibración. La variante que proyecta errores gaussianos fuera del diseño es candidata separada, con evaluación de tamaño y potencia. |
 | F4 | Cerrar admisibilidad de retardos, mínimos de pares y manejo de réplicas inválidas. La convención aprobada de DW usa colas inclusivas con +1 y se contrasta con un oráculo explícito. Resolver versión y tipo de RNG, valores inválidos en la variable de orden y bandas de ACF. Un retardo describe posiciones en filas analizadas, no unidades de calendario. |
 | F4–F5 | Proponer VIF y tolerancia para términos de 1 df y GVIF ajustado como GVIF^(1/(2·df)). Resolver colinealidad sin intercepto o con alias. Fijar empates, umbrales y qué métricas quedan indefinidas cuando quitar una fila reduce el rango. |
-| F5 | Fijar tolerancia de estimabilidad por fila, reglas de soporte conjunto y avisos de extrapolación. La varianza HC de la media no estima la varianza de una nueva respuesta. Un intervalo individual heterocedástico requeriría, por ejemplo, modelar la escala condicional y validar cobertura. Se difiere cualquier método individual adicional al clásico de C9. |
+| F5 | Fijar reglas de soporte conjunto y avisos de extrapolación. Aplicar D63 a la estimabilidad por fila. La varianza HC de la media no estima la varianza de una nueva respuesta. Un intervalo individual heterocedástico requeriría, por ejemplo, modelar la escala condicional y validar cobertura. Se difiere cualquier método individual adicional al clásico de C9. |
 
 ## Convención DW ratificada y pendiente de validación
 
