@@ -26,12 +26,27 @@ Reservar el cotejo completo de B01–B24 con un adaptador de prueba
 independiente para el lote de aceptación posterior. Quedan fuera QR,
 fórmulas, expansión jerárquica, bases, predicción efectiva, YAML y GUI.
 
+## F1-B.1–F1-B.5
+
+F1-B.1 fue autorizada el 12 de diciembre de 2026 para `feature/regression`
+sobre `ad4824d`. Implementación y pruebas focalizadas completadas en el
+árbol local. [Contrato y evidencia](../REPORT.md#f1-b1--preparación-productiva-de-datos)
+
+F1-B.2 fue autorizada tras la reproducción de las pruebas focalizadas por
+el mantenedor. Aceptación local en R completada con 24/24 PASS.
+F1-B.3 completó la revisión con PASS condicionado. El mantenedor autorizó
+F1-B.4 para resolver MED-01 y MED-02. En F1-B.5 aceptó el PASS en R puro
+y autorizó el cierre y la consolidación en `feature/regression`.
+INFO-01, F1A-01 y F1A-02, y la cualificación nativa de mapeo, Output y
+pesos quedan en F6/F8. F1A-03 y D17 siguen en el diseño posterior.
+[Cierre](PHASE_F1B_CLOSURE_1.1.0.md)
+
 ## Cola de desarrollo
 
 | Tarea y dependencia | Entregable y archivos previstos | Criterio y pruebas focalizadas |
 |---|---|---|
-| F1-B · Tras F1-A. Pendiente de autorización | Preparación de muestra e identidad de fila en `R/regression-design.R`. | Muestra común, filtros, perdidos, no finitos y etiquetas duplicadas contrastados con máscara independiente. |
-| F1-C · F1-B | QR, rango y estimabilidad en `R/regression-fit.R`. | Aplicar D36–D60 y cumplir la [aceptación productiva de F1-C](VALIDATION_1.1.0.md#aceptación-productiva-de-f1-c). |
+| F1-B · Tras F1-A. Cerrada en F1-B.5 | Preparación de muestra e identidad de fila en `R/regression-design.R`. | 627/627 aserciones y 36/36 grupos en R, aceptados por el mantenedor. |
+| F1-C · F1-B. Pendiente de autorización independiente | QR, rango y estimabilidad en `R/regression-fit.R`. | Aplicar D36–D60 y cumplir la [aceptación productiva de F1-C](VALIDATION_1.1.0.md#aceptación-productiva-de-f1-c). |
 | F2-A0 · Antes de F2-A | Diseñar y someter a aceptación del mantenedor el constructor definitivo según D11–D25 y C2. | Especificación de controles, marginalidad, interacciones, edición, reordenación atómica, dependencias, modo avanzado, identidades y persistencia. Acordar equivalencia con jmv y presentación EN/ES/CA. |
 | F2-A · F2-A0 aceptada, F1-A y F1-C | Representación de bloques, transformaciones, jerarquía, referencias e IDs en `R/regression-design.R`; contrato de opciones. | Interacciones de orden superior, X/X²/X³ en bloques e identidades que sobreviven a ediciones. |
 | F2-B · F2-A | Matrices y parametrización reusable en `R/regression-design.R`. | Paridad de bases y diseño con R, interacciones, ausencia de intercepto, referencias modificadas y anidamiento por espacios. Cierre formal de F2 y reestimación. |

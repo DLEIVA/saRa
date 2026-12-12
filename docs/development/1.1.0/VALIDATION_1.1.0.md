@@ -44,6 +44,87 @@ ausencia de observaciones de error de contrato. B14 comprueba la preparación
 sin ponderar en R. La validación nativa del mapeo, Output y pesos se realiza en
 F6/F8. [Contrato de muestra](ARCHITECTURE_1.1.0.md#contrato-f1-b).
 
+### Resultado de F1-B.2
+
+Base `ad4824ddd381c469352d5c66457298685433ed85`, con las huellas de
+F1-B.1 verificadas. R 4.6.2, pkgload 1.5.3 y testthat 3.3.2, edición 3.
+Cada escenario del expediente se ejecutó por separado. Un oráculo
+construido a partir de anotaciones literales de IDs, motivos y orden
+cotejó también los IDs esperados del fixture original. El adaptador solo
+trasladó entradas a las funciones de preparación y expansión.
+
+Todos los casos cotejan IDs exactos de ajuste y candidatos en orden
+runtime, las siete máscaras, recuentos, mapa, niveles, motivos,
+clasificación D61, datos tipados, centinelas, repetibilidad e inmutabilidad.
+La evidencia individual del expediente es `Bnn.R.txt`, con las
+comparaciones esperadas y observadas, y `matrix.tsv`, con el dictamen.
+
+| Caso | Resultado | Aserciones | Rasgo del fixture |
+|---|---|---:|---|
+| B01 | PASS | 18 | Datos completos |
+| B02 | PASS | 18 | Respuesta ausente |
+| B03 | PASS | 18 | Covariable ausente |
+| B04 | PASS | 18 | Factor ausente |
+| B05 | PASS | 18 | Infinitos y NaN |
+| B06 | PASS | 18 | Máscara activa |
+| B07 | PASS | 18 | Etiquetas repetidas y ausentes |
+| B08 | PASS | 18 | Unión requerida en varios bloques |
+| B09 | PASS | 18 | Columna no requerida enteramente ausente |
+| B10 | PASS | 18 | Nivel de candidato ausente del ajuste |
+| B11 | PASS | 18 | Ajuste vacío con candidatos |
+| B12 | PASS | 18 | Una fila analítica |
+| B13 | PASS | 18 | Empate por posición original y orden auxiliar ausente |
+| B14 | PASS | 19 | Columna de pesos presente o retirada en R puro |
+| B15 | PASS | 19 | Centinelas literales y expansión por ID |
+| B16 | PASS | 18 | Predicción potencial sin respuesta |
+| B17 | PASS | 18 | Inmutabilidad |
+| B18 | PASS | 18 | Repetibilidad |
+| B19 | PASS | 18 | Nombres requeridos repetidos |
+| B20 | PASS | 18 | Predictor requerido por dependencia automática |
+| B21 | PASS | 18 | Fixture original sobre datos base |
+| B22 | PASS | 18 | Tres motivos en un ID y precedencia D61 |
+| B23 | PASS | 18 | Runtime permutado y universo explícito |
+| B24 | PASS | 18 | Factor con un único nivel observado |
+
+El B21 original usa datos base aunque la nota indica que comparte los
+datos de B20. Se preservó y pasó con sus expectativas literales. La
+variante `B21-corregido.R` reutiliza esos datos, con `z` ausente en
+109 y fuera de los predictores requeridos. El oráculo independiente
+espera recuperar 109 en ajuste y candidatos, junto a los otros cinco IDs.
+Pasó 19 aserciones. C01 añadió 12 aserciones para filas omitidas o filtradas,
+huecos, precedencia simultánea y universo desconocido. C02 añadió 5
+aserciones para rechazos estructurados, selección incompleta y runtime
+vacío. D61 reserva la categoría de transformaciones para F2.
+
+Pasaron 434 aserciones de B01–B24, 36 complementarias y 138 focalizadas
+de F1-B.1, con cero fallos, errores, advertencias u omisiones. B14
+verifica invariancia a la columna de pesos en R puro. El mapeo nativo,
+Output y el comportamiento con pesos activos en jamovi siguen en F6/F8.
+[Evidencia y reproducción](../REPORT.md#f1-b2--aceptación-exhaustiva-en-r)
+
+### Resultado de F1-B.4
+
+El candidato auditado reprodujo A01–A03. Tras corregir MED-01 y MED-02,
+A01–A09 pasó 9/9. Las pruebas focalizadas pasaron 157 aserciones
+en 9 grupos, incluidas las 138 históricas. Se repitieron B01–B24
+(24/24 y 434 aserciones), B21 corregido y los complementos
+(3/3 y 36 aserciones). Testthat sumó 627 PASS, sin fallos, errores,
+advertencias ni omisiones. Los 27 archivos de comparaciones de F1-B.2
+coincidieron byte a byte. Los oráculos y la discrepancia de B21 se
+conservaron en el expediente.
+
+La cualificación del adaptador en F6/F8 mantiene INFO-01, la procedencia,
+completitud y alineación del mapa original, y el seguimiento obligatorio
+de F1A-01 y F1A-02. El mapeo nativo, Output y los pesos de jamovi siguen
+pendientes. [Informe](../REPORT.md#f1-b4--corrección-y-aceptación-en-r)
+
+### Aceptación y cierre F1-B.5
+
+El mantenedor aceptó el PASS técnico en R puro de F1-B.4. Las huellas
+del código y las pruebas coincidieron con el expediente aceptado, por
+lo que se reutilizó su evidencia. F1-B.5 consolidó el cierre en
+`feature/regression`. [Cierre, contrato y trazabilidad](PHASE_F1B_CLOSURE_1.1.0.md)
+
 ## Aceptación productiva de F1-C
 
 Repetir C01–C32 con oráculo SVD normalizado independiente y los experimentos

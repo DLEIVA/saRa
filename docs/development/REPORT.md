@@ -1,6 +1,179 @@
 # Latest technical report
 
-F1-B.0 consolidó D11–D60 sobre `f29038a8715e051ec94a4cbf6c009dd254ce77a8`. Verificó las 15 huellas del expediente y separó la evidencia experimental de la aceptación productiva. F1-B.1 requiere autorización propia. [Evidencia y criterios](1.1.0/VALIDATION_1.1.0.md#evidencia-experimental-del-11-de-diciembre-de-2026)
+## F1-B.5 — Cierre formal
+
+El 12 de diciembre de 2026 el mantenedor aceptó el PASS de F1-B en R
+puro y autorizó su cierre y consolidación en `feature/regression` sobre
+`ad4824ddd381c469352d5c66457298685433ed85`. El manifiesto de F1-B.4 y
+las huellas de código y pruebas se verificaron. El cierre reutiliza
+627/627 aserciones de testthat en 36/36 grupos, B01–B24 24/24 y A01–A09
+9/9. La cualificación nativa sigue en F6/F8 y F1-C queda pendiente de
+autorización independiente. [Documento de cierre](1.1.0/PHASE_F1B_CLOSURE_1.1.0.md)
+
+## F1-B.4 — Corrección y aceptación en R
+
+Sobre el árbol de `feature/regression` en `ad4824d` se reprodujeron
+A01–A03 sobre la copia exacta auditada en F1-B.3. MED-01 se resuelve
+rechazando la codificación `bytes` en el validador compartido de IDs
+antes de comprobar duplicados o aplicar correspondencias. MED-02 se
+resuelve admitiendo solo las clases exactas de factor base y factor
+ordenado base, también en etiquetas, orden y expansión. Se añadieron
+19 aserciones de regresión. [Contrato](1.1.0/ARCHITECTURE_1.1.0.md#contrato-f1-b)
+
+Con R 4.6.2, testthat 3.3.2 edición 3 y pkgload 1.5.3, pasaron 9/9
+pruebas adversariales y 627 aserciones de testthat. Se conservaron
+las 608 aserciones históricas, con los mismos recuentos por grupo, y
+los 27 archivos de comparaciones de F1-B.2 resultaron idénticos byte a
+byte. El expediente conserva el B21 original y su variante corregida.
+`git diff --check` terminó con código 0 y los dos archivos nuevos
+pasaron el chequeo de espacios. El índice quedó vacío.
+[Matriz](1.1.0/VALIDATION_1.1.0.md#resultado-de-f1-b4)
+
+Se recomienda el cierre de F1-B tras revisión y autorización del
+mantenedor. INFO-01 y el seguimiento obligatorio de F1A-01 y F1A-02
+permanecen en F6/F8, junto con la cualificación nativa de mapeo, Output
+y pesos.
+
+## F1-B.2 — Aceptación exhaustiva en R
+
+El mantenedor reprodujo las pruebas de F1-B.1 y autorizó la aceptación
+sobre el árbol local de `feature/regression`. HEAD, seguimiento y remoto
+vivo coincidían en `ad4824ddd381c469352d5c66457298685433ed85`. Las huellas
+del núcleo y de sus pruebas focalizadas coincidieron con F1-B.1.
+Las comparaciones R se efectuaron sobre ese mismo candidato.
+
+B01–B24 obtuvo **24/24 PASS, 434 aserciones**. La variante corregida de
+B21 y los dos complementos añadieron 36 aserciones. Se reprodujeron
+las 138 aserciones focalizadas, con **608 PASS en total**, 0 fallos,
+0 errores, 0 advertencias y 0 omisiones. Los IDs y las máscaras se
+cotejaron contra anotaciones independientes. B21 fue la única discrepancia
+del expediente observada, entre la nota y los datos usados. La variante
+queda registrada junto al original. [Matriz y alcance](1.1.0/VALIDATION_1.1.0.md#resultado-de-f1-b2)
+
+El expediente de Dropbox contiene contrato y fixtures originales,
+oráculos literales, variante B21, adaptador de testthat, ejecutor
+`run.sh`, manifiestos SHA-256, matriz TSV, comparaciones por escenario,
+estados Git y registros de ejecución. Desde la raíz del checkout, usar
+`bash ruta/al/expediente/run.sh directorio_nuevo` con destino fuera del
+repositorio. El ejecutor verifica rama, SHA y huellas y aplica
+`testthat::test_local` con el filtro focalizado indicado por el mantenedor.
+Una segunda ejecución mediante `run.sh` reprodujo la matriz y los 27
+archivos de comparaciones byte a byte. `git diff --check` terminó con
+código 0. La revisión de espacios de los dos archivos nuevos de F1-B.1
+tampoco emitió diagnósticos. El índice quedó vacío.
+
+Se recomienda autorizar F1-B.3 para revisión independiente. F1-B sigue
+abierta. La cualificación nativa de mapeo, Output y pesos queda en F6/F8.
+
+## F1-B.1 — Preparación productiva de datos
+
+El 12 de diciembre de 2026 el mantenedor autorizó la implementación
+focalizada. El árbol inicial estaba limpio en `feature/regression`, con
+HEAD, seguimiento y referencia viva de GitHub coincidentes en
+`ad4824ddd381c469352d5c66457298685433ed85`. El acceso SSH directo falló
+por resolución DNS y la comparación de GitHub devolvió `identical`,
+0 commits por delante y 0 por detrás.
+
+### Contrato interno
+
+- `.saraRegressionPrepare(data, response = NULL, covariates, factors, original_id, active, original_ids = NULL, case_label = NULL, order_by = NULL)`
+  recibe un `data.frame` base en orden runtime. El llamador declara la
+  unión de predictores requeridos por todos los bloques como dos vectores
+  de nombres de columna. `character()` representa un rol sin predictores.
+  Las repeticiones dentro de un rol se reducen conservando el primer
+  nombre. Los roles de respuesta, covariable y factor son excluyentes entre
+  sí. La respuesta y las covariables son enteros o reales sin clase.
+  Los factores conservan su clase, incluidos los ordenados. Los roles
+  auxiliares admiten columnas lógicas, numéricas, de texto o factores.
+- `original_id` y `active` son vectores alineados posicionalmente con
+  `data`. Los IDs son texto no vacío o números finitos, únicos y sin
+  ausencias. `active` es lógico sin ausencias. Cuando se proporciona,
+  `original_ids` contiene el universo completo en orden original, en el
+  mismo dominio de IDs e incluyendo todos los del runtime. Las filas del
+  universo omitidas por el runtime se contabilizan como filtradas. Sus
+  datos y otros motivos quedan fuera de observación.
+- `status` vale `ok` si hay muestra de ajuste y `empty_sample` si
+  queda vacía. Ambos estados incluyen el resultado completo.
+  `incomplete_selection` identifica una respuesta sin seleccionar.
+  `invalid_input` identifica errores de contrato mediante `code`,
+  `field` y, cuando procede, `column`.
+- `masks` contiene `active`, `predictors_valid`, `response_valid`,
+  `valid` (predictores y respuesta válidos), `analysis` (activa y
+  válida) y `prediction_potential` (activa con predictores válidos),
+  todas en orden runtime. `masks$original` usa las filas del universo
+  original y vale `NULL` si se desconoce. En ese caso los recuentos
+  globales original y filtrado valen `NA`, y el resto se calcula con
+  las filas entregadas. `counts$primary` incluye el total para cada
+  categoría de D61, con cero para transformaciones en F1-B.
+- `rows` se alinea al universo original cuando se conoce y al runtime
+  en otro caso. Incluye ID, posiciones original, runtime, analítica y
+  diagnóstica, clasificación principal y, si se piden, etiqueta y valor
+  auxiliar. Una posición desconocida o inaplicable vale `NA`.
+  `exclusions` registra una fila por motivo e ID, incluso si hay varios
+  predictores afectados o la fila también está filtrada. Distingue
+  `missing` (incluido un nivel `NA` de factor) y `non_finite`
+  (`NaN` y ambos infinitos cuantitativos).
+- `analysis` y `candidates` llevan `original_id` alineado con sus datos
+  tipados en orden runtime. La primera contiene respuesta y predictores,
+  la segunda solo predictores. `factor_levels` conserva los niveles
+  declarados y los observados en la muestra analítica en orden de
+  declaración. Las etiquetas pueden faltar o repetirse. Los nombres de
+  fila carecen de función identificadora.
+- `diagnostic$runtime_positions` ordena las filas analíticas con orden
+  disponible. Sin auxiliar, se usa la secuencia original conocida.
+  Con auxiliar, el orden es ascendente, con niveles declarados para
+  factores y orden radix para texto. La posición diagnóstica se asigna
+  antes de seleccionar las filas analíticas para conservar huecos. Los
+  valores auxiliares ausentes o no finitos se conservan en el mapa y
+  carecen de posición en esa secuencia. El desempate usa posición
+  original cuando se conoce. Si falta el universo, la posición runtime
+  da un orden reproducible marcado como `runtime_only`. El tratamiento
+  estadístico de huecos y retardos se decide en F4.
+- `.saraRegressionExpandRows(values, original_id, target_ids)` recibe un
+  vector lógico, numérico, de texto o factor alineado con IDs explícitos.
+  Devuelve `status = "ok"`, los IDs de destino y `values` alineados por
+  ID con ausencias tipadas fuera de las filas suministradas. Valida ambos
+  mapas y rechaza IDs de origen ajenos al destino. La expansión original
+  requiere que el llamador suministre el universo conocido como destino.
+
+### Correspondencia y pruebas
+
+D26–D29 se materializan en las máscaras, la muestra común y los dos
+registros por fila. D30 queda preparado mediante `counts` para el futuro
+Model Fit. D31–D32 se reflejan en la independencia del ajuste respecto al
+orden y etiquetas y en la conservación de posiciones. D33 delimita
+`candidates` a predictores disponibles. D34 se acepta en F1-B.2. Para D35,
+la deduplicación de nombres del mismo rol solo identifica columnas
+requeridas, y el análisis de términos y de rango corresponde a F2 y F1-C.
+D61 rige la clasificación primaria. La validación de transformaciones
+permanece reservada para F2. La preparación es de R base, conserva una
+fila por ID y no altera los objetos de entrada.
+
+Código local en [regression-design.R](../../R/regression-design.R) y
+[test-regression-design.R](../../tests/testthat/test-regression-design.R).
+Se ejecutaron solo las 7 pruebas del archivo nuevo con testthat edición 3,
+R 4.6.2, testthat 3.3.2 y pkgload 1.5.3. Versiones instaladas de jmvcore
+28.3 y jmvtools 28.4. Resultado final de 138 PASS, 0 FAIL, 0 WARN,
+0 SKIP y 0 errores. Las expectativas se escribieron independientemente
+del núcleo. El estado Git, incluidos archivos ignorados, fue idéntico
+antes y después de la prueba. `git diff --check` terminó con código 0
+y la comprobación de espacios de los dos archivos nuevos tampoco emitió
+diagnósticos. El índice quedó vacío.
+
+```bash
+sara_f1b_tmp=$(mktemp -d) || exit 1
+export TMPDIR="$sara_f1b_tmp"
+Rscript --vanilla -e 'testthat::test_local(".", filter = "^regression-design$", reporter = "summary", stop_on_failure = TRUE, stop_on_warning = TRUE)' >"$TMPDIR/test.log" 2>&1
+```
+
+Se recomienda autorizar F1-B.2 para cotejar B01–B24 con el adaptador de
+prueba independiente. F1-B sigue abierta. El contrato nativo y el guardado
+por fila se cualificarán en F6/F8.
+[Criterios](1.1.0/VALIDATION_1.1.0.md#aceptación-productiva-de-f1-b)
+
+## Evidencia previa de regresión
+
+F1-B.0 consolidó D11–D60 sobre `f29038a8715e051ec94a4cbf6c009dd254ce77a8`. Verificó las 15 huellas del expediente y separó la evidencia experimental de la aceptación productiva. [Evidencia y criterios](1.1.0/VALIDATION_1.1.0.md#evidencia-experimental-del-11-de-diciembre-de-2026)
 
 F1-A.5 registra PASS automatizado y manual de A1–A6 para el prototipo Linux sobre `77c3dbe445464a7a40e3aaefdccfd993659b6cc5`. Se verificaron los guardados manuales y se conservaron las incidencias para las fases del candidato. [Informe de cierre F1-A](1.1.0/PHASE_F1A_CLOSURE_1.1.0.md)
 

@@ -39,11 +39,21 @@ Cada intervalo usa su referencia y grados de libertad aprobados al nivel solicit
   `row.names` quedan fuera de la definición de identidad. Mantener los datos
   de entrada intactos y conservar una fila por observación, sin ponderar ni
   replicar.
+- **Identificadores y factores.** Los IDs son números finitos o texto no
+  vacío. La preparación y la expansión rechazan el texto marcado como
+  `bytes` antes de cotejar identidades. Se conserva la equivalencia
+  UTF-8/Latin-1 y se detectan duplicados según esa equivalencia. El núcleo
+  admite factores base y factores ordenados base en los roles de entrada
+  y en la expansión de vectores tipados. Las subclases se rechazan con un
+  estado estructurado. Cualquier normalización necesaria para jamovi
+  corresponde al adaptador.
 - **Salida.** Estado estructurado, recuentos, máscaras, mapa, motivos múltiples,
   datos analíticos, candidatos, niveles declarados y observados y orden
   diagnóstico. Separar ausencia de observaciones, selección incompleta y
   error de contrato. Si el runtime omite filas y el universo falta, conservar
   explícitamente como desconocidos sus recuentos y posiciones inaccesibles.
+  Cuando declara un universo completo, el adaptador debe acreditar su
+  procedencia, completitud y alineación con el runtime en F6/F8 (INFO-01).
 - **Muestras.** Original, activa, válida según respuesta y predictores,
   analítica como intersección de activa y válida, y potencialmente predecible
   como activa con predictores válidos. Numéricas finitas y factor con nivel
@@ -54,10 +64,11 @@ Cada intervalo usa su referencia y grados de libertad aprobados al nivel solicit
   posición analítica y etiqueta. El orden auxiliar conserva empates, ausencias
   y huecos sin modificar el ajuste. Los valores mapeados llevan sus IDs y, con
   universo conocido, la expansión deja ausencias fuera de destino. Un
-  resumen excluyente acompaña los motivos múltiples. El expediente propone
-  filtrada > predictor inválido > respuesta inválida > incluida, pendiente
-  de confirmación como convención de presentación. La tabla de muestra de
-  Model Fit es opcional. Separar duplicidad conceptual y deficiencia de rango.
+  resumen excluyente acompaña los motivos múltiples. D61 fija la
+  precedencia filtrada > predictor requerido no válido > transformación
+  requerida no válida (reservada para F2) > respuesta no válida >
+  observación válida. La tabla de muestra de Model Fit es opcional.
+  Separar duplicidad conceptual y deficiencia de rango.
 
 ## Política numérica de F1-C
 
