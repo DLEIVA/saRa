@@ -1,6 +1,11 @@
 # Tareas de saRa 1.1.0
 
-**Estado vigente del 12 de diciembre de 2026.** F1-C cerrada y publicada
+**Estado vigente del 14 de diciembre de 2026.** F2-A1.5 cerrada y ratificada
+con P01–P18, 18/18 PASS. F2-B.1 queda pendiente de autorización específica
+para el primer incremento y de fijar las garantías de identidad, API y
+vigencia. Véase [cierre F2-A1](PHASE_F2A1_CLOSURE_1.1.0.md).
+
+**Estado histórico del 12 de diciembre de 2026.** F1-C cerrada y publicada
 en `feature/regression` (`b4fb46e`). F2-A0 ratificada. GIT-F2A0 se limita
 a incorporación documental local, referencias reproducibles y expediente
 de revisión. Sin autorización para preparar el índice, confirmar, publicar,
@@ -112,7 +117,8 @@ Cada ejecución requiere revisión y autorización propias.
 | F1-B · Tras F1-A. Cerrada en F1-B.5 | Preparación de muestra e identidad de fila en `R/regression-design.R`. | 627/627 aserciones y 36/36 grupos en R, aceptados por el mantenedor. |
 | F1-C · Cerrada técnicamente en F1-C.6 | Motor OLS, estimabilidad y comparación en R puro. | [Aceptación técnica](F1C_ACCEPTANCE_1.1.0.md#aceptación-final-de-f1-c6). Publicada en `b4fb46e`. |
 | F2-A0 · Cerrada | Diseño de C2, D11–D25 y D76–D125. | PASS de preparación funcional y metodológica. 42 referencias parciales para 56 escenarios. |
-| F2-A1 · Tras F2-A0 y autorización específica | Inventario preliminar preparado. Piloto nativo aislado pendiente. P01–P18 y la representación persistente propuesta requieren ratificación específica. | Cualificar controles, edición atómica, IDs, previsualización, OMV y traducciones por API públicas. Documentar límites y alternativas para revisión del mantenedor. |
+| F2-A1 · Cerrada en F2-A1.5 | Piloto estructural Linux saraF2A1 0.0.2; P01–P18 ratificados, 18/18 PASS. | Viabilidad dentro del alcance experimental. A-02, D-01 y D-02 se trasladan a F2-B; no se acredita aún una API productiva ni la aceptación integrada. |
+| F2-B.1 · Pendiente de autorización | Primer incremento de representación productiva; fijar identidad conceptual y física, persistencia tipada, API y vigencia antes de implementar edición. | A-02 alta y obligatoria en F2-B. No revincular por nombre; validar en R y preservar el estado confirmado. |
 | Constructor · Tras F1-A/B/C, cualificación de F2-A1 y autorización | Representación, opciones, referencias, jerarquía, bases, matrices y perfiles en el núcleo de diseño. | Completar referencias pendientes antes del comportamiento correspondiente. Verificar edición, interacciones, intercepto opcional, parametrización, muestra y anidamiento por espacios. |
 | Aceptación y cierre de F2 · Tras implementación | Matriz completa, comparación D18, no regresión F1-B/F1-C, auditoría y revisión de calendario. | T01–T56 con adaptador independiente. Distinguir resultados de R y validación nativa F6/F8. |
 | F3-A · F2 | Ajuste, IC clásico, contribuciones y contrastes, `R/regression-fit.R` y pruebas del núcleo. | lm, ajustes reducidos explícitos, anova, confint, AIC/BIC. Comparar únicamente sobre filas y espacios compatibles. |

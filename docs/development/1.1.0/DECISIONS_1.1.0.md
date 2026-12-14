@@ -252,8 +252,10 @@ del expediente `F2-A0-preparation-20261212`.
 
 D116 identifica la matriz inicial. La adenda amplía la aceptación a
 [56 escenarios](../../../audit/f2-a0/MATRIZ_T01_T56.tsv). D114 exige
-separar especificación y cálculo. La representación persistente propuesta
-y P01–P18 siguen pendientes de ratificación específica para F2-A1.
+separar especificación y cálculo. La representación experimental y P01–P18
+se ratificaron específicamente; F2-A1.5 cerró el piloto el 14 de diciembre
+con 18/18 PASS. Las condiciones de transferencia se registran aparte de
+D11–D125, sin renumerar decisiones metodológicas.
 
 ## Convenciones pendientes de aprobación metodológica
 
@@ -277,3 +279,29 @@ Sobre las filas ajustadas y ordenadas, DW para retardo k es la suma de las difer
 Para cambios de dependencias, comparar precisión, resultados de referencia, transitivas, mantenimiento y JMO nativo por plataforma. car trae transitivas como lme4 y quantreg y declara GPL ≥2. lmtest requiere compilación propia y depende de zoo. sandwich evita compilación propia y usa zoo, que sí contiene código nativo. lmtest y sandwich declaran GPL-2 o GPL-3. Una aprobación futura identificará versiones y alcance de uso.
 
 [Validación por fase](VALIDATION_1.1.0.md) · [Decisiones históricas](../DECISIONS.md)
+
+## Condiciones tecnológicas ratificadas · 14 de diciembre de 2026
+
+- Separar ID conceptual persistente de identidad física de columna. El
+  nombre es una etiqueta, el rol una restricción. Solo mantener el enlace
+  automático si se acredita continuidad física; ante identidad distinta o
+  incierta conservar la referencia pendiente, bloquear el cálculo afectado
+  y exigir revinculación explícita. A-02 permanece alta y obligatoria en F2-B.
+- Priorizar API nativas y documentadas de jamovi. Documentar mecanismo,
+  versiones, persistencia, confirmación y recuperación antes de implementar
+  edición. El override protobuf experimental no se autoriza para producción.
+  Cualquier alternativa no pública requiere justificación y aprobación propia.
+- Mantener opciones tipadas, esquema versionado, migración, rechazo de
+  versiones desconocidas, validación R, confirmación única, recuperación,
+  IDs no reutilizables, dependencias, procedencias y bloques vacíos.
+- Vincular cada vista previa al estado de partida. Invalidarla ante cambios
+  de operandos, destino, parámetros, datos, filtros, muestra u otras opciones
+  que alteren sus consecuencias. Exigir nueva vista y revalidación R antes
+  de confirmar una propuesta obsoleta. Rechazo o cancelación conserva el
+  estado confirmado.
+- Mantener D-04/D125 para F2-C/D/E; E-01/E-02 se implementarán en F6 y
+  verificarán en F8 (EN/ES/CA, entidad, causa, consecuencias y recuperación).
+  Conservar A6, D18, T01–T56 y no regresión F1-B/F1-C.
+
+Estas condiciones no autorizan iniciar F2-B.1 ni sustituyen D11–D125.
+[Cierre y expediente](PHASE_F2A1_CLOSURE_1.1.0.md).

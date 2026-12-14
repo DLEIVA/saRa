@@ -39,3 +39,18 @@ All listed fixes are integrated in `maintenance/1.0.1`. Earlier findings F4E-01�
 - Automatizador Windows, ejecución integral diferida y no bloqueante:
   importación de `fcntl`, dependencia Pillow sin documentar y problema
   de acceso a objetos Git entre cuentas. [Seguimiento](WINDOWS_AUTOMATIZADOR.md)
+
+## saRa 1.1.0 · F2-A1.5 (14 December 2026)
+
+- A-02 (HIGH, open): a replacement physical column with the same name can
+  be accepted by the experimental binding. Mandatory F2-B acceptance gate.
+- D-01 / D-02 (open): production editing API, atomicity and preview validity
+  must be qualified in F2-B. No automatic transfer of experimental protobuf override.
+- D-04 (open): production resource budgets and guards, F2-C/D/E.
+- E-01 / E-02 (open): actionable localized binding errors and warnings,
+  implementation F6 and verification F8.
+- B-05 (resolved): physical deletion of X independently verified in P15.
+- B-04 (open, auxiliary infrastructure only): X11 identification in agent
+  v0.1.6/v0.1.6.1; frozen, not a product acceptance blocker.
+
+See [F2-A1 closure](1.1.0/PHASE_F2A1_CLOSURE_1.1.0.md).

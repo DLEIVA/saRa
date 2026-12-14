@@ -1668,3 +1668,14 @@ en 57 grupos, sin fallos, errores, advertencias ni omisiones. Los
 los registros y la reproducción. Se recomienda autorizar F1-C.5e
 tras revisar RV para auditar los márgenes y la transferencia a F3–F5.
 F1-C sigue abierta.
+
+## F2-A1.5 · Cierre tecnológico ratificado (2026-12-14)
+
+Base productiva: `feature/regression` en `cad18253b6a90b21b27cfc1c8418786bf93cf94f`.
+Candidato aislado saraF2A1 0.0.2, JMO SHA-256 `0fc88700210fc1c04f13f5642fdf97e122db645faa3395948e08f19448efa068`.
+Auditoría F2-A1.4-AUD: aceptación focal PASS y 17/18 escenarios; P15
+completada mediante borrado físico acreditado. Cierre y ratificación:
+18/18 PASS dentro del alcance estructural Linux, B-05 resuelta.
+A-02 sigue abierta (alta); D-01/D-02/D-04/E-01/E-02 se transfieren.
+F2-B.1 requiere autorización propia. No se modifica código del módulo.
+[Cierre y trazabilidad](1.1.0/PHASE_F2A1_CLOSURE_1.1.0.md).

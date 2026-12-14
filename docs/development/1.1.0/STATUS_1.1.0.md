@@ -1,6 +1,25 @@
 # Estado de saRa 1.1.0
 
-## Estado vigente · 12 de diciembre de 2026
+## Estado vigente · 14 de diciembre de 2026
+
+**F2-A1.5 · PASS y cierre tecnológico ratificado.** El piloto estructural
+saraF2A1 0.0.2 supera P01–P18 (18/18) en Linux. P15 acredita el borrado
+físico de X, la conservación de las demás columnas y de la especificación,
+y la invalidación nativa del análisis. B-05 queda resuelta. La base
+productiva no se modifica con el piloto.
+
+F2-B.1 queda pendiente de autorización expresa y de concretar el diseño
+productivo de identidad física, API de edición y vigencia de vistas.
+A-02 permanece abierta, alta y obligatoria en F2-B. Se conservan D-01,
+D-02, D-04, E-01, E-02 y las obligaciones de validación F2-E/F6/F8.
+Hay 54/56 referencias preparatorias estructurales, matemáticas o parciales;
+T38/T45 requieren completar sus referencias. No son 54 escenarios de
+aceptación productiva superados.
+
+[Cierre F2-A1](PHASE_F2A1_CLOSURE_1.1.0.md) ·
+[Contrato](F2_BUILDER_CONTRACT_1.1.0.md)
+
+## Estado histórico · 12 de diciembre de 2026
 
 **F2-A0 · PASS de preparación funcional y metodológica.** El mantenedor
 ratificó D76–D125. GIT-F2A0 incorpora localmente el contrato, la matriz

@@ -21,9 +21,11 @@ conserva los FAIL de 3, 4, 5d, 5e y 5g y sus resoluciones posteriores.
 F1-C quedó consolidada y publicada en `feature/regression` (`b4fb46e`).
 
 [F2-A0](PHASE_F2A0_CLOSURE_1.1.0.md) tiene PASS de preparación funcional
-y metodológica. La incorporación documental es local. Antes de implementar
-el constructor se requiere revisar, autorizar y cualificar el piloto
-nativo F2-A1 (D117). Solo está preparado el inventario preliminar.
+y metodológica y está publicada en `cad18253`. El
+[piloto F2-A1](PHASE_F2A1_CLOSURE_1.1.0.md) tiene PASS ratificado el 14 de
+diciembre (18/18 escenarios). F2-B requiere autorización específica y
+concreción de identidad, API y vigencia de vistas antes de la edición
+productiva.
 La aceptación de los 56 escenarios y la integración nativa siguen
 pendientes. [Dependencias y propuestas](TASKS_1.1.0.md#traspaso-de-f2-a0)
 

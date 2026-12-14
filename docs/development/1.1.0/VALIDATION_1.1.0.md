@@ -296,8 +296,13 @@ funcionalidades equivalentes. T45 exige cualificar simple coding con
 `jmv::linReg` antes de habilitarlo. Conservar dos ejecuciones deterministas,
 huellas y controles de no regresión F1-B/F1-C.
 
-F2-A1 sigue sin ejecutar. Para la cualificación integrada posterior en
-F6/F8, el mantenedor comprobará en jamovi, entre otros, estos recorridos.
+F2-A1.5 quedó ratificada el 14 de diciembre de 2026 con P01–P18 (18/18
+PASS) en el piloto estructural Linux. P15 acredita borrado físico y
+rechazo nativo, no la resolución de A-02 ante homónimos. Las 54/56
+referencias preparatorias no equivalen a aceptación T01–T56; T38/T45
+requieren completar sus referencias. Véase [cierre F2-A1](PHASE_F2A1_CLOSURE_1.1.0.md).
+Para la cualificación integrada posterior en F6/F8, el mantenedor
+comprobará en jamovi, entre otros, estos recorridos.
 
 - Editar y reordenar bloques y reabrir el OMV. Verificar la expansión
   previsualizada, los IDs, las referencias y las transformaciones (T25, T38).
@@ -378,3 +383,17 @@ F8 exige repetir A6 sobre el candidato en los JMO nativos de Linux y Windows, co
 | Caché de notas, formato numérico, desplazamiento y automatización Windows. | F6–F8. Probar transiciones y exportación con APIs públicas. El recorrido Windows integra las limitaciones registradas del automatizador y requiere evidencia nativa. |
 
 [Incidencias de 1.0.1](../KNOWN_ISSUES.md) · [Automatizador Windows](../WINDOWS_AUTOMATIZADOR.md) · [Cualificación previa](../RELEASE_VALIDATION.md)
+
+## Transferencia de aceptación F2-A1.5 a F2-B
+
+A-02 exige pruebas de renombre con continuidad acreditada e incierta,
+borrado físico, nueva columna homónima, sustitución y reaparición de un
+nombre. Incluso si coinciden nombre, tipo, rol o valores, una identidad
+física distinta o incierta impide el enlace automático. Verificar la
+revinculación explícita, cancelación, rechazo y reapertura OMV.
+D-01 exige acreditar garantías de la API elegida, persistencia versionada
+y recuperación coherente. D-02 exige probar cambios relevantes entre
+vista y confirmación, también tras reapertura. D-04 exige presupuestos
+previos a expansión/asignación y recuperación estructurada. E-01/E-02
+se implementan en F6 y verifican en F8. Conservar T38/T45, A6, D18 y
+no regresión F1-B/F1-C. [Cierre](PHASE_F2A1_CLOSURE_1.1.0.md).

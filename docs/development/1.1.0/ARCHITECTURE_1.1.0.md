@@ -1,6 +1,6 @@
 # Arquitectura de saRa 1.1.0
 
-F0-D fue ratificada con **PASS condicionado**. El prototipo de [F1-A](PHASE_F1A_CLOSURE_1.1.0.md) acreditó la composición nativa y la persistencia en su alcance Linux. La viabilidad del constructor definitivo sigue pendiente de F2-A1. El núcleo recibe datos y especificaciones tipadas y devuelve resultados comprobables en R puro. El adaptador R6 integra las APIs públicas de jamovi. JavaScript gestiona la interacción y R valida todas las entradas, incluidas las restauradas de OMV.
+F0-D fue ratificada con **PASS condicionado**. El prototipo de [F1-A](PHASE_F1A_CLOSURE_1.1.0.md) acreditó la composición nativa y la persistencia en su alcance Linux. F2-A1 acredita la viabilidad del piloto estructural en Linux; la arquitectura productiva queda sujeta a las condiciones de transferencia del [cierre ratificado](PHASE_F2A1_CLOSURE_1.1.0.md). El núcleo recibe datos y especificaciones tipadas y devuelve resultados comprobables en R puro. El adaptador R6 integra las APIs públicas de jamovi. JavaScript gestiona la interacción y R valida todas las entradas, incluidas las restauradas de OMV.
 
 ## Contratos
 
@@ -157,8 +157,9 @@ invalida el estado derivado al cambiar datos, filtro, orden, especificación
 o referencia. Se conservan las [obligaciones de transferencia](PHASE_F1C_CLOSURE_1.1.0.md#transferencia-a-f2f8).
 
 D114 exige separar especificación persistente y estado calculado.
-La representación concreta y P01–P18 requieren ratificación propia.
-Las opciones técnicas siguientes son propuestas para cualificación.
+P01–P18 y la representación experimental fueron ratificados; el piloto
+cerró con 18/18 PASS. Las opciones técnicas productivas requieren fijar
+identidad física, API y vigencia conforme al contrato F2.
 
 ## Archivos previstos
 
@@ -203,3 +204,29 @@ Usar `setRowNums` con posiciones originales obtenidas del mapa explícito y veri
 | `7a19230:R/utils.R`, `R/normality-plot-messages.R`, `R/plot-message-width.R`, `tests/gui/e2e/`, `scripts/5f/`, `scripts/9/` | Normalidad compartida, mensajes, patrones de paleta y validación híbrida. | Comparación con 1.0.1, controles nativos y OMV. |
 
 Véanse [hallazgos de F0-B](PHASE_0_CLOSURE_1.1.0.md#evidencia-histórica-de-f0-b), [guía i18n](../I18N_GUIDELINES.md) y [decisiones pendientes](DECISIONS_1.1.0.md).
+
+## Condiciones tecnológicas ratificadas · 14 de diciembre de 2026
+
+- Separar ID conceptual persistente de identidad física de columna. El
+  nombre es una etiqueta, el rol una restricción. Solo mantener el enlace
+  automático si se acredita continuidad física; ante identidad distinta o
+  incierta conservar la referencia pendiente, bloquear el cálculo afectado
+  y exigir revinculación explícita. A-02 permanece alta y obligatoria en F2-B.
+- Priorizar API nativas y documentadas de jamovi. Documentar mecanismo,
+  versiones, persistencia, confirmación y recuperación antes de implementar
+  edición. El override protobuf experimental no se autoriza para producción.
+  Cualquier alternativa no pública requiere justificación y aprobación propia.
+- Mantener opciones tipadas, esquema versionado, migración, rechazo de
+  versiones desconocidas, validación R, confirmación única, recuperación,
+  IDs no reutilizables, dependencias, procedencias y bloques vacíos.
+- Vincular cada vista previa al estado de partida. Invalidarla ante cambios
+  de operandos, destino, parámetros, datos, filtros, muestra u otras opciones
+  que alteren sus consecuencias. Exigir nueva vista y revalidación R antes
+  de confirmar una propuesta obsoleta. Rechazo o cancelación conserva el
+  estado confirmado.
+- Mantener D-04/D125 para F2-C/D/E; E-01/E-02 se implementarán en F6 y
+  verificarán en F8 (EN/ES/CA, entidad, causa, consecuencias y recuperación).
+  Conservar A6, D18, T01–T56 y no regresión F1-B/F1-C.
+
+Estas condiciones no autorizan iniciar F2-B.1 ni sustituyen D11–D125.
+[Cierre y expediente](PHASE_F2A1_CLOSURE_1.1.0.md).

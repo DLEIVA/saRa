@@ -21,7 +21,7 @@ en todo lo que exceda las decisiones ratificadas.
 | Representación, expansión y edición | D94–D110, D113–D115, D122 | T15–T29, T38–T40, T48–T50 |
 | Transformaciones y muestra | D97–D100, D111–D113, D118–D121, D123 | T03–T14, T30–T33, T41–T47, T51–T52 |
 | Predicción e interfaces | D91, D113–D115, D119, D121, D124 | T34–T37, T43–T44, T47, T53–T54 |
-| Límites y viabilidad | D116–D117, D125 | T38–T40, T55–T56 y piloto pendiente |
+| Límites y viabilidad | D116–D117, D125 | T38–T40, T55–T56 y piloto F2-A1 cerrado en su alcance estructural |
 
 ## Interfaz y resultados
 
@@ -183,10 +183,37 @@ pendientes de precisión inferencial de F3, incluido `η_F3`.
   memoria. Las maquetas y T55–T56 no establecen umbrales de producción.
 - D117 exige cualificar mediante API públicas la interacción nativa,
   arrastre, edición atómica, previsualización, persistencia de IDs y
-  transformaciones en OMV, traducciones, estados y avisos. F2-A1 requiere
-  revisión y autorización posterior. P01–P18 y la representación propuesta
-  siguen pendientes de ratificación específica.
+  transformaciones en OMV, traducciones, estados y avisos. F2-A1 se cerró
+  con P01–P18 (18/18 PASS) y ratificación del piloto estructural Linux.
+  No acredita todavía la API definitiva, las traducciones productivas ni
+  la integración F6/F8. Véase [cierre F2-A1](PHASE_F2A1_CLOSURE_1.1.0.md).
 
 [Matriz T01–T56](../../../audit/f2-a0/MATRIZ_T01_T56.tsv) ·
 [Validación](VALIDATION_1.1.0.md#referencias-de-f2-a0) ·
 [Cierre de preparación](PHASE_F2A0_CLOSURE_1.1.0.md)
+
+## Condiciones tecnológicas ratificadas · 14 de diciembre de 2026
+
+- Separar ID conceptual persistente de identidad física de columna. El
+  nombre es una etiqueta, el rol una restricción. Solo mantener el enlace
+  automático si se acredita continuidad física; ante identidad distinta o
+  incierta conservar la referencia pendiente, bloquear el cálculo afectado
+  y exigir revinculación explícita. A-02 permanece alta y obligatoria en F2-B.
+- Priorizar API nativas y documentadas de jamovi. Documentar mecanismo,
+  versiones, persistencia, confirmación y recuperación antes de implementar
+  edición. El override protobuf experimental no se autoriza para producción.
+  Cualquier alternativa no pública requiere justificación y aprobación propia.
+- Mantener opciones tipadas, esquema versionado, migración, rechazo de
+  versiones desconocidas, validación R, confirmación única, recuperación,
+  IDs no reutilizables, dependencias, procedencias y bloques vacíos.
+- Vincular cada vista previa al estado de partida. Invalidarla ante cambios
+  de operandos, destino, parámetros, datos, filtros, muestra u otras opciones
+  que alteren sus consecuencias. Exigir nueva vista y revalidación R antes
+  de confirmar una propuesta obsoleta. Rechazo o cancelación conserva el
+  estado confirmado.
+- Mantener D-04/D125 para F2-C/D/E; E-01/E-02 se implementarán en F6 y
+  verificarán en F8 (EN/ES/CA, entidad, causa, consecuencias y recuperación).
+  Conservar A6, D18, T01–T56 y no regresión F1-B/F1-C.
+
+Estas condiciones no autorizan iniciar F2-B.1 ni sustituyen D11–D125.
+[Cierre y expediente](PHASE_F2A1_CLOSURE_1.1.0.md).
