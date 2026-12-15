@@ -1,5 +1,20 @@
 # Validación de saRa 1.1.0
 
+## Actualización vigente · 15 de diciembre de 2026
+
+Aceptación R RC2: 8233/8233. Debe distinguirse de la aceptación nativa pendiente y de la matriz T01-T56.
+
+Véase el [cierre R de F2-B.1 y contrato revisado](PHASE_F2B1_R_CLOSURE_1.1.0.md).
+
+Las decisiones tecnológicas revisadas allí documentadas
+prevalecen sobre las formulaciones anteriores incompatibles.
+Se conservan los requisitos metodológicos y las obligaciones
+de aceptación no modificados expresamente.
+
+Las secciones siguientes conservan la trazabilidad del
+diseño anterior y deben interpretarse conforme a esta
+actualización.
+
 Pruebas planificadas para F1–F9. F0-E se limita a verificar documentación. Usar versiones registradas de R, paquetes, jamovi, Flatpak y JMO, sin inferir equivalencias entre sus números. Aplicar el [protocolo temporal e híbrido](../VALIDATION.md) y guardar evidencia en Dropbox fuera del checkout. Mantener SHA, huellas, escenarios, versiones y logs por unidad, con reanudación tras verificar checkpoints. Codex ejecuta pruebas focalizadas autorizadas; el mantenedor ejecuta las tandas amplias y realiza la aceptación manual.
 
 ## Prueba nativa F1-A

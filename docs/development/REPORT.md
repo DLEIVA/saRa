@@ -1716,3 +1716,26 @@ OMV, la confirmación protegida, A-02, D-01, D-02 en runtime productivo,
 la aceptación completa de F2-B y la integración F6/F8. F2-A1.5 conserva
 sus 18/18 PASS experimentales. El siguiente incremento requiere
 autorización específica.
+
+## F2-B.1 — Consolidación R RC2 (2026-12-15)
+
+Commit local:
+`0ca6d6135c0bca79a846196edda4a1325e4b3b57`.
+
+PASS técnico del componente R integrado.
+
+- 8233 aserciones permanentes en 184 grupos.
+- Tres campañas completas: 24699 PASS.
+- Cero fallos, errores, advertencias y omisiones.
+- 28 archivos incorporados.
+- Sin dependencias adicionales.
+- Sin modificación del motor estadístico anterior.
+
+Ratificadas las seis decisiones arquitectónicas
+revisadas de F2-B.1-D.
+
+Autorizadas F2-B.2 y F2-B.3 en R puro.
+
+La cualificación nativa permanece pendiente.
+
+[Cierre R y contrato revisado](1.1.0/PHASE_F2B1_R_CLOSURE_1.1.0.md).

@@ -1,6 +1,25 @@
 # Estado de saRa 1.1.0
 
-## Estado vigente · 15 de diciembre de 2026
+## Estado vigente · 15 de diciembre de 2026 — RC2
+
+**F2-B.1 · PASS técnico productivo del componente R.**
+
+Commit local `0ca6d6135c0bca79a846196edda4a1325e4b3b57`
+en `feature/regression`.
+
+8233/8233 aserciones permanentes, en 184 grupos.
+Dos corridas aisladas y una productiva: 24699 PASS.
+
+Ratificadas las decisiones revisadas de F2-B.1-D.
+Autorizadas F2-B.2 y F2-B.3 en R puro.
+
+La cualificación nativa continúa pendiente.
+A-02, D-01, D-02, C-I01 y C-I02 permanecen abiertas
+en su alcance nativo. A6 es obligatorio en F6/F8.
+
+[Cierre R y contrato vigente](PHASE_F2B1_R_CLOSURE_1.1.0.md).
+
+## Estado histórico · 15 de diciembre de 2026 — F2-B.1-B
 
 **F2-B.1-B · PASS técnico focal en R.** El mantenedor ratificó R1–R6 y
 autorizó exclusivamente el primer incremento estructural. El árbol

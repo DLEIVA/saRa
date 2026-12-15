@@ -1,5 +1,20 @@
 # Arquitectura de saRa 1.1.0
 
+## Actualización vigente · 15 de diciembre de 2026
+
+Arquitectura revisada R1-R6: identidad semántica, transporte hexadecimal v2, edición declarativa y procedencia.
+
+Véase el [cierre R de F2-B.1 y contrato revisado](PHASE_F2B1_R_CLOSURE_1.1.0.md).
+
+Las decisiones tecnológicas revisadas allí documentadas
+prevalecen sobre las formulaciones anteriores incompatibles.
+Se conservan los requisitos metodológicos y las obligaciones
+de aceptación no modificados expresamente.
+
+Las secciones siguientes conservan la trazabilidad del
+diseño anterior y deben interpretarse conforme a esta
+actualización.
+
 F0-D fue ratificada con **PASS condicionado**. El prototipo de [F1-A](PHASE_F1A_CLOSURE_1.1.0.md) acreditó la composición nativa y la persistencia en su alcance Linux. F2-A1 acredita la viabilidad del piloto estructural en Linux; la arquitectura productiva queda sujeta a las condiciones de transferencia del [cierre ratificado](PHASE_F2A1_CLOSURE_1.1.0.md). El núcleo recibe datos y especificaciones tipadas y devuelve resultados comprobables en R puro. El adaptador R6 integra las APIs públicas de jamovi. JavaScript gestiona la interacción y R valida todas las entradas, incluidas las restauradas de OMV.
 
 ## Contratos

@@ -1,5 +1,20 @@
 # F2 · Contrato del constructor de modelos
 
+## Actualización vigente · 15 de diciembre de 2026
+
+Contrato tecnológico vigente para la declaración persistente, las referencias activas, la edición y la vigencia.
+
+Véase el [cierre R de F2-B.1 y contrato revisado](PHASE_F2B1_R_CLOSURE_1.1.0.md).
+
+Las decisiones tecnológicas revisadas allí documentadas
+prevalecen sobre las formulaciones anteriores incompatibles.
+Se conservan los requisitos metodológicos y las obligaciones
+de aceptación no modificados expresamente.
+
+Las secciones siguientes conservan la trazabilidad del
+diseño anterior y deben interpretarse conforme a esta
+actualización.
+
 **Diseño funcional y metodológico ratificado el 12 de diciembre de 2026.**
 Este contrato desarrolla [C2](SPECIFICATION_1.1.0.md#c2-constructor-de-modelos)
 y [D76–D125](DECISIONS_1.1.0.md#ratificación-de-f2-a0). Mantiene C1–C9,

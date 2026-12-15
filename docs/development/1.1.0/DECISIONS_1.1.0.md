@@ -1,5 +1,20 @@
 # Decisiones de saRa 1.1.0
 
+## Actualización vigente · 15 de diciembre de 2026
+
+Ratificación del mantenedor del 15 de diciembre de 2026: R1-R6 revisadas y autorización de F2-B.2 y F2-B.3 en R puro.
+
+Véase el [cierre R de F2-B.1 y contrato revisado](PHASE_F2B1_R_CLOSURE_1.1.0.md).
+
+Las decisiones tecnológicas revisadas allí documentadas
+prevalecen sobre las formulaciones anteriores incompatibles.
+Se conservan los requisitos metodológicos y las obligaciones
+de aceptación no modificados expresamente.
+
+Las secciones siguientes conservan la trazabilidad del
+diseño anterior y deben interpretarse conforme a esta
+actualización.
+
 ## Ratificación del 11 de diciembre de 2026
 
 | ID | Decisión aprobada | Aplicación |

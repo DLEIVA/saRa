@@ -1,5 +1,20 @@
 # Plan de saRa 1.1.0
 
+## Actualización vigente · 15 de diciembre de 2026
+
+Checkpoint: F2-B.1 R consolidada. Siguientes incrementos autorizados: F2-B.2 y F2-B.3 en R puro.
+
+Véase el [cierre R de F2-B.1 y contrato revisado](PHASE_F2B1_R_CLOSURE_1.1.0.md).
+
+Las decisiones tecnológicas revisadas allí documentadas
+prevalecen sobre las formulaciones anteriores incompatibles.
+Se conservan los requisitos metodológicos y las obligaciones
+de aceptación no modificados expresamente.
+
+Las secciones siguientes conservan la trazabilidad del
+diseño anterior y deben interpretarse conforme a esta
+actualización.
+
 | Fase | Entrega | Horas técnicas combinadas |
 |---|---|---:|
 | F1 | Viabilidad nativa temprana, muestra común, QR y estimabilidad. | 8–12 |
