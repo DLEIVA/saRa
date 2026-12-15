@@ -1679,3 +1679,40 @@ completada mediante borrado físico acreditado. Cierre y ratificación:
 A-02 sigue abierta (alta); D-01/D-02/D-04/E-01/E-02 se transfieren.
 F2-B.1 requiere autorización propia. No se modifica código del módulo.
 [Cierre y trazabilidad](1.1.0/PHASE_F2A1_CLOSURE_1.1.0.md).
+
+## F2-B.1-B · Núcleo estructural en R
+
+**15 de diciembre de 2026 · PASS focal.** El mantenedor ratificó R1–R6
+y autorizó exclusivamente el primer incremento estructural. Base limpia
+`feature/regression` en `f9e8a710412991ca2307e3b1e048160ad9d78b42`,
+idéntica a seguimiento y referencia viva al comenzar. Los manifiestos
+de F2-B.1-A verificados en ambas copias tienen SHA-256
+`e1a9f278f6abe3a78d7f7b7d61cd045c4e3e40250e30c31e1db76b958699a8d4`.
+
+Candidato en el árbol local. [Esquema y validador](../../R/regression-spec.R),
+[códec y observaciones sintéticas](../../R/regression-spec-wire.R) y
+[pruebas](../../tests/testthat/test-regression-spec.R). El esquema conserva
+IDs locales, enlaces declarados, historial, procedencias, bloques vacíos y
+solicitudes independientes. La acreditación sintética se liga a la captura
+y queda fuera del sobre. F1-B/F1-C conservan los archivos de sus cierres.
+
+| Control | Aserciones por corrida | Grupos | Tiempo real |
+|---|---:|---:|---|
+| Núcleo y round-trip | 202 | 8 | 3,02 y 3,03 s |
+| Diez suites permanentes F1-B/F1-C | 6427 | 71 | 14,44 y 14,87 s |
+
+R 4.6.2, testthat 3.3.2, pkgload 1.5.3 y jmvcore 28.3. Cero fallos,
+errores, advertencias y omisiones por corrida. Coincidieron los recuentos
+por grupo, las versiones registradas y los bytes del sobre de referencia.
+SHA-256 del sobre
+`5cded65c779f9d3f777926235bebef71bc2cbfcb08e2c18c4fdac9e8bb38fd23`.
+SHA-256 del manifiesto de entradas
+`480fe76991facf88c78b9ef9229639ae15181bf147182b1537028b9b461ccee1`.
+El expediente externo `F2-B.1-B-20261215` contiene diff completo,
+inventario, resultados reproducibles, cobertura parcial y traspaso.
+
+Quedan pendientes el transporte efectivo de opciones, la persistencia
+OMV, la confirmación protegida, A-02, D-01, D-02 en runtime productivo,
+la aceptación completa de F2-B y la integración F6/F8. F2-A1.5 conserva
+sus 18/18 PASS experimentales. El siguiente incremento requiere
+autorización específica.

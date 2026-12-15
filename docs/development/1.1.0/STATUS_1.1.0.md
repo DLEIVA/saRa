@@ -1,6 +1,22 @@
 # Estado de saRa 1.1.0
 
-## Estado vigente · 14 de diciembre de 2026
+## Estado vigente · 15 de diciembre de 2026
+
+**F2-B.1-B · PASS técnico focal en R.** El mantenedor ratificó R1–R6 y
+autorizó exclusivamente el primer incremento estructural. El árbol
+local de `feature/regression` sobre `f9e8a71` incorpora esquema v1,
+grafo solicitado, identificadores locales e historial y el códec del
+sobre tipado en R. Cada una de las dos corridas pasó 202 aserciones
+del núcleo y 6427 de F1-B/F1-C.
+
+El transporte de opciones, la persistencia OMV, la confirmación
+protegida y la aceptación manual siguen pendientes. A-02, D-01 y
+D-02 en runtime siguen abiertas. Se conservan D-04, E-01/E-02,
+T01–T56, A6, D18 y las obligaciones F6/F8. El traspaso de F2-B.1-C
+está documentado para una autorización posterior.
+[Evidencia](../REPORT.md#f2-b1-b--núcleo-estructural-en-r).
+
+## Estado histórico · 14 de diciembre de 2026
 
 **F2-A1.5 · PASS y cierre tecnológico ratificado.** El piloto estructural
 saraF2A1 0.0.2 supera P01–P18 (18/18) en Linux. P15 acredita el borrado

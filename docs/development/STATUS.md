@@ -2,6 +2,10 @@
 
 El estado vigente del desarrollo de 1.1.0 en `feature/regression` se encuentra en [Estado de saRa 1.1.0](1.1.0/STATUS_1.1.0.md).
 
+El 2026-12-15 se implementó F2-B.1-B en el árbol local sobre `f9e8a71`.
+El núcleo estructural y el round-trip en R pasaron su validación focal.
+[Traspaso técnico](REPORT.md#f2-b1-b--núcleo-estructural-en-r).
+
 ## Traspaso histórico del 7 de diciembre de 2026
 
 Repository DLEIVA/saRa. Base release v1.0.0, c94720b9640e21bed63f0f031fe55c97c4a37393, accepted for the jamovi library (publication not independently checked). The approved baseline audit covered `maintenance/1.0.1` at commit `5f91c10087d5e5557f39a9a83c555442ca6213c1`. Metadata still 1.0.0 intentionally until release preparation. `feature/regression` remains at the release base; do not merge obsolete historical translations branches.

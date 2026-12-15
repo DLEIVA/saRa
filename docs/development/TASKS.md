@@ -2,6 +2,11 @@
 
 La cola vigente de `feature/regression` figura en [Tareas de 1.1.0](1.1.0/TASKS_1.1.0.md).
 
+El mantenedor ratificó R1–R6 y autorizó exclusivamente F2-B.1-B el
+2026-12-15. Entrega local con PASS focal en R. F2-B.1-C y la aceptación
+nativa quedan pendientes de autorización y cualificación.
+[Estado y evidencia](1.1.0/TASKS_1.1.0.md).
+
 Use this queue with [Status](STATUS.md), [Roadmap](ROADMAP.md) and [Validation](VALIDATION.md). Record the priority, state, scope, dependencies, acceptance criteria and explicit authorizations for each task.
 
 ## Estado vigente — fase 10
