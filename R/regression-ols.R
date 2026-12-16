@@ -1,6 +1,7 @@
 # Internal OLS fit on the supplied design. Column positions and row IDs are
 # always those of the caller unless a component explicitly uses pivot order.
-.saraRegressionFit <- function(X, y, original_id) {
+.saraRegressionFit <- function(X, y, original_id,
+                               r02_byte_budget = 0) {
   if (missing(X) || !is.matrix(X) || !identical(class(X), c("matrix", "array")) ||
       !typeof(X) %in% c("integer", "double") || any(!is.finite(X)))
     return(.saraRegressionInvalid("invalid_design", "X"))
@@ -330,7 +331,7 @@
   geometry$diagnostics$relative_reconstruction_error <-
     if (denominator == 0) 0 else
       .saraOlsNorm((working_fit + residuals / common_scale) - working_y) / denominator
-  c(list(status = "ok", code = "ok"), result, geometry, list(
+  fit <- c(list(status = "ok", code = "ok"), result, geometry, list(
     scales = list(max_abs = normalized$max_abs, l2 = normalized$l2),
     null_columns = normalized$null,
     reference_alias = seq_len(p) %in% geometry$discarded,
@@ -381,6 +382,29 @@
     comparison_basis = list(design = unname(X[, retained, drop = FALSE]),
                             projector_bound = check$projector_bound)
   ))
+
+  # R02 remains opt-in until the builder budget
+  # and full numerical safeguards are validated.
+  if (is.numeric(r02_byte_budget) &&
+      length(r02_byte_budget) == 1L &&
+      is.finite(r02_byte_budget) &&
+      r02_byte_budget > 0) {
+
+    bound <- tryCatch(
+      .saraOlsR02Bind(
+        fit, X,
+        byte_budget = min(
+          r02_byte_budget, 32 * 1024^2
+        )
+      ),
+      error = function(e) NULL
+    )
+
+    if (!is.null(bound))
+      fit$r02_bound <- bound
+  }
+
+  fit
 }
 
 .saraOlsReplaceResult <- function(result, positions, replacement) {

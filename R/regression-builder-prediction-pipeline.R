@@ -2,7 +2,7 @@
 # All numerical objects are constructed internally.
 # No native execution or output authorization.
 
-.saraRegressionBuilderPredictionPipeline <- function(
+.saraRegressionBuilderPredictionPipelineOnce <- function(
     model, bindings, data,
     original_id, active, byte_budget,
     original_ids = NULL,
@@ -10,7 +10,8 @@
     order_by = NULL,
     expansion_budget = 10000L,
     expansion_byte_budget = 128 * 1024^2,
-    include_covariance = FALSE) {
+    include_covariance = FALSE,
+    enable_r02 = FALSE) {
 
   .saraRegressionSpecResult({
 
@@ -204,7 +205,8 @@
 
       context <-
         .saraRegressionBuilderFitContext(
-          b,available
+          b,available,
+          enable_r02 = enable_r02
         )
 
       if (!identical(
@@ -309,4 +311,57 @@
       output_authorized = FALSE
     )
   })
+}
+
+
+# Optional R02 recovery must not prevent an otherwise
+# viable ordinary prediction pipeline.
+.saraRegressionBuilderPredictionPipeline <- function(
+    model, bindings, data,
+    original_id, active, byte_budget,
+    original_ids = NULL,
+    case_label = NULL,
+    order_by = NULL,
+    expansion_budget = 10000L,
+    expansion_byte_budget = 128 * 1024^2,
+    include_covariance = FALSE,
+    enable_r02 = TRUE) {
+
+  args <- list(
+    model=model,
+    bindings=bindings,
+    data=data,
+    original_id=original_id,
+    active=active,
+    byte_budget=byte_budget,
+    original_ids=original_ids,
+    case_label=case_label,
+    order_by=order_by,
+    expansion_budget=expansion_budget,
+    expansion_byte_budget=expansion_byte_budget,
+    include_covariance=include_covariance,
+    enable_r02=enable_r02
+  )
+
+  result <- do.call(
+    .saraRegressionBuilderPredictionPipelineOnce,
+    args
+  )
+
+  if (isTRUE(enable_r02) &&
+      identical(result[["status"]],"resource_limit")) {
+
+    # Discard the first result before retrying.
+    # No partial block results are reused.
+    rm(result)
+
+    args$enable_r02 <- FALSE
+
+    return(do.call(
+      .saraRegressionBuilderPredictionPipelineOnce,
+      args
+    ))
+  }
+
+  result
 }

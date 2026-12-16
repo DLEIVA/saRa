@@ -312,10 +312,56 @@
   if (result$status != "ok")
     return(result)
 
+  # R02 context is opened only if required.
+  r02_attempted <- FALSE
+  r02_context <- NULL
+
   result$rows <- lapply(result$rows, function(row) {
     point <- list(value = NA_real_, status = "not_available", reason = row$status)
     if (isTRUE(row$estimable))
       point <- .saraOlsPoint(fit, row$coordinates)
+
+    # Preserve the original estimability decision,
+    # resolved values and other failure states.
+    if (isTRUE(row$estimable) &&
+        identical(point$status, "precision_insufficient") &&
+        !is.null(fit[["r02_bound"]]) &&
+        identical(fit$row_space, "basis") &&
+        !isTRUE(row$coordinates$uses_affected) &&
+        !length(row$coordinates$excluded)) {
+
+      if (!r02_attempted) {
+
+        r02_attempted <<- TRUE
+
+        r02_context <<- tryCatch(
+          .saraOlsR02Open(
+            fit, fit[["r02_bound"]]
+          ),
+          error = function(e) NULL
+        )
+      }
+
+      if (!is.null(r02_context)) {
+
+        recovered <- tryCatch(
+          .saraOlsR02Evaluate(
+            r02_context,
+            row$coordinates$query
+          ),
+          error = function(e) NULL
+        )
+
+        if (!is.null(recovered)) {
+          point <- list(
+            value = recovered$value,
+            status = "ok",
+            reason = NA_character_,
+            exact_zero = FALSE
+          )
+        }
+      }
+    }
     resolution <- if (point$status == "ok" && point$value == 0) {
       if (isTRUE(point$exact_zero)) "certified_zero" else "computed_zero"
     } else if (point$status == "ok" || point$reason %in% c("underflow", "overflow")) {

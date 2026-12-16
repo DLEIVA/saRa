@@ -117,6 +117,31 @@
         output_authorized = FALSE
       ))
 
+    # Account for the optional R02 workspace
+    # in addition to the retained fit and profiles.
+    if (!is.null(fit[["r02_bound"]])) {
+
+      bound <- fit[["r02_bound"]]
+      extra <- bound[["estimated_bytes"]]
+
+      if (!is.numeric(extra) ||
+          length(extra) != 1L ||
+          !is.finite(extra) ||
+          extra <= 0 ||
+          extra >= byte_budget - reserve) {
+
+        # Keep the original evaluation available.
+        # The existing reserve remains conservative.
+        fit$r02_bound <- NULL
+
+      } else {
+
+        reserve <- .saraRegressionBuilderSum(c(
+          reserve,extra
+        ))
+      }
+    }
+
     n <- length(ids)
 
     estimable <- rep(NA, n)

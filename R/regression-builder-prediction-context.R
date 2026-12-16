@@ -2,7 +2,7 @@
 # Pure R validation context; no native execution authority.
 
 .saraRegressionBuilderFitContext <- function(
-    model, byte_budget) {
+    model, byte_budget, enable_r02 = TRUE) {
 
   .saraRegressionSpecResult({
 
@@ -78,9 +78,30 @@
       serialize(model, NULL)
     )
 
+    # R02 is optional and receives only the
+    # allowance remaining after ordinary fitting.
+    r02_budget <- 0
+
+    if (isTRUE(enable_r02)) {
+
+      r02_budget <- max(
+        0,
+        min(
+          32 * 1024^2,
+          byte_budget - reserve -
+            resources$estimated_bytes
+        )
+      )
+
+      r02_budget <- floor(r02_budget)
+    }
+
     fit <- do.call(
       .saraRegressionFit,
-      frozen$fit_arguments
+      c(
+        frozen$fit_arguments,
+        list(r02_byte_budget = r02_budget)
+      )
     )
 
     if (!identical(fit$status, "ok"))
@@ -121,6 +142,33 @@
         as.double(utils::object.size(fit)), 3
       )
     ))
+
+    # The retained fit size and the R02 workspace
+    # are accounted for separately.
+    if (!is.null(fit[["r02_bound"]])) {
+
+      r02_reserve <- .saraRegressionBuilderSum(c(
+        final_reserve,
+        fit$r02_bound$estimated_bytes
+      ))
+
+      if (r02_reserve >= byte_budget) {
+
+        # Optional recovery must not prevent
+        # an otherwise valid ordinary fit.
+        fit$r02_bound <- NULL
+
+        final_reserve <- .saraRegressionBuilderSum(c(
+          reserve,
+          .saraRegressionBuilderMultiply(
+            as.double(utils::object.size(fit)), 3
+          )
+        ))
+
+      } else {
+        final_reserve <- r02_reserve
+      }
+    }
 
     if (final_reserve >= byte_budget)
       return(list(
