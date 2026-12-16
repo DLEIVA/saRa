@@ -494,3 +494,43 @@ test_that("failed constructions are not cached", {
   expect_equal(c$stats()$entries, 1L)
   expect_equal(c$stats()$misses, 2L)
 })
+
+test_that("single-row interactions return unnamed row masks", {
+
+  limit <- 1e8
+
+  a <- .saraRegressionBuilderFactorFit(
+    factor("b", levels = c("a", "b")),
+    levels = c("a", "b"),
+    reference = "a",
+    byte_budget = limit
+  )
+
+  b <- .saraRegressionBuilderPowerFit(
+    4,
+    degree = 1L,
+    centered = FALSE,
+    byte_budget = limit
+  )
+
+  r <- .saraRegressionBuilderInteraction(
+    list(a, b),
+    byte_budget = limit
+  )
+
+  expect_identical(r$status, "evaluated")
+
+  expect_identical(dim(r$matrix), c(1L, 1L))
+
+  expect_equal(as.double(r$matrix), 4)
+
+  expect_identical(r$row_valid, TRUE)
+  expect_identical(r$input_valid, TRUE)
+  expect_identical(r$transform_valid, TRUE)
+
+  expect_null(names(r$row_valid))
+  expect_null(names(r$input_valid))
+  expect_null(names(r$transform_valid))
+
+  expect_false(r$fit_authorized)
+})

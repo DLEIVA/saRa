@@ -191,9 +191,9 @@
     list(
       status = "evaluated",
       matrix = values,
-      row_valid = row_valid,
-      input_valid = operand_valid,
-      transform_valid = row_valid,
+      row_valid = unname(row_valid),
+      input_valid = unname(operand_valid),
+      transform_valid = unname(row_valid),
       reasons = reasons,
       operand_widths = widths,
       provenance = provenance,
