@@ -364,8 +364,30 @@
     return(list(value = NA_real_, status = "not_available", reason = reasons[lost[1L]]))
   if (fit$row_space == "basis" && any(fit$resolution$gamma[relevant] == "precision_insufficient"))
     return(.saraOlsAliasPoint(fit, coordinates$query, insufficient))
-  if (any(reasons %in% c("precision_insufficient", "arithmetic_failure")))
+  # R01: individual relative uncertainty need not
+  # prevent resolution of an entire functional.
+  # Only admit the loss-free full-rank QR route.
+  if (any(reasons %in% "arithmetic_failure"))
     return(insufficient)
+
+  recover_query <- any(reasons %in% "precision_insufficient")
+  if (recover_query) {
+    required_bounds <- positions[
+      fit$resolution$gamma[positions] != "certified_zero"]
+    bounds <- fit$resolution$gamma_error
+    if (!identical(fit$row_space, "full") ||
+        !identical(fit$resolution$method, "qr") ||
+        coordinates$uses_affected ||
+        any(fit$diagnostics$normalization_loss) ||
+        length(fit$diagnostics$response_scaling_loss) ||
+        length(fit$diagnostics$response_transform_loss) ||
+        length(fit$diagnostics$solve_scaling_loss) ||
+        !length(required_bounds) ||
+        any(!is.finite(bounds$mantissa[required_bounds])) ||
+        any(bounds$mantissa[required_bounds] <= 0) ||
+        any(!is.finite(bounds$exponent[required_bounds])))
+      return(insufficient)
+  }
 
   gamma <- fit$scaled$gamma_parts
   if (is.null(gamma))
@@ -426,6 +448,18 @@
         (error$exponent == point$exponent && error$mantissa >= abs(point$mantissa))) {
       return(.saraOlsAliasPoint(fit, coordinates$query, insufficient))
     }
+  }
+  # The new recovery route does not certify uncertain
+  # zeros or magnitudes near binary64 boundaries.
+  if (recover_query) {
+    center <- .saraOlsTermTotal(estimate$terms)
+    if (!is.finite(center$mantissa) ||
+        center$mantissa == 0 ||
+        center$exponent <= -1022 ||
+        center$exponent >= 1023 ||
+        !is.finite(estimate$error$mantissa) ||
+        estimate$error$mantissa <= 0)
+      return(insufficient)
   }
   result <- .saraOlsRestoreTerms(estimate$terms)
   result$exact_zero <- fit$row_space == "full" &&
