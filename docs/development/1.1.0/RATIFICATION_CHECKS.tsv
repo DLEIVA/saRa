@@ -1,0 +1,87 @@
+check	verdict
+R03-E manifest: traceability-before.tsv	PASS
+R03-E manifest: traceability-after.tsv	PASS
+R03-E manifest: summary.tsv	PASS
+R03-E manifest: evidence.tsv	PASS
+All four registration artifacts verified	PASS
+Active campaign register equals final R03-E register	PASS
+T01-T56 complete and unique	PASS
+56/56 PASS-R	PASS
+Only T50 changed in final registration	PASS
+T50 transition documented correctly	PASS
+T01: registered controls	PASS
+T02: registered controls	PASS
+T03: registered controls	PASS
+T04: registered controls	PASS
+T05: registered controls	PASS
+T06: registered controls	PASS
+T07: registered controls	PASS
+T08: registered controls	PASS
+T09: registered controls	PASS
+T10: registered controls	PASS
+T11: registered controls	PASS
+T12: registered controls	PASS
+T13: registered controls	PASS
+T14: registered controls	PASS
+T15: registered controls	PASS
+T16: registered controls	PASS
+T17: registered controls	PASS
+T18: registered controls	PASS
+T19: registered controls	PASS
+T20: registered controls	PASS
+T21: registered controls	PASS
+T22: registered controls	PASS
+T23: registered controls	PASS
+T24: registered controls	PASS
+T25: registered controls	PASS
+T26: registered controls	PASS
+T27: registered controls	PASS
+T28: registered controls	PASS
+T29: registered controls	PASS
+T30: registered controls	PASS
+T31: registered controls	PASS
+T32: registered controls	PASS
+T33: registered controls	PASS
+T34: registered controls	PASS
+T35: registered controls	PASS
+T36: registered controls	PASS
+T37: registered controls	PASS
+T38: registered controls	PASS
+T39: registered controls	PASS
+T40: registered controls	PASS
+T41: registered controls	PASS
+T42: registered controls	PASS
+T43: registered controls	PASS
+T44: registered controls	PASS
+T45: registered controls	PASS
+T46: registered controls	PASS
+T47: registered controls	PASS
+T48: registered controls	PASS
+T49: registered controls	PASS
+T50: registered controls	PASS
+T51: registered controls	PASS
+T52: registered controls	PASS
+T53: registered controls	PASS
+T54: registered controls	PASS
+T55: registered controls	PASS
+T56: registered controls	PASS
+4915 contractual controls	PASS
+Native obligations preserved	PASS
+Permanent suite: EXECUTED FILES: 52	PASS
+Permanent suite: TEST CASES: 722	PASS
+Permanent suite: PASSED ASSERTIONS: 12452	PASS
+Permanent suite: FAILED ASSERTIONS: 0	PASS
+Permanent suite: ERRORS: 0	PASS
+Permanent suite: WARNINGS: 0	PASS
+Permanent suite: SKIPPED: 0	PASS
+Permanent suite: VERDICT: PASS	PASS
+Permanent suite: GLOBAL EXIT CODE: 0	PASS
+Independent audit inventory reconciled	PASS
+Archived evidence: EVIDENCE FOLDERS: 27	PASS
+Archived evidence: VERIFIED HASHES: 440	PASS
+Archived evidence: FAILED HASHES: 0	PASS
+Archived evidence: MISSING MANIFESTS: 0	PASS
+Archived evidence: INVENTORY VERDICT: PASS	PASS
+Exact candidate identity	PASS
+Tracked changes limited to authorized documentation	PASS
+No unexpected untracked files	PASS

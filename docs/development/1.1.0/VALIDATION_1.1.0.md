@@ -1,6 +1,41 @@
 # Validación de saRa 1.1.0
 
-## Actualización vigente · 15 de diciembre de 2026
+## Actualización vigente · 17 de diciembre de 2026
+
+### Aceptación técnica F2
+
+- T01–T56: 56/56 PASS-R.
+- Controles contractuales: 4915/4915.
+- Auditoría independiente: 24083/24083.
+- Pruebas permanentes: 12452/12452.
+- Archivos permanentes: 52/52.
+- Ratificación final F2-F.7: 86/86.
+
+La aceptación corresponde al núcleo R en Linux.
+No equivale a aceptación nativa de jamovi.
+
+### Obligaciones externas específicas
+
+| Escenarios | Estado |
+|---|---|
+| T01–T05 | PENDING-JMV-D18 |
+| T38 | DEFERRED-NATIVE-F6-F8 |
+| T39/T54 | DEFERRED-NATIVE-OUTPUT |
+| T45 | BLOCKED-JMV-D120 |
+
+Se conservan A6, A-02, D-01/D-02/D-04,
+D117, E-01/E-02 y las restantes obligaciones
+de cualificación nativa y multiplataforma.
+
+D125 cuenta con mediciones efectivas del pipeline
+R, pero sus estimaciones y límites productivos
+continúan siendo provisionales.
+
+[Registro T01–T56](TRACEABILITY_T01_T56.tsv) ·
+[Baterías F2-F](AUDIT_BATTERIES.tsv) ·
+[Acta de auditoría](PHASE_F2F_AUDIT_RATIFICATION_1.1.0.md)
+
+## Actualización histórica · 15 de diciembre de 2026
 
 Aceptación R RC2: 8233/8233. Debe distinguirse de la aceptación nativa pendiente y de la matriz T01-T56.
 

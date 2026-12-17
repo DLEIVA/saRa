@@ -1,6 +1,35 @@
 # Plan de saRa 1.1.0
 
-## Actualización vigente · 15 de diciembre de 2026
+## Actualización vigente · 17 de diciembre de 2026
+
+Checkpoint: F2 cerrada y ratificada en R/Linux.
+Consolidación documental autorizada.
+
+- F2-A: preparación y piloto estructural.
+- F2-B: representación, expansión y edición en R.
+- F2-C: bases, muestra, matrices y recursos.
+- F2-D: perfiles, máscaras y metadatos.
+- F2-E: 56/56 escenarios PASS-R.
+- F2-F: auditoría independiente PASS-R/Linux.
+- F2-G: cierre documental aceptado por el mantenedor.
+
+Siguiente lote propuesto: F3.0, diseño y ratificación
+de inferencia, contrastes y precisión numérica.
+
+Las obligaciones de integración nativa, A6, D18,
+D120, D125 y las pruebas Linux/Windows permanecen.
+
+Se conserva el objetivo inicial de 10 de enero
+de 2027. La previsión actualizada de dedicación,
+recursos y publicación requiere revisión separada.
+
+Las secciones históricas siguientes conservan
+los estados correspondientes a su fecha.
+
+[Cierre F2](PHASE_F2_CLOSURE_1.1.0.md) ·
+[Transferencia a F3](F2_TO_F3_HANDOFF_1.1.0.md)
+
+## Actualización histórica · 15 de diciembre de 2026
 
 Checkpoint: F2-B.1 R consolidada. Siguientes incrementos autorizados: F2-B.2 y F2-B.3 en R puro.
 

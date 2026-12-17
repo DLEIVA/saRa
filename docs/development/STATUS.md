@@ -1,5 +1,24 @@
 # Development status — handoff, 2026-12-07
 
+## Estado vigente · 17 de diciembre de 2026
+
+F2: PASS técnico R/Linux.
+F2-F: auditoría independiente ratificada técnicamente.
+F2-G: cierre aceptado formalmente por el mantenedor.
+Commit documental y push autorizados.
+
+Las obligaciones de aceptación nativa permanecen.
+No se autoriza todavía la implementación F3,
+la publicación ni el cambio de versionado.
+
+[Estado de saRa 1.1.0](1.1.0/STATUS_1.1.0.md).
+
+## Cierre R03-D y R03-E · 17 de diciembre de 2026
+
+R03-D superó la auditoría técnica en R/Linux sobre `0f8ab5c`. Se verificó la identidad del candidato con las 12.452 aserciones de R1 y los 144/144 controles experimentales de G1. Se revisaron la prioridad ordinaria, D65 y las comprobaciones del presupuesto de R02 y C.3. Las estimaciones de recursos son provisionales y el pico real de memoria queda pendiente de medición.
+
+R03-E registró T50 como `PASS-R`, con 46/46 controles y métricas idénticas. F2-E alcanza 56/56 escenarios y 4.915 controles registrados. F2-F queda pendiente.
+
 **T50-R1 · PASS experimental, 17 de diciembre de 2026.**
 
 El adaptador experimental distingue componentes estructurales

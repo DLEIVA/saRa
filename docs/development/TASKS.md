@@ -382,6 +382,8 @@ The release tag and validated artifacts remain unchanged.
 - [x] Reproducción técnica T50 y reejecución de los controles registrados.
 - [x] Corrección autorizada R1 del FAIL de revisión. Validación de procedencia
   en D65 y cobertura permanente A0/C0 con C.3 activa.
-- [ ] R03-D, auditoría global con autorización separada.
-- [ ] R03-E, aceptación formal de T50. Estado actual `OPEN-R03-C3`.
-- [ ] F2-F, revisión independiente.
+- [x] R03-D, auditoría global. PASS técnico en R/Linux sobre `0f8ab5c`.
+- [x] R03-E, aceptación formal de T50 en R/Linux. `PASS-R`, 46/46.
+- [x] F2-F, revisión independiente: PASS-R/Linux.
+- [x] F2-G, aceptación formal y consolidación documental.
+- [ ] F3.0, diseño y ratificación previa a implementación.

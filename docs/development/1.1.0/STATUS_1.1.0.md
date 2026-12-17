@@ -1,6 +1,46 @@
 # Estado de saRa 1.1.0
 
-## Estado vigente · 15 de diciembre de 2026 — RC2
+## Estado vigente · 17 de diciembre de 2026
+
+**F2 · Cerrada y ratificada. PASS-R/Linux definitivo.**
+
+Candidato productivo: `0f8ab5caaa91aafd85da5cbc50e037a3c85d8bd1`.
+
+F2-E registra 56/56 escenarios PASS-R y 4915/4915
+controles contractuales. F2-F aporta 17/17 baterías
+independientes y 24083/24083 controles.
+
+Revalidación permanente: 52/52 archivos,
+722 casos y 12452/12452 aserciones, sin fallos,
+errores, advertencias ni omisiones.
+
+Ratificación F2-F.7: 86/86 controles PASS.
+
+No se han confirmado nuevos defectos HIGH o MEDIUM
+en la auditoría independiente.
+
+F2-G completa el cierre técnico y el traspaso a F3.
+El mantenedor acepta formalmente F2 y autoriza
+el commit documental y el push de feature/regression.
+
+OBS-01: disponibilidad numérica de predicción,
+seguimiento propuesto en F5.
+
+D125: PASS técnico provisional. Los umbrales
+productivos y la cualificación nativa permanecen
+pendientes.
+
+Se conservan A6, A-02, D18, D-01/D-02/D-04,
+D117, D120, E-01/E-02, C-I01/C-I02 y las
+obligaciones F6/F8.
+
+F3 requiere autorización propia.
+
+[Acta F2](PHASE_F2_CLOSURE_1.1.0.md) ·
+[Auditoría F2-F](PHASE_F2F_AUDIT_RATIFICATION_1.1.0.md) ·
+[Traspaso F3](F2_TO_F3_HANDOFF_1.1.0.md)
+
+## Estado histórico · 15 de diciembre de 2026 — RC2
 
 **F2-B.1 · PASS técnico productivo del componente R.**
 

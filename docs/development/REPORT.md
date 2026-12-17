@@ -1,5 +1,35 @@
 # Latest technical report
 
+## F2-F y F2-G · 17 de diciembre de 2026
+
+Candidato productivo `0f8ab5caaa91aafd85da5cbc50e037a3c85d8bd1`.
+
+F2-F obtiene PASS-R/Linux: 17 baterías independientes,
+24083/24083 controles, 12452/12452 aserciones
+permanentes y 86/86 comprobaciones de ratificación.
+
+F2-E conserva los 56/56 escenarios PASS-R y
+4915/4915 controles contractuales.
+
+No se han confirmado nuevos defectos productivos
+HIGH/MEDIUM durante la auditoría.
+
+OBS-01 se propone para seguimiento en F5.
+D125 mantiene carácter provisional.
+
+F2-G completa el cierre documental y el traspaso
+a F3. El mantenedor acepta F2 en R/Linux y autoriza
+el commit documental y el push de feature/regression.
+
+[Acta](1.1.0/PHASE_F2_CLOSURE_1.1.0.md) ·
+[Auditoría](1.1.0/PHASE_F2F_AUDIT_RATIFICATION_1.1.0.md).
+
+## Cierre R03-D y R03-E · 17 de diciembre de 2026
+
+R03-D superó la auditoría técnica en R/Linux sobre `0f8ab5c`. Se verificó la identidad del candidato con las 12.452 aserciones de R1 y los 144/144 controles experimentales de G1. Se revisaron la prioridad ordinaria, D65 y las comprobaciones del presupuesto de R02 y C.3. Las estimaciones de recursos son provisionales y el pico real de memoria queda pendiente de medición.
+
+R03-E registró T50 como `PASS-R`, con 46/46 controles y métricas idénticas. F2-E alcanza 56/56 escenarios y 4.915 controles registrados. F2-F queda pendiente.
+
 ## T50-R1 — Validación experimental de la expansión
 
 17 de diciembre de 2026. PASS experimental en R/Linux.

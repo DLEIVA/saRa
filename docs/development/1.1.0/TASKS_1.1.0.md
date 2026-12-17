@@ -1,6 +1,46 @@
 # Tareas de saRa 1.1.0
 
-**Estado vigente del 15 de diciembre de 2026 — RC2.**
+## Estado vigente · 17 de diciembre de 2026
+
+| Lote | Estado técnico |
+|---|---|
+| F2-A0 | PASS de preparación |
+| F2-A1 | PASS del piloto estructural Linux |
+| F2-B | PASS-R |
+| F2-C | PASS-R |
+| F2-D | PASS-R |
+| F2-E | 56/56 PASS-R |
+| F2-F | PASS-R/Linux, ratificación 86/86 |
+| F2-G | Cierre técnico aceptado; consolidación autorizada |
+
+El mantenedor ratificó el cierre de F2 y autorizó
+la consolidación Git el 17 de diciembre de 2026.
+
+### Próximo lote: F3.0
+
+- Revisar los contratos de F1-C y F2.
+- Precisar elegibilidad inferencial y márgenes.
+- Definir referencias independientes y aceptación.
+- Ratificar el alcance antes de implementar F3-A/B.
+
+No iniciar implementación productiva de F3 sin
+autorización específica.
+
+### Transferencias pendientes
+
+- F5: OBS-01, recuperación certificada de predicciones.
+- F6/F8: persistencia, identidad, confirmación y Output.
+- F6/F8: A6, D18, T38/T39/T54, D117 y traducciones.
+- D120/T45: simple coding permanece bloqueado.
+- D125: límites técnicos y cualificación definitiva.
+
+Las tablas y estados históricos siguientes se
+interpretan conforme a la actualización vigente.
+
+[Acta F2](PHASE_F2_CLOSURE_1.1.0.md) ·
+[Traspaso F3](F2_TO_F3_HANDOFF_1.1.0.md)
+
+**Estado histórico del 15 de diciembre de 2026 — RC2.**
 
 F2-B.1: componente R aceptado y consolidado localmente
 en `0ca6d61`. 8233/8233 aserciones permanentes.
