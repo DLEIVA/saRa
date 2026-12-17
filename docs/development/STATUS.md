@@ -1,5 +1,12 @@
 # Development status — handoff, 2026-12-07
 
+**F1-C-R03-C.1 · PASS técnico local en R, pendiente de revisión independiente.**
+Núcleo aislado sobre `2c6e1de`. El oráculo racional verifica 57 candidatos
+de T50 y acredita los 11 residuos no disponibles de A0 como propuestas de
+recuperación. El ajuste productivo conserva sus resultados. C.2 y C.3
+quedan pendientes. [Especificación](1.1.0/F1C_R03_RESIDUAL_CERTIFICATE_1.1.0.md) ·
+[Evidencia](REPORT.md#f1-c-r03-c1--certificado-aislado-de-residuos).
+
 **F1-C-R03-B · PASS técnico local en R, pendiente de aceptación independiente.**
 Candidato sin commit sobre `cec2f88` en `feature/regression`. Se certifican
 las 57 predicciones observadas y 22 nuevas de T50. Residuos y RSS de T50
@@ -314,3 +321,11 @@ The release tag and validated artifacts remain unchanged.
 PASS de aceptación independiente en R/Linux.
 Recuperación predictiva certificada cerrada.
 T50 permanece abierto por residuos y energía (R03-C).
+
+
+### Cierre de R03-C.1 — 17 de diciembre de 2026
+
+Núcleo residual aislado aceptado independientemente
+en R/Linux. Sin integración productiva.
+Pendientes certificación de energía C.2,
+integración C.3 y aceptación final de T50.

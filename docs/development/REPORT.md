@@ -1,5 +1,30 @@
 # Latest technical report
 
+## F1-C-R03-C.1 — Certificado aislado de residuos
+
+PASS técnico local para el candidato sin commit sobre `2c6e1de`.
+[Especificación matemática](1.1.0/F1C_R03_RESIDUAL_CERTIFICATE_1.1.0.md) y
+núcleo aislado en `R/regression-residual-certificate.R`.
+
+- 57/57 candidatos T50 superan el margen puntual y el oráculo racional.
+  A0 ofrece 11 propuestas sobre residuos ausentes. Los otros 46 valores
+  ordinarios tienen prioridad. Máxima razón de decisión 0.00352084
+  y margen mínimo respecto al umbral 0.99647916.
+- En 25 escenarios aislados, el oráculo obtuvo 240 objetivos exactos y
+  verificó 165 recintos por fila. Se preservaron las decisiones ante
+  cancelación, pérdida de escala, geometría de rango numérico, identidad
+  alterada y presupuesto insuficiente.
+- 11789/11789 aserciones en 709 grupos y 50 archivos. Los 704 grupos
+  previos coinciden con la base y la aceptación independiente de R03-B.
+  Sin fallos, errores, avisos u omisiones. Los ajustes completos, la
+  comparación y las rutas de predicción observada y nueva de T50 son
+  idénticos a la base.
+
+Expediente externo `F1-C-R03-C1-20261217-095053Z`. Pendiente de revisión
+independiente. El núcleo carece de llamadas desde el ajuste ordinario.
+La energía, la elegibilidad inferencial y la integración se revisarán en
+fases separadas. T50 sigue abierto.
+
 ## F1-C-R03-B — Predicción certificada
 
 PASS técnico local para el candidato sin commit sobre `cec2f88`. La
@@ -1778,3 +1803,15 @@ Certificados racionales: 81/81.
 Recuperaciones naturales T50: 79/79.
 Sin regresiones ni recuperaciones naturales inesperadas.
 R03-C y cualificación nativa pendientes.
+
+
+### F1-C-R03-C.1 — Aceptación independiente
+
+PASS-R/Linux, 17 de diciembre de 2026.
+Suite candidato: 11.789/11.789.
+Grupos históricos: 704/704.
+Nuevos controles C.1: 85/85.
+T50: 57/57 residuos certificados.
+Once candidatos de recuperación A0.
+Núcleo aislado, sin cambios productivos en los ajustes.
+C.2 y C.3 pendientes.

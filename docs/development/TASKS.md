@@ -1,5 +1,11 @@
 # Development tasks
 
+- **F1-C-R03-C.1** — Autorizado el núcleo aislado de certificación de
+  residuos. PASS técnico local pendiente de revisión independiente.
+  C.2 (RSS y sigma²) y C.3 (integración y elegibilidad) requieren
+  autorización separada. T50 permanece abierto.
+  [Validación](REPORT.md#f1-c-r03-c1--certificado-aislado-de-residuos).
+
 - **F1-C-R03-B** — El mantenedor aprobó R03-A y autorizó implementar
   solo la recuperación certificada de predicciones. Validación técnica
   local PASS. Pendientes revisión independiente y aceptación manual.
@@ -337,3 +343,15 @@ The release tag and validated artifacts remain unchanged.
 - [ ] R03-C: recuperación certificada de residuos y energía.
 - [ ] Validación global R03-D y reintegración T50.
 - [ ] Cualificación nativa y multiplataforma.
+
+
+### Hito R03-C.1
+
+- [x] Especificación matemática del núcleo residual.
+- [x] Implementación aislada.
+- [x] Validación adversarial y racional.
+- [x] Aceptación independiente R/Linux.
+- [ ] R03-C.2: certificación de RSS y sigma².
+- [ ] R03-C.3: integración productiva.
+- [ ] Revisión de comparaciones e inferencia.
+- [ ] Auditoría global y aceptación T50.
