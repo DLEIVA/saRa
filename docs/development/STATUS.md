@@ -1,5 +1,12 @@
 # Development status — handoff, 2026-12-07
 
+**F1-C-R03-C.2 · PASS técnico local en R, pendiente de revisión independiente.**
+Núcleo aislado sobre `0942015`. En A0 se certifican candidatos para RSS
+y sigma²; en C0 se conserva la prioridad de ambos valores ordinarios.
+Los resultados públicos mantienen la paridad con la base. C.3 requiere
+autorización separada. [Especificación](1.1.0/F1C_R03_RESIDUAL_ENERGY_1.1.0.md) ·
+[Evidencia](REPORT.md#f1-c-r03-c2--certificación-aislada-de-energía-residual).
+
 **F1-C-R03-C.1 · PASS técnico local en R, pendiente de revisión independiente.**
 Núcleo aislado sobre `2c6e1de`. El oráculo racional verifica 57 candidatos
 de T50 y acredita los 11 residuos no disponibles de A0 como propuestas de
@@ -329,3 +336,13 @@ Núcleo residual aislado aceptado independientemente
 en R/Linux. Sin integración productiva.
 Pendientes certificación de energía C.2,
 integración C.3 y aceptación final de T50.
+
+
+### Cierre de R03-C.2 — 17 de diciembre de 2026
+
+Núcleos residual y de energía aceptados
+independientemente en R/Linux.
+T50 dispone de candidatos numéricos certificados
+para todas las cantidades pendientes.
+Sin integración productiva.
+C.3, auditoría global y aceptación T50 pendientes.

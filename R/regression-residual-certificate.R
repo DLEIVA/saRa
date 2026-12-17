@@ -3,6 +3,13 @@
 
 .saraOlsResidualCertificate <- function(fit, retained_design, y, original_id, b,
                                          byte_budget = 32 * 1024^2) {
+  work <- .saraOlsResidualWork(fit, retained_design, y, original_id, b, byte_budget)
+  if (!identical(work$status, "evaluated"))
+    return(work)
+  .saraOlsResidualRows(fit, work)
+}
+
+.saraOlsResidualWork <- function(fit, retained_design, y, original_id, b, byte_budget) {
   unavailable <- function(reason) list(status = "unavailable", reason = reason)
 
   if (missing(fit) || missing(retained_design) || missing(y) ||
@@ -20,7 +27,7 @@
     return(unavailable("invalid_context"))
 
   # Reserve room for fit validation, the retained QR proposal, envelope
-  # temporaries, and the per-row result before allocating work matrices.
+  # temporaries, and the residual and energy results before allocating work matrices.
   reserve <- 8 * (16 * n * p + 16 * n * r + 16 * r * r +
                     64 * (n + p + r)) + 65536
   if (!.saraOlsSize(byte_budget) || n > 10000L || p > 256L ||
@@ -136,11 +143,23 @@
   if (!is.finite(E) || E <= 0)
     return(unavailable("nonfinite_bound"))
 
+  list(status = "evaluated", original_id = original_id, center = center,
+       error_bound = E, delta = delta, eta = eta,
+       inverse_residual_bound = rho, inverse_norm_bound = K,
+       estimated_bytes = reserve)
+}
+
+.saraOlsResidualRows <- function(fit, work) {
+  center <- work$center
+  E <- work$error_bound
+  ordinary <- fit$availability$residuals
+  n <- fit$n
+
   # The center already uses the original response units. No restoration
   # or rounding cell at a representability boundary is needed here.
-  testable <- abs(center) > lower & abs(center) < upper_limit
+  testable <- abs(center) > 2^-200 & abs(center) < 2^200
   ratio <- rep(Inf, n)
-  ratio[testable] <- upper(16 * E / abs(center[testable]))
+  ratio[testable] <- .saraOlsR02Upper(16 * E / abs(center[testable]))
   certified <- is.finite(ratio) & ratio < 1
   recover <- certified & ordinary$status == "precision_insufficient"
   status <- rep("not_available", n)
@@ -150,9 +169,10 @@
   value <- rep(NA_real_, n)
   value[recover] <- center[recover]
 
-  list(status = "evaluated", original_id = original_id,
+  list(status = "evaluated", original_id = work$original_id,
        value = value, value_status = status, certified = certified,
-       decision_ratio = ratio, error_bound = E, delta = delta, eta = eta,
-       inverse_residual_bound = rho, inverse_norm_bound = K,
-       estimated_bytes = reserve)
+       decision_ratio = ratio, error_bound = E, delta = work$delta, eta = work$eta,
+       inverse_residual_bound = work$inverse_residual_bound,
+       inverse_norm_bound = work$inverse_norm_bound,
+       estimated_bytes = work$estimated_bytes)
 }

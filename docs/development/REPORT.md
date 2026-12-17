@@ -1,5 +1,31 @@
 # Latest technical report
 
+## F1-C-R03-C.2 — Certificación aislada de energía residual
+
+PASS técnico local para el candidato sin commit sobre `0942015`.
+[Especificación](1.1.0/F1C_R03_RESIDUAL_ENERGY_1.1.0.md).
+En A0 se certifican RSS `3.68866303884363e-10` y sigma²
+`4.61082879855453e-11` como candidatos. En C0 se conserva la prioridad
+ordinaria. Los 57 certificados C.1, las 11 propuestas residuales A0 y
+las 79 predicciones R03-B mantienen paridad exacta.
+
+- 11925/11925 aserciones en 715 grupos y 51 archivos. Se añaden 136
+  aserciones C.2. Los 709 grupos previos coinciden con la base y la
+  aceptación independiente de C.1. Cero fallos, errores, avisos u omisiones.
+- 39 cotejos del resultado completo de C.1. Se reproducen los 312
+  archivos por escenario y cuatro tablas de la aceptación de C.1.
+  El oráculo C.2 verifica 34 referencias exactas retenidas, 19 recintos
+  de amplitud y 26 recintos de RSS o sigma².
+- Se conserva la reserva de C.1. Los perfiles de asignación de R
+  verifican la admisión estricta por encima de la reserva y el rechazo
+  en el límite. Son mediciones de asignación, sin estimación del pico
+  del proceso.
+
+Expediente externo `F1-C-R03-C2-20261217-103010Z`. Pendiente de revisión
+independiente. El núcleo carece de llamadas productivas. Las fronteras
+fuera del dominio cualificado conservan la ruta ordinaria. C.3 requiere
+autorización separada. T50 sigue abierto.
+
 ## F1-C-R03-C.1 — Certificado aislado de residuos
 
 PASS técnico local para el candidato sin commit sobre `2c6e1de`.
@@ -1815,3 +1841,17 @@ T50: 57/57 residuos certificados.
 Once candidatos de recuperación A0.
 Núcleo aislado, sin cambios productivos en los ajustes.
 C.2 y C.3 pendientes.
+
+
+### F1-C-R03-C.2 — Aceptación independiente
+
+PASS-R/Linux, 17 de diciembre de 2026.
+Suite candidato: 11.925/11.925.
+Grupos históricos: 709/709.
+Nuevos controles C.2: 136/136.
+Compatibilidad C.1: 39/39.
+Artefactos numéricos: 9/9 idénticos.
+Intervalos de energía y varianza: 26.
+T50-A0: RSS y sigma² certificados como candidatos.
+Núcleos aislados y resultados productivos intactos.
+C.3 pendiente.

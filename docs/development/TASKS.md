@@ -1,5 +1,11 @@
 # Development tasks
 
+- **F1-C-R03-C.2** — Autorizado el certificado aislado de amplitud, RSS
+  y sigma². PASS técnico local pendiente de revisión independiente. C.3
+  requiere autorización separada para la integración y elegibilidad.
+  T50 permanece abierto.
+  [Validación](REPORT.md#f1-c-r03-c2--certificación-aislada-de-energía-residual).
+
 - **F1-C-R03-C.1** — Autorizado el núcleo aislado de certificación de
   residuos. PASS técnico local pendiente de revisión independiente.
   C.2 (RSS y sigma²) y C.3 (integración y elegibilidad) requieren
@@ -355,3 +361,16 @@ The release tag and validated artifacts remain unchanged.
 - [ ] R03-C.3: integración productiva.
 - [ ] Revisión de comparaciones e inferencia.
 - [ ] Auditoría global y aceptación T50.
+
+
+### Hito R03-C.2
+
+- [x] Especificación matemática de energía residual.
+- [x] Implementación aislada RSS y sigma².
+- [x] Compatibilidad completa con C.1.
+- [x] Validación racional y adversarial.
+- [x] Aceptación independiente R/Linux.
+- [ ] R03-C.3: integración productiva.
+- [ ] Revisión de comparaciones e inferencia.
+- [ ] Auditoría global y aceptación T50.
+- [ ] Cualificación nativa y multiplataforma.
