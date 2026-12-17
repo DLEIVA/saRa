@@ -1,7 +1,8 @@
 # R03-C.2: isolated residual amplitude and energy certificate.
 
 .saraOlsResidualEnergyCertificate <- function(fit, retained_design, y, original_id, b,
-                                               byte_budget = 32 * 1024^2) {
+                                               byte_budget = 32 * 1024^2,
+                                               include_rows = TRUE) {
   work <- .saraOlsResidualWork(fit, retained_design, y, original_id, b, byte_budget)
   if (!identical(work$status, "evaluated"))
     return(work)
@@ -63,5 +64,66 @@
                         error_bound = E, decision_ratio = amplitude_ratio, certified = amplitude_ok),
        rss = quantity(rss_interval, fit$availability$rss),
        sigma2 = quantity(variance_interval, fit$availability$sigma2),
-       residual = .saraOlsResidualRows(fit, work))
+       residual = if (include_rows) .saraOlsResidualRows(fit, work))
+}
+
+.saraOlsRecoverResiduals <- function(fit, retained_design, b, byte_budget) {
+  fields <- c("rss", "sigma2")
+  energy <- fields[vapply(fit$availability[fields], function(state)
+    state$status == "precision_insufficient", FALSE)]
+  need_rows <- any(fit$availability$residuals$status == "precision_insufficient")
+  if (length(energy)) {
+    certificate <- .saraOlsResidualEnergyCertificate(
+      fit, retained_design, fit$y, fit$original_id, b, byte_budget, include_rows = need_rows
+    )
+    if (!identical(certificate$status, "evaluated") ||
+        !identical(certificate$df_residual, fit$df_residual))
+      return(fit)
+    rows <- certificate$residual
+  } else {
+    rows <- .saraOlsResidualCertificate(
+      fit, retained_design, fit$y, fit$original_id, b, byte_budget
+    )
+    if (!identical(rows$status, "evaluated"))
+      return(fit)
+  }
+
+  if (need_rows && !identical(rows$original_id, fit$original_id, num.eq = FALSE))
+    return(fit)
+  provenance <- list()
+  recover <- which(rows$value_status == "ok" & rows$certified &
+                     is.finite(rows$value) & rows$value != 0 &
+                     fit$availability$residuals$status == "precision_insufficient")
+  if (length(recover)) {
+    fit$residuals[recover] <- rows$value[recover]
+    fit$availability$residuals$status[recover] <- "ok"
+    fit$availability$residuals$reason[recover] <- NA_character_
+    fit$resolution$residuals[recover] <- "resolved"
+    provenance$residuals <- list(original_id = fit$original_id[recover],
+                                 error_bound = rows$error_bound)
+  }
+  for (field in energy) {
+    item <- certificate[[field]]
+    if (identical(item$status, "ok") && isTRUE(item$certified) &&
+        is.finite(item$value) && item$value > 0) {
+      provenance[[field]] <- c(fit$availability[[field]],
+                               list(error_bound = item$error_bound))
+      fit[[field]] <- item$value
+      fit$availability[[field]] <- item[c("status", "reason")]
+      fit$resolution[[field]] <- "resolved"
+    }
+  }
+  if (length(provenance))
+    fit$residual_certificate <- provenance
+  fit
+}
+
+.saraOlsOrdinaryEnergy <- function(fit) {
+  certificate <- fit[["residual_certificate"]]
+  for (field in intersect(c("rss", "sigma2"), names(certificate))) {
+    fit[[field]] <- NA_real_
+    fit$availability[[field]] <- certificate[[field]][c("status", "reason")]
+    fit$resolution[[field]] <- "precision_insufficient"
+  }
+  fit
 }

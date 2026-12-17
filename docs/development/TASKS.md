@@ -370,7 +370,18 @@ The release tag and validated artifacts remain unchanged.
 - [x] Compatibilidad completa con C.1.
 - [x] Validación racional y adversarial.
 - [x] Aceptación independiente R/Linux.
-- [ ] R03-C.3: integración productiva.
+- [x] R03-C.3: integración productiva en R/Linux.
 - [ ] Revisión de comparaciones e inferencia.
 - [ ] Auditoría global y aceptación T50.
 - [ ] Cualificación nativa y multiplataforma.
+
+### Hito R03-C.3
+
+- [x] Integración autorizada mediante `saRa_R03-C.3_Codex.md`.
+- [x] Prioridad ordinaria, recuperación certificada y paridad D65.
+- [x] Reproducción técnica T50 y reejecución de los controles registrados.
+- [x] Corrección autorizada R1 del FAIL de revisión. Validación de procedencia
+  en D65 y cobertura permanente A0/C0 con C.3 activa.
+- [ ] R03-D, auditoría global con autorización separada.
+- [ ] R03-E, aceptación formal de T50. Estado actual `OPEN-R03-C3`.
+- [ ] F2-F, revisión independiente.

@@ -163,6 +163,26 @@
   if (!comparison)
     return(TRUE)
 
+  provenance <- fit[["residual_certificate"]]
+  provenance_fields <- names(provenance)
+  if (!is.null(provenance) &&
+      (!is.list(provenance) || length(provenance_fields) != length(provenance) ||
+       anyDuplicated(provenance_fields) ||
+       !all(provenance_fields %in% c("residuals", "rss", "sigma2"))))
+    return(FALSE)
+
+  # D65 restores these ordinary states before using the scaled energy.
+  for (field in intersect(c("rss", "sigma2"), provenance_fields)) {
+    previous <- provenance[[field]]
+    if (!is.list(previous) || length(previous) != 3L ||
+        !identical(previous[["status"]], "precision_insufficient") ||
+        !identical(previous[["reason"]], "precision_insufficient") ||
+        !.saraOlsVector(previous[["error_bound"]], 1L) || previous$error_bound < 0 ||
+        !.saraOlsVector(fit[[field]], 1L) || fit[[field]] <= 0 ||
+        !identical(resolution[[field]], "resolved") || fit$df_residual == 0L)
+      return(FALSE)
+  }
+
   basis <- fit[["inference_basis"]]
   column <- fit[["comparison_basis"]]
   diagnostics <- fit[["diagnostics"]]
@@ -174,7 +194,7 @@
     .saraOlsResolution(resolution[["rss"]], fit$rss, available$rss) &&
     .saraOlsResolution(resolution[["sigma2"]], fit$sigma2, available$sigma2) &&
     identical(basis[["df_residual"]], fit$df_residual) &&
-    identical(basis[["sigma2"]], fit$sigma2) &&
+    identical(basis[["sigma2"]], if ("sigma2" %in% provenance_fields) NA_real_ else fit$sigma2) &&
     length(basis[["status"]]) == 1L && basis$status %in% c("available", "near_perfect",
       "zero_residual_variance", "no_residual_df", "variance_out_of_range", "precision_loss") &&
     is.logical(basis[["residual_zero"]]) && length(basis$residual_zero) == 1L &&

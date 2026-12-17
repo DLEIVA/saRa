@@ -1,7 +1,8 @@
 # Internal OLS fit on the supplied design. Column positions and row IDs are
 # always those of the caller unless a component explicitly uses pivot order.
 .saraRegressionFit <- function(X, y, original_id,
-                               r02_byte_budget = 0) {
+                               r02_byte_budget = 0,
+                               residual_byte_budget = 0) {
   if (missing(X) || !is.matrix(X) || !identical(class(X), c("matrix", "array")) ||
       !typeof(X) %in% c("integer", "double") || any(!is.finite(X)))
     return(.saraRegressionInvalid("invalid_design", "X"))
@@ -382,6 +383,20 @@
     comparison_basis = list(design = unname(X[, retained, drop = FALSE]),
                             projector_bound = check$projector_bound)
   ))
+
+  if (.saraOlsSize(residual_byte_budget) && residual_byte_budget > 0 &&
+      identical(fit$resolution$method, "qr") && r > 0L && df > 0L &&
+      any(c(residuals_out$status, rss$status, sigma2$status) == "precision_insufficient")) {
+    # The unmasked solve is a proposal even when individual coefficients
+    # are unavailable. Convert from the original scaled parts once.
+    proposal <- .saraOlsRestore((numerator$mantissa[retained] / max_abs$mantissa[retained]) /
+                                  normalized$l2[retained],
+                                numerator$exponent[retained] + gamma_exponent -
+                                  max_abs$exponent[retained])
+    if (all(proposal$status == "ok"))
+      fit <- .saraOlsRecoverResiduals(fit, X[, retained, drop = FALSE],
+                                     proposal$value, residual_byte_budget)
+  }
 
   # R02 remains opt-in until the builder budget
   # and full numerical safeguards are validated.

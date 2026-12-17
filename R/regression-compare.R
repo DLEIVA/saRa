@@ -14,6 +14,10 @@
   if (!identical(reduced$y, full$y))
     return(c(list(status = "incompatible", code = "response_mismatch"), ineligible))
 
+  # D65 uses the ordinary energy and its existing scaled representation.
+  reduced <- .saraOlsOrdinaryEnergy(reduced)
+  full <- .saraOlsOrdinaryEnergy(full)
+
   residual_basis <- full$inference_basis
   residual_status <- if (full$df_residual == 0L) "no_residual_df" else
     if (isTRUE(residual_basis$residual_zero)) "perfect_fit" else residual_basis$status

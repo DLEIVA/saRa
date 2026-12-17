@@ -78,6 +78,10 @@
       serialize(model, NULL)
     )
 
+    recovery_budget <- floor(
+      byte_budget - reserve - resources$estimated_bytes
+    )
+
     # R02 is optional and receives only the
     # allowance remaining after ordinary fitting.
     r02_budget <- 0
@@ -88,8 +92,7 @@
         0,
         min(
           32 * 1024^2,
-          byte_budget - reserve -
-            resources$estimated_bytes
+          recovery_budget
         )
       )
 
@@ -100,7 +103,8 @@
       .saraRegressionFit,
       c(
         frozen$fit_arguments,
-        list(r02_byte_budget = r02_budget)
+        list(r02_byte_budget = r02_budget,
+             residual_byte_budget = min(recovery_budget, 32 * 1024^2))
       )
     )
 

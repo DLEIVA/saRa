@@ -1,5 +1,96 @@
 # Latest technical report
 
+## T50-R1 — Validación experimental de la expansión
+
+17 de diciembre de 2026. PASS experimental en R/Linux.
+
+La reproducción del adaptador original G1 dio 140/144 controles.
+Los cuatro incumplimientos correspondían a dos expectativas
+estructurales de T50, reproducidas en A0 y C0.
+
+El spline natural de cuatro grados de libertad conserva su
+identidad como base funcional durante la expansión. T50 genera
+cinco componentes estructurales, dos explícitos y tres automáticos.
+La matriz resultante contiene quince columnas, incluido el
+intercepto, y tiene rango trece en ambos conjuntos.
+
+Una copia experimental del adaptador corrigió exclusivamente
+las dos expectativas estructurales. Se obtuvieron 144/144
+controles satisfactorios, incluidos 46/46 de T50 y 98/98 de
+T48/T49. Las métricas numéricas conservaron identidad con R1.
+
+Se verificaron los controles estructurales adicionales, los
+manifiestos originales y la integridad de las referencias.
+
+Expediente externo T50-R1-r9ZkassX.
+SHA-256 del manifiesto
+`e1e887aba7b2263ba0f2ceb7e8c243b0df11f575375a12a5fd9397680028b0a0`.
+
+T50 permanece OPEN-R03-C3, pendiente de auditoría global R03-D
+y aceptación formal R03-E. F2-E continúa abierta.
+
+## F1-C-R03-C.3 R1 — Validación de la procedencia en D65
+
+PASS técnico local para el diff sobre `5b45bc0`. La revisión R03-C3-REV
+mostró que D65 aceptaba procedencia escalar de sigma² y un estado
+ordinario previo `ok` con motivo ausente. El primer caso lanzaba una
+excepción y el segundo devolvía permisos `NA`. Las dos mutaciones
+equivalentes de RSS también se aceptaban. El validador ahora comprueba el
+esquema, el estado ordinario previo y su coherencia con el valor recuperado.
+Las cuatro mutaciones devuelven `invalid_fit` por la entrada habitual.
+[Validador](../../R/regression-estimability.R) ·
+[Prueba D65](../../tests/testthat/test-regression-residual-integration.R).
+
+En T50-A0 se verificó la identidad de la salida completa de D65
+con y sin recuperación, con numerador elegible, denominador ordinario
+indisponible e inferencia jerárquica deshabilitada. La prueba permanente
+de A0/C0 cubre las 57 consultas observadas y 22 nuevas, el control R02
+desactivado, diseño y ajuste, avisos, permisos y reapertura del contexto.
+El bloque histórico de R03-B conserva sus 390 aserciones aisladas.
+[Prueba de predicción](../../tests/testthat/test-regression-functional-admission.R).
+
+La suite oficial dio 12.452 PASS en 722 grupos. Coinciden los 720 grupos
+previos del candidato C.3 con 12.027 aserciones y se añaden 425. Cero
+fallos, errores, avisos u omisiones. Se reejecutaron 98/98 controles
+registrados T48/T49 y 60 cotejos de identidad. G1 original dio 140/144,
+con los cuatro fallos de expansión preexistentes de T50. Los restantes
+4.771 controles registrados son evidencia histórica del candidato anterior.
+El expediente `F1-C-R03-C3-R1-20261217-161543Z` conserva el diff y los
+resultados. T50 sigue `OPEN-R03-C3`, F2-E abierta y R03-D en espera.
+
+## F1-C-R03-C.3 — Integración productiva de certificados
+
+PASS técnico local en R/Linux sobre `5b45bc0`. El contexto del constructor
+activa C.1/C.2 después de las resoluciones ordinarias del ajuste, con el
+diseño retenido en orden de pivote y las filas efectivas del mismo ajuste.
+Se consumen candidatos individuales únicamente desde
+`precision_insufficient`. El certificado conserva las cotas de los valores
+recuperados. D65 conserva la energía ordinaria y su representación escalada.
+La base inferencial conserva sus estados y permisos.
+[Ajuste OLS](../../R/regression-ols.R) ·
+[Pruebas de integración](../../tests/testthat/test-regression-residual-integration.R).
+
+| T50 | Base | Candidato C.3 |
+| --- | --- | --- |
+| A0, rango 13 y 8 gl | 10/21 residuos disponibles. RSS y sigma² con `precision_insufficient`. | 21/21 residuos disponibles. RSS `3.6886630388436266e-10` y sigma² `4.6108287985545332e-11`, ambos `ok`. |
+| C0, rango 13 y 23 gl | 36/36 residuos. RSS `1.1060838186621689e-06` y sigma² `4.809060081139865e-08`, ambos `ok`. | Identidad con la base. |
+
+El recorrido G1 original dio 139/144 en la base y 140/144 con C.3. El
+cotejo residual A0 pasó. Persistieron dos fallos de estructura por
+conjunto de datos en `unique_expansion_components` y
+`explicit_components_count`. Las predicciones y su disponibilidad
+mantuvieron identidad. La estimación de bytes de la evaluación A0 pasó de
+1.002.008 a 997.392 al contabilizar el objeto de ajuste resultante.
+
+La suite oficial dio 12.027 aserciones en 720 grupos y 52 archivos.
+Los 715 grupos históricos coinciden con la aceptación independiente de C.2
+(11.925 aserciones). Los cinco grupos nuevos aportan 102 aserciones.
+Cero fallos, errores, avisos u omisiones. Se reejecutaron los 4.869
+controles registrados de los 55 escenarios y se cotejaron por identificador
+y control. T48/T49 conservan 60 identidades con sus artefactos sellados.
+El directorio externo `F1-C-R03-C3-20261217-155143Z` conserva la evidencia.
+T50 sigue `OPEN-R03-C3` y F2-E sigue abierta.
+
 ## F1-C-R03-C.2 — Certificación aislada de energía residual
 
 PASS técnico local para el candidato sin commit sobre `0942015`.

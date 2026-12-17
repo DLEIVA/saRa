@@ -10,7 +10,7 @@
        active = rep(TRUE, nrow(f$data)), byte_budget = 1e8)
 }
 
-test_that("R03 recovers T50 through the original and new profile entry points", {
+.saraExpectR03T50Predictions <- function(c3_active) {
   fixtures <- .saraR03T50()
   for (label in names(fixtures)) {
     f <- fixtures[[label]]
@@ -36,7 +36,8 @@ test_that("R03 recovers T50 through the original and new profile entry points", 
     expect_true(all(fit$availability$gamma$status[retained_na] == "precision_insufficient"))
     expect_true(all(fit$resolution$gamma[retained_na] == "precision_insufficient"))
     expect_true(identical(fit[names(ordinary_fit)], ordinary_fit, num.eq = FALSE))
-    expect_length(which(is.na(fit$residuals)), c(A0 = 11L, C0 = 0L)[[label]])
+    expect_length(which(is.na(fit$residuals)),
+                  if (c3_active) 0L else c(A0 = 11L, C0 = 0L)[[label]])
 
     current <- do.call(.saraRegressionBuilderPredictionPipeline, input)
     baseline <- do.call(.saraRegressionBuilderPredictionPipeline, c(input, list(enable_r02 = FALSE)))
@@ -101,7 +102,49 @@ test_that("R03 recovers T50 through the original and new profile entry points", 
       expect_true(error <= certificate$error_bound, info = paste(label, i))
       expect_true(error <= f$radius[i], info = paste(label, i))
     }
+
+    if (c3_active) {
+      prior_fit <- do.call(.saraRegressionFit,
+                           c(model$fit_arguments, list(r02_byte_budget = 32 * 1024^2)))
+      if (label == "A0") {
+        ordinary_fields <- setdiff(names(prior_fit), c("residuals", "rss", "sigma2",
+                                                      "availability", "resolution", "r02_bound"))
+        expect_true(identical(fit[ordinary_fields], prior_fit[ordinary_fields], num.eq = FALSE))
+        expect_setequal(names(fit$residual_certificate), c("residuals", "rss", "sigma2"))
+        still_ordinary <- prior_fit$availability$residuals$status == "ok"
+        expect_true(identical(fit$residuals[still_ordinary], prior_fit$residuals[still_ordinary],
+                              num.eq = FALSE))
+      } else {
+        expect_true(identical(fit, prior_fit, num.eq = FALSE))
+      }
+
+      historical_off <- .saraRegressionBuilderEvaluateProfiles(
+        model, ordinary_fit, historical, input$byte_budget)
+      expect_true(all(historical_off$rows$estimable & !historical_off$rows$available))
+      expect_true(all(historical_off$rows$value_status == "precision_insufficient"))
+      expect_true(all(novel_off$rows$estimable & !novel_off$rows$available))
+      prior_novel <- .saraRegressionBuilderEvaluateProfiles(model, prior_fit, profiles,
+                                                             input$byte_budget)
+      expect_true(identical(novel$rows, prior_novel$rows, num.eq = FALSE))
+      expect_identical(novel$warnings, prior_novel$warnings)
+      expect_identical(novel$exclusions, prior_novel$exclusions)
+      expect_false(context$fit_authorized)
+      expect_false(context$output_authorized)
+      expect_false(context$execution_context_authorized)
+    }
   }
+}
+
+test_that("R03 recovers T50 through the original and new profile entry points", {
+  # Keep the R03-B prediction-only baseline for these historical checks.
+  testthat::local_mocked_bindings(
+    .saraOlsRecoverResiduals = function(fit, ...) fit
+  )
+  .saraExpectR03T50Predictions(c3_active = FALSE)
+})
+
+test_that("R03-B prediction certificates coexist with C.3 recovery on both T50 designs", {
+  .saraExpectR03T50Predictions(c3_active = TRUE)
 })
 
 test_that("R03 refuses inconsistent and unsupported retained gamma states", {

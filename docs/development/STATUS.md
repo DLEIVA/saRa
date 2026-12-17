@@ -1,5 +1,30 @@
 # Development status — handoff, 2026-12-07
 
+**T50-R1 · PASS experimental, 17 de diciembre de 2026.**
+
+El adaptador experimental distingue componentes estructurales
+y columnas numéricas. G1 supera 144/144 controles, incluidos
+46/46 de T50, con identidad de las métricas anteriores.
+R03-C.3 R1 conserva sus 12.452 aserciones satisfactorias.
+T50 permanece OPEN-R03-C3. Próximo paso R03-D.
+
+**F1-C-R03-C.3 R1 · PASS técnico local en R/Linux.**
+D65 devuelve `invalid_fit` para procedencia de RSS o sigma²
+malformada y conserva la salida de los ajustes válidos. Pasan 12.027
+aserciones del candidato anterior y 425 nuevas, incluida la cobertura
+permanente de las 79 consultas T50 con C.3 activa. El diff queda sobre
+`5b45bc0`. T50 sigue `OPEN-R03-C3`, F2-E abierta y R03-D en espera.
+[Evidencia](REPORT.md#f1-c-r03-c3-r1--validación-de-la-procedencia-en-d65).
+
+**F1-C-R03-C.3 · PASS técnico local en R/Linux, 17 de diciembre de 2026.**
+El contexto de ajuste del constructor recupera los 11 residuos pendientes
+de T50-A0, además de RSS y sigma². Pasan 11.925 aserciones históricas,
+102 nuevas y los 4.869 controles registrados de F2-E. El recorrido original
+de T50 conserva cuatro fallos previos de expansión fuera de C.3.
+El candidato queda como diff local sobre `5b45bc0`, pendiente de autorización
+específica para el commit. T50 sigue `OPEN-R03-C3` y F2-E sigue abierta.
+[Evidencia](REPORT.md#f1-c-r03-c3--integración-productiva-de-certificados).
+
 **F1-C-R03-C.2 · PASS técnico local en R, pendiente de revisión independiente.**
 Núcleo aislado sobre `0942015`. En A0 se certifican candidatos para RSS
 y sigma²; en C0 se conserva la prioridad de ambos valores ordinarios.
