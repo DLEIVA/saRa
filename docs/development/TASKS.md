@@ -1,5 +1,13 @@
 # Development tasks
 
+- **F1-C-R03-B** — El mantenedor aprobó R03-A y autorizó implementar
+  solo la recuperación certificada de predicciones. Validación técnica
+  local PASS. Pendientes revisión independiente y aceptación manual.
+  Commit y publicación requieren autorización. Residuos, RSS, sigma² e
+  inferencia quedan fuera de la autorización.
+  [Contrato](1.1.0/F1C_R03_CERTIFIED_PREDICTION_1.1.0.md) ·
+  [Informe](REPORT.md#f1-c-r03-b--predicción-certificada).
+
 La cola vigente de `feature/regression` figura en [Tareas de 1.1.0](1.1.0/TASKS_1.1.0.md).
 
 El mantenedor ratificó R1–R6 y autorizó exclusivamente F2-B.1-B el
@@ -319,3 +327,13 @@ See [Phase 10 closure](PHASE_10_CLOSURE.md),
 [Audit response](../../audit/AUDIT_RESPONSE_1.0.1.md).
 
 The release tag and validated artifacts remain unchanged.
+
+
+### Hito R03-B
+
+- [x] Auditoría matemática R03-A.
+- [x] Implementación predictiva R03-B.
+- [x] Aceptación independiente R03-B en R/Linux.
+- [ ] R03-C: recuperación certificada de residuos y energía.
+- [ ] Validación global R03-D y reintegración T50.
+- [ ] Cualificación nativa y multiplataforma.

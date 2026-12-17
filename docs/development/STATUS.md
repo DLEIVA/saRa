@@ -1,5 +1,11 @@
 # Development status — handoff, 2026-12-07
 
+**F1-C-R03-B · PASS técnico local en R, pendiente de aceptación independiente.**
+Candidato sin commit sobre `cec2f88` en `feature/regression`. Se certifican
+las 57 predicciones observadas y 22 nuevas de T50. Residuos y RSS de T50
+siguen abiertos. [Contrato](1.1.0/F1C_R03_CERTIFIED_PREDICTION_1.1.0.md) ·
+[Evidencia](REPORT.md#f1-c-r03-b--predicción-certificada).
+
 El estado vigente del desarrollo de 1.1.0 en `feature/regression` se encuentra en [Estado de saRa 1.1.0](1.1.0/STATUS_1.1.0.md).
 
 El 2026-12-15 se implementó F2-B.1-B en el árbol local sobre `f9e8a71`.
@@ -301,3 +307,10 @@ See [Phase 10 closure](PHASE_10_CLOSURE.md),
 [Audit response](../../audit/AUDIT_RESPONSE_1.0.1.md).
 
 The release tag and validated artifacts remain unchanged.
+
+
+### Cierre de R03-B — 17 de diciembre de 2026
+
+PASS de aceptación independiente en R/Linux.
+Recuperación predictiva certificada cerrada.
+T50 permanece abierto por residuos y energía (R03-C).

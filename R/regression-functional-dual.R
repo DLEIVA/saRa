@@ -101,9 +101,13 @@
   d <- fit$diagnostics
   s <- fit$resolution
 
+  # R03 uses the fit schema to validate each status, reason and value.
+  # The dual bound needs a norm bound from geometry and y, so a retained
+  # coefficient with insufficient point precision may stay unavailable.
   length(J)>0L &&
-    all(fit$availability$gamma$status[J]=="ok") &&
-    all(is.finite(fit$gamma[J])) &&
+    all(fit$availability$gamma$status[J] %in%
+          c("ok","precision_insufficient")) &&
+    !any(is.nan(fit$gamma[J])) &&
     !any(d$normalization_loss) &&
     !length(d$response_scaling_loss) &&
     !length(d$response_transform_loss) &&

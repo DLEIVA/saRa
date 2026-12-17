@@ -1,5 +1,33 @@
 # Latest technical report
 
+## F1-C-R03-B — Predicción certificada
+
+PASS técnico local para el candidato sin commit sobre `cec2f88`. La
+admisión de R02 acepta gamma retenida con `precision_insufficient`
+coherente. Se conserva el certificado dual y el formato del contexto.
+[Contrato](1.1.0/F1C_R03_CERTIFIED_PREDICTION_1.1.0.md).
+
+- 79/79 predicciones T50 certificadas con referencia racional exacta
+  (57 observadas y 22 nuevas). Ambos ajustes conservan rango 13. Dos
+  consultas sintéticas de frontera también superaron el oráculo.
+- 11704/11704 aserciones en 704 grupos y 49 archivos de regresión en R,
+  incluidas 487 nuevas de R03 y las 169 de R02. Los 699 grupos previos
+  coinciden con la base. Cero fallos, errores, avisos u omisiones.
+- Comparación diferencial de 53 ajustes y 1996 consultas. Las únicas
+  recuperaciones naturales de la campaña son las 79 de T50. Los 1855
+  cotejos de campos del ajuste fuera del contexto opcional son idénticos.
+- Reejecución R02: 6780/6780 controles de integración, 20/20 de integridad,
+  88/88 de presupuesto monobloque y 158/158 multibloque. F1-C.5h-RV:
+  43/43 etapas para R01 y 43/43 para R03, con 2139/2142 aserciones
+  literales y 2142/2142 tras las tres adjudicaciones históricas en cada
+  corrida. No se añadió ninguna adjudicación.
+
+Expediente externo `F1-C-R03-B-20261217-091908Z`. Pendientes revisión
+independiente y cualificación nativa. Para la aceptación manual, comprobar
+los dos bloques de T50, los perfiles nuevos y sus advertencias de
+extrapolación, y que los estados de residuos y RSS de A0 coincidan con
+la base. T50 permanece abierto por la resolución de residuos y RSS.
+
 ## GIT-F2A0 — Preparación del constructor
 
 **12 de diciembre de 2026 · PASS de incorporación documental local.**
@@ -1739,3 +1767,14 @@ Autorizadas F2-B.2 y F2-B.3 en R puro.
 La cualificación nativa permanece pendiente.
 
 [Cierre R y contrato revisado](1.1.0/PHASE_F2B1_R_CLOSURE_1.1.0.md).
+
+
+### F1-C-R03-B — Aceptación independiente
+
+PASS-R/Linux, 17 de diciembre de 2026.
+Suite candidato: 11.704/11.704; grupos históricos: 699/699;
+R03: 487/487; R02: 169/169.
+Certificados racionales: 81/81.
+Recuperaciones naturales T50: 79/79.
+Sin regresiones ni recuperaciones naturales inesperadas.
+R03-C y cualificación nativa pendientes.
