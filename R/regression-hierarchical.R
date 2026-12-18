@@ -227,7 +227,44 @@
   if (!valid(reduced) || !valid(full))
     return(invalid("invalid_fit"))
 
-  cmp <- .saraRegressionCompare(reduced, full)
+  # The existing D65 workspace has priority.
+  # Only the unreserved remainder can be offered
+  # to the complementary exact certificate.
+
+  base_bytes <- resources$estimated_bytes
+
+  exact_budget <- if (
+      length(base_bytes)==1L &&
+      is.finite(base_bytes) &&
+      base_bytes>=0 &&
+      base_bytes<=budget)
+    min(32*1024^2,budget-base_bytes)
+  else 0
+
+  cmp <- .saraRegressionCompare(
+    reduced, full,
+    exact_nesting_budget=exact_budget
+  )
+
+  certificate <- cmp$exact_nesting_certificate
+
+  if (!is.null(certificate)) {
+
+    exact_bytes <- if (
+        identical(
+          certificate$resources$status,
+          "planned"
+        ))
+      certificate$resources$estimated_bytes
+    else 0
+
+    resources$base_estimated_bytes <- base_bytes
+    resources$exact_nesting_workspace <- exact_bytes
+    resources$exact_nesting_budget <- exact_budget
+
+    resources$estimated_bytes <-
+      base_bytes+exact_bytes
+  }
 
   out <- result(
     cmp$status, cmp$code, cmp, resources

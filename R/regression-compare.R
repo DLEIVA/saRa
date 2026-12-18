@@ -1,4 +1,5 @@
-.saraRegressionCompare <- function(reduced, full) {
+.saraRegressionCompare <- function(
+    reduced, full, exact_nesting_budget = 0) {
   if (missing(reduced) || !.saraOlsIsFit(reduced, comparison = TRUE))
     return(.saraRegressionInvalid("invalid_fit", "reduced"))
   if (missing(full) || !.saraOlsIsFit(full, comparison = TRUE))
@@ -68,7 +69,9 @@
     return(c(list(status = "not_nested", code = code, delta_reason = code), comparison))
   }
 
-  certified <- tryCatch(.saraOlsComparisonGeometry(reduced, full, geometry, response_energy),
+  certified <- tryCatch(.saraOlsComparisonGeometry(
+    reduced, full, geometry, response_energy,
+    exact_nesting_budget=exact_nesting_budget),
                         error = identity)
   if (inherits(certified, "error"))
     return(c(list(status = "numerical_failure", code = "increment_failure",
@@ -80,6 +83,10 @@
   effective <- .saraOlsAddCorrection(gain, correction)
   comparison$comparison_method <- certified$method
   comparison$nesting_status <- certified$nesting
+
+  if (!is.null(certified$exact_nesting_certificate))
+    comparison$exact_nesting_certificate <-
+      certified$exact_nesting_certificate
   comparison$geometry_amplitude <- list(value = certified$amplitude, error = certified$error)
   comparison$geometry_bounds <- gain$bounds
   comparison$geometry_resolution <- gain$resolution
@@ -175,7 +182,30 @@
   axes
 }
 
-.saraOlsComparisonGeometry <- function(reduced, full, geometry, energy) {
+
+.saraOlsComparisonGeometry <- function(
+    reduced, full, geometry, energy,
+    exact_nesting_budget = 0) {
+
+  recovery <- new.env(parent=emptyenv())
+
+  result <- .saraOlsComparisonGeometryCore(
+    reduced, full, geometry, energy,
+    exact_nesting_budget=exact_nesting_budget,
+    recovery=recovery
+  )
+
+  if (!is.null(recovery$certificate))
+    result$exact_nesting_certificate <-
+      recovery$certificate
+
+  result
+}
+
+.saraOlsComparisonGeometryCore <- function(
+    reduced, full, geometry, energy,
+    exact_nesting_budget = 0,
+    recovery = NULL) {
   A <- reduced$comparison_basis$design
   C <- full$comparison_basis$design
   full_rows <- rowSums(C != 0) > 0L
@@ -189,6 +219,22 @@
     shared <- .saraOlsSharedColumns(A, C)
     exact <- length(shared) == ncol(A)
   }
+  # Recovery is optional and cannot relax QR admission.
+  if (!exact && !coordinate_full &&
+      exact_nesting_budget > 0) {
+
+    algebraic <- .saraD65BoundedNesting(
+      reduced, full,
+      byte_budget = exact_nesting_budget
+    )
+
+    if (!is.null(recovery))
+      recovery$certificate <- algebraic
+
+    if (isTRUE(algebraic$exact))
+      exact <- TRUE
+  }
+
   nesting <- if (exact) "exact" else if (coordinate_full) "approximate" else "unverified"
   zero <- .saraOlsParts(0, 0)
   correction <- .saraOlsSignedQuantity(zero, zero)
