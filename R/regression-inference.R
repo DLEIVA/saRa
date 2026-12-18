@@ -709,7 +709,23 @@
       !identical(unname(model$X[, fit$retained, drop = FALSE]),
                  fit$comparison_basis$design, num.eq = FALSE))
     return(NULL)
+
+  # Contributions can retain previously aliased columns after
+  # removing another component. Verify their original identity,
+  # not merely their membership in the effective column space.
+  discarded <- setdiff(seq_len(fit$p), fit$retained)
+  if (length(discarded)) {
+    if (!setequal(discarded, fit$discarded) ||
+        anyDuplicated(fit$discarded) ||
+        !identical(
+          unname(model$X[, fit$discarded, drop = FALSE]),
+          fit$comparison_basis[["discarded_design"]],
+          num.eq = FALSE))
+      return(NULL)
+  }
+
   represented <- character(fit$p)
+  component_positions <- integer(fit$p)
   columns <- vector("list", fit$p)
   for (i in seq_len(fit$p)) {
     column <- model$column_map[[i]]
@@ -741,9 +757,130 @@
     if (any(vapply(atoms, is.null, FALSE)) ||
         !identical(.saraRegressionExpansionKey(list(atoms = atoms)), column$component_key))
       return(NULL)
+    position <- column[["component_column"]]
+    if (!is.integer(position) || length(position) != 1L ||
+        is.na(position) || position < 1L)
+      return(NULL)
     represented[i] <- column$component_key
+    component_positions[i] <- position
     columns[[i]] <- atoms
   }
+
+  # F2 transfers each represented component in its
+  # original column order, including aliased columns.
+  active <- which(nzchar(represented))
+  groups <- split(active, represented[active])
+  for (group in groups) {
+    if (!identical(component_positions[group],
+                   seq_along(group)))
+      return(NULL)
+  }
+
+  # Validate the selected operand indices against
+  # the complete F2 component product. F2 orders the
+  # last operand fastest and selects one column
+  # for each effective power atom.
+  positive_index <- function(value) {
+    is.integer(value) && length(value) == 1L &&
+      !is.na(value) && value >= 1L
+  }
+
+  basis_widths <- new.env(
+    hash = TRUE, parent = emptyenv()
+  )
+
+  for (group in groups) {
+    operands <- lapply(
+      model$column_map[group],
+      function(column) column$operands
+    )
+
+    k <- length(operands[[1L]])
+
+    if (any(lengths(operands) != k))
+      return(NULL)
+
+    widths <- numeric(k)
+
+    for (j in seq_len(k)) {
+      atom <- operands[[1L]][[j]]$atom
+
+      selected <- integer(length(group))
+      basis <- integer(length(group))
+
+      for (i in seq_along(group)) {
+        op <- operands[[i]][[j]]
+
+        if (!identical(op$atom, atom) ||
+            !positive_index(op[["selected_position"]]) ||
+            !positive_index(op[["basis_column"]]))
+          return(NULL)
+
+        selected[i] <- op$selected_position
+        basis[i] <- op$basis_column
+      }
+
+      if (identical(atom$family, "power")) {
+        if (any(selected != 1L) ||
+            any(basis != atom$degree))
+          return(NULL)
+
+        widths[j] <- 1
+      } else {
+        if (!identical(selected, basis))
+          return(NULL)
+
+        widths[j] <- max(selected)
+
+        # The same basis must have the same width
+        # in every main effect and interaction.
+        key <- operands[[1L]][[j]]$basis_key
+
+        previous <- get0(
+          key, envir = basis_widths,
+          inherits = FALSE
+        )
+
+        if (!is.null(previous) &&
+            previous != widths[j])
+          return(NULL)
+
+        assign(
+          key, widths[j],
+          envir = basis_widths
+        )
+      }
+    }
+
+    # Reject incomplete or inconsistent products.
+    # Avoid constructing an additional product matrix.
+    stride <- 1
+
+    for (j in rev(seq_len(k))) {
+      if (widths[j] > length(group) / stride)
+        return(NULL)
+
+      expected <- as.integer(
+        ((seq_along(group) - 1) %/% stride) %%
+          widths[j] + 1
+      )
+
+      observed <- vapply(
+        operands,
+        function(ops) ops[[j]]$selected_position,
+        0L
+      )
+
+      if (!identical(unname(observed), expected))
+        return(NULL)
+
+      stride <- stride * widths[j]
+    }
+
+    if (stride != length(group))
+      return(NULL)
+  }
+
   attr(columns, "represented") <- unique(represented[nzchar(represented)])
   columns
 }

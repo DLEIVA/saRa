@@ -380,8 +380,14 @@
                   alias_column = alias_column,
                   rss_parts = resolved_rss,
                   residual_parts = recovered_fit$residual_parts),
-    comparison_basis = list(design = unname(X[, retained, drop = FALSE]),
-                            projector_bound = check$projector_bound)
+    comparison_basis = list(
+      design = unname(X[, retained, drop = FALSE]),
+      # Bind discarded columns to the original fit as well.
+      # Membership in the retained column space is not sufficient
+      # to establish identity for hierarchical contributions.
+      discarded_design = if (length(geometry$discarded))
+        unname(X[, geometry$discarded, drop = FALSE]) else NULL,
+      projector_bound = check$projector_bound)
   ))
 
   if (.saraOlsSize(residual_byte_budget) && residual_byte_budget > 0 &&
