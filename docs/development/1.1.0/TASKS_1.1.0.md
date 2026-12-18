@@ -1,5 +1,35 @@
 # Tareas de saRa 1.1.0
 
+## F3-A.1 — cierre y obligaciones · 18 de diciembre de 2026
+
+<!-- F3-A.1-R9-CLOSURE -->
+
+F3-A.1: **PASS condicionado en R/Linux**, ratificado
+expresamente por el mantenedor.
+
+- I01–I10 y extensión N11 aceptados en el alcance evaluado.
+- 21.145 controles superados sin duplicar reejecuciones.
+- Cero fallos, errores o advertencias de test.
+- Tres omisiones históricas de jmvcore 28.3 conciliadas.
+- F3-A1-OBS-03 y OBS-04: MEDIUM, OPEN, bloqueantes de F3-C.
+- F3-A1-OBS-05: seguimiento de recursos D125.
+- F3-A.2 autorizada.
+- Commit local autorizado; push no autorizado.
+- Se mantienen todas las obligaciones de aceptación nativa.
+
+[Acta de aceptación](F3_A1_ACCEPTANCE.md).
+
+
+## Actualización · 18 de diciembre de 2026
+
+| Lote | Estado |
+|---|---|
+| F3.0 | Expedientes de preparación y referencias cotejados con sus manifiestos |
+| F3-A.1 | Autorizado sobre `e2d42d4`. PASS focal I01–I10. Revisión PENDING |
+| F3-A.2 y posteriores | PENDING de autorización específica |
+
+[Informe F3-A.1](../REPORT.md#f3-a1--medidas-globales-de-ajuste).
+
 ## Estado vigente · 17 de diciembre de 2026
 
 | Lote | Estado técnico |
@@ -16,7 +46,7 @@
 El mantenedor ratificó el cierre de F2 y autorizó
 la consolidación Git el 17 de diciembre de 2026.
 
-### Próximo lote: F3.0
+### Preparación de F3.0 prevista al cierre de F2
 
 - Revisar los contratos de F1-C y F2.
 - Precisar elegibilidad inferencial y márgenes.

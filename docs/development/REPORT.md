@@ -1,5 +1,75 @@
 # Latest technical report
 
+## F3-A.1 — aceptación consolidada · 18 de diciembre de 2026
+
+<!-- F3-A.1-R9-CLOSURE -->
+
+F3-A.1: **PASS condicionado en R/Linux**, ratificado
+expresamente por el mantenedor.
+
+- I01–I10 y extensión N11 aceptados en el alcance evaluado.
+- 21.145 controles superados sin duplicar reejecuciones.
+- Cero fallos, errores o advertencias de test.
+- Tres omisiones históricas de jmvcore 28.3 conciliadas.
+- F3-A1-OBS-03 y OBS-04: MEDIUM, OPEN, bloqueantes de F3-C.
+- F3-A1-OBS-05: seguimiento de recursos D125.
+- F3-A.2 autorizada.
+- Commit local autorizado; push no autorizado.
+- Se mantienen todas las obligaciones de aceptación nativa.
+
+[Acta de aceptación](1.1.0/F3_A1_ACCEPTANCE.md).
+
+
+## F3-A.1 · Medidas globales de ajuste
+
+18 de diciembre de 2026. Base `e2d42d456ab5f674b7dc72c90d123245166d6684`;
+HEAD, seguimiento y referencia remota coincidieron antes de editar.
+Candidato local en `feature/regression`, identificado por el diff y los SHA-256
+del expediente. [Código](../../R/regression-fit-measures.R) ·
+[Pruebas](../../tests/testthat/test-regression-fit-measures.R).
+
+`.saraRegressionFitMeasures()` consume el ajuste F1-C y la declaración de
+intercepto F2 o una declaración interna comprobada sobre el diseño retenido.
+Calcula la TSS a partir de la respuesta original mediante expansiones. Propaga
+recintos de RSS, incluidos los certificados R03-C.3, a cocientes, raíces y
+criterios gaussianos. El F global utiliza D65 para el nulo canónico sobre las
+mismas filas. Conserva los permisos D65 y los recintos de ganancia. RSS fuera
+del rango binario64 permite derivadas representables cuando hay partes resueltas.
+
+| Criterio | Resultado |
+|---|---|
+| I01–I08, medidas ordinarias, intercepto, rango, factores y criterios gaussianos | PASS |
+| I09, degeneración, ganancia pequeña, pérdida de resolución y bloqueo D65 | PASS |
+| I10, Rmpfr de 256 y 512 bits, RSS extrema y RMSE subnormal | PASS |
+| Pruebas focales y referencias F3.0-A archivadas | PASS, 556 aserciones en 7 casos y 14 cotejos adicionales |
+| No regresión pertinente de F1-C/F2 | PASS, 6.665 aserciones en 115 casos de 12 archivos |
+| Conservación exacta del ajuste recibido | PASS, identidad de serialización en los escenarios comprobados |
+| Revisión del candidato y cualificación amplia | PENDING |
+
+R 4.6.2, testthat 3.3.2, pkgload 1.5.3, jmvcore 28.3 y
+Rmpfr 1.1.3. Cero fallos, errores, advertencias de testthat u omisiones en las
+ejecuciones finales. La sesión de no regresión registró un aviso ambiental
+de `timedatectl` al imprimir `sessionInfo()`. El expediente conserva una
+tanda focal intermedia con fallo de validación del catálogo al comparar
+índices con nombres. La comparación final usa posiciones sin nombres.
+
+El presupuesto D125 usa el planificador F2 con estimaciones provisionales
+para la validación del QR y el espacio efectivo. Se aplicaron tolerancias
+de cotejo de `1e-8` para medidas ordinarias y `1e-5` relativo para F y p.
+Los recintos conservan los errores de entrada y aritmética. La cualificación
+de extremos de `pf()` fuera de los casos ejecutados queda pendiente.
+
+Observación del código heredado D65. El cribado de incrementos ortogonales
+forma productos cruzados de columnas escaladas. Con nulo de rango cero el
+cribado abarca el diseño retenido completo. La llamada F3 usa la comparación
+ratificada. Si se exige eliminar también ese cribado heredado, las alternativas
+son comprobar pares de columnas sin almacenar la matriz de productos o revisar
+la ruta de verificación QR en un lote autorizado de D65.
+
+Expediente externo en `saRa_GUI_Validation/F3/F3-A.1-e2d42d4`.
+La suite integral histórica, los escenarios I11–I80 y la aceptación nativa
+quedan fuera de esta ejecución focal.
+
 ## F2-F y F2-G · 17 de diciembre de 2026
 
 Candidato productivo `0f8ab5caaa91aafd85da5cbc50e037a3c85d8bd1`.

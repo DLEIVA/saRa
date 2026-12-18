@@ -1,5 +1,32 @@
 # Development status — handoff, 2026-12-07
 
+## Estado vigente — F3-A.1 · 18 de diciembre de 2026
+
+<!-- F3-A.1-R9-CLOSURE -->
+
+F3-A.1: **PASS condicionado en R/Linux**, ratificado
+expresamente por el mantenedor.
+
+- I01–I10 y extensión N11 aceptados en el alcance evaluado.
+- 21.145 controles superados sin duplicar reejecuciones.
+- Cero fallos, errores o advertencias de test.
+- Tres omisiones históricas de jmvcore 28.3 conciliadas.
+- F3-A1-OBS-03 y OBS-04: MEDIUM, OPEN, bloqueantes de F3-C.
+- F3-A1-OBS-05: seguimiento de recursos D125.
+- F3-A.2 autorizada.
+- Commit local autorizado; push no autorizado.
+- Se mantienen todas las obligaciones de aceptación nativa.
+
+[Acta de aceptación](1.1.0/F3_A1_ACCEPTANCE.md).
+
+
+## Estado vigente · 18 de diciembre de 2026
+
+F3-A.1 queda como candidato local sobre `e2d42d456ab5f674b7dc72c90d123245166d6684`
+en `feature/regression`. I01–I10 superan la aceptación focal en R/Linux.
+La revisión del candidato y la autorización del siguiente incremento quedan
+pendientes. [Informe](REPORT.md#f3-a1--medidas-globales-de-ajuste).
+
 ## Estado vigente · 17 de diciembre de 2026
 
 F2: PASS técnico R/Linux.
@@ -8,8 +35,8 @@ F2-G: cierre aceptado formalmente por el mantenedor.
 Commit documental y push autorizados.
 
 Las obligaciones de aceptación nativa permanecen.
-No se autoriza todavía la implementación F3,
-la publicación ni el cambio de versionado.
+Al cerrar F2, la implementación de F3, la publicación y el cambio
+de versión requerían autorización separada.
 
 [Estado de saRa 1.1.0](1.1.0/STATUS_1.1.0.md).
 

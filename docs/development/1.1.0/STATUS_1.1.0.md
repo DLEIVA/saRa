@@ -1,5 +1,32 @@
 # Estado de saRa 1.1.0
 
+## Estado vigente — F3-A.1 · 18 de diciembre de 2026
+
+<!-- F3-A.1-R9-CLOSURE -->
+
+F3-A.1: **PASS condicionado en R/Linux**, ratificado
+expresamente por el mantenedor.
+
+- I01–I10 y extensión N11 aceptados en el alcance evaluado.
+- 21.145 controles superados sin duplicar reejecuciones.
+- Cero fallos, errores o advertencias de test.
+- Tres omisiones históricas de jmvcore 28.3 conciliadas.
+- F3-A1-OBS-03 y OBS-04: MEDIUM, OPEN, bloqueantes de F3-C.
+- F3-A1-OBS-05: seguimiento de recursos D125.
+- F3-A.2 autorizada.
+- Commit local autorizado; push no autorizado.
+- Se mantienen todas las obligaciones de aceptación nativa.
+
+[Acta de aceptación](F3_A1_ACCEPTANCE.md).
+
+
+## Estado vigente · 18 de diciembre de 2026
+
+F3-A.1, medidas globales de ajuste, tiene PASS focal I01–I10 en
+R/Linux. Base `e2d42d456ab5f674b7dc72c90d123245166d6684`, entrega
+local y revisión pendiente.
+[Informe](../REPORT.md#f3-a1--medidas-globales-de-ajuste).
+
 ## Estado vigente · 17 de diciembre de 2026
 
 **F2 · Cerrada y ratificada. PASS-R/Linux definitivo.**
