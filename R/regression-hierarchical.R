@@ -378,39 +378,44 @@
       "no_residual_df", "not_applicable"
     ))
 
-  if (is.null(rf$interval))
+  ordinary <- isTRUE(cmp$hierarchical_eligible)
+  scaled <- !ordinary && .saraFitMeasureScaledEligible(cmp, full, rf$interval, q)
+  normalization <- if (!ordinary && !scaled && !zero_gain)
+    .saraHierarchicalNormalize(reduced, full, cmp, gain,
+                               budget - resources$estimated_bytes)
+  full_energy <- if (is.null(normalization)) rf$interval else normalization$energy
+
+  if (is.null(full_energy))
     return(withhold(
       "residual_energy_unavailable", "not_available"
     ))
 
-  if (rf$interval$upper$mantissa == 0)
+  if (full_energy$upper$mantissa == 0)
     return(withhold("zero_rss", "degenerate"))
 
-  if (rf$interval$lower$mantissa <= 0)
+  if (full_energy$lower$mantissa <= 0)
     return(withhold(
       "residual_energy_unresolved", "not_available"
     ))
 
-  ordinary <- isTRUE(cmp$hierarchical_eligible)
-
-  scaled <- !ordinary &&
-    .saraFitMeasureScaledEligible(
-      cmp, full, rf$interval, q
-    )
-
-  if (!ordinary && !scaled)
+  if (!ordinary && !scaled && is.null(normalization))
     return(withhold(
       "hierarchical_permission_denied",
       "not_available"
     ))
 
-  out$inference_source <- if (ordinary)
-    "D65" else "N11"
+  out$inference_source <- if (scaled) "N11" else "D65"
+  if (!is.null(normalization)) {
+    normalization$energy <- NULL
+    out$inference_normalization <- normalization
+    out$resources$normalization_workspace <- normalization$workspace_bytes
+    out$resources$estimated_bytes <- out$resources$estimated_bytes + normalization$workspace_bytes
+  }
 
   f_bounds <- if (zero_gain)
     .saraFitMeasurePoint(0) else
     .saraFitMeasureRatio(
-      gain, rf$interval,
+      gain, full_energy,
       multiplier = df / q
     )
 
@@ -444,6 +449,79 @@
   }
 
   out
+}
+
+# Reapply D65 in exactly rescaled response units on the same effective axes.
+# The original comparison still governs nesting and retains its permissions.
+.saraHierarchicalNormalize <- function(reduced, full, cmp, gain, byte_budget) {
+  if (!identical(cmp$code, "ok") || !isTRUE(cmp$nested) ||
+      cmp$correction_relevance != "certified_zero" ||
+      !full$availability$sigma2$status %in% c("precision_insufficient", "out_of_range") ||
+      !all(vapply(list(reduced, full), function(fit)
+        fit$row_space == "full" && fit$rank > 0L && fit$rank <= 8L && fit$n <= 256L, FALSE)))
+    return(NULL)
+
+  response <- .saraOlsParts(full$y, 0)
+  active <- response$mantissa != 0
+  if (!any(active))
+    return(NULL)
+  power <- max(response$exponent[active])
+  if (power == 0)
+    return(NULL)
+  scaled <- .saraOlsRestore(response$mantissa, response$exponent - power)
+  if (any(scaled$status != "ok"))
+    return(NULL)
+  y <- scaled$value
+  parts <- .saraOlsParts(y, 0)
+  if (any(parts$mantissa != response$mantissa) ||
+      any(parts$exponent[active] != response$exponent[active] - power))
+    return(NULL)
+
+  plan <- .saraHierarchicalResourcePlan(full$n, reduced$p + full$p + 2, byte_budget, 40L)
+  if (plan$status != "planned")
+    return(NULL)
+  remaining <- byte_budget - plan$estimated_bytes
+  rr <- .saraInferenceOrthogonalEnergy(reduced, remaining)
+  rf <- .saraInferenceOrthogonalEnergy(full, remaining)
+  if (is.null(rr) || is.null(rf) || rf$interval$lower$mantissa <= 0)
+    return(NULL)
+  exact_gain <- .saraOlsComparisonSum(rr$exact, rf$exact, -1, expansion = TRUE)
+  if (!.saraInferenceContainsTerms(gain, exact_gain))
+    return(NULL)
+
+  fit_scaled <- function(fit) {
+    X <- fit$comparison_basis$design[, order(fit$retained), drop = FALSE]
+    colnames(X) <- fit$column_names
+    candidate <- .saraRegressionFit(X, y, fit$original_id)
+    fields <- c("n", "p", "rank", "df_residual", "retained", "discarded", "tolerance",
+                "qr", "scales", "original_id", "comparison_basis")
+    if (candidate$status == "ok" && identical(candidate[fields], fit[fields], num.eq = FALSE))
+      candidate
+  }
+  r <- fit_scaled(reduced)
+  f <- fit_scaled(full)
+  if (is.null(r) || is.null(f))
+    return(NULL)
+  normalized <- .saraRegressionCompare(r, f)
+  if (!isTRUE(normalized$hierarchical_eligible) || normalized$nesting_status != "exact" ||
+      normalized$df_incremental != cmp$df_incremental || normalized$df_residual != cmp$df_residual ||
+      normalized$geometry_resolution != "resolved" || normalized$correction_relevance != "certified_zero")
+    return(NULL)
+
+  # With A fixed and y* = 2^-power y, the two squared residual norms
+  # and their difference scale by 2^(-2 power). Test that the exact
+  # transported energies belong to all three normalized D65 enclosures.
+  contains_scaled <- function(interval, exact) {
+    exact$exponent <- exact$exponent - 2 * power
+    .saraInferenceContainsTerms(interval, exact)
+  }
+  if (!contains_scaled(.saraFitMeasureRss(r)$interval, rr$exact) ||
+      !contains_scaled(.saraFitMeasureRss(f)$interval, rf$exact) ||
+      !contains_scaled(normalized$geometry_bounds, exact_gain))
+    return(NULL)
+
+  list(energy = rf$interval, response_power = power, authorization = "D65",
+       workspace_bytes = plan$estimated_bytes + max(rr$bytes, rf$bytes))
 }
 
 

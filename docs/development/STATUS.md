@@ -1,5 +1,36 @@
 # Development status — handoff, 2026-12-07
 
+## F3 · cierre técnico condicionado en R/Linux
+
+`F3_CLOSED_R_LINUX_CONDITIONAL` para M4 congelado en `feature/regression`
+sobre `07a3b00c93241579b704f97f7a18d9808fb9d1e3`. El mantenedor
+ratificó F3-E-R01–R06 sin observaciones. Los 80 criterios conservan
+7 PASS_R, 70 PASS_R_CONDITIONAL y 3 PASS_R_ACCEPTED_LIMITATION.
+
+El expediente definitivo `F3-E-CLOSURE-20261220-001106` conserva las 16
+obligaciones y las seis limitaciones LOW. Se completó la integración
+documental y se registró el cierre en sara-log. El commit firmado
+y el push siguen pendientes de autorización.
+La aceptación nativa y la cualificación multiplataforma siguen pendientes.
+Véase el [informe de cierre](REPORT.md#f3--cierre-técnico-ratificado-en-rlinux).
+Las secciones siguientes conservan el estado registrado en cada hito.
+
+## Candidato M4 de F3-C.2-E · 19 de diciembre de 2026
+
+`E_M4_CANDIDATE_PASS` en R/Linux para el árbol de trabajo de
+`feature/regression` sobre `07a3b00c93241579b704f97f7a18d9808fb9d1e3`.
+El candidato incorpora los cambios locales ratificados de M3.
+
+El expediente registra 17.978 aserciones focales, 12.452 históricas y
+7.289 controles dirigidos y de conciliación. Se verificaron 1.395
+recuperaciones y 21 reparaciones de certificados, sin pérdidas de
+resultados acreditados en las baterías comparadas.
+
+OBS-03 y OBS-04 cuentan con evidencia favorable para M4 en R/Linux.
+Quedan pendientes la revisión independiente, la ratificación del
+mantenedor y la aceptación nativa correspondiente. El expediente se
+identifica en el [informe técnico](REPORT.md#f3-c2-e--candidato-m4).
+
 ## Estado vigente — F3-A.1 · 18 de diciembre de 2026
 
 <!-- F3-A.1-R9-CLOSURE -->

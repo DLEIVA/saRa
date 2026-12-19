@@ -723,3 +723,321 @@ test_that("OBS01-P4 posterior recovery preserves structural restrictions", {
     )
   }
 })
+
+
+# F3-C.1-C3-B4:
+# post-execution complement recovery accounting.
+
+testthat::test_that(
+  "robust complement accounting charges only completed work",
+  {
+
+    make_context <- function(attempts) {
+
+      n <- 100
+      r <- 3
+      limit <- 10
+      unit <- 8*n*(r+8)
+      fixed <- 65536
+      reserved <- limit*unit
+
+      list(
+        n=n,
+        rank=r,
+        method="HC3",
+        resources=list(
+          byte_budget=128*1024^2,
+          estimated_bytes=fixed+reserved,
+          recovery_limit=limit,
+          components=c(
+            fixed=fixed,
+            complement_recovery=reserved
+          )
+        ),
+        leverage=list(
+          recovery_attempts=attempts
+        )
+      )
+    }
+
+    for (attempts in c(0,1,5,10)) {
+
+      ctx <- make_context(attempts)
+      before <- serialize(ctx,NULL)
+
+      ans <- .saraRobustReconcileResources(ctx)
+
+      testthat::expect_identical(ans$status,"ok")
+
+      testthat::expect_equal(
+        ans$actual_work,
+        attempts*8800
+      )
+
+      testthat::expect_equal(
+        ans$released_work,
+        (10-attempts)*8800
+      )
+
+      testthat::expect_equal(
+        ans$estimated_bytes,
+        65536+attempts*8800
+      )
+
+      testthat::expect_equal(
+        ans$estimated_bytes+ans$released_work,
+        ctx$resources$estimated_bytes
+      )
+
+      testthat::expect_identical(
+        serialize(ctx,NULL),before
+      )
+    }
+
+    for (attempts in list(
+      -1,11,1.5,Inf,NA_real_,numeric(),
+      c(1,2),"2"
+    )) {
+
+      ans <- .saraRobustReconcileResources(
+        make_context(attempts)
+      )
+
+      testthat::expect_identical(
+        ans$status,"invalid"
+      )
+    }
+  }
+)
+
+
+testthat::test_that(
+  "posterior robust recovery retains bounded admission",
+  {
+
+    for (n in c(512,513,2000,2001)) {
+
+      for (r in c(3,16,17)) {
+
+        ctx <- list(
+          n=n,
+          rank=r,
+          fit=list(p=r),
+          availability=list(available=TRUE),
+          geometry=list(
+            method="verified_retained_qr"
+          )
+        )
+
+        unit <- .saraRobustPosteriorUnit(ctx)
+
+        admitted <- n<=2000 && r<=16
+
+        testthat::expect_identical(
+          !is.null(unit),admitted
+        )
+
+        if (!admitted)
+          next
+
+        ctx$resources <- list(
+          estimated_bytes=65536,
+          byte_budget=65536+unit$allowance
+        )
+
+        plan <- .saraRobustPosteriorReservation(ctx)
+
+        testthat::expect_identical(
+          plan$status,"planned"
+        )
+
+        testthat::expect_equal(
+          plan$estimated_total,
+          ctx$resources$byte_budget
+        )
+
+        ctx$resources$byte_budget <-
+          ctx$resources$byte_budget-1
+
+        plan <- .saraRobustPosteriorReservation(ctx)
+
+        testthat::expect_identical(
+          plan$reason,
+          "posterior_budget_exceeded"
+        )
+
+        ctx$fit$p <- r+1
+
+        testthat::expect_null(
+          .saraRobustPosteriorUnit(ctx)
+        )
+      }
+    }
+  }
+)
+
+
+testthat::test_that(
+  "productive robust accounting preserves actual leverage work",
+  {
+
+    n <- 24L
+    i <- seq_len(n)
+
+    X <- cbind(
+      1,
+      c(1,2^-25*sin(i[-1]))
+    )
+
+    y <- sin(i*1.7)+cos(i*0.3)
+
+    fit <- .saraRegressionFit(
+      X,y,paste0("row-",i)
+    )
+
+    before <- serialize(fit,NULL)
+
+    for (method in c("HC2","HC3","HC4")) {
+
+      ctx <- .saraRegressionRobustCovariance(
+        fit,method,"none"
+      )
+
+      testthat::expect_identical(ctx$status,"ok")
+
+      a <- ctx$resources$complement_accounting
+      initial <- ctx$resources$initial_reservation
+
+      testthat::expect_identical(a$status,"ok")
+
+      testthat::expect_gt(
+        ctx$leverage$recovery_attempts,0
+      )
+
+      testthat::expect_equal(
+        a$actual_attempts,
+        ctx$leverage$recovery_attempts
+      )
+
+      testthat::expect_equal(
+        a$actual_work,
+        a$actual_attempts*a$unit
+      )
+
+      testthat::expect_equal(
+        ctx$resources$estimated_bytes,
+        a$estimated_bytes
+      )
+
+      testthat::expect_equal(
+        sum(ctx$resources$components),
+        a$estimated_bytes
+      )
+
+      testthat::expect_equal(
+        a$estimated_bytes+a$released_work,
+        initial$estimated_bytes
+      )
+
+      testthat::expect_equal(
+        ctx$resources$recovery_limit,
+        initial$recovery_limit
+      )
+
+      testthat::expect_identical(
+        serialize(fit,NULL),before
+      )
+    }
+  }
+)
+
+
+testthat::test_that(
+  "large ordinary robust cross covariance is certified",
+  {
+
+    n <- 1500L
+    i <- seq_len(n)
+
+    x <- seq(-1,1,length.out=n)
+    z <- sin(i*1.7)
+
+    X <- cbind(1,x,x+z/8)
+
+    y <- drop(
+      X %*% (seq_len(ncol(X))/ncol(X))
+    )+(0.25+abs(x))*cos(i*2.3)
+
+    fit <- .saraRegressionFit(
+      X,y,paste0("row-",i)
+    )
+
+    before <- serialize(fit,NULL)
+
+    a <- X[1,]
+    b <- X[as.integer(n/2),]
+
+    # Independent QR influence reference.
+    qrx <- qr(X)
+    Q <- qr.Q(qrx)
+    R <- qr.R(qrx)
+
+    influence <- backsolve(R,t(Q))
+    influence <- influence[
+      order(qrx$pivot),,
+      drop=FALSE
+    ]
+
+    e <- qr.resid(qrx,y)
+    h <- rowSums(Q^2)
+
+    for (method in paste0("HC",0:4)) {
+
+      omega <- switch(
+        method,
+        HC0=e^2,
+        HC1=e^2*n/(n-ncol(X)),
+        HC2=e^2/(1-h),
+        HC3=e^2/(1-h)^2,
+        HC4=e^2/(1-h)^pmin(
+          4,n*h/ncol(X)
+        )
+      )
+
+      V <- tcrossprod(
+        sweep(
+          influence,2,sqrt(omega),"*"
+        )
+      )
+
+      ref <- drop(a %*% V %*% b)
+
+      ctx <- .saraRegressionRobustCovariance(
+        fit,method,"none"
+      )
+
+      mag <- .saraRobustCovarianceFunctional(
+        ctx,a,b
+      )$covariance
+
+      testthat::expect_true(mag$available)
+
+      if (isTRUE(mag$available)) {
+
+        testthat::expect_lt(
+          abs((mag$value-ref)/ref),
+          1e-6
+        )
+      }
+
+      testthat::expect_lte(
+        ctx$resources$posterior$estimated_total,
+        128*1024^2
+      )
+
+      testthat::expect_identical(
+        serialize(fit,NULL),before
+      )
+    }
+  }
+)

@@ -484,21 +484,155 @@
   }
 
 
+# A bounded joint pass can share Gram geometry, residuals and weights.
+# Keep the already certified leverage complements in the joint context.
+.saraRobustJointSharedReservation <- function(context) {
+  unit <- .saraRobustPosteriorUnit(context)
+  if (is.null(unit))
+    return(NULL)
+
+  n <- as.double(context$n)
+  r <- as.double(context$rank)
+  # Retain the full posterior workspace and reserve the overlapping
+  # scaled row intervals for two influences, weights and a single cell.
+  workspace <- unit$workspace + 512 * n
+
+  # Charge work by kernel and operand size, as in the posterior plan.
+  # One symmetric Gram and its verification, one response, two
+  # influences, one weight vector, three weighted cell sums and
+  # dimension-only verification. This estimates work, as opposed to
+  # counting scalar instructions inside BLAS and expansion arithmetic.
+  gram <- 6 * n * r * (r + 1) / 2
+  response_and_influences <- 32 * n * r
+  weights_and_cells <- 160 * n
+  verification <- 24 * r^3
+  operations <- gram + response_and_influences +
+    weights_and_cells + verification
+  allowance <- workspace + 32 * operations
+  total <- context$resources$estimated_bytes + allowance
+  if (total > context$resources$byte_budget)
+    return(NULL)
+
+  list(status = "planned", reason = "ok",
+       mode = "joint_shared_recovery_pass", attempts = 3,
+       workspace = workspace, operations = operations,
+       allowance = allowance, estimated_total = total)
+}
+
+
+.saraRobustJointSharedCells <- function(context, L, ordinary) {
+  plan <- .saraRobustPosteriorPlan(context)
+  if (is.null(plan) ||
+      (!is.null(context$leverage) &&
+       !all(context$leverage$status == "certified_positive")))
+    return(NULL)
+
+  geometry <- .saraPosteriorGeometry(context$fit$comparison_basis$design)
+  if (is.null(geometry) || !is.finite(geometry$rho) || geometry$rho > 1e-8)
+    return(NULL)
+
+  residual <- .saraPosteriorIntersection(context$residual$bounds,
+    .saraPosteriorResponse(geometry, context$fit$y))
+  if (is.null(residual))
+    return(NULL)
+  context$residual$bounds <- residual
+  weights <- .saraRobustWeights(context)
+  influence <- lapply(1:2, function(i)
+    .saraPosteriorInfluence(geometry, L[i, context$retained]))
+  if (is.null(weights) || any(vapply(influence, is.null, FALSE)))
+    return(NULL)
+
+  cells <- ordinary
+  for (j in 1:2) {
+    for (i in seq_len(j)) {
+      product <- if (i == j) .saraRobustSquare(influence[[i]]) else
+        .saraRobustBilinear(influence[[i]], influence[[j]])
+      cell <- ordinary[[i, j]]
+      interval <- .saraPosteriorIntersection(cell$bounds,
+        .saraRobustSum(.saraRobustPositiveMultiply(product, weights)))
+      if (is.null(interval))
+        return(NULL)
+      source <- cell$source
+      source$recovery <- "verified_posterior_gram"
+      source$posterior_rho <- geometry$rho
+      source$posterior_resources <- plan
+      refined <- .saraCovarianceReport(interval, source)
+      if (isTRUE(refined$available))
+        cells[[i, j]] <- refined
+    }
+  }
+  cells
+}
+
+
+.saraRobustJointVariationalEnergy <- function(solution) {
+  system <- solution$system
+  geometry <- solution$geometry
+  if (is.null(system) || solution$energy$lower$mantissa <= 0 ||
+      !identical(geometry$method, "verified_cholesky"))
+    return(NULL)
+
+  # For exact covariance A and difference b in the certified enclosures,
+  # b' A^-1 b = 2*x'b - x'Ax + (b-Ax)' A^-1 (b-Ax).
+  # x is a binary64 trial vector. Only the identity and the inherited
+  # bound on A^-1 are used for certification.
+  shift <- max(vapply(system$differences, function(b)
+    if (b$center$mantissa == 0) -Inf else b$center$exponent, 0))
+  if (!is.finite(shift))
+    return(NULL)
+  scaled <- lapply(system$differences, .saraInferenceShift, -shift)
+  d <- vapply(scaled, function(b) {
+    p <- b$center
+    if (p$mantissa == 0) 0 else p$mantissa * 2^p$exponent
+  }, 0)
+  U <- chol(system$center)
+  x <- backsolve(U, backsolve(U, d, transpose = TRUE))
+  if (!.saraOlsR02Safe(x))
+    return(NULL)
+
+  x_bounds <- .saraFitMeasurePoint(x)
+  residual <- linear <- vector("list", 2L)
+  for (i in 1:2) {
+    row <- .saraRobustEnclose(system$center[i, ], system$radius[i, ])
+    product <- .saraRobustSum(.saraRobustBilinear(row, x_bounds))
+    residual[[i]] <- .saraInferenceAdd(scaled[[i]], product, -1)
+    linear[[i]] <- .saraInferenceAdd(scaled[[i]], residual[[i]])
+  }
+  combine <- function(parts) {
+    fields <- c("center", "lower", "upper")
+    setNames(lapply(fields, function(side)
+      list(mantissa = vapply(parts, function(p) p[[side]]$mantissa, 0),
+           exponent = vapply(parts, function(p) p[[side]]$exponent, 0))), fields)
+  }
+
+  main <- .saraRobustSum(.saraRobustBilinear(x_bounds, combine(linear)))
+  squared <- .saraRobustSum(.saraRobustSquare(combine(residual)))
+  k <- .saraFitMeasurePoint(geometry$inverse_factor_bound)
+  remaining <- .saraOlsR02LowerOneMinus(geometry$relative_defect)
+  inverse <- .saraFitMeasureRatio(.saraRobustSquare(k),
+    .saraFitMeasurePoint(remaining))$upper
+  correction <- .saraRobustProduct(squared$upper, inverse, 1)
+  main$upper <- .saraOlsComparisonEndpoint(main$upper, correction, 1)
+  .saraPosteriorIntersection(solution$energy, .saraInferenceShift(main, 2 * shift))
+}
+
+
 .saraRobustJointGeometry <- function(
     context, L, differences,
-    refine = FALSE) {
+    refine = FALSE, cells = NULL) {
 
   q <- nrow(L)
 
   fail <- function(reason, status = "precision_insufficient")
     list(reason = reason, status = status)
 
-  diagonal <- lapply(seq_len(q), function(i)
-    .saraRobustJointCell(
-      context, L[i, ],
-      refine = refine
-    )
-  )
+  supplied <- !is.null(cells)
+  if (q == 2L && !supplied)
+    cells <- matrix(vector("list", 4L), 2L, 2L)
+
+  diagonal <- if (supplied) diag(cells) else
+    lapply(seq_len(q), function(i)
+      .saraRobustJointCell(context, L[i, ], refine = refine))
 
   if (any(vapply(diagonal, function(v)
       identical(v$resolution, "certified_zero"),
@@ -553,11 +687,10 @@
   for (j in seq_len(q)) {
     for (i in seq_len(j)) {
 
-      v <- if (i == j) diagonal[[i]] else
-        .saraRobustJointCell(
-          context, L[i, ], L[j, ],
-          refine = refine
-        )
+      v <- if (i == j) diagonal[[i]] else if (supplied) cells[[i, j]] else
+        .saraRobustJointCell(context, L[i, ], L[j, ], refine = refine)
+      if (!is.null(cells))
+        cells[[i, j]] <- v
 
       b <- v$bounds
 
@@ -642,6 +775,10 @@
     solved$geometry$shifts <- shifts
   }
 
+  if (q == 2L && !is.null(solved$energy)) {
+    solved$system <- list(center = S, radius = E, differences = scaled_differences)
+    solved$cells <- cells
+  }
   solved
 }
 
@@ -846,11 +983,11 @@
     differences
   )
 
-  result <- function(solution, recovery) {
+  result <- function(solution, recovery, plan = reservation) {
 
     d <- c(details,list(
       geometry = solution$geometry,
-      posterior_resources = reservation,
+      posterior_resources = plan,
       joint_recovery = recovery
     ))
 
@@ -950,56 +1087,79 @@
     FALSE
   ))
 
-  if (all(before) ||
-      !recoverable ||
-      is.null(solved$energy) ||
-      !identical(reservation$status,"planned"))
+  accept <- function(candidate) {
+    after <- availability(candidate)
+    !any(before & !after) && any(!before & after) &&
+      (!identical(ordinary$decision$status, "resolved") ||
+       identical(candidate$decision, ordinary$decision))
+  }
+
+  # The extra enclosure is scoped to the normal two-restriction tail.
+  # The original candidate and selection rule still apply elsewhere.
+  lower <- ordinary$p$bounds$lower
+  normal_pending <- q == 2L && all(before[c("wald", "f", "log_p")]) &&
+    identical(ordinary$p$reason, "relative_uncertainty") &&
+    !is.null(lower) &&
+    !.saraRobustLess(lower, .saraOlsParts(.Machine$double.xmin, 0))
+
+  variational <- function(solution, recovery, plan = reservation) {
+    energy <- tryCatch(.saraRobustJointVariationalEnergy(solution),
+      error = function(e) NULL)
+    if (is.null(energy))
+      return(NULL)
+    solution$energy <- energy
+    solution$geometry$energy_method <- "variational_residual"
+    candidate <- result(solution, recovery, plan)
+    if (accept(candidate)) candidate
+  }
+
+  if (all(before) || !recoverable || is.null(solved$energy))
     return(ordinary)
 
-  refined <- .saraRobustJointGeometry(
-    joint_context,
-    restrictions,
-    differences,
-    refine = TRUE
-  )
+  plan <- reservation
+  if (identical(plan$status, "planned")) {
+    refined <- .saraRobustJointGeometry(joint_context,
+      restrictions, differences, refine = TRUE)
+  } else {
+    if (!normal_pending)
+      return(ordinary)
+    candidate <- variational(solved, "ordinary")
+    if (!is.null(candidate))
+      return(candidate)
+    if (!identical(plan$reason, "posterior_budget_exceeded"))
+      return(ordinary)
+
+    plan <- .saraRobustJointSharedReservation(joint_context)
+    if (is.null(plan))
+      return(ordinary)
+    joint_context$resources$posterior <- plan
+    cells <- tryCatch(.saraRobustJointSharedCells(joint_context, restrictions, solved$cells),
+      error = function(e) NULL)
+    if (is.null(cells))
+      return(ordinary)
+    refined <- .saraRobustJointGeometry(joint_context,
+      restrictions, differences, cells = cells)
+  }
 
   if (is.null(refined$energy))
     return(ordinary)
 
-  # Preserve the original certified energy enclosure.
-  # Recovery is an intersection, never a replacement
-  # by an uncertified central estimate.
-
-  intersection <- .saraPosteriorIntersection(
-    solved$energy,
-    refined$energy
-  )
-
+  intersection <- .saraPosteriorIntersection(solved$energy, refined$energy)
   if (is.null(intersection))
     return(ordinary)
-
   refined$energy <- intersection
 
-  candidate <- result(
-    refined,"verified_posterior_gram"
-  )
+  recovery <- "verified_posterior_gram"
+  candidate <- result(refined, recovery, plan)
+  if (accept(candidate))
+    return(candidate)
+  if (normal_pending) {
+    candidate <- variational(refined, recovery, plan)
+    if (!is.null(candidate))
+      return(candidate)
+  }
+  ordinary
 
-  after <- availability(candidate)
-
-  if (any(before & !after) ||
-      !any(!before & after))
-    return(ordinary)
-
-  if (identical(
-        ordinary$decision$status,"resolved"
-      ) &&
-      !identical(
-        candidate$decision,
-        ordinary$decision
-      ))
-    return(ordinary)
-
-  candidate
 }
 
 

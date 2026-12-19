@@ -1,5 +1,58 @@
 # Latest technical report
 
+## F3 — cierre técnico ratificado en R/Linux
+
+`F3_CLOSED_R_LINUX_CONDITIONAL` para M4 congelado sobre
+`07a3b00c93241579b704f97f7a18d9808fb9d1e3`. El mantenedor ratificó
+F3-E-R01–R06 sin observaciones. Se conserva la auditoría
+`F3-D5-D6-E-CODEX-20261219-233711` junto con el expediente definitivo
+`F3-E-CLOSURE-20261220-001106` en el archivo de validación F3.
+
+- 80 criterios con 7 PASS_R, 70 PASS_R_CONDITIONAL y
+  3 PASS_R_ACCEPTED_LIMITATION. Se conservaron las 16 obligaciones y
+  las seis limitaciones LOW. No quedan incidencias CRITICAL, HIGH o MEDIUM
+  sin resolver.
+- La auditoría registró 156 de 156 controles documentales y cuatro
+  casos focales D05 satisfactorios. Se conservó la conciliación de once
+  controles históricos D4. El cierre documental reutilizó la evidencia
+  archivada sin nuevas campañas numéricas.
+- OBS-03 y OBS-04 conservan su cierre en el alcance original de R/Linux.
+  La aceptación nativa y multiplataforma sigue pendiente. D125 sigue
+  provisional. A6 obligatorio, D18 y predicción C9 siguen en sus fases.
+- Se aplicó el parche definitivo y se completó la integración documental.
+  El cierre quedó registrado en sara-log. El commit firmado y el push
+  siguen pendientes de autorización. El traspaso de F4 es documental.
+
+## F3-C.2-E — candidato M4
+
+Candidato local en `feature/regression` sobre
+`07a3b00c93241579b704f97f7a18d9808fb9d1e3`. R 4.6.2 y jmvcore 28.3.
+Referencias `M3-reference.sha256` y `M4-candidate.sha256` en el expediente
+`F3-C.2-E-CODEX-20261219-192157`, conservado en `saRa_GUI_Validation/F3`.
+
+- `R/regression-inference-orthogonal.R` acredita el cálculo directo de
+  energía y funcionales sobre ejes retenidos, ortogonales y diádicos.
+  Las expansiones conservan exponentes, cancelaciones y ceros exactos.
+- Las medidas globales evalúan F y las colas por separado. Se corrigieron
+  12 recintos de p en Walsh y seis certificados históricos de p/log-p en
+  `near_perfect_30`. Se verificaron las 36 probabilidades unitarias exactas.
+- La normalización jerárquica verifica la identidad de datos y QR y las
+  tres energías transportadas. D65 autorizó 60 magnitudes recuperadas en
+  20 contextos. Los 27 controles incompatibles retuvieron sus 81 bloqueos.
+- D1 conservó sus 144 extremos certificados. D2 reprodujo los 108
+  resultados históricos, 864 funcionales y 972 contextos de permutación.
+  Se mantuvieron el rango efectivo y la admisión de funcionales.
+- 17.978 aserciones focales, incluidas 162 nuevas, y 12.452 históricas
+  superadas. Se conciliaron T01–T56 con 440 huellas de 27 expedientes
+  ratificados y se reejecutaron 6.888 controles F2 de OLS, D65 y residuos.
+- 7.289 controles dirigidos y de conciliación superados, con 1.395
+  recuperaciones y 21 reparaciones entre 10.815 registros de magnitudes.
+  Los recuentos se registran por batería y pueden compartir escenarios.
+
+`E_M4_CANDIDATE_PASS` en R/Linux. El candidato conserva las limitaciones
+I20, I52 e I65, la política de rango F1 y los presupuestos C9. El expediente
+detalla los casos sin recuperación y las obligaciones nativas y de revisión.
+
 ## F3-A.1 — aceptación consolidada · 18 de diciembre de 2026
 
 <!-- F3-A.1-R9-CLOSURE -->

@@ -117,7 +117,8 @@
   tss <- .saraFitMeasureTss(fit$y, intercept, constant_y)
   measures$tss <- .saraFitMeasureReport(tss$interval, tss$exact)
 
-  rss <- .saraFitMeasureRss(fit)
+  recovery_budget <- remaining - resources$estimated_bytes
+  rss <- .saraFitMeasureRss(fit, recovery_budget)
   if (isTRUE(rss$invalid))
     return(invalid("invalid_residual_energy"))
   energy <- rss$interval
@@ -127,7 +128,14 @@
   one <- .saraFitMeasurePoint(1)
   tss_zero <- tss$interval$upper$mantissa == 0
   rss_zero <- !is.null(energy) && energy$upper$mantissa == 0
-  global <- .saraFitMeasureGlobal(fit, null_axis, increment, energy, rss_zero, tss_zero)
+  if (identical(rss$source, "exact_orthogonal_projection"))
+    out$diagnostics$residual_zero <- rss_zero
+  if (!is.null(rss$recovery_bytes))
+    recovery_budget <- recovery_budget - rss$recovery_bytes
+  global <- .saraFitMeasureGlobal(fit, null_axis, increment, energy, rss_zero, tss_zero,
+                                  recovery_budget)
+  if (!is.null(rss$recovery_bytes) || !is.null(global$recovery_bytes))
+    resources$recovery_workspace_bytes <- sum(rss$recovery_bytes, global$recovery_bytes)
   cmp <- global$comparison
   gain <- if (identical(cmp$status, "ok") && identical(cmp$nesting_status, "exact") &&
               cmp$geometry_resolution %in% c("resolved", "certified_zero"))
@@ -238,7 +246,7 @@
        exact = list(top = top, bottom = bottom))
 }
 
-.saraFitMeasureRss <- function(fit) {
+.saraFitMeasureRss <- function(fit, recovery_budget = 0) {
   state <- fit$availability$rss
   provenance <- fit[["residual_certificate"]][["rss"]]
   resolved <- fit$resolution$rss
@@ -256,8 +264,23 @@
       result$interval <- .saraFitMeasurePoint(0)
     return(result)
   }
-  if (resolved != "resolved")
+  if (resolved != "resolved") {
+    if (resolved == "precision_insufficient" && fit$df_residual > 0L &&
+        identical(method, "qr") && identical(state$reason, "precision_insufficient")) {
+      recovered <- .saraInferenceOrthogonalEnergy(fit, recovery_budget)
+      if (!is.null(recovered)) {
+        interval <- recovered$interval
+        zero <- interval$upper$mantissa == 0
+        report <- .saraFitMeasureReport(interval,
+          list(top = recovered$exact, bottom = .saraOlsParts(1, 0)))
+        return(list(status = report$status, reason = report$reason,
+                    resolution = if (zero) "certified_zero" else "resolved",
+                    value = report$value, interval = interval,
+                    source = "exact_orthogonal_projection", recovery_bytes = recovered$bytes))
+      }
+    }
     return(result)
+  }
   if (isTRUE(fit$inference_basis$residual_zero) ||
       (state$status == "ok" && fit$rss <= 0)) {
     result$invalid <- TRUE
@@ -470,7 +493,8 @@
   positive_interval(gain) && positive_interval(rss)
 }
 
-.saraFitMeasureGlobal <- function(fit, null_axis, increment, rss, zero_rss, zero_tss) {
+.saraFitMeasureGlobal <- function(fit, null_axis, increment, rss, zero_rss, zero_tss,
+                                  recovery_budget = 0) {
   out <- function(reason, status = "not_available", comparison = NULL) {
     missing <- .saraFitMeasureMissing(reason, status)
     list(measures = list(f = missing, p = missing, log_p = missing), comparison = comparison)
@@ -493,7 +517,10 @@
   scaled <- !ordinary &&
     .saraFitMeasureScaledEligible(cmp, fit, rss, increment)
 
-  if (!ordinary && !scaled) {
+  normalization <- if (!ordinary && !scaled && identical(cmp$geometry_resolution, "resolved"))
+    .saraHierarchicalNormalize(null, fit, cmp,
+      c(list(center = cmp$rss_increment_geometry), cmp$geometry_bounds), recovery_budget)
+  if (!ordinary && !scaled && is.null(normalization)) {
     if (!isTRUE(cmp$hierarchical_numerator_eligible))
       return(out(if (cmp$code == "ok") cmp$delta_reason else cmp$code, comparison = cmp))
     return(out("residual_denominator_unavailable", comparison = cmp))
@@ -501,19 +528,26 @@
 
   # Record the F3 authorization in the returned copy only.
   # Original D65 fields and permissions remain unchanged.
-  cmp$f3_inference_authorization <- if (scaled)
-    "N11_scaled_ratio" else "D65_original"
+  cmp$f3_inference_authorization <- if (scaled) "N11_scaled_ratio" else
+    if (is.null(normalization)) "D65_original" else "D65_exact_response_scale"
+  if (!is.null(normalization)) {
+    rss <- normalization$energy
+    recovery_budget <- recovery_budget - normalization$workspace_bytes
+    normalization$energy <- NULL
+    cmp$f3_inference_normalization <- normalization
+  }
 
   if (cmp$geometry_resolution == "certified_zero") {
-    return(list(measures = list(f = .saraFitMeasureValue(0, resolution = "certified_zero"),
-      p = .saraFitMeasureValue(1), log_p = .saraFitMeasureValue(0, resolution = "certified_zero")),
-      comparison = cmp))
+    zero <- .saraFitMeasureReport(.saraFitMeasurePoint(0))
+    return(list(measures = list(f = zero, p = .saraFitMeasureReport(.saraFitMeasurePoint(1)),
+                                log_p = zero), comparison = cmp))
   }
   gain <- c(list(center = cmp$rss_increment_geometry), cmp$geometry_bounds)
-  f <- .saraFitMeasureRatio(
+  ratio <- function(energy) .saraFitMeasureRatio(
     .saraFitMeasureRatio(gain, .saraFitMeasurePoint(increment)),
-    .saraFitMeasureRatio(rss, .saraFitMeasurePoint(fit$df_residual)))
-  statistic <- .saraFitMeasureReport(f)
+    .saraFitMeasureRatio(energy, .saraFitMeasurePoint(fit$df_residual)))
+  f <- ratio(rss)
+  statistic <- .saraInferenceReport(f, 1e-5)
 
   if (scaled && isTRUE(statistic$available)) {
     endpoints <- lapply(f[c("lower", "upper")],
@@ -531,54 +565,29 @@
       statistic <- .saraFitMeasureMissing("precision_insufficient")
   }
 
-  if (!statistic$available) {
-    result <- out(statistic$reason, comparison = cmp)
-    result$measures$f <- statistic
-    return(result)
-  }
-  tail_at <- function(part) {
-    value <- .saraOlsRestoreTerms(part)
-    if (value$status != "ok")
-      return(NA_real_)
-    stats::pf(value$value, increment, fit$df_residual, lower.tail = FALSE, log.p = TRUE)
-  }
-  logs <- vapply(f[c("center", "upper", "lower")], tail_at, 0)
-  p <- log_p <- .saraFitMeasureMissing("probability_resolution")
-  if (all(is.finite(logs)) && all(logs < 0)) {
-    range_padding <- 32 * .Machine$double.eps * max(abs(logs))
-    logs <- logs + c(0, -range_padding, range_padding)
-    log_p <- .saraFitMeasureReport(setNames(lapply(logs, .saraOlsParts, exponent = 0), names(f)))
-    exp_parts <- function(x) {
-      power <- floor(x / log(2))
-      .saraOlsParts(exp(x - power * log(2)), power)
+  # The upper tail is monotone on the admitted F enclosure. Its own
+  # precision and representability checks are independent of those for F.
+  tail <- .saraInferenceTail(f, df = fit$df_residual, alpha = 0.05, q = increment)
+  recovery_bytes <- if (is.null(normalization)) 0 else normalization$workspace_bytes
+  needs_precision <- function(x) !x$available &&
+    x$reason %in% c("relative_uncertainty", "sign_unresolved", "tail_unresolved")
+  if (needs_precision(statistic) || needs_precision(tail$p) || needs_precision(tail$log_p)) {
+    recovered <- .saraInferenceNarrowEnergy(fit, rss, recovery_budget)
+    if (!is.null(recovered)) {
+      recovery_bytes <- recovery_bytes + recovered$bytes
+      refined <- ratio(recovered$interval)
+      refined_tail <- .saraInferenceTail(refined, df = fit$df_residual, alpha = 0.05, q = increment)
+      for (field in c("p", "log_p")) {
+        if (!tail[[field]]$available && refined_tail[[field]]$available)
+          tail[[field]] <- refined_tail[[field]]
+      }
+      refined_f <- .saraInferenceReport(refined, 1e-5)
+      if (refined_f$available && !statistic$available)
+        statistic <- refined_f
     }
-    p <- .saraFitMeasureReport(setNames(lapply(logs, exp_parts), names(f)))
   }
-  if (scaled) {
-    within_budget <- function(x) {
-      if (!isTRUE(x$available))
-        return(x)
-
-      endpoints <- lapply(x$bounds[c("lower", "upper")],
-                          .saraOlsRestoreTerms)
-      values <- vapply(endpoints, function(z) z$value, numeric(1))
-
-      valid <- length(values) == 2L &&
-        all(vapply(endpoints, function(z)
-          identical(z$status, "ok"), logical(1))) &&
-        all(is.finite(values)) &&
-        isTRUE(x$value != 0) &&
-        isTRUE(values[1L] <= x$value) &&
-        isTRUE(values[2L] >= x$value) &&
-        isTRUE(max(abs(values / x$value - 1)) <= 1e-5)
-
-      if (valid) x else
-        .saraFitMeasureMissing("precision_insufficient")
-    }
-
-    p <- within_budget(p)
-    log_p <- within_budget(log_p)
-  }
-
-  list(measures = list(f = statistic, p = p, log_p = log_p), comparison = cmp)
+  result <- list(measures = list(f = statistic, p = tail$p, log_p = tail$log_p), comparison = cmp)
+  if (recovery_bytes > 0)
+    result$recovery_bytes <- recovery_bytes
+  result
 }

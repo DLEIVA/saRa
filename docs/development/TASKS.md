@@ -1,5 +1,33 @@
 # Development tasks
 
+## F3 · ratificación y cierre documental definitivo preparado
+
+- [x] Conciliar F1/F2, D65/N11, certificados M4, admisión y obligaciones en D5.
+- [x] Consolidar incidencias, límites y antecedentes de auditoría en D6.
+- [x] Registrar las seis decisiones F3-E-R01–R06 como ratificadas.
+- [x] Preparar y revisar el expediente y el parche documental definitivo.
+- [x] Aplicar el parche documental y completar la integración.
+- [x] Registrar el cierre en sara-log.
+- [ ] Autorizar el commit firmado y el push por separado.
+- [ ] Cumplir la validación nativa, A6 obligatorio y D18 en F6/F8, D125
+  provisional y la predicción C9 pendiente en F5.
+
+El traspaso documental de F4 conserva las dependencias y aprobaciones
+metodológicas del [plan de 1.1.0](1.1.0/ROADMAP_1.1.0.md).
+Las secciones siguientes conservan el estado registrado en cada hito.
+
+## F3-C.2-E — implementación local de M4 · 19 de diciembre de 2026
+
+- [x] Implementación local autorizada sobre M3 con el contrato F3 congelado.
+- [x] Validación dirigida, preservación de rango y conciliación F1/F2 en R/Linux.
+- [x] Expediente reproducible con manifiestos M3 y M4 y traspaso técnico.
+- [ ] Revisión independiente y ratificación del candidato M4 por el mantenedor.
+- [ ] Aceptación nativa y cierre conforme a las obligaciones pendientes.
+
+La autorización del lote se limita al trabajo local y al archivo de
+evidencias. El resultado técnico y el alcance evaluado figuran en el
+[informe](REPORT.md#f3-c2-e--candidato-m4).
+
 ## F3-A.1 — cierre y obligaciones · 18 de diciembre de 2026
 
 <!-- F3-A.1-R9-CLOSURE -->

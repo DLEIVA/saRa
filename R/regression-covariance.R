@@ -40,9 +40,14 @@
     list(report = .saraCovarianceMissing("no_residual_df", "not_applicable")) else
       if (!arithmetic) list(report = .saraCovarianceMissing("unsupported_arithmetic")) else
         if (!is.null(energy_loss)) list(report = .saraCovarianceMissing(energy_loss)) else
-          tryCatch(.saraCovarianceSigma(fit), error = function(e) list(invalid = TRUE))
+          tryCatch(.saraCovarianceSigma(fit, budget - resources$estimated_bytes),
+                   error = function(e) list(invalid = TRUE))
   if (isTRUE(energy$invalid))
     return(invalid("invalid_residual_certificate"))
+  if (!is.null(energy$recovery_bytes)) {
+    resources$components["orthogonal_energy"] <- energy$recovery_bytes
+    resources$estimated_bytes <- resources$estimated_bytes + energy$recovery_bytes
+  }
 
   geometry <- if (!arithmetic) list(reason = "unsupported_arithmetic") else
     if (fit$df_residual == 0L) list(reason = "no_residual_df") else
@@ -126,15 +131,15 @@
   c(out, list(parts = center, source = source))
 }
 
-.saraCovarianceSigma <- function(fit) {
-  rss <- .saraFitMeasureRss(fit)
+.saraCovarianceSigma <- function(fit, recovery_budget = 0) {
+  rss <- .saraFitMeasureRss(fit, recovery_budget)
   if (isTRUE(rss$invalid))
     return(list(invalid = TRUE))
   state <- fit$availability$sigma2
   positive <- fit$resolution$sigma2 != "certified_zero"
   if (state$status == "not_available" ||
       (state$status == "ok" && (positive != (fit$sigma2 > 0) || fit$sigma2 < 0)) ||
-      (rss$resolution == "certified_zero" && positive) ||
+      (rss$resolution == "certified_zero" && positive && is.null(rss$recovery_bytes)) ||
       (!positive && rss$resolution != "certified_zero"))
     return(list(invalid = TRUE))
 
@@ -174,9 +179,20 @@
   if (.saraOlsComparisonSum(interval$lower, maximum, -1)$mantissa > 0 ||
       !.saraCovarianceEnergyCompatible(interval, state, fit$sigma2) ||
       (!is.null(rss$interval) &&
-       !.saraCovarianceEnergyCompatible(rss$interval, rss, fit$rss)))
+       !.saraCovarianceEnergyCompatible(rss$interval, fit$availability$rss, fit$rss)))
     return(list(invalid = TRUE))
-  list(report = .saraCovarianceReport(interval, source))
+  report <- .saraCovarianceReport(interval, source)
+  recovery_bytes <- rss$recovery_bytes
+  if (identical(report$reason, "relative_uncertainty") && identical(rss$source, "F1-C")) {
+    refined <- .saraInferenceNarrowEnergy(fit, rss$interval, recovery_budget)
+    if (!is.null(refined)) {
+      source$rss <- "exact_orthogonal_projection"
+      candidate <- .saraFitMeasureRatio(refined$interval, .saraFitMeasurePoint(fit$df_residual))
+      report <- .saraCovarianceReport(candidate, source)
+      recovery_bytes <- refined$bytes
+    }
+  }
+  list(report = report, recovery_bytes = recovery_bytes)
 }
 
 .saraCovarianceEnergyCompatible <- function(interval, state, value) {

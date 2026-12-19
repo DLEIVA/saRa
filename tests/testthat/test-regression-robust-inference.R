@@ -1299,9 +1299,15 @@ test_that(
 
         expect_identical(ans$status,"ok")
 
-        expect_identical(
-          ans$joint_recovery,
+        # QA-R02/QA-R05: preserve the required route.
+        posterior_expected <- name == "spline" && method == "HC0"
+        expected_recovery <- if (posterior_expected) {
           "verified_posterior_gram"
+        } else {
+          "ordinary"
+        }
+        expect_identical(
+          ans$joint_recovery, expected_recovery
         )
 
         expect_identical(
@@ -1314,9 +1320,12 @@ test_that(
           "planned"
         )
 
-        expect_true(
-          ans$geometry$relative_defect < 1e-8
-        )
+        expect_true(is.finite(ans$geometry$relative_defect))
+        expect_true(ans$geometry$relative_defect >= 0)
+        expect_true(ans$geometry$relative_defect < 1)
+        if (posterior_expected) {
+          expect_true(ans$geometry$relative_defect < 1e-8)
+        }
 
         q <- nrow(d$L)
 
@@ -1368,10 +1377,17 @@ test_that(
             restore(ordinary$energy$upper)
         )
 
-        expect_true(
-          ans$geometry$relative_defect <
+        if (posterior_expected) {
+          expect_true(
+            ans$geometry$relative_defect <
+              ordinary$geometry$relative_defect
+          )
+        } else {
+          expect_identical(
+            ans$geometry$relative_defect,
             ordinary$geometry$relative_defect
-        )
+          )
+        }
 
         for (field in c(
           "wald","f","p","log_p"
@@ -1379,9 +1395,18 @@ test_that(
 
           expect_true(ans[[field]]$available)
 
-          expect_true(
-            is.finite(ans[[field]]$value)
-          )
+          expect_true(is.finite(ans[[field]]$value))
+
+          # Explicit contractual certification.
+          a <- ans[[field]]
+          lo <- restore(a$bounds$lower)
+          hi <- restore(a$bounds$upper)
+          ce <- restore(a$bounds$center)
+          expect_true(all(is.finite(c(lo, ce, hi))))
+          expect_true(lo <= ce && ce <= hi)
+          expect_true(ce != 0)
+          radius <- max(abs(lo-ce), abs(hi-ce))/abs(ce)
+          expect_true(radius + 8*.Machine$double.eps <= 1e-5)
         }
 
         # Independent reference, when installed.

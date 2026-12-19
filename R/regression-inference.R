@@ -90,6 +90,9 @@
                                        "[", fit$retained), certificate$denominator),
                          error = function(e) NULL)))
       return(invalid("invalid_point_certificate"))
+    # R02 gets its existing allowance first. The exact complementary
+    # route is only attempted when R02 has not reserved this workspace.
+    context$orthogonal_point_budget <- if (is.null(context$r02)) max(0, remaining) else 0
   }
   context
 }
@@ -186,9 +189,11 @@
         .saraFitMeasureBounds(.saraOlsTermTotal(delta), 16 * .Machine$double.eps)
     }
   }
-  if (!is.null(bounds) && .saraInferenceReport(bounds)$resolution != "precision_insufficient")
-    return(pack(bounds, difference_bounds))
-  if (!is.null(context$r02) && !coordinates$uses_affected && !length(coordinates$excluded)) {
+  ordinary <- if (!is.null(bounds)) pack(bounds, difference_bounds)
+  if (!is.null(ordinary) && ordinary$estimate$available && ordinary$difference$available)
+    return(ordinary)
+  if ((is.null(ordinary) || ordinary$estimate$resolution == "precision_insufficient") &&
+      !is.null(context$r02) && !coordinates$uses_affected && !length(coordinates$excluded)) {
     recovered <- .saraOlsR02Evaluate(context$r02, contrast)
     if (!is.null(recovered))
       return(pack(.saraInferenceEnclose(.saraOlsParts(recovered$value, 0),
@@ -196,11 +201,22 @@
   }
   # Preserve an inherited point with no transferable enclosure, for example
   # an R01 alias refinement. It cannot certify a derived statistic.
-  estimate <- if (is.null(bounds)) .saraFitMeasureValue(inherited$value,
+  estimate <- if (is.null(ordinary)) .saraFitMeasureValue(inherited$value,
     inherited$status, inherited$reason, if (inherited$status == "ok") "inherited_point" else
-      inherited$status) else .saraInferenceReport(bounds)
-  difference <- if (is.null(bounds)) missing("point_bounds_unavailable", "precision_insufficient") else
-    .saraInferenceReport(difference_bounds)
+      inherited$status) else ordinary$estimate
+  difference <- if (is.null(ordinary)) missing("point_bounds_unavailable", "precision_insufficient") else
+    ordinary$difference
+  if (!coordinates$uses_affected && !is.null(context$orthogonal_point_budget)) {
+    exact <- .saraInferenceOrthogonalPoint(fit, contrast, null, context$orthogonal_point_budget,
+                                          context$geometry)
+    if (!is.null(exact)) {
+      resolved <- c("resolved", "certified_zero", "representation_uncertain")
+      if (!estimate$available && exact$estimate$resolution %in% resolved)
+        estimate <- exact$estimate
+      if (!difference$available && exact$difference$resolution %in% resolved)
+        difference <- exact$difference
+    }
+  }
   result("ok", "ok", estimate, difference)
 }
 
@@ -419,7 +435,7 @@
   cutoff <- .saraFitMeasureBounds(.saraOlsParts(log(alpha), 0), eps)
   reject <- if (.saraOlsComparisonSum(log_bounds$upper, cutoff$lower, -1)$mantissa < 0) TRUE else
     if (.saraOlsComparisonSum(log_bounds$lower, cutoff$upper, -1)$mantissa >= 0) FALSE else NA
-  list(p = .saraInferenceReport(p_bounds, 1e-5), log_p = .saraInferenceReport(log_bounds),
+  list(p = .saraInferenceReport(p_bounds, 1e-5), log_p = .saraInferenceReport(log_bounds, 1e-5),
        decision = list(status = if (is.na(reject)) "unresolved" else "resolved", reject = reject))
 }
 

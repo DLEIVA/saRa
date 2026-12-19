@@ -1,4 +1,131 @@
 # F3-B.1. The covariance context is independent of classical residual energy.
+.saraRobustReconcileResources <- function(ctx) {
+
+    invalid <- function(reason) {
+        list(status="invalid",reason=reason)
+    }
+
+    res <- ctx$resources
+    comp <- res$components
+
+    valid_count <- function(x) {
+        is.numeric(x) &&
+            length(x)==1L &&
+            is.finite(x) &&
+            x>=0 &&
+            x==floor(x)
+    }
+
+    if (!is.numeric(comp) ||
+        is.null(names(comp)) ||
+        anyDuplicated(names(comp)) ||
+        !all(is.finite(comp)) ||
+        any(comp<0) ||
+        !"complement_recovery" %in% names(comp))
+        return(invalid("invalid_components"))
+
+    if (!valid_count(res$byte_budget) ||
+        !valid_count(res$estimated_bytes) ||
+        !valid_count(res$recovery_limit))
+        return(invalid("invalid_resource_metadata"))
+
+    if (sum(comp)!=res$estimated_bytes ||
+        res$estimated_bytes>res$byte_budget)
+        return(invalid("inconsistent_reservation"))
+
+    limit <- res$recovery_limit
+
+    attempts <- if (is.null(ctx$leverage)) {
+        0
+    } else {
+        ctx$leverage$recovery_attempts
+    }
+
+    if (!valid_count(attempts) ||
+        attempts>limit)
+        return(invalid("invalid_attempt_count"))
+
+    reserved <- unname(
+        comp["complement_recovery"]
+    )
+
+    if (limit==0 && reserved!=0)
+        return(invalid("inconsistent_zero_limit"))
+
+    unit <- if (limit>0) {
+        reserved/limit
+    } else {
+        0
+    }
+
+    if (!valid_count(unit))
+        return(invalid("invalid_unit_cost"))
+
+    if (limit>0 && unit==0)
+        return(invalid("invalid_zero_unit_cost"))
+
+    # Independent reconstruction of the
+    # productive per-attempt work allowance.
+
+    if (limit>0) {
+
+        if (!valid_count(ctx$n) ||
+            !valid_count(ctx$rank) ||
+            ctx$rank<=0 ||
+            ctx$rank>=ctx$n ||
+            !ctx$method %in% c("HC2","HC3","HC4"))
+            return(invalid("invalid_recovery_domain"))
+
+        expected_unit <-
+            8*as.double(ctx$n)*
+            (as.double(ctx$rank)+8)
+
+        if (unit!=expected_unit)
+            return(invalid("inconsistent_unit_cost"))
+    }
+
+    actual <- attempts*unit
+
+    fixed <- sum(
+        comp[names(comp)!="complement_recovery"]
+    )
+
+    effective <- fixed+actual
+    released <- reserved-actual
+
+    if (effective+released!=res$estimated_bytes ||
+        effective>res$byte_budget ||
+        released<0)
+        return(invalid("invalid_reconciliation"))
+
+    # Keep the original reservation as evidence.
+    # This is a separate, post-execution view.
+
+    effective_components <- comp
+
+    effective_components[
+        "complement_recovery"
+    ] <- actual
+
+    list(
+        status="ok",
+        reason="ok",
+        fixed=fixed,
+        unit=unit,
+        reserved_attempts=limit,
+        actual_attempts=attempts,
+        reserved_work=reserved,
+        actual_work=actual,
+        released_work=released,
+        estimated_bytes=effective,
+        original_estimated_bytes=
+            res$estimated_bytes,
+        components=effective_components,
+        byte_budget=res$byte_budget
+    )
+}
+
+
 .saraRegressionRobustCovariance <- function(fit, method = "HC3", reduced = "none",
                                             byte_budget = 128 * 1024^2) {
   invalid <- function(code) .saraRegressionInvalid(code, "robust_covariance")
@@ -58,6 +185,25 @@
   } else {
     ctx$availability <- .saraCovarianceMissing(geometry$reason, "precision_insufficient")
   }
+  # Complement recovery has completed. Charge only
+  # the work actually performed, preserving the original
+  # reservation and recovery limit for auditability.
+  #
+  # Invalid accounting must never release resources.
+  if (isTRUE(ctx$availability$available)) {
+    accounting <- .saraRobustReconcileResources(ctx)
+    ctx$resources$complement_accounting <- accounting
+    if (identical(accounting$status, "ok")) {
+      ctx$resources$initial_reservation <- list(
+        estimated_bytes = ctx$resources$estimated_bytes,
+        components = ctx$resources$components,
+        recovery_limit = ctx$resources$recovery_limit
+      )
+      ctx$resources$estimated_bytes <- accounting$estimated_bytes
+      ctx$resources$components <- accounting$components
+    }
+  }
+
   # Reserve a separate bounded allowance
   # for the optional reduced covariance matrix.
   # Functional queries retain their own per-call budget.
@@ -173,6 +319,13 @@
   ctx$residual <- .saraRobustResiduals(ctx, unit)
   if (is.null(ctx$residual))
     return(.saraRegressionInvalid("invalid_residual_certificate", "robust_covariance"))
+  recovery_bytes <- ctx$residual$orthogonal_recovery_bytes
+  if (recovery_bytes > 0) {
+    # This workspace is released before leverage and posterior recovery.
+    # The residual bounds replace entries in the existing row reservation.
+    ctx$resources$orthogonal_workspace <- recovery_bytes
+    ctx$resources$orthogonal_peak_estimated_bytes <- ctx$resources$estimated_bytes + recovery_bytes
+  }
 
   ctx$leverage <- if (ctx$method %in% c("HC2", "HC3", "HC4"))
     .saraRobustLeverage(ctx, unit)
@@ -369,7 +522,9 @@
   }
   bounds <- .saraRobustEnclose(center, error, power)
 
+  recovery_bytes <- 0
   certificate <- fit$scaled[["beta_certificate"]]
+  recovered <- fit$residual_certificate[["residuals"]]
   if (!is.null(certificate)) {
     coefficients <- lapply(certificate[c("mantissa", "exponent")], "[", fit$retained)
     verified <- tryCatch(.saraOlsVerifyProjection(X, response, coefficients,
@@ -388,9 +543,22 @@
              identical(fit$resolution$method, "disjoint_support")) {
     bounds <- .saraRobustDisjointResiduals(ctx, response, bounds, unit)
     source[] <- "verified_disjoint_projection"
+  } else if (identical(fit$resolution$method, "qr") && is.null(recovered)) {
+    remaining <- ctx$resources$byte_budget - ctx$resources$estimated_bytes
+    projection <- .saraInferenceOrthogonal(fit, remaining, ctx$geometry)
+    if (!is.null(projection)) {
+      residuals <- .saraInferenceOrthogonalResiduals(projection)
+      candidate <- lapply(c(center = 0, lower = -1, upper = 1), function(direction)
+        .saraOlsJoinTerms(lapply(residuals, .saraRobustTotal, direction = direction)))
+      tighter <- !.saraRobustLess(candidate$lower, bounds$lower) &
+        !.saraRobustLess(bounds$upper, candidate$upper)
+      bounds <- .saraRobustReplace(bounds, tighter,
+        lapply(candidate, function(p) lapply(p, `[`, tighter)))
+      source[tighter] <- "exact_orthogonal_projection"
+      recovery_bytes <- projection$bytes
+    }
   }
 
-  recovered <- fit$residual_certificate[["residuals"]]
   if (!is.null(recovered)) {
     rows <- match(recovered$original_id, fit$original_id)
     # Independently re-enclose the proposal around a fitted coefficient vector.
@@ -424,7 +592,7 @@
   list(original_id = fit$original_id, fit_status = fit$availability$residuals$status,
        fit_reason = fit$availability$residuals$reason,
        fit_resolution = fit$resolution$residuals, status = state, source = source,
-       bounds = bounds)
+       bounds = bounds, orthogonal_recovery_bytes = recovery_bytes)
 }
 
 .saraRobustLeverage <- function(ctx, unit) {
@@ -1377,7 +1545,7 @@
         r != ctx$fit$p ||
         r <= 0 ||
         r >= n ||
-        n > 512 ||
+        n > 2000 ||
         r > 16 ||
         !identical(
             ctx$geometry$method,
