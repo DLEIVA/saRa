@@ -145,8 +145,6 @@ discvarsOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..pqvalue <- jmvcore::OptionNumber$new(
                 "pqvalue",
                 pqvalue,
-                min=0,
-                max=1,
                 default=0.5)
             private$..tail <- jmvcore::OptionList$new(
                 "tail",
