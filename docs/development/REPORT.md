@@ -990,3 +990,836 @@ autorizada devolvió 0 y produjo árboles R y jamovi idénticos al candidato.
 Se mantienen jms, minApp, dependencias, opciones, IDs y catálogos.
 Builds nativos, metadatos de los binarios y reapertura de OMV pendientes.
 [Comandos Linux y Windows](RELEASE_1.0.1_VALIDATION.md).
+
+
+## Maintenance 1.0.2 — M3 (2026-12-19)
+
+# Mantenimiento 1.0.2 — Cierre M3
+
+Fecha: 2026-12-19.
+
+Rama: maintenance/1.0.2.
+
+Base:
+5f217be3ef26456b7a249eba22c28182aa1c1387.
+
+Veredicto: PASS en R/Linux y GUI nativa Linux.
+
+## Implementación
+
+- Centralización de la reconstrucción de tablas en
+  R/footnote-compatibility.R.
+- Uso del helper en Wilcoxon, normalidad y ordinal.
+- Conservación de la reconstrucción estructural ordinal.
+- Eliminación del bucle redundante de limpieza de
+  notas por celda en bivnum.
+- Incorporación de 38 aserciones permanentes.
+
+## Validación automatizada
+
+| Entorno | Archivos | Bloques | PASS | FAIL | ERROR | WARN | SKIP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| jmvcore 28.3 octubre | 46 | 222 | 3804 | 0 | 0 | 0 | 3 |
+| jmvcore 28.3 diciembre | 46 | 222 | 3807 | 0 | 0 | 0 | 1 |
+
+Total de ejecuciones de aserciones satisfactorias: 7611.
+No equivale a 7611 aserciones permanentes distintas.
+
+220 bloques idénticos entre entornos.
+Dos bloques recuperados por la corrección upstream #1926.
+Ningún nuevo skip.
+
+La corrección upstream se identifica por el commit
+ebe0482466b1980e82a20bf826af8c922dd1ccc1.
+
+La biblioteca experimental corregida procede de
+389ff59d6de304617483aec555aac142c78591bd.
+
+Ambas bibliotecas declaran la versión 28.3.
+El número de versión no distingue la corrección.
+
+## Cualificación nativa
+
+jamovi detectado por el compilador: 2.7.30.
+R integrado: 4.5.0.
+jmvcore integrado: 2.7.12.
+jmvtools: 28.4.
+
+Compilación, integridad del JMO y carga del código: PASS.
+
+JMO experimental SHA-256:
+ee7c8f06e96b5dfe2764c8396af85db566ca4ce887589a9928bb044fbdd1e7f6.
+
+Se conserva temporalmente la versión declarada 1.0.1.
+No constituye un artefacto autorizado para publicación.
+
+## Aceptación manual
+
+Resultados comunicados directamente por el mantenedor:
+
+- G01 Bivariante numérico: 4/4 PASS.
+- G02 Normalidad: 3/3 PASS.
+- G03 Descriptivos ordinales: 3/3 PASS.
+- G04 Wilcoxon: 3/3 PASS.
+
+Total: 13/13 PASS.
+
+El acta registra la declaración del mantenedor.
+No constituye una captura automatizada de la GUI.
+
+## M3-OBS-01
+
+Duplicación de filas observada en un experimento
+programático previo, también con el código original.
+
+No reproducida durante las transiciones GUI G01.
+Clasificación: INFO no bloqueante.
+
+No se modifica la inicialización de bivnum.
+No se afirma que la incidencia programática esté resuelta.
+
+## Límites
+
+- Wilcoxon: la actualización de notas y recuperación
+  de resultados se acepta; el conjunto sintético no
+  permite aislar una transición limpia con/sin empates.
+- Cuatro advertencias conocidas de locale en Flatpak.
+- M2: SVG no empaquetado por el compilador actual.
+  Logo personalizado pendiente de respuesta upstream.
+- M1: aceptación automatizada R/Linux; cualificación
+  interactiva exhaustiva pendiente de M9.
+- Validación Windows, macOS, intercambio OMV, filtros
+  y pesos: no acreditada por este cierre de M3.
+- F4-01 continúa como skip histórico.
+- #1925 permanece fuera de la resolución de M3.
+
+## Evidencias
+
+Dropbox/saRa_GUI_Validation/maintenance-1.0.2:
+
+- M3.2-20261219-114646
+- M3.2-R1-20261219-114753
+- M3.3-B-20261219-115229
+- M3.6-BC-20261219-115715
+- M3.6-D1-20261219-115923
+- M3.6-D3-20261219-122035
+- M3.4-B-R3-20261219-145049
+- M3.4-C-R1-20261219-145406
+- M3.5-A1-20261219-145802
+- M3.5-A2-20261219-145903
+
+No commit. No push. No publicación.
+
+Expediente: `Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M3.5-B-20261219-150919`.
+
+
+## Maintenance 1.0.2 — M2 (2026-12-20)
+
+Technical validation: 2026-12-19.
+Documentary closure: 2026-12-20.
+
+## Verdict
+
+PASS — native icon packaging and visual validation on Linux,
+using jamovi 28.21.0.
+
+This closure supersedes the pending-upstream M2 status recorded
+during M3 closure. Historical records remain unchanged.
+
+## Implementation
+
+- jamovi/icons/saRa.svg
+- jamovi/0000.yaml: menuIcons.saRa = icons/saRa.svg
+- SVG outer viewBox: 0 0 74 44.
+- Existing logo proportions and appearance retained.
+- No statistical implementation or analysis schema changes
+  introduced by M2.
+
+## Validated toolchain
+
+- jamovi 28.21.0, parallel user Flatpak installation.
+- jmvtools 29.0, isolated development installation.
+- jamovi-compiler 0.3.5.
+- Node.js 24.24.0.
+- Freedesktop SDK 25.08.
+- Native R 4.6.0.
+
+The compiler automatically includes the SVG in the JMO.
+No manual archive injection is required with this toolchain.
+
+## Evidence
+
+- M2.1: static implementation and SVG validation.
+- M2.2: successful legacy compiler preparation.
+- M2.3-R5: legacy native build, icon absent from archive.
+- M2.3-R8: experimental manual icon injection.
+- M2.5: legacy jamovi displayed the generic icon.
+- M2.7-G2-20261219-152709: successful native build with
+  automatic SVG packaging.
+- M2.7-H-20261219-152818: isolated GUI validation.
+- M2.8-A-20261220-094351: final integrity verification.
+
+The maintainer supplied three screenshots in the project
+conversation, demonstrating the ribbon icon, expanded menu,
+and successful execution of the discrete distributions analysis.
+
+The GUI engine log independently confirms successful init and
+run operations for saRa::discvars.
+
+The GUI launcher ended before its final protection checks.
+M2.8-A subsequently verified both Flatpak installations,
+the original compiler, the candidate and the experimental JMO.
+
+## Acceptance
+
+- Visual criteria: 5/5 PASS.
+- Native archive integrity: PASS.
+- Automatic icon packaging: PASS.
+- GUI engine execution: PASS.
+- Candidate protection: PASS.
+- Both jamovi installations protected: PASS.
+- Original compiler protected: PASS.
+
+## Compatibility and remaining qualification
+
+- The older jamovi 2.7.30 runtime displayed the generic icon
+  in the earlier experimental probe.
+- Full backward compatibility remains subject to M9.
+- Full statistical qualification under jamovi 28.21.0 remains
+  subject to M9.
+- Windows and macOS qualification remains pending.
+- No change to minApp is authorized at this stage.
+- Duplicate historical logo assets and repository cleanup
+  are deferred to M4.
+- The experimental JMO retains version 1.0.1 and is not
+  authorized for publication.
+- Explicit Flatpak installation selection is required because
+  two parallel installations are now present.
+
+## Authorization
+
+All ten M2 decisions were ratified on 2026-12-20.
+Documentary closure authorized.
+Commit and push not authorized.
+
+## Maintenance 1.0.2 — M4 (2026-12-20)
+
+# saRa 1.0.2 — M4 closure
+
+Date: 2026-12-20
+
+Branch: maintenance/1.0.2
+
+Base commit:
+5f217be3ef26456b7a249eba22c28182aa1c1387
+
+## Verdict
+
+PASS_R_LINUX_NATIVE_BUILD
+
+M4 implementation and technical validation are
+complete. Final cross-platform qualification
+remains pending M9.
+
+## Audit finding addressed
+
+The maintenance audit identified unnecessary
+development materials in the R source package,
+redundant logo assets, and a personal Windows
+installation path in historical audit evidence.
+
+## Implementation
+
+Exactly four implementation files were affected:
+
+- Updated .Rbuildignore with ten exclusion rules.
+- Anonymized the personal Windows path in
+  audit/RUNTIME_VALIDATION_2026-11-11.json.
+- Removed saRa_logo.svg.
+- Removed img/saRa_logo.svg.
+
+The README PNG and jamovi/icons/saRa.svg are
+retained.
+
+Development documentation, scripts and GUI
+validation assets remain in the Git repository.
+
+All 46 testthat files are retained.
+
+## Source package comparison
+
+| Metric | Before | After |
+|---|---:|---:|
+| Regular package files | 201 | 136 |
+| Uncompressed bytes | 1891632 | 1177480 |
+| Compressed bytes | 460989 | 242458 |
+| Testthat files | 46 | 46 |
+
+Compressed size reduction: 47.40%.
+
+Uncompressed size reduction: 37.75%.
+
+The rebuilt candidate source package contains
+136 regular files, of which 135 are byte-identical
+to the qualified experimental package. The sole
+difference is the generated packaging timestamp
+in DESCRIPTION.
+
+## Statistical validation
+
+Both R suites contain 46 testthat files and
+222 test blocks.
+
+Original jmvcore 28.3:
+
+- 3804 passed assertions.
+- Zero failures, errors or test warnings.
+- Three previously documented skips.
+
+Corrected jmvcore 28.3:
+
+- 3807 passed assertions.
+- Zero failures, errors or test warnings.
+- One previously documented skip.
+
+Historical equivalence with M3:
+
+- 222/222 identical test blocks per runtime.
+- 444/444 repeated blocks in total.
+- 7611 passed assertions across both runtimes.
+
+The JavaScript validation reported three
+successful test groups.
+
+## Native module validation
+
+Toolchain:
+
+- jamovi 28.21.
+- R 4.6.0.
+- jmvtools 29.0.
+- Node.js 24.24.0.
+
+Both JMO archives contain 854 regular files.
+
+- 848 byte-identical files.
+- Six regenerated files.
+- Zero added or removed archive files.
+- 22/22 native resources identical.
+- 816/816 dependency files identical.
+- 12/12 analyses retained.
+- 8/8 datasets retained.
+- Automatic native SVG packaging verified.
+- Spanish and Catalan translations preserved.
+
+The regenerated manifests differ only in their
+build hash and build timestamp.
+
+Installed DESCRIPTION and package metadata
+are equivalent after accounting for verified
+generated timestamps.
+
+## Compiled R object comparison
+
+| Category | Passed |
+|---|---:|
+| Ordinary R objects | 124/124 |
+| R6 class generators | 48/48 |
+| S3 methods table | 1/1 |
+| Namespace metadata | 1/1 |
+| Total | 174/174 |
+
+R6 generators were compared structurally rather
+than by reference identity.
+
+The namespace installation path differs between
+the two isolated build locations.
+
+The comparator excludes generated bytecode and
+source-reference metadata from strict comparison.
+It does not establish mathematical equivalence
+for arbitrary future inputs.
+
+## Candidate transfer
+
+The candidate inventory changed from 325 to
+323 regular files.
+
+- 321 unchanged files.
+- Two authorized modifications.
+- Two authorized deletions.
+- Zero additions.
+- Zero unexpected changes.
+
+The statistical implementation, tests, schemas,
+translations, README and retained logo assets
+were protected.
+
+The regression worktree retained its recorded
+HEAD, branch, Git status and tracked diff during
+the transfer.
+
+## Limitations and deferred work
+
+- Final interactive and cross-platform validation
+  remains in M9.
+- The JavaScript evidence establishes three
+  successful groups, not an independently
+  verified count of 34 individual assertions.
+- Existing YAML coercion warnings were reproduced
+  in both native manifests.
+- Known Flatpak locale warnings were reproduced.
+- Existing test skips remain documented.
+- The source package still contains automatically
+  generated packaging metadata.
+- No claim is made that every historical artifact
+  is fully anonymized.
+- Physical separation of development materials
+  from Git remains deferred.
+- The regression protection comparison did not
+  independently hash the contents of its three
+  untracked files during M4.4.
+- The experimental JMO retains version 1.0.1
+  and is not a publication artifact.
+
+## Evidence directories
+
+M4.1-A-20261220-095535
+M4.2-A-20261220-100056
+M4.2-A-R1-20261220-100201
+M4.3-A-R1-20261220-100724
+M4.3-B-20261220-102046
+M4.3-B-R1-20261220-102558
+M4.3-B-R2-20261220-102747
+M4.4-20261220-103000
+
+## Repository operations
+
+No commit.
+No push.
+No dependency upgrade.
+No installation into the ordinary jamovi profile.
+
+## Maintenance 1.0.2 — M7 (2026-12-20)
+
+# saRa 1.0.2 — M7 closure
+
+Date: 2026-12-20
+
+Branch: maintenance/1.0.2
+
+Base commit:
+5f217be3ef26456b7a249eba22c28182aa1c1387
+
+## Verdict
+
+PASS_R_LINUX_COMMENT_AND_NEWS_CLEANUP
+
+## Audit findings addressed
+
+Two informational audit findings:
+
+- Obsolete commented code fragments.
+- Misplaced historical Hodges-Lehmann NEWS entries.
+
+## Ratified scope
+
+The initial audit identified nine obsolete
+fragments. The subsequent inventory identified
+12 matching obsolete commented blocks.
+
+The maintainer accepted the expanded scope
+through decisions M7-D01 to M7-D08.
+
+## Implementation
+
+| File | Blocks removed | Lines removed |
+|---|---:|---:|
+| R/bivmix.b.R | 3 | 6 |
+| R/numsummary.b.R | 3 | 8 |
+| R/catsummary.b.R | 3 | 8 |
+| R/ordsummary.b.R | 3 | 8 |
+| Total | 12 | 30 |
+
+All executable indic references and the
+existing .treatAsFactor definition are retained.
+
+All noncomment lines remain byte-identical.
+
+## Historical NEWS correction
+
+Five entries comprising ten lines were moved
+from VERSION 0.1.1 to VERSION 1.0.0.
+
+Historical implementation and NEWS commit:
+cc15a0dcbad46671f8d8f1a74197252d1ba0de3f
+
+The commit belongs to the v1.0.0 release
+ancestry and is retained in v1.0.1.
+
+The five entries describe:
+
+- Returned paired Wilcoxon HL confidence levels.
+- Achieved confidence headings and notes.
+- Removal of field-width padding.
+- Explicit trimming of formatted percentages.
+- Unavailable intervals for all-zero differences.
+
+All original NEWS lines are retained.
+
+The relocation is exactly reversible.
+
+## Statistical and syntactic validation
+
+R 4.6.2.
+
+Original jmvcore 28.3, built 2026-10-11.
+
+- 46 testthat files.
+- 222 test blocks.
+- 3804 passed assertions.
+- Zero failures.
+- Zero errors.
+- Zero test warnings.
+- Three previously documented skips.
+- 222/222 historical test blocks equivalent.
+
+The four R files contain eight top-level
+expressions in total.
+
+All parsed expressions are identical with
+keep.source = FALSE.
+
+## Transfer requirements
+
+The five candidate files must match the
+qualified experimental files byte for byte.
+
+All other non-documentary files must remain
+unchanged.
+
+The five development documents must preserve
+their complete historical content.
+
+## Limitations
+
+The corrected jmvcore suite and native module
+compilation were not repeated for M7 because
+the changes are confined to comments and NEWS.
+
+The source-reference line numbers may change
+after removing comments.
+
+The final interactive, native and cross-platform
+qualification remains pending M9.
+
+No statistical algorithm, analysis schema,
+translation or dependency was changed.
+
+The central sara-log entry is prepared
+separately from this documentary closure.
+
+## Evidence
+
+M7.1-M7.2-20261220-103520
+M7.3-M7.4-20261220-103846
+
+No commit or push.
+
+
+## Maintenance 1.0.2 - M5 closure (2026-12-20)
+
+### Scope and implementation
+
+M5 refactored three previously identified long methods:
+
+| File | Method | Before | After | Helpers |
+| --- | --- | ---: | ---: | ---: |
+| R/umw.b.R | .run | 167 | 44 | 8 |
+| R/bivnum.b.R | .scat | 75 | 28 | 6 |
+| R/discvars.b.R | .run | 152 | 13 | 5 |
+| Total | | 394 | 85 | 19 |
+
+The accumulated deparse measurement shows a 78.4 percent
+reduction in main-method length. This is not a reduction
+of the complete implementation size.
+
+All 23 existing non-target private methods are identical.
+
+Three production files and two test files changed relative
+to the M5.0 reference. The other 318 candidate files were
+preserved during technical implementation.
+
+### Validation
+
+The integrated candidate passed 7611 historical assertions
+across two jmvcore runtimes, with zero failures, errors
+or test warnings and the expected upstream skips.
+
+The accepted evidence includes 444/444 historical block
+comparisons, 1332/1332 cross-phase comparisons and 1028
+inherited differential executions.
+
+M5.4-R3 completed 27/27 technical controls.
+
+### Recovery history
+
+The following instrumental incidents were resolved:
+
+- Private-method binding in historical test mocks.
+- Collector handling of native result representations.
+- Distribution recovery fixture assignment.
+- Six trailing-whitespace lines in M5.3 transfer.
+- M7 phase-specific closure verdict lookup.
+- System Node.js 12 incompatibility with node:assert/strict.
+- Concurrent F4-A.2 regression development between
+  M5.4-R1 and M5.4-R2.
+
+The final JavaScript execution used the existing isolated
+Node.js 24.24.0 runtime. No installation was required.
+
+The regression transition was reviewed and the subsequent
+M5.4-R3 operation preserved all 519 regression files.
+
+No statistical acceptance criterion was relaxed.
+
+### Outstanding obligations
+
+M3-OBS-01 remains a non-blocking pre-existing R-session
+observation. M5.2-OBS-01 records preserved expected LOESS
+conditions. Both remain available for final qualification.
+
+M9 must qualify the integrated candidate in native jamovi,
+including OMV persistence, backward and cross-platform
+compatibility, packaging, filters and weights.
+
+M6 is next. M8 remains subject to explicit design approval.
+
+### Evidence
+
+M5.0-20261220-105106
+M5.1-D-20261220-112823
+M5.2-E-20261220-121220
+M5.3-E-R1-20261220-140125
+M5.4-R3-20261220-142235
+
+M5 verdict: PASS_R_LINUX.
+
+No commit or push.
+
+## M6 definitive closure (2026-12-21)
+
+# saRa 1.0.2 - M6 definitive closure
+
+Date: 2026-12-21
+
+Branch: maintenance/1.0.2
+
+Base:
+5f217be3ef26456b7a249eba22c28182aa1c1387
+
+Verdict:
+PASS_R_LINUX
+
+## Completed scope
+
+M6.0 terminology inventory and frozen reference.
+M6.1 ratified trilingual terminology decisions.
+M6.2 experimental implementation and native catalogues.
+M6.3 translation and historical qualification.
+M6.4 controlled integration, reconciliation,
+historical revalidation and documentary closure.
+
+## Technical results
+
+- 35 authorized integrated files.
+- 31 implementation/documentation files.
+- 4 historical test expectation files.
+- 288 other files preserved during integration.
+- 16 experimental derived files excluded.
+- 587 translated catalogue keys per language.
+- 1174/1174 compiled translation checks.
+- 3576/3576 installed native translation checks.
+- 36/36 additional Options activation checks.
+- 192/192 native output checks.
+- 36/36 statistical snapshot comparisons.
+- 48/48 complete multilingual analysis executions.
+- 912/912 static translation checks.
+- 1458 finite numerical cells extracted.
+- Exact extracted numerical and structural parity.
+- 444/444 integrated historical blocks exact.
+- 7611 integrated historical assertions passed.
+- 0 failures, errors or test warnings.
+- 4 expected runtime-dependent historical skips.
+- Four successor manifests verified.
+- No unauthorized source changes.
+
+## Instrumental recovery
+
+CSV logical representations were normalized
+strictly without altering acceptance thresholds.
+
+The original R instrument was invoked with
+its verified three-argument contract.
+
+Both runtime preflights and the comparator
+preflight passed before actual historical tests.
+
+## Observations
+
+M6-OBS-01: INFO.
+The pkgload translation resource-resolution
+limitation was diagnosed and installed native
+translation was qualified in both R runtimes.
+
+M6-OBS-02: INFO.
+The integrated state was observed before the
+definitive transfer attempt. The exact originating
+operation was not established. All 35 authorized
+hashes, 288 unchanged files, original permissions
+and predecessor backups were reconciled.
+
+Eight historical gettext header warnings remain.
+No new warning type was introduced.
+
+## Scope limitations
+
+The 48 complete analysis executions and graphical
+data checks do not constitute exhaustive native
+GUI or rendered-plot qualification.
+
+Native GUI/JMO language activation, persistence,
+visual terminology review, graphical rendering,
+backward compatibility and multiplatform
+qualification remain pending M9.
+
+M8 ordinal admission requires separate
+maintainer ratification.
+
+## Evidence
+
+Integration:
+/home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M6.4-B-R2-C-20261221-105319
+
+Historical revalidation:
+/home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M6.4-C-R2-20261221-105831
+
+Closure:
+/home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M6.4-D-20261221-110307
+
+## Next task
+
+M8 - ordinal admission design and decision.
+
+Completed maintenance phases:
+M0, M1, M2, M3, M4, M5, M6 and M7.
+
+Remaining:
+M8 and M9.
+
+No stage, commit or push.
+
+## M8 definitive closure (2026-12-21)
+
+# saRa 1.0.2 - M8 documentary closure
+
+Date: 2026-12-21
+
+Branch: maintenance/1.0.2
+
+Base:
+5f217be3ef26456b7a249eba22c28182aa1c1387
+
+Verdict: CLOSED_DEFERRED_BY_DESIGN
+
+## Audit finding
+
+The categorical analysis variable selector
+currently restricts admission to nominal
+variables.
+
+The maintainer review classified possible
+ordinal admission as INFO, rather than a
+mandatory defect correction.
+
+## Ratified decision
+
+M8-D01: Option C.
+
+Preserve the current behavior in saRa 1.0.2.
+
+Defer possible ordinal admission to future
+functional development.
+
+This is consistent with the maintenance
+scope and the earlier F4E.4-06 decision.
+
+No target functional release is newly
+assigned by this closure.
+
+## Deferred functional assessment
+
+A future design assessment should consider:
+
+- Nominal and ordinal selector admission.
+- Preservation of category ordering.
+- Univariate and bivariate consistency.
+- Statistical interpretation.
+- Graphical behavior.
+- OMV persistence and backward compatibility.
+- Possible integration with future UI redesign.
+
+These are future assessment topics, not
+authorized implementation requirements.
+
+## Maintenance scope
+
+No production source changes.
+No statistical engine changes.
+No selector changes.
+No test or translation catalogue changes.
+
+No new statistical execution is required
+for this documentary-only decision.
+
+M8 is closed for maintenance/1.0.2.
+
+The functional proposal remains deferred,
+not implemented or rejected permanently.
+
+## Remaining work
+
+M9 final release qualification.
+
+All inherited M9 obligations remain open.
+
+Evidence:
+/home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M8-CLOSURE-20261221-111234
+
+No stage, commit or push.
+
+
+## M11 closure and COD-PUB-01 (2026-12-27)
+
+M11_CLOSED_CONDITIONAL_R_LINUX, signed commit ad60c18d1ab0180f2509b0bf58ca16e85d7bbf91 (parent 5f217be3ef26456b7a249eba22c28182aa1c1387). Accepted evidence: 252 permanent assertions, 515 existing assertions, 256 integrated audit controls, 30/30 automated and 30/30 human GUI blocks, 33,501 historical fingerprints, 154 documentary records, 101 obligations, 327 preserved paths. R5 reconciled 30/30 and R5.1 6/6; signature and sara-log verified. Historical evidence retained. See AUDIT_22 supplementary references below.
+
+### AUDIT_22 supplementary references
+
+Historical audit records are retained. Current references for the five stale points follow.
+
+- Point 3: jamovi/0000.yaml; tests/testthat/test-audit-review.R (removed regression add-on is no longer registered).
+- Point 15: R/discvars.b.R lines 22–23 (literal translated count convention).
+- Point 16: R/frequency-tables.R lines 64–101; tests/testthat/test-frequency-tables.R; tests/testthat/test-numeric-frequency-tables.R.
+- Point 17: jamovi/catsummary.a.yaml; jamovi/bivmix.a.yaml; jamovi/umw.r.yaml; jamovi/wilcoxt.r.yaml; R/utils.R; tests/testthat/test-translation-output.R.
+- Point 19: R/frequency-tables.R; R/discvars.b.R; tests/testthat/test-translation-output.R (source marking and actual translated literals).
+
+COD-PUB-01 focused candidate checks: 819 assertions passed in the source
+tree and 819 passed against the privately installed R package, with no
+failures, errors, test warnings or skips. This includes the five locator
+regression assertions and the unchanged M11 assertion set. The source
+archive contains the jamovi source, logo, datasets and permanent tests.
+A packaging probe excludes the build directory, JMO and Rplots.pdf.
+All 38 YAML files parse, both catalogues contain 587 translated messages
+and retain the four historical gettext header warnings per language.
+The exact R CMD check directory layout was simulated for the locator.
+Native module build and final manual GUI acceptance are pending.

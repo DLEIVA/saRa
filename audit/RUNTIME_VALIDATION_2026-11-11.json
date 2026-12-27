@@ -3,7 +3,7 @@
   "candidate_version": "1.0.0",
   "source_reference_commit": "dafeb60a6004c07090406d5edf80212d3ffe7a49",
   "source_reference_note": "GitHub main inspected when preparing this record; the exact locally tested checkout hash was not supplied.",
-  "platform": "Windows, inferred from the supplied C:/Users/DLEIVA installation paths",
+  "platform": "Windows, inferred from the supplied C:/Users/<user> installation paths",
   "R_library_series": "4.5, from supplied library and binary download paths; exact R version not supplied",
   "jamovi_version": "Not supplied for this run",
   "jmvtools_version": "Not supplied",

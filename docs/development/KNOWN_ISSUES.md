@@ -39,3 +39,41 @@ All listed fixes are integrated in `maintenance/1.0.1`. Earlier findings F4E-01�
 - Automatizador Windows, ejecución integral diferida y no bloqueante:
   importación de `fcntl`, dependencia Pillow sin documentar y problema
   de acceso a objetos Git entre cuentas. [Seguimiento](WINDOWS_AUTOMATIZADOR.md)
+
+## M6 definitive closure (2026-12-21)
+
+### M6-OBS-01 — INFO
+
+pkgload resource resolution limitation.
+Installed native translation qualified in both R/Linux runtimes.
+Native GUI/JMO qualification remains M9.
+
+### M6-OBS-02 — INFO
+
+Integrated state observed before the definitive transfer attempt.
+Exact originating operation not established.
+35 authorized hashes, 288 unchanged files, original modes and backups verified.
+No remaining content discrepancy.
+
+Eight historical gettext header warnings remain unchanged in type.
+
+M6-OPEN-01 through M6-OPEN-05 remain open for M9.
+
+Evidence: /home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M6.4-D-20261221-110307
+
+## M8 definitive closure (2026-12-21)
+
+### M8-OBS-01 — INFO / DEFERRED
+
+Possible ordinal admission in categorical analyses is deferred to future functional development by M8-D01.
+
+Not a maintenance release blocker.
+
+Current selector behavior preserved.
+
+Evidence: /home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M8-CLOSURE-20261221-111234
+
+
+## M11 closure and COD-PUB-01 (2026-12-27)
+
+LOW-01 and LOW-02 CLOSED_R_LINUX. C3-OBS-01 CLOSED_CONDITIONAL_R_LINUX. RQ-OBS-01 LOW nonblocking; RQ-OBS-02 closed; RQ-OBS-03 LOW open nonblocking. C08-OBS-01/02 and G05-OBS-01 LOW nonblocking. M10-B-G remains outside qualified scope.

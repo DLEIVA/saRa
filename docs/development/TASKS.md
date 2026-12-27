@@ -299,3 +299,122 @@ establecido. Se aprueba su integración en maintenance/1.0.1.
 Las comprobaciones exhaustivas multiplataforma y las
 incidencias históricas pendientes permanecen en fase 9.
 La versión del módulo continúa siendo 1.0.0 hasta fase 10.
+
+
+## Maintenance 1.0.2 — M3 (2026-12-19)
+
+M3 completada dentro del alcance aceptado.
+13/13 comprobaciones manuales PASS.
+M3-OBS-01: INFO, no reproducida en GUI.
+Mantener el workaround centralizado.
+
+Siguiente lote previsto: M4/M7.
+M8 requiere revisar y ratificar la decisión histórica
+F4E.4-06 antes de cualquier cambio funcional.
+
+Expediente: `Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M3.5-B-20261219-150919`.
+
+
+## Maintenance 1.0.2 — M2 (2026-12-20)
+
+- [x] M2: Prepare and validate the native SVG icon.
+- [x] M2: Declare menuIcons in the module manifest.
+- [x] M2: Verify automatic icon packaging.
+- [x] M2: Complete isolated Linux GUI validation.
+- [x] M2: Ratify decisions and close documentation.
+- [ ] M4: Review duplicate historical logo assets.
+- [ ] M9: Complete backward and cross-platform qualification.
+- [ ] M9: Complete statistical qualification on the new runtime.
+
+M2 closure does not authorize publication.
+
+## Maintenance 1.0.2 — M4 (2026-12-20)
+
+- [x] M4.1: Repository and package inventory.
+- [x] M4.2: Isolated cleanup implementation.
+- [x] M4.3-A: Statistical regression validation.
+- [x] M4.3-B: Native module equivalence.
+- [x] M4.4: Transfer to maintenance candidate.
+- [x] M4.5: Documentary closure.
+
+M4 is technically closed within its R/Linux
+and native module construction scope.
+
+Deferred:
+
+- [ ] Physical separation of development assets.
+- [ ] Final interactive and cross-platform
+      qualification in M9.
+
+The next scheduled maintenance task is M7.
+
+## Maintenance 1.0.2 — M7 (2026-12-20)
+
+- [x] M7.1: Inventory obsolete comments.
+- [x] M7.2: Reconstruct historical NEWS assignment.
+- [x] M7.3: Apply isolated experimental cleanup.
+- [x] M7.4: Validate functional equivalence.
+- [x] M7.5: Transfer and documentary closure.
+
+M7 is closed within its R/Linux scope.
+
+Remaining maintenance phases:
+
+- [ ] M5: Refactoring long methods.
+- [ ] M6: Terminology and translations.
+- [ ] M8: Ordinal selector design decision.
+- [ ] M9: Final qualification.
+
+The next scheduled maintenance task is M5.1.
+
+
+## Maintenance 1.0.2 - M5 closure (2026-12-20)
+
+| Task | Status | Acceptance |
+| --- | --- | --- |
+| M5.0 | COMPLETE | Frozen reference and diagnostic |
+| M5.1 | COMPLETE | Mann-Whitney refactoring, PASS_R_LINUX |
+| M5.2 | COMPLETE | Scatterplot refactoring, PASS_R_LINUX |
+| M5.3 | COMPLETE | Discrete distributions, PASS_R_LINUX |
+| M5.4 | COMPLETE | Accumulated validation, 27/27 PASS |
+| M5.5 | COMPLETE | Documentary closure |
+
+M5 implementation scope is closed. No additional
+production refactoring is authorized by this entry.
+
+M6 is the next scheduled maintenance task.
+
+M8 requires explicit design ratification.
+
+M9 must complete native GUI, OMV, backward compatibility,
+cross-platform, packaging, filters and weights qualification
+before publication approval.
+
+## M6 definitive closure (2026-12-21)
+
+- [x] M6 terminology inventory.
+- [x] M6 trilingual terminology decisions.
+- [x] M6 experimental implementation.
+- [x] M6 native translation qualification.
+- [x] M6 integrated historical revalidation.
+- [x] M6 documentary closure.
+
+- [ ] M8 ordinal admission decision.
+- [ ] M9 final qualification.
+
+Evidence: /home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M6.4-D-20261221-110307
+
+## M8 definitive closure (2026-12-21)
+
+- [x] M8 design decision ratified.
+- [x] M8 documentary closure.
+- [ ] M9 final release qualification.
+
+Ordinal admission deferred to future functional development.
+
+Evidence: /home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M8-CLOSURE-20261221-111234
+
+
+## M11 closure and COD-PUB-01 (2026-12-27)
+
+M11 closed, FINAL-D01–FINAL-D10 ratified. COD-PUB-01 candidate preparation and focused validation pending transfer authorization. COD-PUB-02 final qualification pending. M10-B-G outside scope.

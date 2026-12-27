@@ -280,3 +280,130 @@ La versión del módulo continúa siendo 1.0.0 hasta fase 10.
 66 unidades automatizadas y 31 comprobaciones manuales PASS.
 Expediente Windows preparado con 22 OMV verificados.
 Estado del checkpoint histórico: 9D, 9E y fase 10 pendientes en aquella fecha.
+
+
+## Maintenance 1.0.2 — M3 (2026-12-19)
+
+M0: PASS.
+M1: PASS automatizado R/Linux.
+M2: pendiente de resolución upstream del logo.
+M3: PASS R/Linux y GUI nativa Linux.
+
+M4-M9 pendientes.
+No se autoriza publicación ni integración en regresión.
+
+Expediente: `Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M3.5-B-20261219-150919`.
+
+
+## Maintenance 1.0.2 — M2 (2026-12-20)
+
+M2: PASS — native icon packaging and visual validation on
+Linux with jamovi 28.21.0.
+
+Technical milestone achieved on 2026-12-19.
+Documentary closure completed on 2026-12-20.
+
+M0, M1, M2 and M3 have reached acceptance within their
+respective documented scopes. M4–M9 remain pending.
+
+The earlier M2 pending-upstream status recorded during M3
+closure is superseded by this entry.
+
+No commit or push authorized.
+
+## Maintenance 1.0.2 — M4 (2026-12-20)
+
+M4 repository and source package cleanup is
+complete.
+
+Status: PASS_R_LINUX_NATIVE_BUILD.
+
+The four authorized cleanup changes are present
+in maintenance/1.0.2.
+
+The source package compressed size decreased by
+47.40%, with all 46 testthat files retained.
+
+Historical statistical equivalence and native
+module structural equivalence were verified.
+
+Final cross-platform qualification remains
+pending M9.
+
+Physical repository separation remains deferred.
+
+No commit or push has been performed.
+
+## Maintenance 1.0.2 — M7 (2026-12-20)
+
+M7 comment and historical NEWS cleanup is
+complete within its R/Linux validation scope.
+
+Status: PASS_R_LINUX_COMMENT_AND_NEWS_CLEANUP.
+
+Twelve obsolete commented blocks comprising
+30 lines have been removed from four R files.
+
+Five historical Hodges-Lehmann NEWS entries
+have been relocated to VERSION 1.0.0.
+
+Executable R expressions remain identical.
+
+The complete original R test suite passed
+3804 assertions with three known skips.
+
+No new failures, errors or test warnings.
+
+Final native and cross-platform qualification
+remains pending M9.
+
+No commit or push has been performed.
+
+
+## Maintenance 1.0.2 - M5 closure (2026-12-20)
+
+M5 is technically closed with verdict PASS_R_LINUX.
+
+M5.0 through M5.5 are complete within the maintenance
+refactoring scope. M5.4-R3 passed 27/27 technical controls.
+
+Maintenance phases completed:
+M0, M1, M2, M3, M4, M5 and M7.
+
+Remaining maintenance phases:
+M6, M8 and M9.
+
+Next task: M6 - label consistency and EN/ES/CA review.
+
+M8 ordinal admission remains pending a separate design
+decision. Native GUI, OMV, backward and cross-platform
+qualification remain pending M9.
+
+The maintenance candidate remains based on v1.0.1 commit
+5f217be3ef26456b7a249eba22c28182aa1c1387.
+
+No commit or push was performed during M5.
+
+## M6 definitive closure (2026-12-21)
+
+M6: CLOSED — PASS_R_LINUX.
+
+Completed: M0, M1, M2, M3, M4, M5, M6 and M7.
+
+Next: M8 ordinal admission decision.
+M9 release qualification remains open.
+Evidence: /home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M6.4-D-20261221-110307
+
+## M8 definitive closure (2026-12-21)
+
+M8: CLOSED_DEFERRED_BY_DESIGN.
+
+Completed maintenance phases: M0-M8.
+Remaining phase: M9 final qualification.
+
+Evidence: /home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M8-CLOSURE-20261221-111234
+
+
+## M11 closure and COD-PUB-01 (2026-12-27)
+
+M11 closed conditionally in R/Linux, signed commit ad60c18d1ab0180f2509b0bf58ca16e85d7bbf91. COD-PUB-01 private source candidate pending maintainer transfer decision. Final package/native GUI and publication qualification remain separate.

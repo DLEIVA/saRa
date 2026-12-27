@@ -311,3 +311,215 @@ Véanse las huellas, los límites del registro y los FAIL conservados en el
 [informe](REPORT.md#cierre-definitivo-de-fase-9).
 
 [Cualificación de los JMO 1.0.1 en Linux y Windows](RELEASE_1.0.1_VALIDATION.md).
+
+
+## Maintenance 1.0.2 — M3 (2026-12-19)
+
+M3.4-C-R1: 3804 y 3807 aserciones PASS.
+46 archivos y 222 bloques por entorno.
+0 FAIL, 0 ERROR, 0 WARN.
+3 y 1 skips históricos respectivamente.
+
+M3.5-A1: compilación nativa PASS.
+M3.5-A2: perfil aislado verificado.
+Aceptación manual del mantenedor: 13/13 PASS.
+
+Conservar la validación multiplataforma pendiente.
+
+Expediente: `Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M3.5-B-20261219-150919`.
+
+
+## Maintenance 1.0.2 — M2 (2026-12-20)
+
+M2 validation accepted within the following scope:
+
+- Native compiler: jmvtools 29.0 / jamovi-compiler 0.3.5.
+- Native runtime: jamovi 28.21.0 / R 4.6.0.
+- Automatic SVG packaging: PASS.
+- Archive integrity: PASS.
+- Manual visual acceptance: 5/5 PASS.
+- GUI engine init and run: PASS.
+- Candidate and installation protection: PASS.
+
+Primary evidence:
+- M2.7-G2-20261219-152709
+- M2.7-H-20261219-152818
+- M2.8-A-20261220-094351
+- M2.8-C-20261220-095310
+
+Visual acceptance is supported by maintainer-supplied
+screenshots in the project conversation.
+
+Full backward compatibility, statistical qualification
+under the new runtime, and cross-platform validation
+remain pending for M9.
+
+Future Flatpak commands must explicitly select --system
+or --user.
+
+## Maintenance 1.0.2 — M4 (2026-12-20)
+
+Validation verdict: PASS_R_LINUX_NATIVE_BUILD.
+
+| Control | Result |
+|---|---|
+| Original jmvcore assertions | 3804 PASS |
+| Corrected jmvcore assertions | 3807 PASS |
+| Historical test block equivalence | 444/444 |
+| JavaScript validation groups | 3/3 PASS |
+| Native archive integrity | PASS |
+| Native resources | 22/22 identical |
+| Dependencies | 816/816 identical |
+| Ordinary R objects | 124/124 PASS |
+| R6 generators | 48/48 PASS |
+| S3 method table | PASS |
+| Namespace metadata | PASS |
+| Total R object equivalence | 174/174 PASS |
+| Translations | PASS |
+| Candidate transfer | PASS |
+| Source package reconstruction | PASS |
+| Regression worktree protection | PASS |
+
+Existing test skips, YAML coercion warnings
+and Flatpak locale warnings remain documented.
+
+R6 equivalence is structural, not identity of
+independently allocated environment references.
+
+The source package retains all 46 testthat
+files and contains 136 regular files.
+
+The candidate source package is equivalent to
+the experimental package except for its
+generated packaging timestamp.
+
+Final interactive and cross-platform
+qualification remains pending M9.
+
+Detailed evidence:
+M4.3-A-R1-20261220-100724
+M4.3-B-R2-20261220-102747
+M4.4-20261220-103000
+
+## Maintenance 1.0.2 — M7 (2026-12-20)
+
+Validation scope:
+R/Linux comment and NEWS cleanup.
+
+| Control | Result |
+|---|---|
+| Obsolete commented blocks | 12/12 removed |
+| Commented lines | 30 removed |
+| Noncomment line equivalence | 4/4 PASS |
+| Parsed R equivalence | 4/4 PASS |
+| Top-level R expressions | 8/8 identical |
+| Historical NEWS entries | 5/5 relocated |
+| NEWS literal preservation | PASS |
+| NEWS relocation reversibility | PASS |
+| Testthat files | 46 |
+| Test blocks | 222 |
+| Passed assertions | 3804 |
+| Failed assertions | 0 |
+| Errors | 0 |
+| Test warnings | 0 |
+| Known skips | 3 |
+| Historical test equivalence | 222/222 PASS |
+
+The original jmvcore 28.3 runtime was used.
+
+The three skips reproduce previously documented
+upstream limitations.
+
+No corrected-runtime suite or native module
+rebuild was required for this comment-only
+and NEWS cleanup.
+
+Source-reference line numbers may change.
+
+Final native and cross-platform qualification
+remains pending M9.
+
+Detailed evidence:
+M7.3-M7.4-20261220-103846
+
+
+## Maintenance 1.0.2 - M5 closure (2026-12-20)
+
+M5 accumulated qualification is PASS_R_LINUX.
+
+M5.4-R1 executed the complete historical suites:
+
+| Runtime | Files | Blocks | Passed | Failed | Errors | Warnings | Skips |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original jmvcore | 46 | 222 | 3804 | 0 | 0 | 0 | 3 |
+| Corrected jmvcore | 46 | 222 | 3807 | 0 | 0 | 0 | 1 |
+
+M5.4-R3 recovered these results and independently
+recomputed 444/444 historical block comparisons and
+1332/1332 cross-phase comparisons.
+
+Inherited differential executions:
+M5.1: 308; M5.2: 240; M5.3: 480; total: 1028.
+
+These are inherited executions, not new M5.4-R3 runs.
+
+Additional accepted controls:
+- 27/27 accumulated technical controls.
+- 16/16 previous phase contracts.
+- 55/55 schema and translation resources exact.
+- 80/80 R files parsed.
+- 38/38 YAML files parsed.
+- JavaScript interface tests passed using Node.js 24.24.0.
+- 19/19 private helper names verified.
+- 23/23 non-target private methods exact.
+- Candidate and regression protection passed.
+- Git whitespace validation passed.
+
+The original and corrected jmvcore environments remain
+separate. Existing upstream skips remain unchanged.
+
+Native GUI, OMV and cross-platform qualification are
+not implied by this acceptance and remain pending M9.
+
+## M6 definitive closure (2026-12-21)
+
+Integrated historical revalidation:
+
+- Original: 3804 PASS, 3 expected skips.
+- Corrected: 3807 PASS, 1 expected skip.
+- 444/444 historical blocks exact.
+- 0 failures, errors or test warnings.
+- 1174/1174 compiled translations.
+- 3576/3576 native translation checks.
+- 36/36 additional Options checks.
+- 192/192 native output checks.
+- 48/48 complete analysis executions.
+- 912/912 static translation checks.
+
+Native GUI/JMO and graphical qualification deferred to M9.
+
+Evidence: /home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M6.4-D-20261221-110307
+
+## M8 definitive closure (2026-12-21)
+
+M8 closed by ratified design deferral.
+
+Documentary-only change. Existing statistical qualification remains valid within its accepted scope.
+
+No new statistical tests required for this documentary decision.
+
+All M9 qualification obligations retained.
+
+Evidence: /home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M8-CLOSURE-20261221-111234
+
+
+## M11 closure and COD-PUB-01 (2026-12-27)
+
+For focused source tests use pkgload::load_all() and testthat::test_local(). For installed tests use the exact unpacked source archive via SARA_TEST_SOURCE_ROOT; R CMD check can locate 00_pkg_src/saRa. Missing source is an error. Use private R library and temporary directories. Current tooling R 4.6.2, jmvtools 28.4, jmvcore 28.3, testthat 3.3.2, pkgload 1.5.3, yaml 2.3.12; Flatpak user metadata 28.7, active commit subject Version 28.21. Final qualification pending.
+
+Proposed publication-only declaration: add yaml to Suggests because existing and M11 source tests call yaml::read_yaml directly. No minimum version or runtime dependency change. Transfer requires explicit maintainer ratification. Preserve generated native translation resources when present during a native build.
+
+Focused publication evidence: 819 assertions in each of the source and
+private installed contexts, 0 FAIL/ERROR/WARN/SKIP. The test-source
+locator additionally passes five assertions in a simulated R CMD check
+layout. Final full suite and native module qualification remain pending.
