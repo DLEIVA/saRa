@@ -403,12 +403,12 @@ options:
             `TRUE` or `FALSE` (default: `FALSE`), provides \u03C9\u00B2 effect size indicator
             
     - name: kwind
-      title: "Kruskal-Wallis η²<sub>H</sub> (k levels)"
+      title: "Kruskal–Wallis η²<sub>H</sub> (k levels)"
       type: Bool
       default: false
       description:
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provides Kruskal-Wallis effect size indicator
+            `TRUE` or `FALSE` (default: `FALSE`), provides Kruskal–Wallis effect size indicator
       
     - name: hist
       title: Histogram

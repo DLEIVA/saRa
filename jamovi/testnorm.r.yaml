@@ -36,7 +36,7 @@ items:
   - name: name[kstest]
     title: ''
     type: text
-    content: Kolmogorov-Smirnov test
+    content: Kolmogorov–Smirnov test
     visible: (kstest)
   - name: stat[kstest]
     title: Statistic
@@ -50,7 +50,7 @@ items:
   - name: name[swtest]
     title: ''
     type: text
-    content: Shapiro-Wilk test
+    content: Shapiro–Wilk test
     visible: (swtest)
   - name: stat[swtest]
     title: Statistic

@@ -1,4 +1,4 @@
-test_that("native distribution rejections hide all outputs and allow recovery", {
+test_that("native distribution rejections preserve visibility and allow recovery", {
     cases <- list(
         list(saRa:::contvarsClass, saRa:::contvarsOptions$new(
             cdistros="tdist", tnu=1, contppdf=TRUE),
@@ -11,17 +11,21 @@ test_that("native distribution rejections hide all outputs and allow recovery", 
     for (case in cases) {
         options <- case[[2]]
         analysis <- case[[1]]$new(options=options, analysisId="1", data=data.frame())
+        visibility <- function() vapply(
+            analysis$results$items,
+            function(x) x$visible, logical(1))
         param <- options$option(case[[3]])
         valid <- param$value
         analysis$run()
         expect_true(analysis$results$get(case[[5]])$visible)
         expect_true(analysis$results$get(case[[6]])$visible)
+        initial <- visibility()
         param$value <- case[[4]]
         analysis$optionsChangedHandler(case[[3]])
         error <- tryCatch(analysis$run(), error=identity)
         expect_identical(conditionMessage(error), case[[7]])
         expect_identical(error$code, "invalid_distribution_parameters")
-        expect_false(any(vapply(analysis$results$items, function(x) x$visible, logical(1))))
+        expect_identical(visibility(), initial)
 
         param$value <- valid
         analysis$optionsChangedHandler(case[[3]])
@@ -30,11 +34,20 @@ test_that("native distribution rejections hide all outputs and allow recovery", 
         expect_true(analysis$results$get(case[[5]])$visible)
         expect_true(analysis$results$get(case[[6]])$visible)
 
+        expect_identical(visibility(), initial)
+
         quantiles <- options$option(case[[8]])
+        valid_quantiles <- quantiles$value
         quantiles$value <- "2"
         analysis$optionsChangedHandler(case[[8]])
         expect_error(analysis$run(), "Quantile values must be")
-        expect_false(any(vapply(analysis$results$items, function(x) x$visible, logical(1))))
+        expect_identical(visibility(), initial)
+
+        quantiles$value <- valid_quantiles
+        analysis$optionsChangedHandler(case[[8]])
+        analysis$run()
+        expect_false(analysis$errored)
+        expect_identical(visibility(), initial)
     }
 })
 

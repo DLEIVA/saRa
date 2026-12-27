@@ -1,8 +1,8 @@
 Package: saRa
 Type: Package
 Title: Statistical Analyses with R Add-in for Jamovi
-Version: 1.0.1
-Date: 2026-12-10
+Version: 1.0.2
+Date: 2026-12-27
 Author: David Leiva, Sara Martí
 Maintainer: David Leiva <dleivaur@ub.edu>
 Description: A basic course on Statistics in jamovi. 
@@ -35,5 +35,5 @@ Imports: jmvcore (>= 2.7.12), R6,
     rlang
 Suggests:
     testthat (>= 3.0.0),
-    jmvtools
+    yaml
 Config/testthat/edition: 3

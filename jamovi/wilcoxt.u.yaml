@@ -49,7 +49,7 @@ children:
               - type: CheckBox
                 name: rankCorrps
           - type: Label
-            label: Hypothesis
+            label: Alternative hypothesis
             children:
               - type: RadioButton
                 name: hypothesis_different

@@ -250,9 +250,9 @@ options:
       type: List
       options:
         - name: absolutefreq
-          title: "Absolute freq."
+          title: "Counts"
         - name: relativefreq
-          title: "Relative freq. (%)"
+          title: "Percentages"
       default: absolutefreq
       description:
           R: >

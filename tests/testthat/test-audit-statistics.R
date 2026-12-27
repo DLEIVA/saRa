@@ -370,8 +370,7 @@ test_that("rank-analysis plot callbacks use the explicit median schema", {
 
 test_that("normality loads bundled nortest on demand after a library switch", {
   # Fresh R process: prior tests must not hide eager/lazy namespace behaviour.
-  source <- normalizePath(test_path("..","..","R","utils.R"),mustWork=FALSE)
-  skip_if_not(file.exists(source),"Requires the source tree")
+  source <- sara_test_source("R", "utils.R")
   library <- dirname(find.package("nortest"))
   script <- tempfile(fileext=".R")
   on.exit(unlink(script),add=TRUE)

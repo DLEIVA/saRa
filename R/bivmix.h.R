@@ -695,7 +695,7 @@ bivmixBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param omegasq \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
 #'   provides \u03C9\u00B2 effect size indicator
 #' @param kwind \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provides
-#'   Kruskal-Wallis effect size indicator
+#'   Kruskal–Wallis effect size indicator
 #' @param hist \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provides
 #'   histograms (continuous variables only)
 #' @param dens \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provides

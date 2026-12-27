@@ -1,6 +1,6 @@
 ---
 name:  umw
-title: Mann-Whitney Test
+title: Mann–Whitney Test
 menuGroup: saRa
 version: '1.0.1'
 jas: '1.2'
@@ -49,14 +49,14 @@ options:
             the grouping variable with two levels
 
     - name: mwu
-      title: Mann-Whitney U
+      title: Mann–Whitney U
       type: Bool
       default: true
       description:
           ui: >
             perform the Mann–Whitney U test.
           R: >
-            `TRUE` or `FALSE` (default: `TRUE`), perform Mann Whitney's U tests
+            `TRUE` or `FALSE` (default: `TRUE`), perform Mann–Whitney U tests
             
     - name: zstat
       title: z statistic
@@ -130,15 +130,15 @@ options:
             `TRUE` or `FALSE` (default: `FALSE`), provide confidence intervals for the medians
             
     - name: ciHL
-      title: Hodges-Lehmann (difference in location)
+      title: Hodges–Lehmann (difference in location)
       type: Bool
       default: false
       description:
           ui: >
-            provide confidence intervals for the Hodges-Lehmann estimator.
+            provide confidence intervals for the Hodges–Lehmann estimator.
           R: >
             `TRUE` or `FALSE` (default: `FALSE`), provide confidence intervals for the 
-            Hodges-Lehmann estimator          
+            Hodges–Lehmann estimator
 
     - name: ciWidth
       title: Confidence level

@@ -304,7 +304,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[dSommerR]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Somers\u2019 d (rows)", 
+                        `content`="Somers\u2019 d (rows dependent)",
                         `visible`="(dSommerR)"),
                     list(
                         `name`="v[dSommerR]", 
@@ -314,7 +314,7 @@ bivordResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="t[dSommerC]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Somers\u2019 d (columns)", 
+                        `content`="Somers\u2019 d (columns dependent)",
                         `visible`="(dSommerC)"),
                     list(
                         `name`="v[dSommerC]", 

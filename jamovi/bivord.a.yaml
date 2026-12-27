@@ -95,7 +95,7 @@ options:
             `TRUE` or `FALSE` (default: `TRUE`), provide Kendall's tau-c association index for ordinal variables.     
             
     - name: dSommerR
-      title: "Somers’ d (rows)"
+      title: "Somers’ d (rows dependent)"
       type: Bool
       default: false
       description:
@@ -103,7 +103,7 @@ options:
             `TRUE` or `FALSE` (default: `FALSE`), provide Somers’ d association index for ordinal variables (rows dependent).
             
     - name: dSommerC
-      title: "Somers’ d (columns)"
+      title: "Somers’ d (columns dependent)"
       type: Bool
       default: false
       description:
@@ -140,9 +140,9 @@ options:
       type: List
       options:
         - name: ycounts
-          title: "Absolute freq."
+          title: "Counts"
         - name: ypc
-          title: "Relative freq. (%)"
+          title: "Percentages"
       default: ycounts
       description:
           R: >

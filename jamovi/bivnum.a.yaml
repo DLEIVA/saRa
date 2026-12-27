@@ -105,7 +105,7 @@ options:
           name: dens
         - title: Histograms
           name: hist         
-        - title: Boxplots
+        - title: Box plot
           name: box
       default: none
       description:

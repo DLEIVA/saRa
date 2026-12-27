@@ -84,7 +84,7 @@ items:
         - name: t[dSommerR]
           title: ''
           type: text
-          content: "Somers’ d (rows)"
+          content: "Somers’ d (rows dependent)"
           visible: (dSommerR)
         
         - name: v[dSommerR]
@@ -94,7 +94,7 @@ items:
         - name: t[dSommerC]
           title: ''
           type: text
-          content: "Somers’ d (columns)"
+          content: "Somers’ d (columns dependent)"
           visible: (dSommerC)
         
         - name: v[dSommerC]

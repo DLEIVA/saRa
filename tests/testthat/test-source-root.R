@@ -1,0 +1,20 @@
+test_that("source locator selects the matching source and fails visibly", {
+    previous <- Sys.getenv("SARA_TEST_SOURCE_ROOT", unset = NA_character_)
+    on.exit(if (is.na(previous)) Sys.unsetenv("SARA_TEST_SOURCE_ROOT") else
+        Sys.setenv(SARA_TEST_SOURCE_ROOT = previous), add = TRUE)
+    root <- sara_test_source()
+    expect_true(file.exists(sara_test_source("jamovi", "0000.yaml")))
+    Sys.setenv(SARA_TEST_SOURCE_ROOT = root)
+    expect_identical(sara_test_source(), root)
+    expect_error(sara_test_source("missing-test-source"), "Required saRa test source missing")
+
+    other <- tempfile()
+    dir.create(other)
+    on.exit(unlink(other, recursive = TRUE), add = TRUE)
+    Sys.setenv(SARA_TEST_SOURCE_ROOT = other)
+    expect_error(sara_test_source(), "Matching saRa source tree required")
+    dir.create(file.path(other, "jamovi"))
+    file.create(file.path(other, "jamovi", "0000.yaml"))
+    writeLines(c("Package: saRa", "Version: 0.0.0"), file.path(other, "DESCRIPTION"))
+    expect_error(sara_test_source(), "Matching saRa source tree required")
+})

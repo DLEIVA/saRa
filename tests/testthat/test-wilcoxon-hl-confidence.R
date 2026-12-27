@@ -62,7 +62,7 @@ test_that("HL headings use returned levels and distinguish mixed levels", {
 
 
 test_that("all-zero paired differences do not report a zero-confidence interval", {
-  message <- "Hodges-Lehmann confidence interval is unavailable because all paired differences are zero."
+  message <- "Hodges–Lehmann confidence interval is unavailable because all paired differences are zero."
   expect_error(saRa:::.saraHodgesLehmann(rep(10,10),rep(10,10),
     paired=TRUE,details=TRUE),message,fixed=TRUE)
   expect_error(saRa:::.saraHodgesLehmann(c(10,NA,10),c(10,10,10),

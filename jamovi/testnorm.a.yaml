@@ -41,24 +41,24 @@ options:
             `TRUE` or `FALSE` (default: `FALSE`), perform Pearson's χ² tests          
           
     - name: kstest
-      title: Kolmogorov-Smirnov test
+      title: Kolmogorov–Smirnov test
       type: Bool
       default: true
       description:
           ui: >
-            perform Kolmogorov-Smirnov tests.
+            perform Kolmogorov–Smirnov tests.
           R: >
-            `TRUE` or `FALSE` (default: `TRUE`), perform Kolmogorov-Smirnov tests
+            `TRUE` or `FALSE` (default: `TRUE`), perform Kolmogorov–Smirnov tests
             
     - name: swtest
-      title: Shapiro-Wilk test
+      title: Shapiro–Wilk test
       type: Bool
       default: true
       description:
           ui: >
-            perform Shapiro-Wilk tests.
+            perform Shapiro–Wilk tests.
           R: >
-            `TRUE` or `FALSE` (default: `TRUE`), perform Shapiro-Wilk tests  
+            `TRUE` or `FALSE` (default: `TRUE`), perform Shapiro–Wilk tests
             
     - name: lillietest
       title: Lilliefors test

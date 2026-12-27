@@ -321,27 +321,62 @@ test_that("numerical scatterplot marginals follow their corresponding axes", {
   )
   context$captured <- new.env(parent = emptyenv())
   
-  build <- getFromNamespace("bivnumClass", "saRa")$private_methods$.scat
-  environment(build) <- context
-  
-  # Capture the actual marginal plots without changing production code
-  # or replacing cowplot functions.
-  body(build) <- substitute({
-    on.exit({
-      for (name in c("xbox", "ybox", "xhist", "yhist")) {
-        if (exists(name, inherits = FALSE)) {
-          assign(
-            name,
-            get(name, inherits = FALSE),
-            envir = captured
-          )
+  methods <- getFromNamespace("bivnumClass", "saRa")$private_methods
+  context$private <- new.env(parent = emptyenv())
+
+  # Capture the actual marginal plots in the method where they
+  # are constructed, without changing production code or
+  # replacing cowplot functions.
+  instrument <- function(method) {
+    body(method) <- substitute({
+      on.exit({
+        for (name in c("xbox", "ybox", "xhist", "yhist")) {
+          if (exists(name, inherits = FALSE)) {
+            assign(
+              name,
+              get(name, inherits = FALSE),
+              envir = captured
+            )
+          }
         }
-      }
-    }, add = TRUE)
-    
-    ORIGINAL
-  }, list(ORIGINAL = body(build)))
-  
+      }, add = TRUE)
+
+      ORIGINAL
+    }, list(ORIGINAL = body(method)))
+
+    method
+  }
+
+  for (name in names(methods)) {
+    method <- methods[[name]]
+
+    if (is.function(method)) {
+      environment(method) <- context
+      context$private[[name]] <- method
+    }
+  }
+
+  marginalMethods <- c(
+    ".addBoxplotMarginals",
+    ".addHistogramMarginals"
+  )
+
+  present <- marginalMethods %in% names(context$private)
+
+  if (all(present)) {
+    for (name in marginalMethods) {
+      context$private[[name]] <-
+        instrument(context$private[[name]])
+    }
+  } else if (!any(present)) {
+    context$private$.scat <-
+      instrument(context$private$.scat)
+  } else {
+    stop("Incomplete scatterplot marginal helper implementation")
+  }
+
+  build <- context$private$.scat
+
   context$self$options$marg <- "box"
   boxPlot <- build(NULL, ggplot2::theme_minimal())
   
@@ -410,7 +445,7 @@ test_that("numerical scatterplot marginals follow their corresponding axes", {
 })
 
 test_that("all eight example datasets are registered and available", {
-  root <- testthat::test_path("..", "..")
+  root <- sara_test_source()
   manifest <- yaml::read_yaml(file.path(root, "jamovi", "0000.yaml"))
   
   expected <- c(

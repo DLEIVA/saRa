@@ -1,12 +1,12 @@
 ---
 title: Statistical Analyses with R Add-in for Jamovi
 name: saRa
-version: 1.0.1
+version: 1.0.2
 jms: '1.0'
 authors:
   - David Leiva, Sara Martí
 maintainer: David Leiva <dleivaur@ub.edu>
-date: '2026-12-10'
+date: '2026-12-27'
 type: R
 description: >-
   A basic course on Statistics in jamovi. Basically based on jmv package, the
@@ -16,6 +16,8 @@ description: >-
   Statistics course. This package is primarily thought and developed to be
   useable within the jamovi statistical spreadsheet (see
   <https://www.jamovi.org> for more information).
+menuIcons:
+  saRa: icons/saRa.svg
 analyses:
   - title: Discrete Distributions
     name: discvars
@@ -83,12 +85,12 @@ analyses:
     menuSubgroup: Bivariate Analysis
     menuTitle: Mixed Data
     category: analyses
-  - title: Mann-Whitney Test
+  - title: Mann–Whitney Test
     name: umw
     ns: saRa
     menuGroup: saRa
     menuSubgroup: Miscellanea
-    menuTitle: Mann-Whitney Test
+    menuTitle: Mann–Whitney Test
     category: analyses
   - title: Wilcoxon T Test
     name: wilcoxT

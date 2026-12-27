@@ -184,14 +184,14 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 options=options,
                 name="",
-                title="Mann-Whitney Test",
+                title="Mann–Whitney Test",
                 refs=list(
                     "DescTools",
                     "rcompanion"))
             self$add(jmvcore::Table$new(
                 options=options,
                 name="mwutest",
-                title="Mann-Whitney U Test and Effect Sizes",
+                title="Mann\u2013Whitney U Test and Effect Sizes",
                 rows="(vars)",
                 visible="(length(vars) > 0 && length(group) > 0 && (mwu || zstat || pSup || rankCorr || fstat))",
                 clearWith=list(
@@ -210,7 +210,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="name[mwu]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Mann-Whitney U", 
+                        `content`="Mann\u2013Whitney U",
                         `visible`="(mwu)"),
                     list(
                         `name`="stat[mwu]", 
@@ -353,7 +353,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cisHL",
-                title="Hodges-Lehmann Confidence Intervals",
+                title="Hodges\u2013Lehmann Confidence Intervals",
                 visible="(length(vars) > 0 && length(group) > 0 && (ciHL))",
                 rows="(vars)",
                 clearWith=list(
@@ -370,7 +370,7 @@ umwResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="hlestimate", 
-                        `title`="Hodges-Lehmann estimator", 
+                        `title`="Hodges\u2013Lehmann estimator",
                         `type`="number"),
                     list(
                         `name`="cilHL", 
@@ -494,14 +494,14 @@ umwBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 weightsSupport = 'auto')
         }))
 
-#' Mann-Whitney Test
+#' Mann–Whitney Test
 #'
 #' 
 #' @param data the data as a data frame
 #' @param vars the dependent variables
 #' @param group the grouping variable with two levels
-#' @param mwu \code{TRUE} or \code{FALSE} (default: \code{TRUE}), perform Mann
-#'   Whitney's U tests
+#' @param mwu \code{TRUE} or \code{FALSE} (default: \code{TRUE}), perform
+#'   Mann–Whitney U tests
 #' @param zstat \code{TRUE} or \code{FALSE} (default: \code{TRUE}), perform Z
 #'   tests
 #' @param pSup \code{TRUE} or \code{FALSE} (default: \code{FALSE}), compute
@@ -518,7 +518,7 @@ umwBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param ciMedians \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
 #'   provide confidence intervals for the medians
 #' @param ciHL \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
-#'   confidence intervals for the  Hodges-Lehmann estimator
+#'   confidence intervals for the  Hodges–Lehmann estimator
 #' @param ciWidth a number between 50 and 99.9 (default: 95), the width of
 #'   confidence intervals
 #' @param ciMethod \code{exact} (default), or \code{boot}, specifies the
@@ -536,7 +536,7 @@ umwBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param formula (optional) the formula to use, see the examples
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$mwutest} \tab \tab \tab \tab \tab a table containing the Mann-Whitney U test results \cr
+#'   \code{results$mwutest} \tab \tab \tab \tab \tab a table containing the Mann–Whitney U test results \cr
 #'   \code{results$cisMed} \tab \tab \tab \tab \tab a table containing confidence interval estimates for the medians \cr
 #'   \code{results$cisHL} \tab \tab \tab \tab \tab a table containing confidence interval estimates for HL estimator \cr
 #'   \code{results$desc} \tab \tab \tab \tab \tab a table containing the group descriptives \cr

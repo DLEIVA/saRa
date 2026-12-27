@@ -45,7 +45,7 @@ m11_error <- function(x,value,path) {
     expect_s3_class(result,"error")
     result
 }
-m11_source <- function(...) testthat::test_path("..","..",...)
+m11_source <- function(...) sara_test_source(...)
 m11_find_control <- function(controls,name) {
     for (control in controls) {
         if (identical(control$name,name)) return(control)

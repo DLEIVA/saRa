@@ -190,7 +190,7 @@ testnormResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="name[kstest]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Kolmogorov-Smirnov test", 
+                        `content`="Kolmogorov\u2013Smirnov test",
                         `visible`="(kstest)"),
                     list(
                         `name`="stat[kstest]", 
@@ -207,7 +207,7 @@ testnormResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `name`="name[swtest]", 
                         `title`="", 
                         `type`="text", 
-                        `content`="Shapiro-Wilk test", 
+                        `content`="Shapiro\u2013Wilk test",
                         `visible`="(swtest)"),
                     list(
                         `name`="stat[swtest]", 
@@ -340,9 +340,9 @@ testnormBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param chisqtest \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
 #'   perform Pearson's X² tests
 #' @param kstest \code{TRUE} or \code{FALSE} (default: \code{TRUE}), perform
-#'   Kolmogorov-Smirnov tests
+#'   Kolmogorov–Smirnov tests
 #' @param swtest \code{TRUE} or \code{FALSE} (default: \code{TRUE}), perform
-#'   Shapiro-Wilk tests
+#'   Shapiro–Wilk tests
 #' @param lillietest \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
 #'   perform Lilliefors tests
 #' @param adtest \code{TRUE} or \code{FALSE} (default: \code{FALSE}), perform

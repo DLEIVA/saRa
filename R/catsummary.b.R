@@ -46,9 +46,7 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           freq <- list()
           for(var in vars){
             column <- data[[var]]
-            #if (private$.treatAsFactor(column)) {            
               freq[[var]] <- table(column,useNA='always')
-            #}
               indic[[var]] <- private$.computeIndices(column)
           }
           
@@ -64,10 +62,6 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       .initIndicesTable = function() {
         table <- self$results$indices
         
-#        if (self$options$indic != "columns") {
-#          table$setVisible(FALSE)
-#          return()
-#        }
         
         vars <- self$options$vars
         data <- self$data
@@ -140,8 +134,6 @@ catSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           self=self)
       },
       .populateIndicesTable = function(results) {
-#        if (self$options$indic != "columns")
-#          return()
         
         table <- self$results$indices
         vars <- self$options$vars

@@ -1,4 +1,5 @@
-<svg version="1.1" id="Calque_1" x="0px" y="0px" viewBox="0 0 36.8 34" style="enable-background:new 0 0 36.8 34;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 74 44">
+<svg version="1.1" id="Calque_1" x="13.188235" y="0" width="47.623530" height="44" viewBox="0 0 36.8 34" overflow="hidden" style="enable-background:new 0 0 36.8 34;">
 
   <ellipse style="fill: rgb(63, 109, 170);" cx="18.451" cy="17.055" rx="18.291" ry="16.941"/>
   <style type="text/css">.st0 { fill: rgb(235, 188, 102); }</style>
@@ -21,4 +22,5 @@
 
   <text style="fill: rgb(63, 109, 170); font-family: Arial, sans-serif; font-size: 2.1px; white-space: pre; transform-origin: 12.9747px 27.2707px;" transform="matrix(1.588459014893, 0, 0, 1.769119977951, 6.919559373862, 9.049781538297)" x="9.663" y="25.446">saRa</text>	
   
+</svg>
 </svg>

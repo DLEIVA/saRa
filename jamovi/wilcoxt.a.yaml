@@ -82,15 +82,15 @@ options:
             `TRUE` or `FALSE` (default: `FALSE`), provide confidence intervals for the medians
             
     - name: ciHLps
-      title: Hodges-Lehmann (pseudo-median)
+      title: Hodges–Lehmann (pseudo-median)
       type: Bool
       default: false
       description:
           ui: >
-            provide confidence intervals for the Hodges-Lehmann estimator.
+            provide confidence intervals for the Hodges–Lehmann estimator.
           R: >
             `TRUE` or `FALSE` (default: `FALSE`), provide confidence intervals for the 
-            Hodges-Lehmann estimator                      
+            Hodges–Lehmann estimator
 
     - name: ciWidthps
       title: Confidence level

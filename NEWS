@@ -1,4 +1,21 @@
 -------------
+VERSION 1.0.2
+-------------
+* Use native jamovi rejection behavior for invalid distribution parameters
+  and correct graphical quantile probability validation and recovery for
+  continuous and discrete distributions.
+* Consolidate table-footnote compatibility with jmvcore and retain
+  translated titles and notes when replacing affected tables.
+* Refactor numerical bivariate calculations, discrete distribution results
+  and Mann–Whitney implementation with historical equivalence checks.
+* Refine English, Spanish and Catalan terminology, mathematical notation,
+  option labels and result headings.
+* Package the module logo through jamovi's native icon resource.
+* Consolidate source-package exclusions and regression-test coverage.
+  Remove development-only jmvtools from Suggests and declare yaml for
+  the existing source-validation tests.
+
+-------------
 VERSION 1.0.1
 -------------
 * Adopt jamovi's native translation API and restore Spanish and Catalan
@@ -138,6 +155,16 @@ VERSION 1.0.0
   Standardised reference author formatting and adopted the recommended
   methodological citations for effectsize and WRS2.
 * Updated dependency declarations and improved plot rendering and restoration.
+* Paired Wilcoxon Hodges-Lehmann intervals now retain R's returned confidence
+  level and explain differences from the requested level in a cell footnote.
+* HL confidence headings now display the level returned by R. Unreachable
+  requested levels use a concise note; different levels across pairs are
+  identified per row under a neutral confidence-interval heading.
+* Remove field-width padding from HL confidence percentages in headings and
+  notes without changing interval calculations.
+* Explicitly trim formatted HL confidence percentages to remove remaining padding.
+* Explain unavailable paired HL intervals when every paired difference is zero,
+  avoiding a misleading zero-confidence heading.
 
 
 -------------
@@ -154,14 +181,3 @@ VERSION 0.1.2
 VERSION 0.1.1
 -------------
 *First public version available at jamovi library
-
-* Paired Wilcoxon Hodges-Lehmann intervals now retain R's returned confidence
-  level and explain differences from the requested level in a cell footnote.
-* HL confidence headings now display the level returned by R. Unreachable
-  requested levels use a concise note; different levels across pairs are
-  identified per row under a neutral confidence-interval heading.
-* Remove field-width padding from HL confidence percentages in headings and
-  notes without changing interval calculations.
-* Explicitly trim formatted HL confidence percentages to remove remaining padding.
-* Explain unavailable paired HL intervals when every paired difference is zero,
-  avoiding a misleading zero-confidence heading.

@@ -8,16 +8,8 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
          private$.initpsurv()                  
          private$.initpinterv()
          private$.initpicdf()         
-        inputs <- .saraDistributionInputs(self$results, {
-          values <- list(prob=private$.getProbValues(), quant=private$.getQuantValues())
-          .saraDiscreteUpper(self$options, self=self)
-          values
-        })
-        o <- self$options
-        .saraRestoreDistributionResults(self$results, "InfoTab", c(
-          probstab=o$pmf | o$cdf | o$surv, quantstab=o$icdf,
-          pmfplot=o$ppmf, cdfplot=o$pcdf, survplot=o$psurv,
-          intervplot=o$pinterv, icdfplot=o$picdf))
+        inputs <- list(prob=private$.getProbValues(), quant=private$.getQuantValues())
+        .saraDiscreteUpper(self$options, self=self)
         values <- inputs$prob
         if (length(values) > 1L)
           for (k in seq.int(2L, length(values))) self$results$probstab$addRow(rowKey=k)
@@ -26,16 +18,21 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
           for (k in seq.int(2L, length(values))) self$results$quantstab$addRow(rowKey=k)
       },       
         .run = function() {
-        convention <- switch(self$options$distros,
-          geom=.("X counts failures before the first success (0, 1, 2, ...)."),
-          negbinom=.("X counts failures before the requested number of successes (0, 1, 2, ...)."),NULL)
-        self$results$InfoTab$setNote("counting",convention)
+          convention <- switch(self$options$distros,
+            geom=.("X counts failures before the first success (0, 1, 2, ...)."),
+            negbinom=.("X counts failures before the requested number of successes (0, 1, 2, ...)."),NULL)
+          self$results$InfoTab$setNote("counting",convention)
 
           distros <- self$options$distros
           InfoTab <- self$results$InfoTab
           probstab <- self$results$probstab
           quantstab <- self$results$quantstab
-          
+
+          private$.writeDistributionInfo(distros, InfoTab)
+          private$.writeProbabilities(distros, probstab)
+          private$.writeQuantiles(distros, quantstab)
+        },
+        .writeDistributionInfo = function(distros, InfoTab) {
           if (distros=='binom'){
             distroslabel <- .('Binomial')
             param1 <- paste('n:',self$options$binomn)
@@ -62,14 +59,15 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             paramlabel <- paste(param1,param2,param3,sep='; ')            
           }
           Info <- matrix(NA,nrow=1,ncol=2)
-          
+
           Info[1,1] <- distroslabel
           Info[1,2] <- paramlabel
-          
+
           InfoTab$setRow(rowNo=1, values=list(
             DistributionColumn=Info[1,1],
             ParametersColumn=Info[1,2]))
-          
+        },
+        .writeProbabilities = function(distros, probstab) {
           varValues <- private$.getProbValues()
           
           if(length(varValues)>0){
@@ -78,48 +76,55 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             
             for(i in 1:length(varValues)){
               varname <- paste0('x = ',varValues[i])
-              pmfval <- if(distros=='binom'){
-                dbinom(varValues[i],self$options$binomn,self$options$binomp)
-              } else if(distros=='poiss'){
-                dpois(varValues[i],self$options$lambda)
-              } else if(distros=='negbinom'){
-                dnbinom(varValues[i],self$options$negbinomr,self$options$negbinomp)                
-              } else if(distros=='geom'){
-                dgeom(varValues[i],self$options$geomp)
-              } else if(distros=='hypergeom'){
-                dhyper(varValues[i],self$options$hyperm,self$options$hypern,self$options$hyperk)
-              }
-              cdfval <- if(distros=='binom'){
-                pbinom(varValues[i],self$options$binomn,self$options$binomp)
-              } else if(distros=='poiss'){
-                ppois(varValues[i],self$options$lambda)
-              } else if(distros=='negbinom'){
-                pnbinom(varValues[i],self$options$negbinomr,self$options$negbinomp)                
-              } else if(distros=='geom'){
-                pgeom(varValues[i],self$options$geomp)
-              } else if(distros=='hypergeom'){
-                phyper(varValues[i],self$options$hyperm,self$options$hypern,self$options$hyperk)
-              }
-              survval <- if(distros=='binom'){
-                pbinom(varValues[i],self$options$binomn,self$options$binomp,lower.tail=FALSE)
-              } else if(distros=='poiss'){
-                ppois(varValues[i],self$options$lambda,lower.tail=FALSE)
-              } else if(distros=='negbinom'){
-                pnbinom(varValues[i],self$options$negbinomr,self$options$negbinomp,
-                        lower.tail=FALSE)                
-              } else if(distros=='geom'){
-                pgeom(varValues[i],self$options$geomp,lower.tail=FALSE)
-              } else if(distros=='hypergeom'){
-                phyper(varValues[i],self$options$hyperm,self$options$hypern,
-                       self$options$hyperk,lower.tail=FALSE)
-              }
-              
+              calculated <- private$.computeProbabilities(distros, varValues, i)
+              pmfval <- calculated$pmfval
+              cdfval <- calculated$cdfval
+              survval <- calculated$survval
               probstab$setRow(rowNo=ProbRowNo, values=list(`varValues`=varname,
                                                            `pmf`=pmfval,`cdf`=cdfval,`surv`=survval))
               ProbRowNo <- ProbRowNo + 1
             }
           }
-          
+        },
+        .computeProbabilities = function(distros, varValues, i) {
+          pmfval <- if(distros=='binom'){
+            dbinom(varValues[i],self$options$binomn,self$options$binomp)
+          } else if(distros=='poiss'){
+            dpois(varValues[i],self$options$lambda)
+          } else if(distros=='negbinom'){
+            dnbinom(varValues[i],self$options$negbinomr,self$options$negbinomp)
+          } else if(distros=='geom'){
+            dgeom(varValues[i],self$options$geomp)
+          } else if(distros=='hypergeom'){
+            dhyper(varValues[i],self$options$hyperm,self$options$hypern,self$options$hyperk)
+          }
+          cdfval <- if(distros=='binom'){
+            pbinom(varValues[i],self$options$binomn,self$options$binomp)
+          } else if(distros=='poiss'){
+            ppois(varValues[i],self$options$lambda)
+          } else if(distros=='negbinom'){
+            pnbinom(varValues[i],self$options$negbinomr,self$options$negbinomp)
+          } else if(distros=='geom'){
+            pgeom(varValues[i],self$options$geomp)
+          } else if(distros=='hypergeom'){
+            phyper(varValues[i],self$options$hyperm,self$options$hypern,self$options$hyperk)
+          }
+          survval <- if(distros=='binom'){
+            pbinom(varValues[i],self$options$binomn,self$options$binomp,lower.tail=FALSE)
+          } else if(distros=='poiss'){
+            ppois(varValues[i],self$options$lambda,lower.tail=FALSE)
+          } else if(distros=='negbinom'){
+            pnbinom(varValues[i],self$options$negbinomr,self$options$negbinomp,
+                    lower.tail=FALSE)
+          } else if(distros=='geom'){
+            pgeom(varValues[i],self$options$geomp,lower.tail=FALSE)
+          } else if(distros=='hypergeom'){
+            phyper(varValues[i],self$options$hyperm,self$options$hypern,
+                   self$options$hyperk,lower.tail=FALSE)
+          }
+          list(pmfval=pmfval, cdfval=cdfval, survval=survval)
+        },
+        .writeQuantiles = function(distros, quantstab) {
           quantValues <- private$.getQuantValues()
           
           if(length(quantValues)>0){
@@ -129,34 +134,39 @@ discvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
             for(i in 1:length(quantValues)){
               varname <- jmvcore::format(.("Prob = {probability}"),
                 probability=as.character(quantValues[i]))
-              lTail <- if(distros=='binom'){
-                qbinom(quantValues[i],self$options$binomn,self$options$binomp)
-              } else if(distros=='poiss'){
-                qpois(quantValues[i],self$options$lambda)
-              } else if(distros=='negbinom'){
-                qnbinom(quantValues[i],self$options$negbinomr,self$options$negbinomp)                
-              } else if(distros=='geom'){
-                qgeom(quantValues[i],self$options$geomp)
-              } else if(distros=='hypergeom'){
-                qhyper(quantValues[i],self$options$hyperm,self$options$hypern,self$options$hyperk)
-              }
-              rTail <- if(distros=='binom'){
-                qbinom(quantValues[i],self$options$binomn,self$options$binomp,lower.tail=FALSE)
-              } else if(distros=='poiss'){
-                qpois(quantValues[i],self$options$lambda,lower.tail=FALSE)
-              } else if(distros=='negbinom'){
-                qnbinom(quantValues[i],self$options$negbinomr,self$options$negbinomp,lower.tail=FALSE)                
-              } else if(distros=='geom'){
-                qgeom(quantValues[i],self$options$geomp,lower.tail=FALSE)
-              } else if(distros=='hypergeom'){
-                qhyper(quantValues[i],self$options$hyperm,self$options$hypern,self$options$hyperk,lower.tail=FALSE) 
-              }
-              
+              calculated <- private$.computeQuantiles(distros, quantValues, i)
+              lTail <- calculated$lTail
+              rTail <- calculated$rTail
               quantstab$setRow(rowNo=ProbRowNo, values=list(`quantValues`=varname,
                                                            `lTail`=lTail,`rTail`=rTail))
               ProbRowNo <- ProbRowNo + 1
             }
           }
+        },
+        .computeQuantiles = function(distros, quantValues, i) {
+          lTail <- if(distros=='binom'){
+            qbinom(quantValues[i],self$options$binomn,self$options$binomp)
+          } else if(distros=='poiss'){
+            qpois(quantValues[i],self$options$lambda)
+          } else if(distros=='negbinom'){
+            qnbinom(quantValues[i],self$options$negbinomr,self$options$negbinomp)
+          } else if(distros=='geom'){
+            qgeom(quantValues[i],self$options$geomp)
+          } else if(distros=='hypergeom'){
+            qhyper(quantValues[i],self$options$hyperm,self$options$hypern,self$options$hyperk)
+          }
+          rTail <- if(distros=='binom'){
+            qbinom(quantValues[i],self$options$binomn,self$options$binomp,lower.tail=FALSE)
+          } else if(distros=='poiss'){
+            qpois(quantValues[i],self$options$lambda,lower.tail=FALSE)
+          } else if(distros=='negbinom'){
+            qnbinom(quantValues[i],self$options$negbinomr,self$options$negbinomp,lower.tail=FALSE)
+          } else if(distros=='geom'){
+            qgeom(quantValues[i],self$options$geomp,lower.tail=FALSE)
+          } else if(distros=='hypergeom'){
+            qhyper(quantValues[i],self$options$hyperm,self$options$hypern,self$options$hyperk,lower.tail=FALSE)
+          }
+          list(lTail=lTail, rTail=rTail)
         },
       #### Plot functions ---- Adapted from distrACTION
       .initppmf = function() {

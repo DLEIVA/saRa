@@ -279,7 +279,7 @@ wilcoxTResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Table$new(
                 options=options,
                 name="cisHLps",
-                title="Hodges-Lehmann Confidence Intervals",
+                title="Hodges\u2013Lehmann Confidence Intervals",
                 visible="(ciHLps)",
                 rows="(pairs)",
                 clearWith=list(
@@ -295,7 +295,7 @@ wilcoxTResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `type`="text"),
                     list(
                         `name`="hlestimate", 
-                        `title`="Hodges-Lehmann estimator", 
+                        `title`="Hodges\u2013Lehmann estimator",
                         `type`="number"),
                     list(
                         `name`="cilHL", 
@@ -418,7 +418,7 @@ wilcoxTBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param ciMediansps \code{TRUE} or \code{FALSE} (default: \code{FALSE}),
 #'   provide confidence intervals for the medians
 #' @param ciHLps \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
-#'   confidence intervals for the  Hodges-Lehmann estimator
+#'   confidence intervals for the  Hodges–Lehmann estimator
 #' @param ciWidthps a number between 50 and 99.9 (default: 95), the width of
 #'   confidence intervals
 #' @param ciMethodps \code{exact} (default), or \code{boot}, specifies the

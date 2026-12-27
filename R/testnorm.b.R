@@ -8,12 +8,10 @@ testnormClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         .tests = c("chisqtest", "kstest", "swtest", "adtest",
                    "lillietest", "sftest", "cvmtest"),
         .init = function() {
-          # Rebuild the table so cached jmvcore footnotes cannot survive selection edits.
           table <- testnormResults$new(self$options)$normtests
-          table$setTitle(self$translate(table$title))
           table$setVisible(length(self$options$vars) > 0L &&
             any(vapply(private$.tests, function(test) self$options[[test]], logical(1))))
-          self$results$add(table)
+          table <- .saraReplaceFootnoteTable(self, table)
           private$.initPlots()
         },
         .run = function() {

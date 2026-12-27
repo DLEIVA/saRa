@@ -105,7 +105,7 @@ items:
     title: Upper bound
     type: number
 - name: cisHLps
-  title: Hodges-Lehmann Confidence Intervals
+  title: Hodges–Lehmann Confidence Intervals
   type: Table
   description: a table containing confidence interval estimates for HL estimator
   visible: (ciHLps)
@@ -121,7 +121,7 @@ items:
     title: ''
     type: text
   - name: hlestimate
-    title: Hodges-Lehmann estimator
+    title: Hodges–Lehmann estimator
     type: number
   - name: cilHL
     title: Lower bound

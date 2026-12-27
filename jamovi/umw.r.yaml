@@ -1,13 +1,13 @@
 ---
 name: umw
-title: Mann-Whitney Test
+title: Mann–Whitney Test
 jrs: '1.1'
 refs: [DescTools, rcompanion]
 
 items:
 - name: mwutest
-  title: Mann-Whitney U Test and Effect Sizes
-  description: a table containing the Mann-Whitney U test results
+  title: Mann–Whitney U Test and Effect Sizes
+  description: a table containing the Mann–Whitney U test results
   type: Table
   rows: (vars)
   visible: (length(vars) > 0 && length(group) > 0 && (mwu || zstat || pSup || rankCorr || fstat))
@@ -25,7 +25,7 @@ items:
   - name: name[mwu]
     title: ''
     type: text
-    content: Mann-Whitney U
+    content: Mann–Whitney U
     visible: (mwu)
   - name: stat[mwu]
     title: Statistic
@@ -142,7 +142,7 @@ items:
     title: Upper bound
     type: number
 - name: cisHL
-  title: Hodges-Lehmann Confidence Intervals
+  title: Hodges–Lehmann Confidence Intervals
   type: Table
   description: a table containing confidence interval estimates for HL estimator
   visible: (length(vars) > 0 && length(group) > 0 && (ciHL))
@@ -159,7 +159,7 @@ items:
     content: ($key)
     type: text
   - name: hlestimate
-    title: Hodges-Lehmann estimator
+    title: Hodges–Lehmann estimator
     type: number
   - name: cilHL
     title: Lower bound

@@ -25,7 +25,7 @@ test_that("mixed effect-size cells contain one footnote and one marker", {
         expect_equal(table$asDF[[paste0(var, "[kwind]")]], 13/15)
     }
     expect_identical(table$asDF[["es[kwind]"]],
-                     "η²<sub>H</sub> (Kruskal-Wallis)")
+                     "η²<sub>H</sub> (Kruskal–Wallis)")
 })
 
 test_that("two observed groups do not receive the three-group explanation", {

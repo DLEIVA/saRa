@@ -11,16 +11,8 @@ contvarsClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         private$.initcontpsurv()                  
         private$.initcontpinterv()
         private$.initcontpicdf()         
-        inputs <- .saraDistributionInputs(self$results, {
-          values <- list(prob=private$.getcontProbValues(), quant=private$.getcontQuantValues())
-          private$.checkParameters()
-          values
-        })
-        o <- self$options
-        .saraRestoreDistributionResults(self$results, "ContInfoTab", c(
-          Contprobstab=o$contpdf | o$contcdf | o$contsurv, Contquantstab=o$conticdf,
-          contpdfplot=o$contppdf, contcdfplot=o$contpcdf, contsurvplot=o$contpsurv,
-          contintervplot=o$contpinterv, conticdfplot=o$contpicdf))
+        inputs <- list(prob=private$.getcontProbValues(), quant=private$.getcontQuantValues())
+        private$.checkParameters()
         values <- inputs$prob
         if (length(values) > 1L)
           for (k in seq.int(2L, length(values))) self$results$Contprobstab$addRow(rowKey=k)

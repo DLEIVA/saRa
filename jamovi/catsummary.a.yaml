@@ -86,9 +86,9 @@ options:
       type: List
       options:
         - name: absolutefreq
-          title: "Absolute freq."
+          title: "Counts"
         - name: relativefreq
-          title: "Relative freq. (%)"
+          title: "Percentages"
       default: absolutefreq
       description:
           R: >
@@ -112,21 +112,21 @@ options:
             `TRUE` or `FALSE` (default: `FALSE`), provide Pareto charts
 
     - name: lolli
-      title: Lollipop
+      title: Lollipop plot
       type: Bool
       default: false
       description:
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provide Lollipopcharts
+            `TRUE` or `FALSE` (default: `FALSE`), provide Lollipop plots
 
     - name: f2p.lolli
       title: Frequencies (Y-axis)
       type: List
       options:
         - name: absolutefreq
-          title: "Absolute freq."
+          title: "Counts"
         - name: relativefreq
-          title: "Relative freq. (%)"
+          title: "Percentages"
       default: absolutefreq
       description:
           R: >
@@ -134,11 +134,11 @@ options:
             plotting lollipop plots.
             
     - name: dough
-      title: Doughnut
+      title: Doughnut plot
       type: Bool
       default: false
       description:
           R: >
-            `TRUE` or `FALSE` (default: `FALSE`), provide doughnut charts
+            `TRUE` or `FALSE` (default: `FALSE`), provide doughnut plots
     
 ...

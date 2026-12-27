@@ -249,11 +249,11 @@ catSummaryBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param pareto \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
 #'   Pareto charts
 #' @param lolli \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
-#'   Lollipopcharts
+#'   Lollipop plots
 #' @param f2p.lolli \code{'absolute'} (default) or \code{'relative'}
 #'   frequencies, to be used when plotting lollipop plots.
 #' @param dough \code{TRUE} or \code{FALSE} (default: \code{FALSE}), provide
-#'   doughnut charts
+#'   doughnut plots
 #' @return A results object containing:
 #' \tabular{llllll}{
 #'   \code{results$indices} \tab \tab \tab \tab \tab A table of the descriptive statistics \cr

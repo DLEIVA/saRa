@@ -220,7 +220,7 @@ children:
                   - type: CheckBox
                     name: lorenz
           - type: Label
-            label: Box Plots
+            label: Box plot
             stretchFactor: 1
             iconPosition: right
             children:

@@ -150,29 +150,10 @@ test_that("namespaced calls in phase 5 implementation files use public callable 
             ".saraSetWilcoxonTest", ".saraSetWilcoxonDetails", ".saraSetWilcoxonPlot",
             ".saraSetWilcoxonHLHeading")
     )
-    root <- testthat::test_path("..", "..", "R")
-    classes <- c("bivcat.b.R"="bivcatClass", "bivord.b.R"="bivordClass",
-        "catsummary.b.R"="catSummaryClass", "contvars.b.R"="contvarsClass",
-        "wilcoxt.b.R"="wilcoxTClass")
-    namespace <- asNamespace("saRa")
     for (file in names(inventory)) {
-        path <- file.path(root, file)
-        if (file.exists(path)) {
-            source <- parse(path, keep.source=FALSE)
-            missing <- .phase5MissingHelpers(source, inventory[[file]])
-        } else {
-            # Installed-package checks can inspect the loaded functions even
-            # when the original R files have been replaced by a lazyload DB.
-            helpers <- mget(inventory[[file]], envir=namespace, inherits=FALSE,
-                ifnotfound=list(NULL))
-            missing <- names(helpers)[!vapply(helpers, is.function, logical(1))]
-            methods <- if (file %in% names(classes)) {
-                analysis <- get(classes[[file]], envir=namespace, inherits=FALSE)
-                c(analysis$private_methods, analysis$public_methods)
-            } else list()
-            source <- as.expression(lapply(Filter(is.function, c(helpers, methods)),
-                function(fun) as.expression(list(formals(fun), body(fun)))))
-        }
+        path <- sara_test_source("R", file)
+        source <- parse(path, keep.source=FALSE)
+        missing <- .phase5MissingHelpers(source, inventory[[file]])
         expect_length(missing, 0L)
         expect_identical(.phase5ApiIssues(source), character(), info=file)
     }

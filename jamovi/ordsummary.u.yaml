@@ -169,7 +169,7 @@ children:
             stretchFactor: 1
             children:
               - type: Label
-                label: Box Plots
+                label: Box plot
                 iconPosition: right
                 children:
                   - type: CheckBox

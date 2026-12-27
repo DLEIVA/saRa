@@ -1,6 +1,6 @@
 read_ui_audit_yaml <- function(analysis, kind) {
-    yaml::read_yaml(testthat::test_path(
-        "..", "..", "jamovi", paste0(analysis, ".", kind, ".yaml")
+    yaml::read_yaml(sara_test_source(
+        "jamovi", paste0(analysis, ".", kind, ".yaml")
     ))
 }
 
@@ -73,8 +73,8 @@ test_that("both orientation controls bind to applicable plots and retain option 
 
 test_that("audited UI definitions end in LF", {
     for (analysis in c("bivcat", "discvars", "testnorm")) {
-        path <- testthat::test_path(
-            "..", "..", "jamovi", paste0(analysis, ".u.yaml")
+        path <- sara_test_source(
+            "jamovi", paste0(analysis, ".u.yaml")
         )
         bytes <- readBin(path, "raw", n = file.size(path))
         expect_identical(tail(bytes, 1L), as.raw(10L))

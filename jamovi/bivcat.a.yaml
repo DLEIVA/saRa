@@ -226,9 +226,9 @@ options:
       type: List
       options:
         - name: ycounts
-          title: "Absolute freq."
+          title: "Counts"
         - name: ypc
-          title: "Relative freq. (%)"
+          title: "Percentages"
       default: ycounts
       description:
           R: >

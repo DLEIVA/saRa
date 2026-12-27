@@ -333,12 +333,12 @@
     differences <- x-y
     differences <- differences[!is.na(differences)]
     if (length(differences)>0L && all(differences==0))
-      stop(.("Hodges-Lehmann confidence interval is unavailable because all paired differences are zero."))
+      stop(.("Hodges–Lehmann confidence interval is unavailable because all paired differences are zero."))
     if (length(differences)==1L) {
       values <- c(differences,NaN,NaN)
       if (!details) return(values)
       return(list(values=values,confidence=NULL,
-        note=.("Hodges-Lehmann confidence interval is unavailable because only one complete pair is available.")))
+        note=.("Hodges–Lehmann confidence interval is unavailable because only one complete pair is available.")))
     }
   }
   if (is.null(group))
@@ -349,13 +349,13 @@
     observed <- data$value[complete]
     if (length(unique(data$group[complete]))==2L &&
         length(observed)>0L && length(unique(observed))==1L)
-      stop(.("Hodges-Lehmann confidence interval is unavailable because all observations are tied."))
+      stop(.("Hodges–Lehmann confidence interval is unavailable because all observations are tied."))
     samples <- split(data$value[complete],droplevels(factor(data$group[complete])))
     if (length(samples)==2L && all(lengths(samples)==1L)) {
       values <- c(unname(samples[[1]]-samples[[2]]),NaN,NaN)
       if (!details) return(values)
       return(list(values=values,confidence=NULL,
-        note=.("Hodges-Lehmann confidence interval is unavailable because only one observation per group is available.")))
+        note=.("Hodges–Lehmann confidence interval is unavailable because only one observation per group is available.")))
     }
     result <- stats::wilcox.test(value~group,data=data,conf.int=TRUE,conf.level=conf.level)
   }
@@ -449,7 +449,7 @@
       pSup=list(statistic=.saraMWEffects(data$dep,data$group,self=self)$superiority),
       rankCorr=list(statistic=.saraMWEffects(data$dep,data$group,self=self)$correlation),
       fstat=list(statistic=.saraMWEffects(data$dep,data$group,self=self)$f),
-      stop(.("Unknown Mann-Whitney output"))))
+      stop(.("Unknown Mann–Whitney output"))))
   },silent=TRUE)
 }
 

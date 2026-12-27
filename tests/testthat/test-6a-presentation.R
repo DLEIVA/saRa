@@ -13,7 +13,7 @@ test_that("6A identifies Mann–Whitney f without changing the rank statistic", 
     data <- data.frame(x=c(1,2,4,2,3,5), group=factor(rep(c("A","B"), each=3)))
     result <- saRa::umw(data, vars="x", group="group", fstat=TRUE)
     table <- result$mwutest
-    expect_identical(table$title, "Mann-Whitney U Test and Effect Sizes")
+    expect_identical(table$title, "Mann–Whitney U Test and Effect Sizes")
     expect_identical(table$getCell(rowNo=1, col="name[fstat]")$value, "Mann–Whitney f statistic")
     u <- unname(stats::wilcox.test(x ~ group, data=data, exact=FALSE)$statistic)
     expect_identical(table$getCell(rowNo=1, col="stat[fstat]")$value, max(u, 9-u)/9)

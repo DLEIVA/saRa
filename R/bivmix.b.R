@@ -55,7 +55,7 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         ),
         title = c(
           .("Cohen's d"),.("Point-biserial correlation"),.("Probability of superiority"),
-          .("\u03B7\u00B2"),.("\u03C9\u00B2"),.("η²<sub>H</sub> (Kruskal-Wallis)")
+          .("\u03B7\u00B2"),.("\u03C9\u00B2"),.("η²<sub>H</sub> (Kruskal–Wallis)")
         ),
         superTitle = rep("",6),
         type = c(rep("number",6)),
@@ -98,8 +98,6 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       groups <- data[groupBy]
       for(var in vars){
         column <- data[[var]]
-        #if (private$.treatAsFactor(column)) {            
-        #}
         indic[[var]] <- tapply(
           column,groups, private$.computeIndicesNum
         )
@@ -115,8 +113,6 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       indic <- list()
       for(var in vars){
         column <- data[[var]]
-        #if (private$.treatAsFactor(column)) {            
-        #}
         dfES <- na.omit(data.frame(c=column,f=groups))
         indic[[var]] <- private$.computeEffSIndices(dfES)
       }
@@ -600,8 +596,6 @@ bivmixClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     },
     #### Populate tables ----
     .populateIndicesTableNum = function(results) {
-      #        if (self$options$indic != "columns")
-      #          return()
       
       table <- self$results$indicesnum
       vars <- self$options$vars

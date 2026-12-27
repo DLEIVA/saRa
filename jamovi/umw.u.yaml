@@ -1,4 +1,4 @@
-title: Mann-Whitney Test
+title: Mann–Whitney Test
 name: umw
 jus: '3.0'
 stage: 0
@@ -52,7 +52,7 @@ children:
                 name: fstat                
 
           - type: Label
-            label: Alternative Hypothesis
+            label: Alternative hypothesis
             children:
               - type: RadioButton
                 name: hypothesis_different
@@ -122,7 +122,7 @@ children:
                         enable: (boot && (ciMedians || plots))
               - type: CheckBox
                 name: ciHL
-                label: Hodges-Lehmann (location)
+                label: Hodges–Lehmann (location)
           - type: Label
             label: Descriptive Analyses
             children:

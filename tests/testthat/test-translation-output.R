@@ -932,7 +932,7 @@ test_that("median confidence validation and HL notes use native translation", {
     expect_error(
         saRa:::.saraHodgesLehmann(
             c(1,2,3),c(1,2,3),paired=TRUE,self=owner),
-        "translated: Hodges-Lehmann confidence interval is unavailable because all paired differences are zero.",
+        "translated: Hodges–Lehmann confidence interval is unavailable because all paired differences are zero.",
         fixed=TRUE)
 
     expect_error(
@@ -940,7 +940,7 @@ test_that("median confidence validation and HL notes use native translation", {
             rep(2,4),
             group=factor(c("A","A","B","B")),
             self=owner),
-        "translated: Hodges-Lehmann confidence interval is unavailable because all observations are tied.",
+        "translated: Hodges–Lehmann confidence interval is unavailable because all observations are tied.",
         fixed=TRUE)
 
     paired <- saRa:::.saraHodgesLehmann(
@@ -948,7 +948,7 @@ test_that("median confidence validation and HL notes use native translation", {
 
     expect_identical(
         paired$note,
-        "translated: Hodges-Lehmann confidence interval is unavailable because only one complete pair is available.")
+        "translated: Hodges–Lehmann confidence interval is unavailable because only one complete pair is available.")
 
     independent <- saRa:::.saraHodgesLehmann(
         c(5,2),group=factor(c("A","B")),
@@ -956,7 +956,7 @@ test_that("median confidence validation and HL notes use native translation", {
 
     expect_identical(
         independent$note,
-        "translated: Hodges-Lehmann confidence interval is unavailable because only one observation per group is available.")
+        "translated: Hodges–Lehmann confidence interval is unavailable because only one observation per group is available.")
 
 })
 
@@ -1910,6 +1910,29 @@ test_that("translated distribution tables preserve internal identifiers", {
 
         environment(run) <- context
 
+        if(discrete) {
+
+            methods <- getFromNamespace(
+                class_name,"saRa"
+            )$private_methods
+
+            helpers <- c(
+                ".writeDistributionInfo",
+                ".writeProbabilities",
+                ".computeProbabilities",
+                ".writeQuantiles",
+                ".computeQuantiles"
+            )
+
+            for(helper in helpers) {
+
+                fun <- methods[[helper]]
+                environment(fun) <- context
+
+                context$private[[helper]] <- fun
+            }
+        }
+
         expect_error(run(),NA)
 
         expect_setequal(
@@ -2331,11 +2354,27 @@ test_that("native Mann-Whitney confidence notes support reordered translations",
         )
     )
 
-    run <- getFromNamespace(
+    methods <- getFromNamespace(
         "umwClass","saRa"
-    )$private_methods$.run
+    )$private_methods
 
-    environment(run) <- context
+    # Bind the actual private methods to the same mock
+    # context used by .run(). This supports both the
+    # original and the decomposed implementation.
+    context$private <- new.env(parent=emptyenv())
+
+    for(methodName in names(methods)) {
+
+        method <- methods[[methodName]]
+
+        if(is.function(method)) {
+
+            environment(method) <- context
+            context$private[[methodName]] <- method
+        }
+    }
+
+    run <- context$private$.run
 
     expect_error(run(),NA)
 

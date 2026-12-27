@@ -81,8 +81,6 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       for(var in vars){
         column <- data[[var]]
         if (!is.ordered(column)) jmvcore::reject(.("Select ordinal variables with ordered levels"), code="requires_ordinal_variables")
-        #if (private$.treatAsFactor(column)) {            
-        #}
         indic[[var]] <- private$.computeIndicesOrd(column, numeric[[var]])
       }
       
@@ -94,13 +92,9 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
       vars <- self$options$vars
       table <- self$results$indicesord
       if (inJamovi) {
-        fresh <- ordSummaryResults$new(self$options)$indicesord
-        # The new table is created after jmvcore has localized the initial results.
-        fresh$setTitle(self$translate(fresh$title))
-        for (note in table$notes)
-          if (!note$init) fresh$setNote(note$key,note$note,init=FALSE)
-        self$results$add(fresh)
-        table <- fresh
+        table <- .saraReplaceFootnoteTable(
+          self, ordSummaryResults$new(self$options)$indicesord,
+          previous=table)
         # The replacement is added after jmvcore evaluates result visibility.
         if (length(vars) == 0L) {
           table$setVisible(FALSE)
@@ -108,10 +102,6 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
         }
       }
       
-      #        if (self$options$indic != "columns") {
-      #          table$setVisible(FALSE)
-      #          return()
-      #        }
       
       colArgs <- private$colArgs
       isNumeric <- vapply(numeric, is.numeric, logical(1))
@@ -209,8 +199,6 @@ ordSummaryClass <- if (requireNamespace('jmvcore', quietly=TRUE)) R6::R6Class(
     },
     #### Populate tables ----
     .populateIndicesTableOrd = function(results) {
-      #        if (self$options$indic != "columns")
-      #          return()
       
       table <- self$results$indicesord
       if (table$rowCount == 0L) return(invisible(NULL))
