@@ -407,3 +407,24 @@ Evidence: /home/david/Dropbox/saRa_GUI_Validation/maintenance-1.0.2/M8-CLOSURE-2
 ## M11 closure and COD-PUB-01 (2026-12-27)
 
 M11 closed conditionally in R/Linux, signed commit ad60c18d1ab0180f2509b0bf58ca16e85d7bbf91. COD-PUB-01 private source candidate pending maintainer transfer decision. Final package/native GUI and publication qualification remain separate.
+
+
+---
+
+## Historical record: saRa 1.0.1
+
+The following material records the earlier 1.0.1 release closure and jamovi submission. It is retained for historical traceability and does not supersede the current 1.0.2 status above.
+
+
+## 2026-12-10 - saRa 1.0.1 final closure
+
+Phase 10 completed. Version 1.0.1 published on GitHub.
+Linux and Windows qualification accepted (26/26 manual checks).
+jamovi submission confirmed; external review pending.
+Audit response sent to Claudia.
+
+See [Phase 10 closure](PHASE_10_CLOSURE.md),
+[Release validation](RELEASE_VALIDATION.md) and
+[Audit response](../../audit/AUDIT_RESPONSE_1.0.1.md).
+
+The release tag and validated artifacts remain unchanged.

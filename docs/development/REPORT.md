@@ -1823,3 +1823,24 @@ All 38 YAML files parse, both catalogues contain 587 translated messages
 and retain the four historical gettext header warnings per language.
 The exact R CMD check directory layout was simulated for the locator.
 Native module build and final manual GUI acceptance are pending.
+
+
+---
+
+## Historical record: saRa 1.0.1
+
+The following material records the earlier 1.0.1 release closure and jamovi submission. It is retained for historical traceability and does not supersede the current 1.0.2 status above.
+
+
+## 2026-12-10 - saRa 1.0.1 final closure
+
+Phase 10 completed. Version 1.0.1 published on GitHub.
+Linux and Windows qualification accepted (26/26 manual checks).
+jamovi submission confirmed; external review pending.
+Audit response sent to Claudia.
+
+See [Phase 10 closure](PHASE_10_CLOSURE.md),
+[Release validation](RELEASE_VALIDATION.md) and
+[Audit response](../../audit/AUDIT_RESPONSE_1.0.1.md).
+
+The release tag and validated artifacts remain unchanged.
